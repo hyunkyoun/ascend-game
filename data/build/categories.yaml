@@ -100,6 +100,7 @@ categories:
     wikidata:
       class: Q35657
       path: wdt:P31
+      min_sitelinks: 1
     fields:
       population: [P1082]
       area_km2: [P2046]
@@ -110,6 +111,7 @@ categories:
     tags: [geography, usa, cities]
     wikidata:
       where: "?state wdt:P31 wd:Q35657 ; wdt:P36 ?item ."
+      min_sitelinks: 1
     fields:
       population: [P1082]
 
@@ -119,6 +121,7 @@ categories:
     wikidata:
       class: Q50337
       path: wdt:P31
+      min_sitelinks: 1
     fields:
       population: [P1082]
       area_km2: [P2046]
@@ -129,7 +132,7 @@ categories:
     wikidata:
       class: Q180673
       path: wdt:P31
-      min_sitelinks: 5
+      min_sitelinks: 1
 
   - id: russian-federal-subjects
     name: Regions of Russia
@@ -221,7 +224,7 @@ categories:
     wikidata:
       class: Q747074
       path: wdt:P31
-      min_sitelinks: 60
+      min_sitelinks: 110
     fields:
       population: [P1082]
 
@@ -231,7 +234,7 @@ categories:
     wikidata:
       class: Q2074737
       path: wdt:P31
-      min_sitelinks: 50
+      min_sitelinks: 90
     fields:
       population: [P1082]
 
@@ -261,7 +264,7 @@ categories:
     wikidata:
       class: Q494721
       path: wdt:P31/wdt:P279*
-      min_sitelinks: 35
+      min_sitelinks: 70
     fields:
       population: [P1082]
 
@@ -281,7 +284,7 @@ categories:
     wikidata:
       class: [Q515, Q3957, Q2264924]
       extra: "?item wdt:P17 wd:Q96 ."
-      min_sitelinks: 25
+      min_sitelinks: 15
     fields:
       population: [P1082]
 
@@ -494,7 +497,7 @@ categories:
       class: [Q15661340, Q5119]
       path: wdt:P31
       extra: "FILTER EXISTS { ?item wdt:P576 [] }"
-      min_sitelinks: 35
+      min_sitelinks: 10
 
   - id: building-types
     name: Types of building
@@ -547,7 +550,7 @@ categories:
     tags: [space, science]
     wikidata:
       class: Q318
-      min_sitelinks: 20
+      min_sitelinks: 60
 
   - id: comets
     name: Comets
@@ -620,10 +623,10 @@ categories:
     tags: [science, geology]
     wikidata:
       class: Q8063
-      min_sitelinks: 20
+      min_sitelinks: 10
     wordnet:
       synset: rock.n.02
-      min_sitelinks: 10
+      min_sitelinks: 4
 
   - id: metals-and-alloys
     name: Metals and alloys
@@ -632,22 +635,12 @@ categories:
       synset: [metallic_element.n.01, alloy.n.01]
       min_sitelinks: 10
 
-  - id: chemical-compounds
-    name: Chemical compounds
-    tags: [science, chemistry]
-    wikidata:
-      class: Q11173
-      path: wdt:P31
-      min_sitelinks: 70
-    fields:
-      year: [P575]
-
   - id: medications
     name: Medications
     tags: [science, medicine]
     wikidata:
       class: Q12140
-      min_sitelinks: 50
+      min_sitelinks: 20
     fields:
       year: [P575, P571]
 
@@ -656,7 +649,7 @@ categories:
     tags: [science, medicine]
     wikidata:
       class: Q12136
-      min_sitelinks: 60
+      min_sitelinks: 35
 
   - id: phobias
     name: Phobias
@@ -664,13 +657,6 @@ categories:
     wikidata:
       class: Q175854
       min_sitelinks: 4
-
-  - id: hormones
-    name: Hormones
-    tags: [science, medicine]
-    wikidata:
-      class: Q11364
-      min_sitelinks: 15
 
   - id: bones
     name: Bones of the body
@@ -694,7 +680,7 @@ categories:
     tags: [science, words]
     wikidata:
       class: Q47574
-      min_sitelinks: 30
+      min_sitelinks: 55
 
   - id: shapes
     name: Shapes
@@ -702,13 +688,6 @@ categories:
     wordnet:
       synset: [plane_figure.n.01, solid.n.03]
       min_sitelinks: 10
-
-  - id: polyhedra
-    name: Polyhedra
-    tags: [science, maths]
-    wikidata:
-      class: Q172937
-      min_sitelinks: 12
 
   - id: branches-of-science
     name: Branches of science
@@ -813,7 +792,10 @@ categories:
     tags: [animals, nature]
     wikidata:
       taxon: Q729
-      min_sitelinks: 150
+      min_sitelinks: 70
+    wordnet:
+      synset: animal.n.01
+      mode: aliases
     plurals: always
 
   - id: mammals
@@ -846,10 +828,10 @@ categories:
       where: |
         VALUES ?order { wd:Q21736 wd:Q25370 wd:Q25222 }
         ?item wdt:P171+ ?order .
-      min_sitelinks: 25
+      min_sitelinks: 45
     wordnet:
       synset: bird_of_prey.n.01
-      min_sitelinks: 5
+      min_sitelinks: 10
     plurals: always
 
   - id: fish
@@ -898,17 +880,17 @@ categories:
     tags: [animals, nature, reptiles]
     wikidata:
       taxon: Q10811
-      min_sitelinks: 50
+      min_sitelinks: 80
     wordnet:
       synset: reptile.n.01
-      min_sitelinks: 25
+      min_sitelinks: 40
     plurals: always
 
   - id: snakes
     name: Snakes
     tags: [animals, nature, reptiles]
     wikidata:
-      taxon: Q2102
+      taxon: Q25537662
       min_sitelinks: 25
     wordnet:
       synset: snake.n.01
@@ -920,10 +902,10 @@ categories:
     tags: [animals, nature]
     wikidata:
       taxon: Q10908
-      min_sitelinks: 30
+      min_sitelinks: 18
     wordnet:
       synset: amphibian.n.03
-      min_sitelinks: 10
+      min_sitelinks: 5
     plurals: always
 
   - id: insects
@@ -942,7 +924,7 @@ categories:
     tags: [animals, nature, bugs]
     wikidata:
       taxon: Q28319
-      min_sitelinks: 30
+      min_sitelinks: 20
     wordnet:
       synset: lepidopterous_insect.n.01
       min_sitelinks: 5
@@ -953,7 +935,7 @@ categories:
     tags: [animals, nature, bugs]
     wikidata:
       taxon: Q1358
-      min_sitelinks: 25
+      min_sitelinks: 20
     wordnet:
       synset: arachnid.n.01
       min_sitelinks: 5
@@ -1003,20 +985,9 @@ categories:
       taxon: Q430
       rank: Q34740
       extra: "FILTER NOT EXISTS { ?item wdt:P171+ wd:Q5113 }"
-      min_sitelinks: 18
+      min_sitelinks: 30
     fields:
       year: [P574]
-    plurals: always
-
-  - id: prehistoric-animals
-    name: Prehistoric animals
-    tags: [animals, prehistory]
-    keep_taxon_names: true
-    wikidata:
-      where: |
-        ?item wdt:P31 wd:Q16521 ; wdt:P141 wd:Q237350 ; wdt:P105 wd:Q34740 .
-      extra: "FILTER NOT EXISTS { ?item wdt:P171+ wd:Q430 }"
-      min_sitelinks: 25
     plurals: always
 
   - id: dog-breeds
@@ -1047,7 +1018,7 @@ categories:
     plurals: always
     wikidata:
       class: Q1160573
-      min_sitelinks: 18
+      min_sitelinks: 10
     wordnet:
       synset: horse.n.01
       mode: aliases
@@ -1092,7 +1063,7 @@ categories:
     plurals: always
     wordnet:
       synset: flower.n.01
-      min_sitelinks: 30
+      min_sitelinks: 15
 
   - id: herbs
     name: Herbs
@@ -1108,10 +1079,10 @@ categories:
     plurals: always
     wikidata:
       class: Q42527
-      min_sitelinks: 15
+      min_sitelinks: 3
     wordnet:
       synset: spice.n.02
-      min_sitelinks: 5
+      min_sitelinks: 3
 
   - id: cacti-and-succulents
     name: Cacti and succulents
@@ -1187,10 +1158,10 @@ categories:
     plurals: never
     wikidata:
       class: Q178
-      min_sitelinks: 6
+      min_sitelinks: 1
     wordnet:
       synset: pasta.n.02
-      min_sitelinks: 1
+      min_sitelinks: 0
 
   - id: breads
     name: Breads
@@ -1198,10 +1169,10 @@ categories:
     plurals: always
     wikidata:
       class: Q7802
-      min_sitelinks: 15
+      min_sitelinks: 8
     wordnet:
       synset: bread.n.01
-      min_sitelinks: 5
+      min_sitelinks: 2
 
   - id: cakes
     name: Cakes
@@ -1209,10 +1180,10 @@ categories:
     plurals: always
     wikidata:
       class: Q13276
-      min_sitelinks: 12
+      min_sitelinks: 6
     wordnet:
       synset: cake.n.03
-      min_sitelinks: 3
+      min_sitelinks: 1
 
   - id: cookies-and-biscuits
     name: Cookies and biscuits
@@ -1220,10 +1191,10 @@ categories:
     plurals: always
     wikidata:
       class: [Q13266, Q13270]
-      min_sitelinks: 8
+      min_sitelinks: 2
     wordnet:
       synset: cookie.n.01
-      min_sitelinks: 3
+      min_sitelinks: 0
 
   - id: pastries
     name: Pastries
@@ -1231,10 +1202,10 @@ categories:
     plurals: always
     wikidata:
       class: Q477248
-      min_sitelinks: 10
+      min_sitelinks: 5
     wordnet:
       synset: pastry.n.02
-      min_sitelinks: 3
+      min_sitelinks: 1
 
   - id: desserts
     name: Desserts
@@ -1242,10 +1213,10 @@ categories:
     plurals: always
     wikidata:
       class: Q182940
-      min_sitelinks: 25
+      min_sitelinks: 12
     wordnet:
       synset: dessert.n.01
-      min_sitelinks: 10
+      min_sitelinks: 3
 
   - id: candy
     name: Sweets and candy
@@ -1253,10 +1224,10 @@ categories:
     plurals: always
     wikidata:
       class: Q185583
-      min_sitelinks: 10
+      min_sitelinks: 5
     wordnet:
       synset: candy.n.01
-      min_sitelinks: 3
+      min_sitelinks: 1
 
   - id: soups
     name: Soups
@@ -1264,10 +1235,10 @@ categories:
     plurals: always
     wikidata:
       class: Q41415
-      min_sitelinks: 15
+      min_sitelinks: 5
     wordnet:
       synset: soup.n.01
-      min_sitelinks: 3
+      min_sitelinks: 1
 
   - id: sauces
     name: Sauces and condiments
@@ -1275,10 +1246,10 @@ categories:
     plurals: always
     wikidata:
       class: Q178359
-      min_sitelinks: 15
+      min_sitelinks: 8
     wordnet:
       synset: [sauce.n.01, condiment.n.01]
-      min_sitelinks: 10
+      min_sitelinks: 4
 
   - id: sandwiches
     name: Sandwiches
@@ -1286,10 +1257,10 @@ categories:
     plurals: always
     wikidata:
       class: Q28803
-      min_sitelinks: 6
+      min_sitelinks: 3
     wordnet:
       synset: sandwich.n.01
-      min_sitelinks: 1
+      min_sitelinks: 0
 
   - id: salads
     name: Salads
@@ -1297,10 +1268,10 @@ categories:
     plurals: always
     wikidata:
       class: Q9266
-      min_sitelinks: 8
+      min_sitelinks: 1
     wordnet:
       synset: salad.n.01
-      min_sitelinks: 1
+      min_sitelinks: 0
 
   - id: sausages
     name: Sausages
@@ -1308,21 +1279,10 @@ categories:
     plurals: always
     wikidata:
       class: Q131419
-      min_sitelinks: 10
+      min_sitelinks: 3
     wordnet:
       synset: sausage.n.01
-      min_sitelinks: 1
-
-  - id: dumplings
-    name: Dumplings
-    tags: [food, dishes]
-    plurals: always
-    wikidata:
-      class: Q1854639
-      min_sitelinks: 8
-    wordnet:
-      synset: dumpling.n.01
-      mode: aliases
+      min_sitelinks: 0
 
   - id: rice-dishes
     name: Rice dishes
@@ -1330,7 +1290,7 @@ categories:
     plurals: always
     wikidata:
       where: "?item wdt:P31/wdt:P279* wd:Q746549 ; wdt:P186|wdt:P527 wd:Q5090 ."
-      min_sitelinks: 8
+      min_sitelinks: 4
 
   - id: italian-dishes
     name: Italian dishes
@@ -1339,7 +1299,7 @@ categories:
     wikidata:
       class: Q746549
       extra: "?item wdt:P495 wd:Q38 ."
-      min_sitelinks: 12
+      min_sitelinks: 6
 
   - id: japanese-dishes
     name: Japanese dishes
@@ -1347,7 +1307,7 @@ categories:
     wikidata:
       class: Q746549
       extra: "?item wdt:P495 wd:Q17 ."
-      min_sitelinks: 10
+      min_sitelinks: 3
 
   - id: indian-dishes
     name: Indian dishes
@@ -1355,7 +1315,7 @@ categories:
     wikidata:
       class: Q746549
       extra: "?item wdt:P495 wd:Q668 ."
-      min_sitelinks: 8
+      min_sitelinks: 3
 
   - id: mexican-dishes
     name: Mexican dishes
@@ -1363,7 +1323,7 @@ categories:
     wikidata:
       class: Q746549
       extra: "?item wdt:P495 wd:Q96 ."
-      min_sitelinks: 8
+      min_sitelinks: 1
 
   - id: chinese-dishes
     name: Chinese dishes
@@ -1371,7 +1331,7 @@ categories:
     wikidata:
       class: Q746549
       extra: "?item wdt:P495 wd:Q148 ."
-      min_sitelinks: 10
+      min_sitelinks: 3
 
   - id: french-dishes
     name: French dishes
@@ -1379,7 +1339,7 @@ categories:
     wikidata:
       class: Q746549
       extra: "?item wdt:P495 wd:Q142 ."
-      min_sitelinks: 10
+      min_sitelinks: 3
 
   - id: dishes
     name: Famous dishes
@@ -1387,7 +1347,7 @@ categories:
     plurals: auto
     wikidata:
       class: Q746549
-      min_sitelinks: 45
+      min_sitelinks: 30
 
   - id: cocktails
     name: Cocktails
@@ -1407,14 +1367,6 @@ categories:
     wordnet:
       synset: [liquor.n.01, liqueur.n.01, wine.n.01, beer.n.01]
       min_sitelinks: 10
-
-  - id: grape-varieties
-    name: Grape varieties
-    tags: [drinks, alcohol, plants]
-    plurals: never
-    wikidata:
-      class: Q10978
-      min_sitelinks: 12
 
   - id: beverages
     name: Drinks
@@ -1442,10 +1394,10 @@ categories:
     plurals: never
     wikidata:
       class: Q6097
-      min_sitelinks: 6
+      min_sitelinks: 2
     wordnet:
       synset: tea.n.01
-      min_sitelinks: 1
+      min_sitelinks: 0
 
   - id: soft-drinks
     name: Soft drinks
@@ -1453,7 +1405,7 @@ categories:
     plurals: never
     wikidata:
       class: Q147538
-      min_sitelinks: 8
+      min_sitelinks: 1
     fields:
       year: [P571, P577]
 
@@ -1462,7 +1414,7 @@ categories:
     tags: [food, brands]
     wikidata:
       class: Q18509232
-      min_sitelinks: 10
+      min_sitelinks: 6
     fields:
       year: [P571]
 
@@ -1489,10 +1441,10 @@ categories:
     plurals: always
     wikidata:
       class: Q80151
-      min_sitelinks: 10
+      min_sitelinks: 1
     wordnet:
       synset: hat.n.01
-      min_sitelinks: 1
+      min_sitelinks: 0
 
   - id: footwear
     name: Shoes and footwear
@@ -1527,10 +1479,10 @@ categories:
     plurals: always
     wikidata:
       class: Q327496
-      min_sitelinks: 8
+      min_sitelinks: 4
     wordnet:
       synset: hairdo.n.01
-      min_sitelinks: 1
+      min_sitelinks: 0
 
   - id: kitchen-utensils
     name: Kitchen utensils
@@ -1538,7 +1490,7 @@ categories:
     plurals: always
     wordnet:
       synset: [kitchen_utensil.n.01, cutlery.n.02, cooking_utensil.n.01]
-      min_sitelinks: 3
+      min_sitelinks: 1
 
   - id: home-appliances
     name: Home appliances
@@ -1554,7 +1506,7 @@ categories:
     plurals: always
     wordnet:
       synset: hand_tool.n.01
-      min_sitelinks: 8
+      min_sitelinks: 3
 
   - id: containers
     name: Containers
@@ -1578,7 +1530,7 @@ categories:
     plurals: always
     wikidata:
       class: [Q12791, Q32489]
-      min_sitelinks: 12
+      min_sitelinks: 3
     wordnet:
       synset: [sword.n.01, knife.n.02]
       min_sitelinks: 1
@@ -1616,7 +1568,7 @@ categories:
     plurals: always
     wordnet:
       synset: sports_equipment.n.01
-      min_sitelinks: 3
+      min_sitelinks: 1
 
   - id: toys
     name: Toys
@@ -1661,7 +1613,10 @@ categories:
     plurals: always
     wikidata:
       class: Q527395
-      min_sitelinks: 6
+      min_sitelinks: 1
+    wordnet:
+      synset: knot.n.02
+      min_sitelinks: 0
 
   - id: military-ranks
     name: Military ranks
@@ -1677,17 +1632,8 @@ categories:
     plurals: always
     wikidata:
       class: [Q355567, Q216353]
-      min_sitelinks: 20
+      min_sitelinks: 40
 
-  - id: punctuation
-    name: Typographic symbols
-    tags: [language, words]
-    plurals: always
-    wikidata:
-      class: Q82622
-      min_sitelinks: 12
-
-  # ------------------------------------------------------------------ language, belief, society
   - id: languages
     name: Languages
     tags: [language, culture]
@@ -1777,16 +1723,6 @@ categories:
       class: Q2239243
       min_sitelinks: 25
 
-  - id: empires
-    name: Empires
-    tags: [history]
-    plurals: never
-    wikidata:
-      class: Q48349
-      min_sitelinks: 30
-    fields:
-      year: [P571]
-
   - id: dynasties
     name: Dynasties
     tags: [history]
@@ -1823,7 +1759,7 @@ categories:
     plurals: never
     wikidata:
       class: Q10931
-      min_sitelinks: 25
+      min_sitelinks: 15
     fields:
       year: [P580, P585, P571]
 
@@ -1833,7 +1769,7 @@ categories:
     plurals: never
     wikidata:
       class: Q3918
-      min_sitelinks: 70
+      min_sitelinks: 45
     fields:
       year: [P571]
 
@@ -1844,6 +1780,7 @@ categories:
     person: true
     wikidata:
       where: "?item wdt:P39 wd:Q11696 ."
+      min_sitelinks: 1
     fields:
       year: [P569]
 
@@ -1853,6 +1790,7 @@ categories:
     person: true
     wikidata:
       where: "?item wdt:P39 wd:Q14211 ."
+      min_sitelinks: 1
     fields:
       year: [P569]
 
@@ -1862,6 +1800,7 @@ categories:
     person: true
     wikidata:
       where: "VALUES ?office { wd:Q18810062 wd:Q9134365 wd:Q110324075 } ?item wdt:P39 ?office ."
+      min_sitelinks: 1
     fields:
       year: [P569]
 
@@ -1909,7 +1848,7 @@ categories:
       extra: |
         ?item wdt:P106 wd:Q1281618 .
         { SELECT ?item WHERE { ?w wdt:P31 wd:Q860861 ; wdt:P170 ?item } GROUP BY ?item HAVING (COUNT(?w) >= 3) }
-      min_sitelinks: 40
+      min_sitelinks: 30
     fields:
       year: [P569]
 
@@ -1921,7 +1860,7 @@ categories:
       class: Q5
       path: wdt:P31
       extra: "?item wdt:P106 wd:Q42973 ."
-      min_sitelinks: 60
+      min_sitelinks: 40
     fields:
       year: [P569]
 
@@ -2054,7 +1993,7 @@ categories:
       class: Q5
       path: wdt:P31
       extra: "?item wdt:P106 wd:Q937857 ."
-      min_sitelinks: 110
+      min_sitelinks: 75
     fields:
       year: [P569]
 
@@ -2066,7 +2005,7 @@ categories:
       class: Q5
       path: wdt:P31
       extra: "?item wdt:P106 wd:Q3665646 ."
-      min_sitelinks: 45
+      min_sitelinks: 30
     fields:
       year: [P569]
 
@@ -2078,7 +2017,7 @@ categories:
       class: Q5
       path: wdt:P31
       extra: "?item wdt:P106 wd:Q10833314 ."
-      min_sitelinks: 60
+      min_sitelinks: 40
     fields:
       year: [P569]
 
@@ -2102,7 +2041,7 @@ categories:
       class: Q5
       path: wdt:P31
       extra: "?item wdt:P106 wd:Q10873124 ."
-      min_sitelinks: 50
+      min_sitelinks: 30
     fields:
       year: [P569]
 
@@ -2114,7 +2053,7 @@ categories:
       class: Q5
       path: wdt:P31
       extra: "?item wdt:P106 wd:Q11338576 ."
-      min_sitelinks: 40
+      min_sitelinks: 25
     fields:
       year: [P569]
 
@@ -2126,7 +2065,7 @@ categories:
       class: Q5
       path: wdt:P31
       extra: "?item wdt:P106 wd:Q11303721 ."
-      min_sitelinks: 25
+      min_sitelinks: 15
     fields:
       year: [P569]
 
@@ -2137,17 +2076,8 @@ categories:
     person: true
     wikidata:
       class: Q188784
-      min_sitelinks: 20
-    fields:
-      year: [P4584]
-
-  - id: marvel-characters
-    name: Marvel characters
-    tags: [fiction, comics]
-    person: true
-    wikidata:
-      where: "?item wdt:P1080 wd:Q931597 ."
-      min_sitelinks: 25
+      path: wdt:P31/wdt:P279*|wdt:P106
+      min_sitelinks: 1
     fields:
       year: [P4584]
 
@@ -2157,7 +2087,7 @@ categories:
     person: true
     wikidata:
       where: "?item wdt:P1080 wd:Q1152150 ."
-      min_sitelinks: 20
+      min_sitelinks: 12
     fields:
       year: [P4584]
 
@@ -2183,7 +2113,7 @@ categories:
     person: true
     wikidata:
       where: "{ ?item wdt:P1080 wd:Q19786052 } UNION { ?item wdt:P1441 wd:Q462 } ?item wdt:P31/wdt:P279* wd:Q95074 ."
-      min_sitelinks: 12
+      min_sitelinks: 6
 
   - id: pokemon
     name: Pokémon
@@ -2191,7 +2121,7 @@ categories:
     plurals: never
     wikidata:
       class: Q3966183
-      path: wdt:P31
+      path: wdt:P31/wdt:P279*
       min_sitelinks: 8
 
   - id: disney-animated-films
@@ -2200,7 +2130,7 @@ categories:
     plurals: never
     wikidata:
       where: "?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P272 wd:Q1047410 ."
-      min_sitelinks: 10
+      min_sitelinks: 5
     fields:
       year: [P577]
 
@@ -2213,7 +2143,7 @@ categories:
       where: |
         { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1970 && ?y < 1980)
-      min_sitelinks: 45
+      min_sitelinks: 30
     fields:
       year: [P577]
 
@@ -2225,7 +2155,7 @@ categories:
       where: |
         { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1980 && ?y < 1990)
-      min_sitelinks: 45
+      min_sitelinks: 30
     fields:
       year: [P577]
 
@@ -2237,7 +2167,7 @@ categories:
       where: |
         { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1990 && ?y < 2000)
-      min_sitelinks: 50
+      min_sitelinks: 40
     fields:
       year: [P577]
 
@@ -2249,7 +2179,7 @@ categories:
       where: |
         { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 2000 && ?y < 2010)
-      min_sitelinks: 55
+      min_sitelinks: 45
     fields:
       year: [P577]
 
@@ -2261,7 +2191,7 @@ categories:
       where: |
         { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 2010 && ?y < 2020)
-      min_sitelinks: 55
+      min_sitelinks: 45
     fields:
       year: [P577]
 
@@ -2273,7 +2203,7 @@ categories:
       where: |
         { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y < 1970)
-      min_sitelinks: 50
+      min_sitelinks: 40
     fields:
       year: [P577]
 
@@ -2294,7 +2224,7 @@ categories:
     wikidata:
       class: Q5398426
       path: wdt:P31
-      min_sitelinks: 60
+      min_sitelinks: 40
     fields:
       year: [P580, P577]
 
@@ -2313,9 +2243,9 @@ categories:
     tags: [tv, animation]
     plurals: never
     wikidata:
-      class: Q581714
+      class: Q117467246
       path: wdt:P31
-      min_sitelinks: 30
+      min_sitelinks: 25
     fields:
       year: [P580, P577]
 
@@ -2326,7 +2256,7 @@ categories:
     wikidata:
       class: Q63952888
       path: wdt:P31
-      min_sitelinks: 25
+      min_sitelinks: 15
     fields:
       year: [P580, P577]
 
@@ -2348,7 +2278,7 @@ categories:
     wikidata:
       class: Q201658
       path: wdt:P31
-      min_sitelinks: 25
+      min_sitelinks: 15
 
   # ------------------------------------------------------------------ books & theatre
   - id: novels
@@ -2356,8 +2286,8 @@ categories:
     tags: [literature, books]
     plurals: never
     wikidata:
-      where: "{ ?item wdt:P31/wdt:P279* wd:Q8261 } UNION { ?item wdt:P7937 wd:Q8261 }"
-      min_sitelinks: 50
+      where: "{ ?item wdt:P31/wdt:P279* wd:Q8261 } UNION { ?item wdt:P7937/wdt:P279* wd:Q8261 }"
+      min_sitelinks: 40
     fields:
       year: [P577, P571]
 
@@ -2366,8 +2296,8 @@ categories:
     tags: [literature, books, children]
     plurals: never
     wikidata:
-      where: "?item wdt:P136 wd:Q131539 . { ?item wdt:P31/wdt:P279* wd:Q7725634 } UNION { ?item wdt:P31/wdt:P279* wd:Q571 }"
-      min_sitelinks: 20
+      where: "?item wdt:P136 wd:Q131539 . { ?item wdt:P31/wdt:P279* wd:Q7725634 } UNION { ?item wdt:P31/wdt:P279* wd:Q571 } UNION { ?item wdt:P7937 [] }"
+      min_sitelinks: 8
     fields:
       year: [P577, P571]
 
@@ -2376,7 +2306,7 @@ categories:
     tags: [literature, theatre]
     plurals: never
     wikidata:
-      where: "?item wdt:P50 wd:Q692 ; wdt:P31/wdt:P279* wd:Q25379 ."
+      where: "?item wdt:P50 wd:Q692 . { ?item wdt:P31/wdt:P279* wd:Q25379 } UNION { ?item wdt:P7937 wd:Q25379 }"
       min_sitelinks: 5
     fields:
       year: [P577, P571, P1191]
@@ -2386,9 +2316,8 @@ categories:
     tags: [theatre, music]
     plurals: never
     wikidata:
-      class: Q2743
-      path: wdt:P31
-      min_sitelinks: 12
+      where: "{ ?item wdt:P31 wd:Q2743 } UNION { ?item wdt:P7937 wd:Q2743 }"
+      min_sitelinks: 3
     fields:
       year: [P1191, P577, P571]
 
@@ -2397,9 +2326,8 @@ categories:
     tags: [theatre, music, classical]
     plurals: never
     wikidata:
-      class: Q1344
-      path: wdt:P31
-      min_sitelinks: 20
+      where: "{ ?item wdt:P31 wd:Q1344 } UNION { ?item wdt:P7937 wd:Q1344 }"
+      min_sitelinks: 25
     fields:
       year: [P1191, P577, P571]
 
@@ -2408,9 +2336,8 @@ categories:
     tags: [theatre, music, dance, classical]
     plurals: never
     wikidata:
-      class: Q15079786
-      path: wdt:P31
-      min_sitelinks: 10
+      where: "{ ?item wdt:P31 wd:Q15079786 } UNION { ?item wdt:P7937 wd:Q41425 }"
+      min_sitelinks: 8
     fields:
       year: [P1191, P577, P571]
 
@@ -2450,7 +2377,7 @@ categories:
     wikidata:
       class: Q838795
       path: wdt:P31
-      min_sitelinks: 15
+      min_sitelinks: 8
     fields:
       year: [P577, P571, P580]
 
@@ -2462,7 +2389,7 @@ categories:
     wikidata:
       class: Q3305213
       path: wdt:P31
-      min_sitelinks: 35
+      min_sitelinks: 25
     fields:
       year: [P571, P577]
 
@@ -2473,7 +2400,7 @@ categories:
     wikidata:
       class: Q860861
       path: wdt:P31
-      min_sitelinks: 25
+      min_sitelinks: 15
     fields:
       year: [P571]
 
@@ -2504,7 +2431,7 @@ categories:
     wikidata:
       class: Q215380
       extra: "FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 }"
-      min_sitelinks: 75
+      min_sitelinks: 50
     fields:
       year: [P571, P2031]
 
@@ -2515,7 +2442,7 @@ categories:
     wikidata:
       class: Q482994
       path: wdt:P31
-      min_sitelinks: 50
+      min_sitelinks: 30
     fields:
       year: [P577]
 
@@ -2526,17 +2453,7 @@ categories:
     wikidata:
       class: [Q7366, Q134556]
       path: wdt:P31
-      min_sitelinks: 45
-    fields:
-      year: [P577]
-
-  - id: beatles-songs
-    name: Beatles songs
-    tags: [music, pop]
-    plurals: never
-    wikidata:
-      where: "?item wdt:P175 wd:Q1299 . { ?item wdt:P31 wd:Q7366 } UNION { ?item wdt:P31 wd:Q134556 }"
-      min_sitelinks: 4
+      min_sitelinks: 25
     fields:
       year: [P577]
 
@@ -2546,7 +2463,7 @@ categories:
     plurals: never
     wikidata:
       class: Q18127
-      min_sitelinks: 30
+      min_sitelinks: 18
     fields:
       year: [P571]
 
@@ -2575,24 +2492,16 @@ categories:
       synset: sport.n.01
       min_sitelinks: 20
 
-  - id: olympic-sports
-    name: Olympic sports and disciplines
-    tags: [sports, olympics]
-    plurals: never
-    wikidata:
-      where: "?item wdt:P31/wdt:P279* wd:Q349 . ?event wdt:P641 ?item ; wdt:P31/wdt:P279* wd:Q18536594 ."
-      min_sitelinks: 30
-
   - id: martial-arts
     name: Martial arts
     tags: [sports, fighting]
     plurals: never
     wikidata:
       class: Q11417
-      min_sitelinks: 15
+      min_sitelinks: 1
     wordnet:
       synset: martial_art.n.01
-      min_sitelinks: 1
+      min_sitelinks: 0
 
   - id: board-games
     name: Board games
@@ -2633,7 +2542,7 @@ categories:
     wikidata:
       class: Q7889
       path: wdt:P31
-      min_sitelinks: 60
+      min_sitelinks: 35
     fields:
       year: [P577]
 
@@ -2643,7 +2552,8 @@ categories:
     plurals: always
     wikidata:
       class: [Q8076, Q941818]
-      min_sitelinks: 8
+      path: (wdt:P31|wdt:P279)/wdt:P279*
+      min_sitelinks: 15
     fields:
       year: [P577, P571]
 
@@ -2654,7 +2564,7 @@ categories:
     wikidata:
       class: Q7058673
       path: wdt:P31
-      min_sitelinks: 30
+      min_sitelinks: 15
     fields:
       year: [P577, P571, P580]
 
@@ -2665,7 +2575,7 @@ categories:
     wikidata:
       class: [Q210167, Q1137109]
       path: wdt:P31
-      min_sitelinks: 35
+      min_sitelinks: 20
     fields:
       year: [P571]
 
@@ -2687,21 +2597,12 @@ categories:
     wikidata:
       where: |
         VALUES ?league { wd:Q1215884 wd:Q155223 wd:Q1163715 wd:Q1215892 }
-        ?item wdt:P118 ?league .
+        ?item wdt:P118 ?league ; wdt:P31/wdt:P279* wd:Q12973014 .
         FILTER NOT EXISTS { ?item wdt:P576 [] }
-      min_sitelinks: 10
+      min_sitelinks: 1
     fields:
       year: [P571]
 
-  - id: olympic-host-cities
-    name: Olympic host cities
-    tags: [sports, olympics, cities]
-    plurals: never
-    wikidata:
-      where: "?games wdt:P31/wdt:P279* wd:Q159821 ; wdt:P276|wdt:P17 ?unused . ?games wdt:P276 ?item . ?item wdt:P31/wdt:P279* wd:Q515 ."
-      min_sitelinks: 10
-
-  # ------------------------------------------------------------------ technology & transport
   - id: programming-languages
     name: Programming languages
     tags: [technology, computing]
@@ -2738,7 +2639,7 @@ categories:
     plurals: never
     wikidata:
       class: Q17451
-      min_sitelinks: 8
+      min_sitelinks: 5
     fields:
       year: [P571, P577]
 
@@ -2758,7 +2659,7 @@ categories:
     plurals: never
     wikidata:
       class: Q18388277
-      min_sitelinks: 50
+      min_sitelinks: 25
     fields:
       year: [P571]
 
@@ -2821,7 +2722,7 @@ categories:
     plurals: always
     wikidata:
       class: Q697175
-      min_sitelinks: 15
+      min_sitelinks: 8
     fields:
       year: [P606, P571, P729]
 
@@ -2831,7 +2732,7 @@ categories:
     plurals: never
     wikidata:
       class: [Q1618899, Q1941779]
-      min_sitelinks: 20
+      min_sitelinks: 10
     fields:
       year: [P571]
 
@@ -2842,6 +2743,25 @@ categories:
     wikidata:
       class: [Q507619, Q216107, Q18043413]
       path: wdt:P31
-      min_sitelinks: 20
+      min_sitelinks: 12
     fields:
       year: [P571]
+
+  - id: comic-characters
+    name: Comic book characters
+    tags: [fiction, comics]
+    person: true
+    wikidata:
+      class: Q1114461
+      min_sitelinks: 30
+    fields:
+      year: [P4584]
+
+  - id: grape-varieties
+    name: Grape varieties
+    tags: [drinks, alcohol, plants]
+    plurals: never
+    wikidata:
+      class: Q958314
+      path: wdt:P31
+      min_sitelinks: 8

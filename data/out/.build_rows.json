@@ -54,11 +54,14 @@
  },
  {
   "id": "albums",
-  "count": 34,
+  "count": 393,
   "counts": {
-   "wikidata_raw": 34
+   "wikidata_raw": 412
   },
-  "drops": {},
+  "drops": {
+   "name too long": 10,
+   "untypeable name": 9
+  },
   "coverage": {
    "year": 1.0
   },
@@ -79,25 +82,25 @@
  },
  {
   "id": "amphibians",
-  "count": 65,
+  "count": 267,
   "counts": {
-   "wikidata_raw": 105,
+   "wikidata_raw": 715,
    "wordnet_raw": 93,
-   "wordnet_added": 74,
-   "wordnet_merged": 19
+   "wordnet_added": 62,
+   "wordnet_merged": 31
   },
   "drops": {
-   "scientific name only": 61,
-   "wordnet below min_sitelinks": 53
+   "scientific name only": 461,
+   "wordnet below min_sitelinks": 49
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "ancient-cities",
-  "count": 35,
+  "count": 58,
   "counts": {
-   "wikidata_raw": 35
+   "wikidata_raw": 58
   },
   "drops": {},
   "coverage": {},
@@ -105,12 +108,19 @@
  },
  {
   "id": "animals",
-  "count": 29,
+  "count": 532,
   "counts": {
-   "wikidata_raw": 42
+   "wikidata_raw": 738,
+   "wordnet_raw": 3954,
+   "wordnet_merged": 421,
+   "candidates": 172,
+   "candidates_present": 85,
+   "candidate_raw": 48,
+   "candidates_verified_wikidata": 48,
+   "candidates_verified_wordnet": 31
   },
   "drops": {
-   "scientific name only": 13
+   "scientific name only": 285
   },
   "coverage": {},
   "rejected": []
@@ -132,21 +142,30 @@
  },
  {
   "id": "animated-tv-series",
-  "count": 0,
+  "count": 235,
   "counts": {
-   "wikidata_raw": 0
+   "wikidata_raw": 241
   },
-  "drops": {},
-  "coverage": {},
+  "drops": {
+   "name too long": 1,
+   "duplicate name": 5
+  },
+  "coverage": {
+   "year": 1.0
+  },
   "rejected": []
  },
  {
   "id": "anime",
-  "count": 45,
+  "count": 192,
   "counts": {
-   "wikidata_raw": 45
+   "wikidata_raw": 196
   },
-  "drops": {},
+  "drops": {
+   "name too long": 2,
+   "untypeable name": 1,
+   "duplicate name": 1
+  },
   "coverage": {
    "year": 1.0
   },
@@ -154,13 +173,13 @@
  },
  {
   "id": "architects",
-  "count": 62,
+  "count": 174,
   "counts": {
-   "wikidata_raw": 62
+   "wikidata_raw": 174
   },
   "drops": {},
   "coverage": {
-   "year": 1.0
+   "year": 0.9942528735632183
   },
   "rejected": []
  },
@@ -216,23 +235,25 @@
  },
  {
   "id": "ballets",
-  "count": 38,
+  "count": 62,
   "counts": {
-   "wikidata_raw": 38
+   "wikidata_raw": 62
   },
   "drops": {},
   "coverage": {
-   "year": 0.8421052631578947
+   "year": 0.8064516129032258
   },
   "rejected": []
  },
  {
   "id": "bands",
-  "count": 54,
+  "count": 204,
   "counts": {
-   "wikidata_raw": 54
+   "wikidata_raw": 205
   },
-  "drops": {},
+  "drops": {
+   "untypeable name": 1
+  },
   "coverage": {
    "year": 1.0
   },
@@ -240,13 +261,13 @@
  },
  {
   "id": "basketball-players",
-  "count": 55,
+  "count": 288,
   "counts": {
-   "wikidata_raw": 55
+   "wikidata_raw": 288
   },
   "drops": {},
   "coverage": {
-   "year": 0.9818181818181818
+   "year": 0.9965277777777778
   },
   "rejected": []
  },
@@ -257,20 +278,6 @@
    "wikidata_raw": 76
   },
   "drops": {},
-  "coverage": {
-   "year": 1.0
-  },
-  "rejected": []
- },
- {
-  "id": "beatles-songs",
-  "count": 3,
-  "counts": {
-   "wikidata_raw": 4
-  },
-  "drops": {
-   "name too long": 1
-  },
   "coverage": {
    "year": 1.0
   },
@@ -322,17 +329,15 @@
  },
  {
   "id": "birds-of-prey",
-  "count": 504,
+  "count": 126,
   "counts": {
-   "wikidata_raw": 493,
+   "wikidata_raw": 109,
    "wordnet_raw": 80,
-   "wordnet_added": 25,
-   "wordnet_merged": 55
+   "wordnet_added": 35,
+   "wordnet_merged": 45
   },
   "drops": {
-   "wordnet below min_sitelinks": 12,
-   "untypeable name": 1,
-   "duplicate name": 1
+   "wordnet below min_sitelinks": 18
   },
   "coverage": {},
   "rejected": []
@@ -415,9 +420,9 @@
  },
  {
   "id": "boxers",
-  "count": 42,
+  "count": 147,
   "counts": {
-   "wikidata_raw": 42
+   "wikidata_raw": 147
   },
   "drops": {},
   "coverage": {
@@ -449,15 +454,15 @@
  },
  {
   "id": "breads",
-  "count": 59,
+  "count": 80,
   "counts": {
-   "wikidata_raw": 11,
+   "wikidata_raw": 25,
    "wordnet_raw": 112,
    "wordnet_added": 110,
    "wordnet_merged": 2
   },
   "drops": {
-   "wordnet below min_sitelinks": 62
+   "wordnet below min_sitelinks": 55
   },
   "coverage": {},
   "rejected": []
@@ -506,15 +511,15 @@
  },
  {
   "id": "butterflies-and-moths",
-  "count": 37,
+  "count": 72,
   "counts": {
-   "wikidata_raw": 158,
+   "wikidata_raw": 470,
    "wordnet_raw": 93,
-   "wordnet_added": 86,
-   "wordnet_merged": 7
+   "wordnet_added": 85,
+   "wordnet_merged": 8
   },
   "drops": {
-   "scientific name only": 139,
+   "scientific name only": 415,
    "wordnet below min_sitelinks": 68
   },
   "coverage": {},
@@ -536,15 +541,15 @@
  },
  {
   "id": "cakes",
-  "count": 64,
+  "count": 68,
   "counts": {
-   "wikidata_raw": 2,
+   "wikidata_raw": 3,
    "wordnet_raw": 101,
-   "wordnet_added": 100,
-   "wordnet_merged": 1
+   "wordnet_added": 99,
+   "wordnet_merged": 2
   },
   "drops": {
-   "wordnet below min_sitelinks": 38
+   "wordnet below min_sitelinks": 34
   },
   "coverage": {},
   "rejected": []
@@ -563,15 +568,15 @@
  },
  {
   "id": "candy",
-  "count": 45,
+  "count": 65,
   "counts": {
-   "wikidata_raw": 13,
+   "wikidata_raw": 27,
    "wordnet_raw": 62,
    "wordnet_added": 59,
    "wordnet_merged": 3
   },
   "drops": {
-   "wordnet below min_sitelinks": 27
+   "wordnet below min_sitelinks": 21
   },
   "coverage": {},
   "rejected": []
@@ -696,16 +701,6 @@
   "rejected": []
  },
  {
-  "id": "chemical-compounds",
-  "count": 0,
-  "counts": {
-   "wikidata_raw": 0
-  },
-  "drops": {},
-  "coverage": {},
-  "rejected": []
- },
- {
   "id": "chemical-elements",
   "count": 118,
   "counts": {
@@ -742,9 +737,9 @@
  },
  {
   "id": "chess-players",
-  "count": 52,
+  "count": 157,
   "counts": {
-   "wikidata_raw": 52
+   "wikidata_raw": 157
   },
   "drops": {},
   "coverage": {
@@ -764,13 +759,16 @@
  },
  {
   "id": "childrens-books",
-  "count": 13,
+  "count": 50,
   "counts": {
-   "wikidata_raw": 13
+   "wikidata_raw": 52
   },
-  "drops": {},
+  "drops": {
+   "name too long": 1,
+   "untypeable name": 1
+  },
   "coverage": {
-   "year": 1.0
+   "year": 0.92
   },
   "rejected": []
  },
@@ -790,19 +788,21 @@
  },
  {
   "id": "chinese-dishes",
-  "count": 21,
+  "count": 58,
   "counts": {
-   "wikidata_raw": 21
+   "wikidata_raw": 59
   },
-  "drops": {},
+  "drops": {
+   "untypeable name": 1
+  },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "classic-films",
-  "count": 101,
+  "count": 244,
   "counts": {
-   "wikidata_raw": 102
+   "wikidata_raw": 245
   },
   "drops": {
    "untypeable name": 1
@@ -884,14 +884,26 @@
   "rejected": []
  },
  {
-  "id": "comic-strips",
-  "count": 15,
+  "id": "comic-characters",
+  "count": 164,
   "counts": {
-   "wikidata_raw": 15
+   "wikidata_raw": 165
+  },
+  "drops": {
+   "untypeable name": 1
+  },
+  "coverage": {},
+  "rejected": []
+ },
+ {
+  "id": "comic-strips",
+  "count": 59,
+  "counts": {
+   "wikidata_raw": 59
   },
   "drops": {},
   "coverage": {
-   "year": 0.9333333333333333
+   "year": 0.7966101694915254
   },
   "rejected": []
  },
@@ -934,15 +946,13 @@
  },
  {
   "id": "cookies-and-biscuits",
-  "count": 24,
+  "count": 58,
   "counts": {
-   "wikidata_raw": 7,
+   "wikidata_raw": 28,
    "wordnet_raw": 30,
    "wordnet_added": 30
   },
-  "drops": {
-   "wordnet below min_sitelinks": 13
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
@@ -1026,23 +1036,27 @@
  },
  {
   "id": "dc-characters",
-  "count": 67,
+  "count": 179,
   "counts": {
-   "wikidata_raw": 67
+   "wikidata_raw": 181
   },
-  "drops": {},
+  "drops": {
+   "duplicate name": 2
+  },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "department-stores-and-retailers",
-  "count": 48,
+  "count": 112,
   "counts": {
-   "wikidata_raw": 48
+   "wikidata_raw": 113
   },
-  "drops": {},
+  "drops": {
+   "duplicate name": 1
+  },
   "coverage": {
-   "year": 1.0
+   "year": 0.9821428571428571
   },
   "rejected": []
  },
@@ -1063,24 +1077,24 @@
  },
  {
   "id": "desserts",
-  "count": 40,
+  "count": 80,
   "counts": {
-   "wikidata_raw": 6,
+   "wikidata_raw": 37,
    "wordnet_raw": 62,
    "wordnet_added": 58,
    "wordnet_merged": 4
   },
   "drops": {
-   "wordnet below min_sitelinks": 24
+   "wordnet below min_sitelinks": 15
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "dinosaurs",
-  "count": 512,
+  "count": 126,
   "counts": {
-   "wikidata_raw": 512
+   "wikidata_raw": 126
   },
   "drops": {},
   "coverage": {},
@@ -1088,19 +1102,21 @@
  },
  {
   "id": "diseases",
-  "count": 56,
+  "count": 169,
   "counts": {
-   "wikidata_raw": 56
+   "wikidata_raw": 173
   },
-  "drops": {},
+  "drops": {
+   "name too long": 4
+  },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "dishes",
-  "count": 55,
+  "count": 141,
   "counts": {
-   "wikidata_raw": 55
+   "wikidata_raw": 141
   },
   "drops": {},
   "coverage": {},
@@ -1108,9 +1124,9 @@
  },
  {
   "id": "disney-animated-films",
-  "count": 54,
+  "count": 77,
   "counts": {
-   "wikidata_raw": 54
+   "wikidata_raw": 77
   },
   "drops": {},
   "coverage": {
@@ -1125,17 +1141,6 @@
    "wikidata_raw": 421,
    "wordnet_raw": 189,
    "wordnet_merged": 132
-  },
-  "drops": {},
-  "coverage": {},
-  "rejected": []
- },
- {
-  "id": "dumplings",
-  "count": 2,
-  "counts": {
-   "wikidata_raw": 2,
-   "wordnet_raw": 3
   },
   "drops": {},
   "coverage": {},
@@ -1178,18 +1183,6 @@
    "wordnet below min_sitelinks": 255
   },
   "coverage": {},
-  "rejected": []
- },
- {
-  "id": "empires",
-  "count": 12,
-  "counts": {
-   "wikidata_raw": 12
-  },
-  "drops": {},
-  "coverage": {
-   "year": 1.0
-  },
   "rejected": []
  },
  {
@@ -1257,13 +1250,13 @@
  },
  {
   "id": "fashion-brands",
-  "count": 36,
+  "count": 58,
   "counts": {
-   "wikidata_raw": 36
+   "wikidata_raw": 58
   },
   "drops": {},
   "coverage": {
-   "year": 1.0
+   "year": 0.9827586206896551
   },
   "rejected": []
  },
@@ -1283,13 +1276,13 @@
  },
  {
   "id": "fast-food-chains",
-  "count": 63,
+  "count": 97,
   "counts": {
-   "wikidata_raw": 63
+   "wikidata_raw": 97
   },
   "drops": {},
   "coverage": {
-   "year": 1.0
+   "year": 0.979381443298969
   },
   "rejected": []
  },
@@ -1307,9 +1300,9 @@
  },
  {
   "id": "film-genres",
-  "count": 66,
+  "count": 115,
   "counts": {
-   "wikidata_raw": 66
+   "wikidata_raw": 115
   },
   "drops": {},
   "coverage": {},
@@ -1317,12 +1310,13 @@
  },
  {
   "id": "films-1970s",
-  "count": 45,
+  "count": 203,
   "counts": {
-   "wikidata_raw": 46
+   "wikidata_raw": 208
   },
   "drops": {
-   "untypeable name": 1
+   "name too long": 2,
+   "untypeable name": 3
   },
   "coverage": {
    "year": 1.0
@@ -1331,11 +1325,14 @@
  },
  {
   "id": "films-1980s",
-  "count": 51,
+  "count": 250,
   "counts": {
-   "wikidata_raw": 51
+   "wikidata_raw": 258
   },
-  "drops": {},
+  "drops": {
+   "name too long": 7,
+   "untypeable name": 1
+  },
   "coverage": {
    "year": 1.0
   },
@@ -1343,12 +1340,12 @@
  },
  {
   "id": "films-1990s",
-  "count": 46,
+  "count": 144,
   "counts": {
-   "wikidata_raw": 47
+   "wikidata_raw": 146
   },
   "drops": {
-   "name too long": 1
+   "name too long": 2
   },
   "coverage": {
    "year": 1.0
@@ -1357,12 +1354,12 @@
  },
  {
   "id": "films-2000s",
-  "count": 73,
+  "count": 207,
   "counts": {
-   "wikidata_raw": 78
+   "wikidata_raw": 214
   },
   "drops": {
-   "name too long": 4,
+   "name too long": 6,
    "untypeable name": 1
   },
   "coverage": {
@@ -1372,12 +1369,12 @@
  },
  {
   "id": "films-2010s",
-  "count": 58,
+  "count": 202,
   "counts": {
-   "wikidata_raw": 60
+   "wikidata_raw": 207
   },
   "drops": {
-   "name too long": 1,
+   "name too long": 4,
    "untypeable name": 1
   },
   "coverage": {
@@ -1403,7 +1400,7 @@
  },
  {
   "id": "flowers",
-  "count": 48,
+  "count": 69,
   "counts": {
    "wordnet_raw": 460,
    "wordnet_added": 421,
@@ -1411,7 +1408,7 @@
   },
   "drops": {
    "wordnet ambiguous merge": 1,
-   "wordnet below min_sitelinks": 373
+   "wordnet below min_sitelinks": 352
   },
   "coverage": {},
   "rejected": []
@@ -1430,9 +1427,9 @@
  },
  {
   "id": "footballers",
-  "count": 23,
+  "count": 163,
   "counts": {
-   "wikidata_raw": 23
+   "wikidata_raw": 163
   },
   "drops": {},
   "coverage": {
@@ -1471,9 +1468,9 @@
  },
  {
   "id": "french-dishes",
-  "count": 34,
+  "count": 72,
   "counts": {
-   "wikidata_raw": 34
+   "wikidata_raw": 72
   },
   "drops": {},
   "coverage": {},
@@ -1509,14 +1506,11 @@
  },
  {
   "id": "galaxies",
-  "count": 3719,
+  "count": 16,
   "counts": {
-   "wikidata_raw": 3721
+   "wikidata_raw": 16
   },
-  "drops": {
-   "untypeable name": 1,
-   "duplicate name": 1
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
@@ -1550,9 +1544,9 @@
  },
  {
   "id": "golfers",
-  "count": 31,
+  "count": 146,
   "counts": {
-   "wikidata_raw": 31
+   "wikidata_raw": 146
   },
   "drops": {},
   "coverage": {
@@ -1576,11 +1570,13 @@
  },
  {
   "id": "grape-varieties",
-  "count": 0,
+  "count": 183,
   "counts": {
-   "wikidata_raw": 0
+   "wikidata_raw": 184
   },
-  "drops": {},
+  "drops": {
+   "untypeable name": 1
+  },
   "coverage": {},
   "rejected": []
  },
@@ -1596,16 +1592,14 @@
  },
  {
   "id": "hairstyles",
-  "count": 57,
+  "count": 95,
   "counts": {
-   "wikidata_raw": 49,
+   "wikidata_raw": 88,
    "wordnet_raw": 23,
-   "wordnet_merged": 14,
-   "wordnet_added": 9
+   "wordnet_merged": 16,
+   "wordnet_added": 7
   },
-  "drops": {
-   "wordnet below min_sitelinks": 1
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
@@ -1623,15 +1617,15 @@
  },
  {
   "id": "hats",
-  "count": 25,
+  "count": 69,
   "counts": {
-   "wikidata_raw": 4,
+   "wikidata_raw": 41,
    "wordnet_raw": 32,
    "wordnet_added": 29,
    "wordnet_merged": 3
   },
   "drops": {
-   "wordnet below min_sitelinks": 8
+   "untypeable name": 1
   },
   "coverage": {},
   "rejected": []
@@ -1688,20 +1682,10 @@
   "rejected": []
  },
  {
-  "id": "hormones",
-  "count": 11,
-  "counts": {
-   "wikidata_raw": 11
-  },
-  "drops": {},
-  "coverage": {},
-  "rejected": []
- },
- {
   "id": "horse-breeds",
-  "count": 54,
+  "count": 164,
   "counts": {
-   "wikidata_raw": 54,
+   "wikidata_raw": 164,
    "wordnet_raw": 98,
    "wordnet_merged": 12
   },
@@ -1723,9 +1707,9 @@
  },
  {
   "id": "indian-dishes",
-  "count": 28,
+  "count": 55,
   "counts": {
-   "wikidata_raw": 28
+   "wikidata_raw": 55
   },
   "drops": {},
   "coverage": {},
@@ -1773,9 +1757,9 @@
  },
  {
   "id": "italian-cities",
-  "count": 889,
+  "count": 48,
   "counts": {
-   "wikidata_raw": 889
+   "wikidata_raw": 48
   },
   "drops": {},
   "coverage": {
@@ -1785,9 +1769,9 @@
  },
  {
   "id": "italian-dishes",
-  "count": 49,
+  "count": 98,
   "counts": {
-   "wikidata_raw": 49
+   "wikidata_raw": 98
   },
   "drops": {},
   "coverage": {},
@@ -1795,13 +1779,11 @@
  },
  {
   "id": "japanese-cities",
-  "count": 757,
+  "count": 42,
   "counts": {
-   "wikidata_raw": 768
+   "wikidata_raw": 42
   },
-  "drops": {
-   "duplicate name": 11
-  },
+  "drops": {},
   "coverage": {
    "population": 1.0
   },
@@ -1809,9 +1791,9 @@
  },
  {
   "id": "japanese-dishes",
-  "count": 23,
+  "count": 61,
   "counts": {
-   "wikidata_raw": 23
+   "wikidata_raw": 61
   },
   "drops": {},
   "coverage": {},
@@ -1819,14 +1801,16 @@
  },
  {
   "id": "japanese-prefectures",
-  "count": 49,
+  "count": 123,
   "counts": {
-   "wikidata_raw": 49
+   "wikidata_raw": 124
   },
-  "drops": {},
+  "drops": {
+   "duplicate name": 1
+  },
   "coverage": {
-   "area_km2": 0.9795918367346939,
-   "population": 0.9591836734693877
+   "area_km2": 0.3902439024390244,
+   "population": 0.3902439024390244
   },
   "rejected": []
  },
@@ -1846,22 +1830,25 @@
  },
  {
   "id": "kitchen-utensils",
-  "count": 48,
+  "count": 56,
   "counts": {
    "wordnet_raw": 87,
    "wordnet_added": 87
   },
   "drops": {
-   "wordnet below min_sitelinks": 39
+   "wordnet below min_sitelinks": 31
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "knots",
-  "count": 11,
+  "count": 57,
   "counts": {
-   "wikidata_raw": 11
+   "wikidata_raw": 29,
+   "wordnet_raw": 32,
+   "wordnet_added": 28,
+   "wordnet_merged": 4
   },
   "drops": {},
   "coverage": {},
@@ -1971,25 +1958,15 @@
  },
  {
   "id": "martial-arts",
-  "count": 8,
+  "count": 38,
   "counts": {
-   "wikidata_raw": 2,
+   "wikidata_raw": 31,
    "wordnet_raw": 8,
    "wordnet_added": 8
   },
   "drops": {
-   "wordnet below min_sitelinks": 2
+   "duplicate name": 1
   },
-  "coverage": {},
-  "rejected": []
- },
- {
-  "id": "marvel-characters",
-  "count": 0,
-  "counts": {
-   "wikidata_raw": 0
-  },
-  "drops": {},
   "coverage": {},
   "rejected": []
  },
@@ -2007,13 +1984,13 @@
  },
  {
   "id": "medications",
-  "count": 21,
+  "count": 105,
   "counts": {
-   "wikidata_raw": 21
+   "wikidata_raw": 105
   },
   "drops": {},
   "coverage": {
-   "year": 0.14285714285714285
+   "year": 0.047619047619047616
   },
   "rejected": []
  },
@@ -2033,21 +2010,21 @@
  },
  {
   "id": "mexican-cities",
-  "count": 66,
+  "count": 91,
   "counts": {
-   "wikidata_raw": 66
+   "wikidata_raw": 91
   },
   "drops": {},
   "coverage": {
-   "population": 0.9696969696969697
+   "population": 0.9340659340659341
   },
   "rejected": []
  },
  {
   "id": "mexican-dishes",
-  "count": 16,
+  "count": 51,
   "counts": {
-   "wikidata_raw": 16
+   "wikidata_raw": 51
   },
   "drops": {},
   "coverage": {},
@@ -2187,12 +2164,18 @@
  },
  {
   "id": "musicals",
-  "count": 0,
+  "count": 550,
   "counts": {
-   "wikidata_raw": 0
+   "wikidata_raw": 577
   },
-  "drops": {},
-  "coverage": {},
+  "drops": {
+   "name too long": 16,
+   "untypeable name": 2,
+   "duplicate name": 9
+  },
+  "coverage": {
+   "year": 0.49272727272727274
+  },
   "rejected": []
  },
  {
@@ -2249,13 +2232,12 @@
  },
  {
   "id": "noble-titles",
-  "count": 464,
+  "count": 161,
   "counts": {
-   "wikidata_raw": 469
+   "wikidata_raw": 162
   },
   "drops": {
-   "name too long": 2,
-   "duplicate name": 3
+   "name too long": 1
   },
   "coverage": {},
   "rejected": []
@@ -2286,16 +2268,16 @@
  },
  {
   "id": "novels",
-  "count": 116,
+  "count": 215,
   "counts": {
-   "wikidata_raw": 118
+   "wikidata_raw": 217
   },
   "drops": {
    "name too long": 1,
    "untypeable name": 1
   },
   "coverage": {
-   "year": 1.0
+   "year": 0.9906976744186047
   },
   "rejected": []
  },
@@ -2323,33 +2305,17 @@
   "rejected": []
  },
  {
-  "id": "olympic-host-cities",
-  "count": 0,
-  "counts": {
-   "wikidata_raw": 0
-  },
-  "drops": {},
-  "coverage": {},
-  "rejected": []
- },
- {
-  "id": "olympic-sports",
-  "count": 11,
-  "counts": {
-   "wikidata_raw": 11
-  },
-  "drops": {},
-  "coverage": {},
-  "rejected": []
- },
- {
   "id": "operas",
-  "count": 0,
+  "count": 128,
   "counts": {
-   "wikidata_raw": 0
+   "wikidata_raw": 129
   },
-  "drops": {},
-  "coverage": {},
+  "drops": {
+   "duplicate name": 1
+  },
+  "coverage": {
+   "year": 1.0
+  },
   "rejected": []
  },
  {
@@ -2380,12 +2346,13 @@
  },
  {
   "id": "paintings",
-  "count": 63,
+  "count": 168,
   "counts": {
-   "wikidata_raw": 65
+   "wikidata_raw": 178
   },
   "drops": {
-   "name too long": 2
+   "name too long": 7,
+   "duplicate name": 3
   },
   "coverage": {
    "year": 1.0
@@ -2408,30 +2375,28 @@
  },
  {
   "id": "pasta-shapes",
-  "count": 30,
+  "count": 47,
   "counts": {
-   "wikidata_raw": 9,
+   "wikidata_raw": 22,
    "wordnet_raw": 26,
    "wordnet_added": 25,
    "wordnet_merged": 1
   },
-  "drops": {
-   "wordnet below min_sitelinks": 4
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
  {
   "id": "pastries",
-  "count": 62,
+  "count": 88,
   "counts": {
-   "wikidata_raw": 31,
+   "wikidata_raw": 55,
    "wordnet_raw": 47,
    "wordnet_added": 45,
    "wordnet_merged": 2
   },
   "drops": {
-   "wordnet below min_sitelinks": 14
+   "wordnet below min_sitelinks": 12
   },
   "coverage": {},
   "rejected": []
@@ -2508,21 +2473,13 @@
  },
  {
   "id": "pokemon",
-  "count": 0,
+  "count": 273,
   "counts": {
-   "wikidata_raw": 0
+   "wikidata_raw": 275
   },
-  "drops": {},
-  "coverage": {},
-  "rejected": []
- },
- {
-  "id": "polyhedra",
-  "count": 0,
-  "counts": {
-   "wikidata_raw": 0
+  "drops": {
+   "untypeable name": 2
   },
-  "drops": {},
   "coverage": {},
   "rejected": []
  },
@@ -2536,16 +2493,6 @@
   "coverage": {
    "year": 0.8651685393258427
   },
-  "rejected": []
- },
- {
-  "id": "prehistoric-animals",
-  "count": 0,
-  "counts": {
-   "wikidata_raw": 0
-  },
-  "drops": {},
-  "coverage": {},
   "rejected": []
  },
  {
@@ -2581,16 +2528,6 @@
   "rejected": []
  },
  {
-  "id": "punctuation",
-  "count": 0,
-  "counts": {
-   "wikidata_raw": 0
-  },
-  "drops": {},
-  "coverage": {},
-  "rejected": []
- },
- {
   "id": "rappers",
   "count": 129,
   "counts": {
@@ -2606,9 +2543,9 @@
  },
  {
   "id": "record-labels",
-  "count": 49,
+  "count": 149,
   "counts": {
-   "wikidata_raw": 50
+   "wikidata_raw": 150
   },
   "drops": {
    "name too long": 1
@@ -2634,41 +2571,40 @@
  },
  {
   "id": "reptiles",
-  "count": 647,
+  "count": 202,
   "counts": {
-   "wikidata_raw": 840,
+   "wikidata_raw": 211,
    "wordnet_raw": 292,
-   "wordnet_merged": 46,
-   "wordnet_added": 246
+   "wordnet_merged": 23,
+   "wordnet_added": 269
   },
   "drops": {
-   "scientific name only": 245,
-   "wordnet below min_sitelinks": 193,
-   "untypeable name": 1
+   "scientific name only": 55,
+   "wordnet below min_sitelinks": 223
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "revolutions",
-  "count": 56,
+  "count": 75,
   "counts": {
-   "wikidata_raw": 58
+   "wikidata_raw": 77
   },
   "drops": {
    "name too long": 1,
    "duplicate name": 1
   },
   "coverage": {
-   "year": 0.9642857142857143
+   "year": 0.96
   },
   "rejected": []
  },
  {
   "id": "rice-dishes",
-  "count": 48,
+  "count": 74,
   "counts": {
-   "wikidata_raw": 48
+   "wikidata_raw": 74
   },
   "drops": {},
   "coverage": {},
@@ -2688,27 +2624,27 @@
  },
  {
   "id": "rockets",
-  "count": 23,
+  "count": 53,
   "counts": {
-   "wikidata_raw": 23
+   "wikidata_raw": 53
   },
   "drops": {},
   "coverage": {
-   "year": 0.5217391304347826
+   "year": 0.2830188679245283
   },
   "rejected": []
  },
  {
   "id": "rocks",
-  "count": 62,
+  "count": 104,
   "counts": {
-   "wikidata_raw": 8,
+   "wikidata_raw": 44,
    "wordnet_raw": 77,
    "wordnet_added": 76,
    "wordnet_merged": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 22
+   "wordnet below min_sitelinks": 16
   },
   "coverage": {},
   "rejected": []
@@ -2770,45 +2706,41 @@
  },
  {
   "id": "salads",
-  "count": 17,
+  "count": 41,
   "counts": {
-   "wikidata_raw": 9,
+   "wikidata_raw": 25,
    "wordnet_raw": 19,
    "wordnet_added": 16,
    "wordnet_merged": 3
   },
-  "drops": {
-   "wordnet below min_sitelinks": 8
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
  {
   "id": "sandwiches",
-  "count": 32,
+  "count": 47,
   "counts": {
-   "wikidata_raw": 21,
+   "wikidata_raw": 31,
    "wordnet_raw": 17,
    "wordnet_added": 16,
    "wordnet_merged": 1
   },
-  "drops": {
-   "wordnet below min_sitelinks": 5
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
  {
   "id": "sauces",
-  "count": 64,
+  "count": 92,
   "counts": {
-   "wikidata_raw": 15,
+   "wikidata_raw": 29,
    "wordnet_raw": 133,
-   "wordnet_added": 123,
-   "wordnet_merged": 10
+   "wordnet_added": 121,
+   "wordnet_merged": 12
   },
   "drops": {
-   "wordnet below min_sitelinks": 73,
+   "wordnet below min_sitelinks": 57,
    "duplicate name": 1
   },
   "coverage": {},
@@ -2816,24 +2748,22 @@
  },
  {
   "id": "sausages",
-  "count": 22,
+  "count": 55,
   "counts": {
-   "wikidata_raw": 11,
+   "wikidata_raw": 40,
    "wordnet_raw": 18,
-   "wordnet_added": 16,
-   "wordnet_merged": 2
+   "wordnet_added": 15,
+   "wordnet_merged": 3
   },
-  "drops": {
-   "wordnet below min_sitelinks": 5
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
  {
   "id": "sculptors",
-  "count": 89,
+  "count": 138,
   "counts": {
-   "wikidata_raw": 89
+   "wikidata_raw": 138
   },
   "drops": {},
   "coverage": {
@@ -2843,13 +2773,15 @@
  },
  {
   "id": "sculptures",
-  "count": 59,
+  "count": 175,
   "counts": {
-   "wikidata_raw": 59
+   "wikidata_raw": 178
   },
-  "drops": {},
+  "drops": {
+   "name too long": 3
+  },
   "coverage": {
-   "year": 0.864406779661017
+   "year": 0.9257142857142857
   },
   "rejected": []
  },
@@ -2881,12 +2813,14 @@
  },
  {
   "id": "shakespeare-plays",
-  "count": 0,
+  "count": 51,
   "counts": {
-   "wikidata_raw": 0
+   "wikidata_raw": 51
   },
   "drops": {},
-  "coverage": {},
+  "coverage": {
+   "year": 0.8627450980392157
+  },
   "rejected": []
  },
  {
@@ -2985,54 +2919,59 @@
  },
  {
   "id": "snakes",
-  "count": 38,
+  "count": 103,
   "counts": {
-   "wikidata_raw": 0,
+   "wikidata_raw": 243,
    "wordnet_raw": 114,
-   "wordnet_added": 102,
-   "wordnet_merged": 12
+   "wordnet_merged": 34,
+   "wordnet_added": 79
   },
   "drops": {
-   "wordnet below min_sitelinks": 64
+   "scientific name only": 161,
+   "wordnet ambiguous merge": 1,
+   "wordnet below min_sitelinks": 58
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "soft-drinks",
-  "count": 7,
+  "count": 47,
   "counts": {
-   "wikidata_raw": 7
+   "wikidata_raw": 47
   },
   "drops": {},
   "coverage": {
-   "year": 1.0
+   "year": 0.5106382978723404
   },
   "rejected": []
  },
  {
   "id": "songs",
-  "count": 3,
+  "count": 255,
   "counts": {
-   "wikidata_raw": 3
+   "wikidata_raw": 258
   },
-  "drops": {},
+  "drops": {
+   "untypeable name": 2,
+   "duplicate name": 1
+  },
   "coverage": {
-   "year": 0.6666666666666666
+   "year": 0.9921568627450981
   },
   "rejected": []
  },
  {
   "id": "soups",
-  "count": 32,
+  "count": 67,
   "counts": {
-   "wikidata_raw": 8,
+   "wikidata_raw": 40,
    "wordnet_raw": 41,
    "wordnet_added": 40,
    "wordnet_merged": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 16
+   "wordnet below min_sitelinks": 13
   },
   "coverage": {},
   "rejected": []
@@ -3053,9 +2992,9 @@
  },
  {
   "id": "spanish-cities",
-  "count": 471,
+  "count": 43,
   "counts": {
-   "wikidata_raw": 471
+   "wikidata_raw": 43
   },
   "drops": {},
   "coverage": {
@@ -3075,30 +3014,30 @@
  },
  {
   "id": "spices",
-  "count": 16,
+  "count": 45,
   "counts": {
-   "wikidata_raw": 11,
+   "wikidata_raw": 40,
    "wordnet_raw": 10,
-   "wordnet_added": 9,
-   "wordnet_merged": 1
+   "wordnet_added": 8,
+   "wordnet_merged": 2
   },
   "drops": {
-   "wordnet below min_sitelinks": 4
+   "wordnet below min_sitelinks": 3
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "spiders",
-  "count": 24,
+  "count": 34,
   "counts": {
-   "wikidata_raw": 106,
+   "wikidata_raw": 222,
    "wordnet_raw": 37,
-   "wordnet_added": 31,
-   "wordnet_merged": 6
+   "wordnet_added": 30,
+   "wordnet_merged": 7
   },
   "drops": {
-   "scientific name only": 86,
+   "scientific name only": 191,
    "wordnet below min_sitelinks": 27
   },
   "coverage": {},
@@ -3121,14 +3060,14 @@
  },
  {
   "id": "sports-equipment",
-  "count": 58,
+  "count": 65,
   "counts": {
    "wordnet_raw": 99,
    "wordnet_added": 97,
    "wordnet_merged": 2
   },
   "drops": {
-   "wordnet below min_sitelinks": 39
+   "wordnet below min_sitelinks": 32
   },
   "coverage": {},
   "rejected": []
@@ -3150,9 +3089,9 @@
  },
  {
   "id": "star-wars-characters",
-  "count": 58,
+  "count": 95,
   "counts": {
-   "wikidata_raw": 58
+   "wikidata_raw": 95
   },
   "drops": {},
   "coverage": {},
@@ -3182,60 +3121,64 @@
  },
  {
   "id": "superheroes",
-  "count": 1,
+  "count": 1011,
   "counts": {
-   "wikidata_raw": 1
+   "wikidata_raw": 1083
   },
-  "drops": {},
+  "drops": {
+   "duplicate name": 72
+  },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "swords-and-blades",
-  "count": 31,
+  "count": 80,
   "counts": {
-   "wikidata_raw": 14,
+   "wikidata_raw": 65,
    "wordnet_raw": 25,
    "wordnet_added": 24,
    "wordnet_merged": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 7
+   "wordnet below min_sitelinks": 7,
+   "name too long": 1,
+   "duplicate name": 1
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "teas",
-  "count": 26,
+  "count": 52,
   "counts": {
-   "wikidata_raw": 26,
+   "wikidata_raw": 45,
    "wordnet_raw": 7,
    "wordnet_added": 7
   },
-  "drops": {
-   "wordnet below min_sitelinks": 7
-  },
+  "drops": {},
   "coverage": {},
   "rejected": []
  },
  {
   "id": "tech-companies",
-  "count": 31,
+  "count": 146,
   "counts": {
-   "wikidata_raw": 31
+   "wikidata_raw": 147
   },
-  "drops": {},
+  "drops": {
+   "name too long": 1
+  },
   "coverage": {
-   "year": 1.0
+   "year": 0.9931506849315068
   },
   "rejected": []
  },
  {
   "id": "tennis-players",
-  "count": 47,
+  "count": 186,
   "counts": {
-   "wikidata_raw": 47
+   "wikidata_raw": 186
   },
   "drops": {},
   "coverage": {
@@ -3245,14 +3188,14 @@
  },
  {
   "id": "tools",
-  "count": 61,
+  "count": 75,
   "counts": {
    "wordnet_raw": 156,
    "wordnet_added": 155,
    "wordnet_merged": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 94
+   "wordnet below min_sitelinks": 80
   },
   "coverage": {},
   "rejected": []
@@ -3286,12 +3229,14 @@
  },
  {
   "id": "tv-series",
-  "count": 48,
+  "count": 235,
   "counts": {
-   "wikidata_raw": 49
+   "wikidata_raw": 238
   },
   "drops": {
-   "untypeable name": 1
+   "untypeable name": 1,
+   "name too long": 1,
+   "duplicate name": 1
   },
   "coverage": {
    "year": 1.0
@@ -3300,15 +3245,16 @@
  },
  {
   "id": "typefaces",
-  "count": 43,
+  "count": 75,
   "counts": {
-   "wikidata_raw": 44
+   "wikidata_raw": 77
   },
   "drops": {
-   "untypeable name": 1
+   "untypeable name": 1,
+   "duplicate name": 1
   },
   "coverage": {
-   "year": 0.7209302325581395
+   "year": 0.7066666666666667
   },
   "rejected": []
  },
@@ -3328,42 +3274,41 @@
  },
  {
   "id": "uk-prime-ministers",
-  "count": 49,
+  "count": 54,
   "counts": {
-   "wikidata_raw": 56
+   "wikidata_raw": 61
   },
   "drops": {
    "name too long": 7
   },
   "coverage": {
-   "year": 1.0
+   "year": 0.9259259259259259
   },
   "rejected": []
  },
  {
   "id": "units-of-measurement",
-  "count": 463,
+  "count": 219,
   "counts": {
-   "wikidata_raw": 466
+   "wikidata_raw": 220
   },
   "drops": {
-   "untypeable name": 1,
-   "duplicate name": 2
+   "untypeable name": 1
   },
   "coverage": {},
   "rejected": []
  },
  {
   "id": "universities",
-  "count": 60,
+  "count": 210,
   "counts": {
-   "wikidata_raw": 65
+   "wikidata_raw": 219
   },
   "drops": {
-   "name too long": 5
+   "name too long": 9
   },
   "coverage": {
-   "year": 0.9833333333333333
+   "year": 0.9952380952380953
   },
   "rejected": []
  },
@@ -3383,28 +3328,25 @@
  },
  {
   "id": "us-presidents",
-  "count": 46,
+  "count": 56,
   "counts": {
-   "wikidata_raw": 46
+   "wikidata_raw": 56
   },
   "drops": {},
   "coverage": {
-   "year": 0.9782608695652174
+   "year": 0.8214285714285714
   },
   "rejected": []
  },
  {
   "id": "us-sports-teams",
-  "count": 5428,
+  "count": 127,
   "counts": {
-   "wikidata_raw": 5452
+   "wikidata_raw": 127
   },
-  "drops": {
-   "untypeable name": 1,
-   "duplicate name": 23
-  },
+  "drops": {},
   "coverage": {
-   "year": 0.02339719970523213
+   "year": 0.984251968503937
   },
   "rejected": []
  },
@@ -3465,11 +3407,13 @@
  },
  {
   "id": "video-game-companies",
-  "count": 34,
+  "count": 171,
   "counts": {
-   "wikidata_raw": 34
+   "wikidata_raw": 172
   },
-  "drops": {},
+  "drops": {
+   "name too long": 1
+  },
   "coverage": {
    "year": 1.0
   },
@@ -3477,35 +3421,37 @@
  },
  {
   "id": "video-game-consoles",
-  "count": 2,
+  "count": 103,
   "counts": {
-   "wikidata_raw": 2
+   "wikidata_raw": 103
   },
   "drops": {},
   "coverage": {
-   "year": 0.5
+   "year": 0.912621359223301
   },
   "rejected": []
  },
  {
   "id": "video-game-franchises",
-  "count": 29,
+  "count": 133,
   "counts": {
-   "wikidata_raw": 29
+   "wikidata_raw": 133
   },
   "drops": {},
   "coverage": {
-   "year": 0.3793103448275862
+   "year": 0.3233082706766917
   },
   "rejected": []
  },
  {
   "id": "video-games",
-  "count": 23,
+  "count": 229,
   "counts": {
-   "wikidata_raw": 23
+   "wikidata_raw": 230
   },
-  "drops": {},
+  "drops": {
+   "duplicate name": 1
+  },
   "coverage": {
    "year": 1.0
   },

@@ -167,8 +167,13 @@ class SparqlClient:
                     continue
                 body = err.read()[:500].decode("utf-8", "replace") if hasattr(err, "read") else ""
                 raise SparqlError(f"HTTP {err.code}: {body}") from err
-            except Exception as err:  # timeouts, connection resets, malformed JSON
-                print(f"  {type(err).__name__}: {err}; retry {attempt}/{self.max_retries} in {delay:.0f}s",
+            except Exception as err:  # timeouts (WDQS answers 500 + TimeoutException), resets, bad JSON
+                message = str(err).splitlines()[0][:160]
+                if self.mode == "auto" and self.current == "wdqs":
+                    print(f"  WDQS failed ({type(err).__name__}); switching to QLever", file=sys.stderr)
+                    self.current = "qlever"
+                    continue
+                print(f"  {type(err).__name__}: {message}; retry {attempt}/{self.max_retries} in {delay:.0f}s",
                       file=sys.stderr)
                 time.sleep(delay)
                 delay *= 2

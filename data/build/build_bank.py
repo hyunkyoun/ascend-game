@@ -261,7 +261,11 @@ class CategoryBuild:
         wn_src = self.cat.get("wordnet")
         for name in still:
             synset = wnet.in_closure(wn_src["synset"], name) if wn_src else None
-            if synset:
+            owner = next((r for r in self.records if synset and synset in r.get("synsets", [])), None)
+            if owner is not None:
+                owner["aliases_raw"].append(name)  # same WordNet sense as an existing item
+                self.counts["candidates_verified_wordnet"] += 1
+            elif synset:
                 self.records.append({
                     "id": f"wn:{synset}", "qid": None, "label": name, "aliases_raw": [],
                     "sitelinks": 0, "common": name == name.lower(), "taxon_names": set(),

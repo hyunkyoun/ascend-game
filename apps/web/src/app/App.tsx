@@ -55,7 +55,7 @@ const router = createBrowserRouter([
       { path: '/i/:code', element: <InviteRoute /> },
       { path: '/account', element: <AccountRoute /> },
       { path: '/auth/callback', element: <AuthCallbackRoute /> },
-      { path: '/admin', lazy: () => import('../routes/AdminRoute.tsx').then((m) => ({ Component: m.AdminRoute })) },
+      { path: '/admin', lazy: () => import('../routes/AdminRoute.tsx').then((m) => ({ Component: m.default })) },
       { path: '/scene-demo', lazy: () => import('../routes/SceneDemoRoute.tsx').then((m) => ({ Component: m.SceneDemoRoute })) },
       { path: '*', element: <NotFound /> },
     ],

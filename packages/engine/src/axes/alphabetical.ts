@@ -2,14 +2,15 @@ import type { Answer, Axis, Item } from '../types.ts';
 import { normalize } from '../validate/normalize.ts';
 import { longestChain, scalarDifficultyStats, type ChainOption, type ScalarAxisModel } from './chain.ts';
 
-/** Order of the characters a normalized key can start with. */
-const ORDER = '0123456789abcdefghijklmnopqrstuvwxyz';
-
-/** Tight between two normalized keys: same first character, or the next one. */
+/**
+ * Tight between two normalized keys: same first character, or the next one within its own run
+ * (a -> b ... y -> z, 0 -> 1 ... 8 -> 9). A digit -> letter step ("9 to 5" -> "Alien") is not tight.
+ * Keys only contain a-z0-9, and the code point after "9" or "z" is never one of them.
+ */
 function tightKeys(prev: string, next: string): boolean {
-  const p = ORDER.indexOf(prev.charAt(0));
-  const n = ORDER.indexOf(next.charAt(0));
-  if (p < 0 || n < 0) return false;
+  if (!prev || !next) return false;
+  const p = prev.charCodeAt(0);
+  const n = next.charCodeAt(0);
   return n === p || n === p + 1;
 }
 

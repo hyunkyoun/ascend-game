@@ -58,7 +58,16 @@ describe('alphabetical', () => {
     expect(alphabetical.isTightStep(ans('Alligator'), ans('Camel'))).toBe(false);
     expect(alphabetical.isTightStep(ans('Yak'), ans('Zebra'))).toBe(true);
     expect(alphabetical.isTightStep(ans('The Matrix'), ans('Nemo'))).toBe(true); // m -> n
-    expect(alphabetical.isTightStep(ans('9 to 5'), ans('Alien'))).toBe(true); // digits sort before letters
+    expect(alphabetical.isTightStep(ans('Ant'), ans('Zebra'))).toBe(false);
+  });
+
+  it('tight with digits: same digit or the next digit, but never digit -> letter', () => {
+    expect(alphabetical.isTightStep(ans('9 to 5'), ans('Alien'))).toBe(false);
+    expect(alphabetical.isTightStep(ans('1917'), ans('2001: A Space Odyssey'))).toBe(true);
+    expect(alphabetical.isTightStep(ans('1917'), ans('12 Angry Men'))).toBe(true);
+    expect(alphabetical.isTightStep(ans('1917'), ans('300'))).toBe(false);
+    expect(alphabetical.isTightStep(ans('8 Mile'), ans('9 to 5'))).toBe(true);
+    expect(alphabetical.isTightStep(ans('Zebra'), ans('Zorro'))).toBe(true);
   });
 
   it('rejectReason', () => {

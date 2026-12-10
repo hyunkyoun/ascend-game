@@ -21,22 +21,36 @@ function stripMarks(input: string): string {
 }
 
 /**
+ * Lowercase, accents stripped, and non-decomposing Latin letters folded ("Strauß" -> "strauss").
+ * Spaces and punctuation are kept. Shared by normalize() and the plural rules.
+ */
+export function foldLatin(input: string): string {
+  return stripMarks(input).replace(FOLD_RE, (ch) => FOLD[ch] ?? '');
+}
+
+/** Leading spaces/punctuation never matter; then drop an article "the" followed by whitespace. */
+function dropLeadingArticle(s: string): string {
+  return s.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^the\s+/, '');
+}
+
+/**
  * Matching key: NFKD, strip accents/diacritics, lowercase, drop a leading "the ",
  * remove every character that is not a-z or 0-9.
  * normalize("  The Café-Racer! ") === "caferacer"
  */
 export function normalize(input: string): string {
-  let s = stripMarks(input).replace(FOLD_RE, (ch) => FOLD[ch] ?? '');
-  // Leading spaces/punctuation never matter; then drop an article "the" followed by whitespace.
-  s = s.replace(/^[^a-z0-9]+/, '').replace(/^the\s+/, '');
-  return s.replace(/[^a-z0-9]/g, '');
+  return dropLeadingArticle(foldLatin(input)).replace(/[^a-z0-9]/g, '');
 }
 
 const LETTER_OR_DIGIT = /[\p{L}\p{N}]/gu;
 
-/** Letters and digits in the form, ignoring spaces and punctuation (accents folded). letterCount("T. rex") === 4 */
+/**
+ * Letters and digits in the form, ignoring spaces, punctuation and a leading "the "
+ * exactly like normalize() (accents folded). letterCount("T. rex") === 4,
+ * letterCount("The Lion King") === letterCount("Lion King") === 8.
+ */
 export function letterCount(form: string): number {
-  const m = stripMarks(form).match(LETTER_OR_DIGIT);
+  const m = dropLeadingArticle(stripMarks(form)).match(LETTER_OR_DIGIT);
   return m ? m.length : 0;
 }
 

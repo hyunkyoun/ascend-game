@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type JSX, type RefObject } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type JSX, type RefObject } from 'react';
 import { animate, useSpring } from 'framer-motion';
 import type { RunEvent } from '@ascend/engine';
 import { makeGeo } from './geometry.ts';
@@ -11,6 +11,15 @@ import { GroundZone } from './zones/Ground.tsx';
 import { AtmosphereZone, CloudsZone } from './zones/Clouds.tsx';
 import { SpaceZones } from './zones/Space.tsx';
 import './scene.css';
+
+// Zones read everything from context, so memo() keeps them from re-rendering when only
+// the event props change (they re-render on camera quantum / resize only).
+const Sky = memo(SkyBackdrop);
+const Space = memo(SpaceZones);
+const Atmosphere = memo(AtmosphereZone);
+const Clouds = memo(CloudsZone);
+const City = memo(CityZone);
+const Ground = memo(GroundZone);
 
 export interface AscentSceneProps {
   /** accepted answers so far */
@@ -94,12 +103,12 @@ export function AscentScene({ altitude, status, lastEvent, eventSeq, reducedMoti
       {ctx && (
         <SceneContext.Provider value={ctx}>
           <div ref={worldRef} className="as-world">
-            <SkyBackdrop />
-            <SpaceZones />
-            <AtmosphereZone />
-            <CloudsZone />
-            <CityZone />
-            <GroundZone />
+            <Sky />
+            <Space />
+            <Atmosphere />
+            <Clouds />
+            <City />
+            <Ground />
             <LanternSprite altitude={target} status={status} lastEvent={lastEvent} eventSeq={eventSeq} />
           </div>
         </SceneContext.Provider>

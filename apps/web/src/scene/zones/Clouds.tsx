@@ -1,7 +1,7 @@
-import { useMemo, type CSSProperties, type ReactElement } from 'react';
+import { useMemo, useRef, type CSSProperties, type ReactElement } from 'react';
 import { box, visible, type SceneGeo } from '../geometry.ts';
-import { Layer, useScene } from '../Layer.tsx';
-import { Rng, clamp } from '../rng.ts';
+import { Layer, useCamEffect, useScene } from '../Layer.tsx';
+import { Rng, clamp, progress } from '../rng.ts';
 import { Balloon, Bird, Cloud, Plane, WeatherBalloon } from './props.tsx';
 
 interface CloudSpec {
@@ -56,7 +56,15 @@ function genClouds(geo: SceneGeo): CloudSpec[] {
   return out;
 }
 
-function CloudBelt({ geo, p, alt, thick, tint, seed, fill }: { geo: SceneGeo; p: number; alt: number; thick: number; tint: 0 | 1 | 2; seed: number; fill: boolean }) {
+function CloudBelt({ geo, p, alt, thick, tint, seed, fill, fade }: { geo: SceneGeo; p: number; alt: number; thick: number; tint: 0 | 1 | 2; seed: number; fill: boolean; fade?: [number, number, number, number] }) {
+  const fadeRef = useRef<HTMLDivElement>(null);
+  useCamEffect(
+    fadeRef,
+    (el, v) => {
+      if (fade) el.style.opacity = (progress(v, fade[0], fade[1]) * (1 - progress(v, fade[2], fade[3]))).toFixed(3);
+    },
+    [fade?.[0], fade?.[1], fade?.[2], fade?.[3]],
+  );
   const { w, span } = geo;
   const rng = new Rng(seed);
   const items: ReactElement[] = [];
@@ -77,8 +85,10 @@ function CloudBelt({ geo, p, alt, thick, tint, seed, fill }: { geo: SceneGeo; p:
   const t = TINTS[tint]!;
   return (
     <Layer p={p}>
+      <div ref={fadeRef} style={{ position: 'absolute', inset: 0 }}>
       {fill && <div style={box(geo, -20, base - thick, w + 40, thick * 0.62, { background: `linear-gradient(to bottom, ${t.main}, ${t.shade} 70%, rgba(255,255,255,0))`, borderRadius: '40% 40% 0 0 / 30% 30% 0 0' })} />}
       {items}
+      </div>
     </Layer>
   );
 }
@@ -112,7 +122,7 @@ export function CloudsZone() {
     layers.push(<CloudBelt key="belt1" geo={geo} p={0.3} alt={13.2} thick={geo.h * 0.22} tint={1} seed={777} fill={false} />);
   }
   if (visible(geo, camQ, 0.15, 16.2 * U * 0.15 - geo.h * 0.4, 16.2 * U * 0.15 + span * 0.3)) {
-    layers.push(<CloudBelt key="belt2" geo={geo} p={0.15} alt={16.2} thick={geo.h * 0.26} tint={2} seed={919} fill />);
+    layers.push(<CloudBelt key="belt2" geo={geo} p={0.15} alt={16.2} thick={geo.h * 0.26} tint={2} seed={919} fill fade={[13.6, 15.4, 19.2, 20.8]} />);
   }
 
   for (const [p, els] of byP) {
@@ -234,20 +244,21 @@ export function AtmosphereZone() {
     const ribbon = (id: string, c1: string, c2: string, y: number, delay: string, phase: number) => {
       // a curtain of soft vertical rays whose feet follow a slow wave
       const rays: ReactElement[] = [];
-      for (let i = 0; i < 64; i++) {
+      const n = Math.round(aw / 7);
+      for (let i = 0; i < n; i++) {
         const x = i * 2.5;
         const foot = 32 + Math.sin(i * 0.19 + phase) * 4 + Math.sin(i * 0.53 + phase * 2) * 1.5;
         const len = 14 + (Math.sin(i * 0.37 + phase * 3) + 1) * 7;
-        rays.push(<rect key={i} x={x} y={foot - len} width={1.9} height={len} fill={`url(#as-au-${id})`} />);
+        rays.push(<rect key={i} x={x} y={foot - len} width={2.5} height={len} fill={`url(#as-au-${id})`} />);
       }
       return (
         <div key={id} className="as-amb as-aurora" style={box(geo, -w * 0.3, y, aw, ah, { animationDelay: delay })}>
-          <svg width={aw} height={ah} viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden>
+          <svg width={aw} height={ah} viewBox={`0 0 ${n * 2.5} 40`} preserveAspectRatio="none" aria-hidden>
             <defs>
               <linearGradient id={`as-au-${id}`} x1="0" y1="1" x2="0" y2="0">
                 <stop offset="0" stopColor={c1} stopOpacity="0.05" />
-                <stop offset="0.12" stopColor={c1} stopOpacity="0.6" />
-                <stop offset="0.45" stopColor={c2} stopOpacity="0.22" />
+                <stop offset="0.12" stopColor={c1} stopOpacity="0.45" />
+                <stop offset="0.45" stopColor={c2} stopOpacity="0.16" />
                 <stop offset="1" stopColor={c2} stopOpacity="0" />
               </linearGradient>
             </defs>

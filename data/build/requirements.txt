@@ -1,0 +1,6 @@
+# Python dependencies for the Ascend category bank build (data/build/build_bank.py).
+SPARQLWrapper>=2.0.0
+nltk>=3.9
+inflect>=7.0
+PyYAML>=6.0
+requests>=2.31

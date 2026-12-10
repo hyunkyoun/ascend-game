@@ -1,0 +1,2420 @@
+[
+  {
+    "id": "actors",
+    "name": "Film actors",
+    "item_count": 150,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "film"
+    ]
+  },
+  {
+    "id": "aircraft",
+    "name": "Aircraft models",
+    "item_count": 405,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "transport",
+      "aviation"
+    ]
+  },
+  {
+    "id": "airlines",
+    "name": "Airlines",
+    "item_count": 148,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "transport",
+      "brands",
+      "travel"
+    ]
+  },
+  {
+    "id": "airports",
+    "name": "Airports",
+    "item_count": 318,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "places",
+      "travel"
+    ]
+  },
+  {
+    "id": "alcoholic-drinks",
+    "name": "Alcoholic drinks",
+    "item_count": 95,
+    "available_fields": [],
+    "tags": [
+      "drinks",
+      "alcohol"
+    ]
+  },
+  {
+    "id": "amphibians",
+    "name": "Amphibians",
+    "item_count": 65,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature"
+    ]
+  },
+  {
+    "id": "animated-films",
+    "name": "Animated films",
+    "item_count": 151,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film",
+      "animation"
+    ]
+  },
+  {
+    "id": "anime",
+    "name": "Anime series",
+    "item_count": 45,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "tv",
+      "animation",
+      "anime"
+    ]
+  },
+  {
+    "id": "architects",
+    "name": "Architects",
+    "item_count": 62,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "art",
+      "buildings"
+    ]
+  },
+  {
+    "id": "art-movements",
+    "name": "Art movements",
+    "item_count": 134,
+    "available_fields": [],
+    "tags": [
+      "art",
+      "history"
+    ]
+  },
+  {
+    "id": "astronauts",
+    "name": "Astronauts",
+    "item_count": 85,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "space",
+      "people"
+    ]
+  },
+  {
+    "id": "astronomers",
+    "name": "Astronomers",
+    "item_count": 199,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "science",
+      "space"
+    ]
+  },
+  {
+    "id": "australian-cities",
+    "name": "Australian cities and towns",
+    "item_count": 296,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "australia"
+    ]
+  },
+  {
+    "id": "bands",
+    "name": "Bands",
+    "item_count": 54,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "music",
+      "pop"
+    ]
+  },
+  {
+    "id": "basketball-players",
+    "name": "Basketball players",
+    "item_count": 55,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "sports",
+      "basketball"
+    ]
+  },
+  {
+    "id": "battles",
+    "name": "Battles",
+    "item_count": 76,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "history",
+      "military"
+    ]
+  },
+  {
+    "id": "birds",
+    "name": "Birds",
+    "item_count": 303,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "birds"
+    ]
+  },
+  {
+    "id": "birds-of-prey",
+    "name": "Birds of prey",
+    "item_count": 504,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "birds"
+    ]
+  },
+  {
+    "id": "board-games",
+    "name": "Board games",
+    "item_count": 186,
+    "available_fields": [],
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "id": "boats",
+    "name": "Boats and ships (types)",
+    "item_count": 79,
+    "available_fields": [],
+    "tags": [
+      "transport",
+      "water",
+      "words"
+    ]
+  },
+  {
+    "id": "bodies-of-water",
+    "name": "Bodies of water (types)",
+    "item_count": 328,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "water",
+      "words"
+    ]
+  },
+  {
+    "id": "body-parts",
+    "name": "Body parts",
+    "item_count": 153,
+    "available_fields": [],
+    "tags": [
+      "body",
+      "words"
+    ]
+  },
+  {
+    "id": "bones",
+    "name": "Bones of the body",
+    "item_count": 72,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "body"
+    ]
+  },
+  {
+    "id": "boxers",
+    "name": "Boxers",
+    "item_count": 42,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "sports"
+    ]
+  },
+  {
+    "id": "branches-of-science",
+    "name": "Branches of science",
+    "item_count": 248,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "words"
+    ]
+  },
+  {
+    "id": "brazilian-cities",
+    "name": "Brazilian cities",
+    "item_count": 182,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "south-america"
+    ]
+  },
+  {
+    "id": "breads",
+    "name": "Breads",
+    "item_count": 59,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "baking"
+    ]
+  },
+  {
+    "id": "bridges",
+    "name": "Bridges",
+    "item_count": 142,
+    "available_fields": [
+      "length_km",
+      "year"
+    ],
+    "tags": [
+      "places",
+      "buildings"
+    ]
+  },
+  {
+    "id": "british-monarchs",
+    "name": "English and British monarchs",
+    "item_count": 55,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "history",
+      "uk",
+      "royalty"
+    ]
+  },
+  {
+    "id": "building-types",
+    "name": "Types of building",
+    "item_count": 129,
+    "available_fields": [],
+    "tags": [
+      "buildings",
+      "words"
+    ]
+  },
+  {
+    "id": "cakes",
+    "name": "Cakes",
+    "item_count": 64,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "baking",
+      "sweets"
+    ]
+  },
+  {
+    "id": "canadian-cities",
+    "name": "Canadian cities",
+    "item_count": 220,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "cities",
+      "canada"
+    ]
+  },
+  {
+    "id": "candy",
+    "name": "Sweets and candy",
+    "item_count": 45,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "sweets"
+    ]
+  },
+  {
+    "id": "capital-cities",
+    "name": "Capital cities",
+    "item_count": 202,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "countries"
+    ]
+  },
+  {
+    "id": "car-brands",
+    "name": "Car brands",
+    "item_count": 186,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "cars",
+      "brands",
+      "transport"
+    ]
+  },
+  {
+    "id": "car-models",
+    "name": "Car models",
+    "item_count": 76,
+    "available_fields": [],
+    "tags": [
+      "cars",
+      "transport"
+    ]
+  },
+  {
+    "id": "card-games",
+    "name": "Card games",
+    "item_count": 131,
+    "available_fields": [],
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "id": "castles",
+    "name": "Castles",
+    "item_count": 161,
+    "available_fields": [],
+    "tags": [
+      "places",
+      "buildings",
+      "history"
+    ]
+  },
+  {
+    "id": "cat-breeds",
+    "name": "Cat breeds",
+    "item_count": 94,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "pets",
+      "cats"
+    ]
+  },
+  {
+    "id": "cathedrals",
+    "name": "Cathedrals",
+    "item_count": 188,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "places",
+      "buildings",
+      "religion"
+    ]
+  },
+  {
+    "id": "cattle-breeds",
+    "name": "Cattle breeds",
+    "item_count": 73,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "farm"
+    ]
+  },
+  {
+    "id": "cheeses",
+    "name": "Cheeses",
+    "item_count": 99,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "dairy"
+    ]
+  },
+  {
+    "id": "chemical-elements",
+    "name": "Chemical elements",
+    "item_count": 118,
+    "available_fields": [
+      "atomic_number",
+      "year"
+    ],
+    "tags": [
+      "science",
+      "chemistry"
+    ]
+  },
+  {
+    "id": "chemists",
+    "name": "Chemists",
+    "item_count": 229,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "science"
+    ]
+  },
+  {
+    "id": "chess-openings",
+    "name": "Chess openings",
+    "item_count": 141,
+    "available_fields": [],
+    "tags": [
+      "games",
+      "chess"
+    ]
+  },
+  {
+    "id": "chess-players",
+    "name": "Chess players",
+    "item_count": 52,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "games",
+      "chess"
+    ]
+  },
+  {
+    "id": "chicken-breeds",
+    "name": "Chicken breeds",
+    "item_count": 119,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "farm",
+      "birds"
+    ]
+  },
+  {
+    "id": "chinese-cities",
+    "name": "Chinese cities",
+    "item_count": 206,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "asia"
+    ]
+  },
+  {
+    "id": "classic-films",
+    "name": "Classic films (before 1970)",
+    "item_count": 101,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "clothing",
+    "name": "Clothing",
+    "item_count": 107,
+    "available_fields": [],
+    "tags": [
+      "clothing",
+      "everyday",
+      "words"
+    ]
+  },
+  {
+    "id": "cocktails",
+    "name": "Cocktails",
+    "item_count": 86,
+    "available_fields": [],
+    "tags": [
+      "drinks",
+      "alcohol"
+    ]
+  },
+  {
+    "id": "colors",
+    "name": "Colours",
+    "item_count": 96,
+    "available_fields": [],
+    "tags": [
+      "art",
+      "words"
+    ]
+  },
+  {
+    "id": "comets",
+    "name": "Comets",
+    "item_count": 86,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "space",
+      "science"
+    ]
+  },
+  {
+    "id": "composers",
+    "name": "Classical composers",
+    "item_count": 178,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "music",
+      "classical"
+    ]
+  },
+  {
+    "id": "constellations",
+    "name": "Constellations",
+    "item_count": 86,
+    "available_fields": [],
+    "tags": [
+      "space",
+      "science"
+    ]
+  },
+  {
+    "id": "containers",
+    "name": "Containers",
+    "item_count": 184,
+    "available_fields": [],
+    "tags": [
+      "everyday",
+      "words"
+    ]
+  },
+  {
+    "id": "countries",
+    "name": "Countries",
+    "item_count": 196,
+    "available_fields": [
+      "area_km2",
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "countries"
+    ]
+  },
+  {
+    "id": "countries-of-africa",
+    "name": "Countries of Africa",
+    "item_count": 53,
+    "available_fields": [
+      "area_km2",
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "countries",
+      "africa"
+    ]
+  },
+  {
+    "id": "countries-of-asia",
+    "name": "Countries of Asia",
+    "item_count": 48,
+    "available_fields": [
+      "area_km2",
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "countries",
+      "asia"
+    ]
+  },
+  {
+    "id": "countries-of-europe",
+    "name": "Countries of Europe",
+    "item_count": 49,
+    "available_fields": [
+      "area_km2",
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "countries",
+      "europe"
+    ]
+  },
+  {
+    "id": "currencies",
+    "name": "Currencies",
+    "item_count": 194,
+    "available_fields": [],
+    "tags": [
+      "money",
+      "culture"
+    ]
+  },
+  {
+    "id": "dances",
+    "name": "Dances",
+    "item_count": 259,
+    "available_fields": [],
+    "tags": [
+      "dance",
+      "culture"
+    ]
+  },
+  {
+    "id": "dc-characters",
+    "name": "DC Comics characters",
+    "item_count": 67,
+    "available_fields": [],
+    "tags": [
+      "fiction",
+      "comics"
+    ]
+  },
+  {
+    "id": "department-stores-and-retailers",
+    "name": "Retail chains",
+    "item_count": 48,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "brands",
+      "shopping"
+    ]
+  },
+  {
+    "id": "deserts",
+    "name": "Deserts",
+    "item_count": 134,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "nature"
+    ]
+  },
+  {
+    "id": "desserts",
+    "name": "Desserts",
+    "item_count": 40,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "sweets"
+    ]
+  },
+  {
+    "id": "dinosaurs",
+    "name": "Dinosaurs",
+    "item_count": 512,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "prehistory",
+      "science"
+    ]
+  },
+  {
+    "id": "diseases",
+    "name": "Diseases",
+    "item_count": 56,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "medicine"
+    ]
+  },
+  {
+    "id": "dishes",
+    "name": "Famous dishes",
+    "item_count": 55,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "dishes"
+    ]
+  },
+  {
+    "id": "disney-animated-films",
+    "name": "Disney animated films",
+    "item_count": 54,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film",
+      "animation",
+      "disney"
+    ]
+  },
+  {
+    "id": "dog-breeds",
+    "name": "Dog breeds",
+    "item_count": 421,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "pets",
+      "dogs"
+    ]
+  },
+  {
+    "id": "dynasties",
+    "name": "Dynasties",
+    "item_count": 195,
+    "available_fields": [],
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "egyptian-deities",
+    "name": "Egyptian deities",
+    "item_count": 123,
+    "available_fields": [],
+    "tags": [
+      "myth",
+      "religion"
+    ]
+  },
+  {
+    "id": "emotions",
+    "name": "Emotions",
+    "item_count": 146,
+    "available_fields": [],
+    "tags": [
+      "mind",
+      "words"
+    ]
+  },
+  {
+    "id": "english-counties",
+    "name": "Counties of England",
+    "item_count": 51,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "uk"
+    ]
+  },
+  {
+    "id": "explorers",
+    "name": "Explorers",
+    "item_count": 108,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "history",
+      "travel"
+    ]
+  },
+  {
+    "id": "f1-drivers",
+    "name": "Formula One drivers",
+    "item_count": 72,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "sports",
+      "motorsport"
+    ]
+  },
+  {
+    "id": "fabrics",
+    "name": "Fabrics",
+    "item_count": 168,
+    "available_fields": [],
+    "tags": [
+      "clothing",
+      "materials",
+      "words"
+    ]
+  },
+  {
+    "id": "fashion-designers",
+    "name": "Fashion designers",
+    "item_count": 110,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "fashion"
+    ]
+  },
+  {
+    "id": "fast-food-chains",
+    "name": "Fast food chains",
+    "item_count": 63,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "food",
+      "brands"
+    ]
+  },
+  {
+    "id": "film-directors",
+    "name": "Film directors",
+    "item_count": 168,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "film"
+    ]
+  },
+  {
+    "id": "film-genres",
+    "name": "Film genres",
+    "item_count": 66,
+    "available_fields": [],
+    "tags": [
+      "film",
+      "words"
+    ]
+  },
+  {
+    "id": "films-1970s",
+    "name": "Films of the 1970s",
+    "item_count": 45,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "films-1980s",
+    "name": "Films of the 1980s",
+    "item_count": 51,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "films-1990s",
+    "name": "Films of the 1990s",
+    "item_count": 46,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "films-2000s",
+    "name": "Films of the 2000s",
+    "item_count": 73,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "films-2010s",
+    "name": "Films of the 2010s",
+    "item_count": 58,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "fish",
+    "name": "Fish",
+    "item_count": 110,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "sea-life"
+    ]
+  },
+  {
+    "id": "flowers",
+    "name": "Flowers",
+    "item_count": 48,
+    "available_fields": [],
+    "tags": [
+      "plants",
+      "nature"
+    ]
+  },
+  {
+    "id": "football-clubs",
+    "name": "Football clubs",
+    "item_count": 132,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "sports",
+      "football"
+    ]
+  },
+  {
+    "id": "footwear",
+    "name": "Shoes and footwear",
+    "item_count": 51,
+    "available_fields": [],
+    "tags": [
+      "clothing",
+      "words"
+    ]
+  },
+  {
+    "id": "french-cities",
+    "name": "French cities",
+    "item_count": 220,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "europe"
+    ]
+  },
+  {
+    "id": "fruits",
+    "name": "Fruits",
+    "item_count": 90,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "plants",
+      "fruit"
+    ]
+  },
+  {
+    "id": "furniture",
+    "name": "Furniture",
+    "item_count": 86,
+    "available_fields": [],
+    "tags": [
+      "home",
+      "everyday",
+      "words"
+    ]
+  },
+  {
+    "id": "galaxies",
+    "name": "Galaxies",
+    "item_count": 3719,
+    "available_fields": [],
+    "tags": [
+      "space",
+      "science"
+    ]
+  },
+  {
+    "id": "gemstones",
+    "name": "Gemstones",
+    "item_count": 87,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "geology",
+      "jewelry"
+    ]
+  },
+  {
+    "id": "german-cities",
+    "name": "German cities",
+    "item_count": 150,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "europe"
+    ]
+  },
+  {
+    "id": "greek-deities",
+    "name": "Greek gods and goddesses",
+    "item_count": 222,
+    "available_fields": [],
+    "tags": [
+      "myth",
+      "religion",
+      "greek"
+    ]
+  },
+  {
+    "id": "hairstyles",
+    "name": "Hairstyles",
+    "item_count": 57,
+    "available_fields": [],
+    "tags": [
+      "body",
+      "words"
+    ]
+  },
+  {
+    "id": "harry-potter-characters",
+    "name": "Harry Potter characters",
+    "item_count": 291,
+    "available_fields": [],
+    "tags": [
+      "fiction",
+      "literature",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "herbs",
+    "name": "Herbs",
+    "item_count": 130,
+    "available_fields": [],
+    "tags": [
+      "plants",
+      "food",
+      "cooking"
+    ]
+  },
+  {
+    "id": "hindu-deities",
+    "name": "Hindu deities",
+    "item_count": 70,
+    "available_fields": [],
+    "tags": [
+      "myth",
+      "religion"
+    ]
+  },
+  {
+    "id": "holidays",
+    "name": "Holidays and festivals",
+    "item_count": 171,
+    "available_fields": [],
+    "tags": [
+      "culture",
+      "calendar"
+    ]
+  },
+  {
+    "id": "horse-breeds",
+    "name": "Horse breeds",
+    "item_count": 54,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "horses"
+    ]
+  },
+  {
+    "id": "indian-cities",
+    "name": "Indian cities",
+    "item_count": 243,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "cities",
+      "asia"
+    ]
+  },
+  {
+    "id": "insects",
+    "name": "Insects",
+    "item_count": 70,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "bugs"
+    ]
+  },
+  {
+    "id": "inventors",
+    "name": "Inventors",
+    "item_count": 166,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "science",
+      "technology"
+    ]
+  },
+  {
+    "id": "islands",
+    "name": "Islands",
+    "item_count": 171,
+    "available_fields": [
+      "area_km2"
+    ],
+    "tags": [
+      "geography",
+      "nature",
+      "islands"
+    ]
+  },
+  {
+    "id": "italian-cities",
+    "name": "Italian cities and towns",
+    "item_count": 889,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "europe"
+    ]
+  },
+  {
+    "id": "italian-dishes",
+    "name": "Italian dishes",
+    "item_count": 49,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "dishes",
+      "italian"
+    ]
+  },
+  {
+    "id": "japanese-cities",
+    "name": "Japanese cities",
+    "item_count": 757,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "asia"
+    ]
+  },
+  {
+    "id": "japanese-prefectures",
+    "name": "Japanese prefectures",
+    "item_count": 49,
+    "available_fields": [
+      "area_km2",
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "asia"
+    ]
+  },
+  {
+    "id": "kitchen-utensils",
+    "name": "Kitchen utensils",
+    "item_count": 48,
+    "available_fields": [],
+    "tags": [
+      "home",
+      "cooking",
+      "words"
+    ]
+  },
+  {
+    "id": "lakes",
+    "name": "Lakes",
+    "item_count": 164,
+    "available_fields": [
+      "area_km2"
+    ],
+    "tags": [
+      "geography",
+      "nature",
+      "water"
+    ]
+  },
+  {
+    "id": "landforms",
+    "name": "Landforms",
+    "item_count": 194,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "nature",
+      "words"
+    ]
+  },
+  {
+    "id": "languages",
+    "name": "Languages",
+    "item_count": 288,
+    "available_fields": [],
+    "tags": [
+      "language",
+      "culture"
+    ]
+  },
+  {
+    "id": "legendary-creatures",
+    "name": "Mythical creatures",
+    "item_count": 334,
+    "available_fields": [],
+    "tags": [
+      "myth",
+      "fantasy"
+    ]
+  },
+  {
+    "id": "literary-genres",
+    "name": "Literary genres",
+    "item_count": 75,
+    "available_fields": [],
+    "tags": [
+      "literature",
+      "words"
+    ]
+  },
+  {
+    "id": "magazines",
+    "name": "Magazines",
+    "item_count": 82,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "mammals",
+    "name": "Mammals",
+    "item_count": 209,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "mammals"
+    ]
+  },
+  {
+    "id": "manga",
+    "name": "Manga",
+    "item_count": 125,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "literature",
+      "comics",
+      "anime"
+    ]
+  },
+  {
+    "id": "mathematicians",
+    "name": "Mathematicians",
+    "item_count": 163,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "science"
+    ]
+  },
+  {
+    "id": "metals-and-alloys",
+    "name": "Metals and alloys",
+    "item_count": 121,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "chemistry",
+      "words"
+    ]
+  },
+  {
+    "id": "mexican-cities",
+    "name": "Mexican cities",
+    "item_count": 66,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "north-america"
+    ]
+  },
+  {
+    "id": "military-ranks",
+    "name": "Military ranks",
+    "item_count": 118,
+    "available_fields": [],
+    "tags": [
+      "military",
+      "words"
+    ]
+  },
+  {
+    "id": "minerals",
+    "name": "Minerals",
+    "item_count": 274,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "geology"
+    ]
+  },
+  {
+    "id": "moons",
+    "name": "Moons",
+    "item_count": 251,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "space",
+      "science"
+    ]
+  },
+  {
+    "id": "motorcycle-brands",
+    "name": "Motorcycle manufacturers",
+    "item_count": 83,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "transport",
+      "brands"
+    ]
+  },
+  {
+    "id": "mountain-ranges",
+    "name": "Mountain ranges",
+    "item_count": 193,
+    "available_fields": [
+      "elevation_m"
+    ],
+    "tags": [
+      "geography",
+      "nature",
+      "mountains"
+    ]
+  },
+  {
+    "id": "mountains",
+    "name": "Mountains",
+    "item_count": 193,
+    "available_fields": [
+      "elevation_m"
+    ],
+    "tags": [
+      "geography",
+      "nature",
+      "mountains"
+    ]
+  },
+  {
+    "id": "museums",
+    "name": "Museums",
+    "item_count": 87,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "places",
+      "buildings",
+      "art"
+    ]
+  },
+  {
+    "id": "music-genres",
+    "name": "Music genres",
+    "item_count": 173,
+    "available_fields": [],
+    "tags": [
+      "music",
+      "words"
+    ]
+  },
+  {
+    "id": "musical-instruments",
+    "name": "Musical instruments",
+    "item_count": 126,
+    "available_fields": [],
+    "tags": [
+      "music",
+      "words"
+    ]
+  },
+  {
+    "id": "national-parks",
+    "name": "National parks",
+    "item_count": 275,
+    "available_fields": [
+      "area_km2",
+      "year"
+    ],
+    "tags": [
+      "geography",
+      "nature",
+      "places"
+    ]
+  },
+  {
+    "id": "newspapers",
+    "name": "Newspapers",
+    "item_count": 75,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "nobel-literature-laureates",
+    "name": "Nobel Prize in Literature laureates",
+    "item_count": 121,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "literature"
+    ]
+  },
+  {
+    "id": "nobel-physics-laureates",
+    "name": "Nobel Prize in Physics laureates",
+    "item_count": 226,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "science"
+    ]
+  },
+  {
+    "id": "noble-titles",
+    "name": "Royal and noble titles",
+    "item_count": 464,
+    "available_fields": [],
+    "tags": [
+      "history",
+      "words"
+    ]
+  },
+  {
+    "id": "norse-mythology",
+    "name": "Norse mythology",
+    "item_count": 241,
+    "available_fields": [],
+    "tags": [
+      "myth",
+      "religion"
+    ]
+  },
+  {
+    "id": "novelists",
+    "name": "Novelists",
+    "item_count": 188,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "literature"
+    ]
+  },
+  {
+    "id": "novels",
+    "name": "Novels",
+    "item_count": 116,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "literature",
+      "books"
+    ]
+  },
+  {
+    "id": "occupations",
+    "name": "Occupations",
+    "item_count": 84,
+    "available_fields": [],
+    "tags": [
+      "people",
+      "work",
+      "words"
+    ]
+  },
+  {
+    "id": "operating-systems",
+    "name": "Operating systems",
+    "item_count": 163,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "technology",
+      "computing"
+    ]
+  },
+  {
+    "id": "painters",
+    "name": "Painters",
+    "item_count": 237,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "art"
+    ]
+  },
+  {
+    "id": "paintings",
+    "name": "Famous paintings",
+    "item_count": 63,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "palaces",
+    "name": "Palaces",
+    "item_count": 180,
+    "available_fields": [],
+    "tags": [
+      "places",
+      "buildings",
+      "history"
+    ]
+  },
+  {
+    "id": "pastries",
+    "name": "Pastries",
+    "item_count": 62,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "baking",
+      "sweets"
+    ]
+  },
+  {
+    "id": "peninsulas",
+    "name": "Peninsulas",
+    "item_count": 169,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "nature"
+    ]
+  },
+  {
+    "id": "philosophers",
+    "name": "Philosophers",
+    "item_count": 284,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "ideas"
+    ]
+  },
+  {
+    "id": "phobias",
+    "name": "Phobias",
+    "item_count": 132,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "words"
+    ]
+  },
+  {
+    "id": "physicists",
+    "name": "Physicists",
+    "item_count": 317,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "science"
+    ]
+  },
+  {
+    "id": "playwrights",
+    "name": "Playwrights",
+    "item_count": 169,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "literature",
+      "theatre"
+    ]
+  },
+  {
+    "id": "poets",
+    "name": "Poets",
+    "item_count": 291,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "literature"
+    ]
+  },
+  {
+    "id": "popes",
+    "name": "Popes",
+    "item_count": 267,
+    "available_fields": [],
+    "tags": [
+      "people",
+      "history",
+      "religion"
+    ]
+  },
+  {
+    "id": "primates",
+    "name": "Primates",
+    "item_count": 84,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "mammals"
+    ]
+  },
+  {
+    "id": "programming-languages",
+    "name": "Programming languages",
+    "item_count": 156,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "technology",
+      "computing"
+    ]
+  },
+  {
+    "id": "rappers",
+    "name": "Rappers",
+    "item_count": 129,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "music",
+      "hip-hop"
+    ]
+  },
+  {
+    "id": "record-labels",
+    "name": "Record labels",
+    "item_count": 49,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "music",
+      "brands"
+    ]
+  },
+  {
+    "id": "religions",
+    "name": "Religions",
+    "item_count": 145,
+    "available_fields": [],
+    "tags": [
+      "religion",
+      "culture"
+    ]
+  },
+  {
+    "id": "reptiles",
+    "name": "Reptiles",
+    "item_count": 647,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "reptiles"
+    ]
+  },
+  {
+    "id": "revolutions",
+    "name": "Revolutions",
+    "item_count": 56,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "rice-dishes",
+    "name": "Rice dishes",
+    "item_count": 48,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "dishes"
+    ]
+  },
+  {
+    "id": "rivers",
+    "name": "Rivers",
+    "item_count": 278,
+    "available_fields": [
+      "length_km"
+    ],
+    "tags": [
+      "geography",
+      "nature",
+      "water"
+    ]
+  },
+  {
+    "id": "rocks",
+    "name": "Rocks",
+    "item_count": 62,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "geology"
+    ]
+  },
+  {
+    "id": "rodents",
+    "name": "Rodents",
+    "item_count": 111,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "mammals"
+    ]
+  },
+  {
+    "id": "roman-emperors",
+    "name": "Roman emperors",
+    "item_count": 100,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "history",
+      "ancient",
+      "royalty"
+    ]
+  },
+  {
+    "id": "rooms",
+    "name": "Rooms",
+    "item_count": 94,
+    "available_fields": [],
+    "tags": [
+      "buildings",
+      "home",
+      "words"
+    ]
+  },
+  {
+    "id": "russian-federal-subjects",
+    "name": "Regions of Russia",
+    "item_count": 88,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "europe"
+    ]
+  },
+  {
+    "id": "sauces",
+    "name": "Sauces and condiments",
+    "item_count": 64,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "cooking"
+    ]
+  },
+  {
+    "id": "sculptors",
+    "name": "Sculptors",
+    "item_count": 89,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "art"
+    ]
+  },
+  {
+    "id": "sculptures",
+    "name": "Famous sculptures",
+    "item_count": 59,
+    "available_fields": [],
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "seas",
+    "name": "Seas and oceans",
+    "item_count": 127,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "water"
+    ]
+  },
+  {
+    "id": "shapes",
+    "name": "Shapes",
+    "item_count": 124,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "maths",
+      "words"
+    ]
+  },
+  {
+    "id": "sharks",
+    "name": "Sharks",
+    "item_count": 140,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "sea-life"
+    ]
+  },
+  {
+    "id": "simpsons-characters",
+    "name": "The Simpsons characters",
+    "item_count": 86,
+    "available_fields": [],
+    "tags": [
+      "fiction",
+      "tv",
+      "animation"
+    ]
+  },
+  {
+    "id": "sitcoms",
+    "name": "Sitcoms",
+    "item_count": 122,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "tv",
+      "comedy"
+    ]
+  },
+  {
+    "id": "skyscrapers",
+    "name": "Skyscrapers",
+    "item_count": 156,
+    "available_fields": [
+      "height_m",
+      "year"
+    ],
+    "tags": [
+      "places",
+      "buildings"
+    ]
+  },
+  {
+    "id": "smartphones",
+    "name": "Smartphones",
+    "item_count": 146,
+    "available_fields": [],
+    "tags": [
+      "technology"
+    ]
+  },
+  {
+    "id": "space-probes",
+    "name": "Space probes",
+    "item_count": 155,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "space",
+      "technology"
+    ]
+  },
+  {
+    "id": "spanish-cities",
+    "name": "Spanish cities and towns",
+    "item_count": 471,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "europe"
+    ]
+  },
+  {
+    "id": "spanish-provinces",
+    "name": "Provinces of Spain",
+    "item_count": 44,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "europe"
+    ]
+  },
+  {
+    "id": "sports",
+    "name": "Sports",
+    "item_count": 164,
+    "available_fields": [],
+    "tags": [
+      "sports"
+    ]
+  },
+  {
+    "id": "sports-equipment",
+    "name": "Sports equipment",
+    "item_count": 58,
+    "available_fields": [],
+    "tags": [
+      "sports",
+      "words"
+    ]
+  },
+  {
+    "id": "stadiums",
+    "name": "Stadiums",
+    "item_count": 229,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "places",
+      "buildings",
+      "sports"
+    ]
+  },
+  {
+    "id": "star-wars-characters",
+    "name": "Star Wars characters",
+    "item_count": 58,
+    "available_fields": [],
+    "tags": [
+      "fiction",
+      "film",
+      "sci-fi"
+    ]
+  },
+  {
+    "id": "stars",
+    "name": "Stars",
+    "item_count": 134,
+    "available_fields": [],
+    "tags": [
+      "space",
+      "science"
+    ]
+  },
+  {
+    "id": "straits",
+    "name": "Straits",
+    "item_count": 144,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "water"
+    ]
+  },
+  {
+    "id": "tennis-players",
+    "name": "Tennis players",
+    "item_count": 47,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "sports",
+      "tennis"
+    ]
+  },
+  {
+    "id": "tools",
+    "name": "Tools",
+    "item_count": 61,
+    "available_fields": [],
+    "tags": [
+      "everyday",
+      "words"
+    ]
+  },
+  {
+    "id": "trees",
+    "name": "Trees",
+    "item_count": 119,
+    "available_fields": [],
+    "tags": [
+      "plants",
+      "nature"
+    ]
+  },
+  {
+    "id": "tv-series",
+    "name": "TV series",
+    "item_count": 48,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "tv"
+    ]
+  },
+  {
+    "id": "typefaces",
+    "name": "Typefaces",
+    "item_count": 43,
+    "available_fields": [],
+    "tags": [
+      "technology",
+      "design"
+    ]
+  },
+  {
+    "id": "uk-cities-and-towns",
+    "name": "UK cities and towns",
+    "item_count": 327,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "uk"
+    ]
+  },
+  {
+    "id": "uk-prime-ministers",
+    "name": "UK prime ministers",
+    "item_count": 49,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "history",
+      "uk",
+      "politics"
+    ]
+  },
+  {
+    "id": "units-of-measurement",
+    "name": "Units of measurement",
+    "item_count": 463,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "words"
+    ]
+  },
+  {
+    "id": "universities",
+    "name": "Universities",
+    "item_count": 60,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "education",
+      "places"
+    ]
+  },
+  {
+    "id": "us-cities",
+    "name": "US cities",
+    "item_count": 187,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities",
+      "usa"
+    ]
+  },
+  {
+    "id": "us-presidents",
+    "name": "US presidents",
+    "item_count": 46,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "people",
+      "history",
+      "usa",
+      "politics"
+    ]
+  },
+  {
+    "id": "us-sports-teams",
+    "name": "NFL, NBA, MLB and NHL teams",
+    "item_count": 5428,
+    "available_fields": [],
+    "tags": [
+      "sports",
+      "usa"
+    ]
+  },
+  {
+    "id": "us-state-capitals",
+    "name": "US state capitals",
+    "item_count": 49,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "usa",
+      "cities"
+    ]
+  },
+  {
+    "id": "us-states",
+    "name": "US states",
+    "item_count": 50,
+    "available_fields": [
+      "area_km2",
+      "population",
+      "year"
+    ],
+    "tags": [
+      "geography",
+      "usa"
+    ]
+  },
+  {
+    "id": "vegetables",
+    "name": "Vegetables",
+    "item_count": 70,
+    "available_fields": [],
+    "tags": [
+      "food",
+      "plants",
+      "vegetables"
+    ]
+  },
+  {
+    "id": "vehicles",
+    "name": "Vehicles",
+    "item_count": 190,
+    "available_fields": [],
+    "tags": [
+      "transport",
+      "words"
+    ]
+  },
+  {
+    "id": "volcanoes",
+    "name": "Volcanoes",
+    "item_count": 248,
+    "available_fields": [
+      "elevation_m"
+    ],
+    "tags": [
+      "geography",
+      "nature",
+      "mountains"
+    ]
+  },
+  {
+    "id": "wars",
+    "name": "Wars",
+    "item_count": 101,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "history",
+      "military"
+    ]
+  },
+  {
+    "id": "waterfalls",
+    "name": "Waterfalls",
+    "item_count": 223,
+    "available_fields": [],
+    "tags": [
+      "geography",
+      "nature",
+      "water"
+    ]
+  },
+  {
+    "id": "weapons",
+    "name": "Weapons",
+    "item_count": 91,
+    "available_fields": [],
+    "tags": [
+      "history",
+      "military",
+      "words"
+    ]
+  },
+  {
+    "id": "weather",
+    "name": "Weather phenomena",
+    "item_count": 90,
+    "available_fields": [],
+    "tags": [
+      "science",
+      "nature",
+      "words"
+    ]
+  },
+  {
+    "id": "websites",
+    "name": "Websites",
+    "item_count": 215,
+    "available_fields": [
+      "year"
+    ],
+    "tags": [
+      "technology",
+      "internet"
+    ]
+  },
+  {
+    "id": "whales-and-dolphins",
+    "name": "Whales and dolphins",
+    "item_count": 86,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "sea-life",
+      "mammals"
+    ]
+  },
+  {
+    "id": "wild-cats",
+    "name": "Wild cats",
+    "item_count": 76,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "mammals"
+    ]
+  },
+  {
+    "id": "world-cities",
+    "name": "Major world cities",
+    "item_count": 263,
+    "available_fields": [
+      "population"
+    ],
+    "tags": [
+      "geography",
+      "cities"
+    ]
+  },
+  {
+    "id": "writing-systems",
+    "name": "Alphabets and scripts",
+    "item_count": 178,
+    "available_fields": [],
+    "tags": [
+      "language",
+      "culture"
+    ]
+  }
+]

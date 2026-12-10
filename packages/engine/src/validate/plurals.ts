@@ -1,3 +1,5 @@
+import { foldLatin } from './normalize.ts';
+
 /**
  * Rule-based English plurals for answer names (internal to the matcher).
  * Lenient on purpose: where English allows several plurals ("octopi", "octopuses"),
@@ -156,7 +158,7 @@ export function pluralizeWord(word: string): string[] {
  * Names that end in a number or have no letters get no plurals.
  */
 export function pluralForms(name: string): string[] {
-  const s = name.normalize('NFKD').replace(/\p{M}+/gu, '').toLowerCase();
+  const s = foldLatin(name);
   const m = /([a-z]+)[^a-z0-9]*$/.exec(s);
   if (!m) return [];
   const prefix = s.slice(0, m.index);

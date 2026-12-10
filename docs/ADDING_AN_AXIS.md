@@ -15,7 +15,9 @@ changes anywhere else.
      `isValidNext` returned true.
    - If the axis needs an item field (`year`, `height_m`, ...), list it in `requiredFields`.
      The scheduler only pairs the axis with categories whose `available_fields` include it.
-     Items that lack the field should fail `isValidNext`.
+     The run engine leaves items without a valid value out of the puzzle (see `hasField` in
+     `axes/fields.ts`; add a type check there for a new field if it needs one), and
+     `isValidNext` should still return false for them.
    - Keep it pure: no DOM, Node or Deno APIs, no dependencies, relative imports ending in `.ts`.
    - If the rule is "a number/string derived from the form or item must strictly increase",
      reuse `axes/chain.ts`: describe each item's values with a `ScalarAxisModel` and get

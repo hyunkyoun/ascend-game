@@ -11,6 +11,8 @@ export { comboMultiplier, scoreAnswer } from './scoring/scoring.ts';
 export type { ScoreInput } from './scoring/scoring.ts';
 export { createRunEngine, replayRun, resumeRun, toRunResult } from './run/runEngine.ts';
 export type { RunEngine } from './run/runEngine.ts';
+export { ATTEMPT_LIMITS, InvalidAttemptsError, validateAttempts } from './run/attempts.ts';
+export type { AttemptLimits, AttemptsValidation } from './run/attempts.ts';
 export { ZONES, zoneForAltitude } from './altitude.ts';
 export type { ZoneInfo } from './altitude.ts';
 export { buildShareText } from './share.ts';

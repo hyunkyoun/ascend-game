@@ -113,7 +113,7 @@ export interface Puzzle {
 export interface Answer {
   item: Item;
   form: string;                              // the name or alias the player meant, correctly spelled
-                                             // and singular ("Puma" for "pumas", "Lion" for "loin")
+                                             // and singular ("Puma" for "pumas", "Giraffe" for "girafe")
   typed: string;                             // raw input
 }
 
@@ -223,7 +223,7 @@ Tell me if any of these are wrong; they all come from reading your spec closely.
 | Combo | Consecutive tight steps: 1st ×1, 2nd ×1.5, 3rd ×2, 4th ×2.5, 5th+ ×3. A non-tight correct answer resets it. Wrong answers don't reset it (your spec only names non-tight correct answers). "Best combo" stores the longest streak; the results show its multiplier. |
 | Duplicates | Same item, by any name: "Puma" after "Cougar" is a duplicate. |
 | Matching | NFKD, strip accents, lowercase, drop punctuation/spaces, drop leading "the". Plurals: explicit list + s/es/ies/ves rules + irregulars. Typos: Damerau-Levenshtein ≤1 for 5–8 letters, ≤2 for 9+, exact for ≤4; accepted only if exactly one item is that close. |
-| Axis inputs | Rules use the matched `form` (decided: the name the player typed). Alphabetical compares normalized letters; Longer counts letters and digits; Newer compares `item.year`. |
+| Axis inputs | Rules use the matched `form` (decided: the name the player typed). Longer and Alphabetical both ignore a leading "The". Alphabetical compares normalized letters; Longer counts letters and digits; Newer compares `item.year`. |
 
 ## 5. Supabase schema (summary; full SQL in migrations)
 

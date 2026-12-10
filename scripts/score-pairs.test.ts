@@ -101,6 +101,32 @@ describe('bands', () => {
     // Deterministic: ties broken by id.
     expect(banded.filter((p) => p.band === 'easy').map((p) => p.categoryId)).toEqual(['c0', 'c1', 'c2']);
   });
+
+  it('computes tertiles per axis, so every axis has easy, medium and hard pairs', () => {
+    // Axis "low" is uniformly easier than axis "high"; global tertiles would make all "low" easy.
+    const mk = (axisId: string, base: number) =>
+      Array.from({ length: 6 }, (_, i) => ({
+        categoryId: `c${i}`,
+        axisId,
+        playable: true,
+        difficulty: base + i * 0.01,
+        stats: stats({}),
+      }));
+    const unplayable = [
+      { categoryId: 'u1', axisId: 'low', playable: false, difficulty: 0.0, stats: stats({}) },
+      { categoryId: 'u2', axisId: 'high', playable: false, difficulty: 0.95, stats: stats({}) },
+    ];
+    const banded = assignBands([...mk('low', 0.1), ...mk('high', 0.8), ...unplayable]);
+    for (const axisId of ['low', 'high']) {
+      const bands = banded.filter((p) => p.axisId === axisId && p.playable).map((p) => p.band);
+      expect(bands.filter((b) => b === 'easy')).toHaveLength(2);
+      expect(bands.filter((b) => b === 'medium')).toHaveLength(2);
+      expect(bands.filter((b) => b === 'hard')).toHaveLength(2);
+    }
+    // Unplayable pairs use their own axis' cuts.
+    expect(banded.find((p) => p.categoryId === 'u1')?.band).toBe('easy');
+    expect(banded.find((p) => p.categoryId === 'u2')?.band).toBe('hard');
+  });
 });
 
 describe('scorePairs', () => {

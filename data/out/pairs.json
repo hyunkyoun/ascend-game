@@ -14,7 +14,7 @@
    "distinctValues": 531,
    "tightSteps": 148
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "actors",
@@ -31,7 +31,7 @@
    "distinctValues": 29,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "actors",
@@ -116,7 +116,7 @@
    "distinctValues": 442,
    "tightSteps": 147
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "airlines",
@@ -133,7 +133,7 @@
    "distinctValues": 33,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "airlines",
@@ -235,7 +235,7 @@
    "distinctValues": 28,
    "tightSteps": 26
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "albums",
@@ -269,7 +269,7 @@
    "distinctValues": 136,
    "tightSteps": 88
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "alcoholic-drinks",
@@ -337,7 +337,7 @@
    "distinctValues": 187,
    "tightSteps": 52
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "ancient-cities",
@@ -405,7 +405,7 @@
    "distinctValues": 228,
    "tightSteps": 147
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "animated-films",
@@ -439,7 +439,7 @@
    "distinctValues": 58,
    "tightSteps": 55
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "animated-tv-series",
@@ -473,7 +473,7 @@
    "distinctValues": 33,
    "tightSteps": 32
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "animated-tv-series",
@@ -507,7 +507,7 @@
    "distinctValues": 439,
    "tightSteps": 187
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "anime",
@@ -524,7 +524,7 @@
    "distinctValues": 32,
    "tightSteps": 31
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "anime",
@@ -541,7 +541,7 @@
    "distinctValues": 51,
    "tightSteps": 50
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "architects",
@@ -558,7 +558,7 @@
    "distinctValues": 779,
    "tightSteps": 171
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "architects",
@@ -575,7 +575,7 @@
    "distinctValues": 32,
    "tightSteps": 30
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "architects",
@@ -609,7 +609,7 @@
    "distinctValues": 274,
    "tightSteps": 132
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "art-movements",
@@ -626,7 +626,7 @@
    "distinctValues": 28,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "astronauts",
@@ -694,7 +694,7 @@
    "distinctValues": 660,
    "tightSteps": 196
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "astronomers",
@@ -711,7 +711,7 @@
    "distinctValues": 31,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "astronomers",
@@ -813,7 +813,7 @@
    "distinctValues": 340,
    "tightSteps": 201
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "bands",
@@ -881,7 +881,7 @@
    "distinctValues": 26,
    "tightSteps": 25
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "basketball-players",
@@ -915,7 +915,7 @@
    "distinctValues": 145,
    "tightSteps": 71
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "battles",
@@ -983,7 +983,7 @@
    "distinctValues": 21,
    "tightSteps": 20
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "birds-of-prey",
@@ -1017,7 +1017,7 @@
    "distinctValues": 21,
    "tightSteps": 20
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "board-games",
@@ -1051,7 +1051,7 @@
    "distinctValues": 24,
    "tightSteps": 22
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "boats",
@@ -1119,7 +1119,7 @@
    "distinctValues": 19,
    "tightSteps": 18
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "body-parts",
@@ -1153,7 +1153,7 @@
    "distinctValues": 25,
    "tightSteps": 21
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "bones",
@@ -1170,7 +1170,7 @@
    "distinctValues": 137,
    "tightSteps": 68
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "bones",
@@ -1204,7 +1204,7 @@
    "distinctValues": 500,
    "tightSteps": 144
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "boxers",
@@ -1221,7 +1221,7 @@
    "distinctValues": 30,
    "tightSteps": 29
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "boxers",
@@ -1272,7 +1272,7 @@
    "distinctValues": 31,
    "tightSteps": 29
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "brazilian-cities",
@@ -1289,7 +1289,7 @@
    "distinctValues": 226,
    "tightSteps": 178
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "brazilian-cities",
@@ -1323,7 +1323,7 @@
    "distinctValues": 129,
    "tightSteps": 77
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "breads",
@@ -1357,7 +1357,7 @@
    "distinctValues": 264,
    "tightSteps": 137
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "bridges",
@@ -1374,7 +1374,7 @@
    "distinctValues": 28,
    "tightSteps": 25
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "bridges",
@@ -1425,7 +1425,7 @@
    "distinctValues": 24,
    "tightSteps": 22
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "british-monarchs",
@@ -1493,7 +1493,7 @@
    "distinctValues": 102,
    "tightSteps": 69
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "butterflies-and-moths",
@@ -1527,7 +1527,7 @@
    "distinctValues": 93,
    "tightSteps": 64
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "cakes",
@@ -1595,7 +1595,7 @@
    "distinctValues": 109,
    "tightSteps": 61
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "candy",
@@ -1680,7 +1680,7 @@
    "distinctValues": 33,
    "tightSteps": 31
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "car-brands",
@@ -1765,7 +1765,7 @@
    "distinctValues": 25,
    "tightSteps": 21
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "castles",
@@ -1782,7 +1782,7 @@
    "distinctValues": 316,
    "tightSteps": 159
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "castles",
@@ -1799,7 +1799,7 @@
    "distinctValues": 24,
    "tightSteps": 20
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "cat-breeds",
@@ -1816,7 +1816,7 @@
    "distinctValues": 187,
    "tightSteps": 90
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "cat-breeds",
@@ -1833,7 +1833,7 @@
    "distinctValues": 20,
    "tightSteps": 19
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "cathedrals",
@@ -1850,7 +1850,7 @@
    "distinctValues": 380,
    "tightSteps": 184
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "cathedrals",
@@ -1884,7 +1884,7 @@
    "distinctValues": 137,
    "tightSteps": 74
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "cattle-breeds",
@@ -1952,7 +1952,7 @@
    "distinctValues": 20,
    "tightSteps": 18
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "chemical-elements",
@@ -1969,7 +1969,7 @@
    "distinctValues": 165,
    "tightSteps": 114
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "chemical-elements",
@@ -2037,7 +2037,7 @@
    "distinctValues": 29,
    "tightSteps": 27
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "chemists",
@@ -2088,7 +2088,7 @@
    "distinctValues": 27,
    "tightSteps": 21
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "chess-players",
@@ -2105,7 +2105,7 @@
    "distinctValues": 445,
    "tightSteps": 155
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "chess-players",
@@ -2122,7 +2122,7 @@
    "distinctValues": 31,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "chess-players",
@@ -2241,7 +2241,7 @@
    "distinctValues": 705,
    "tightSteps": 203
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "chinese-cities",
@@ -2326,7 +2326,7 @@
    "distinctValues": 26,
    "tightSteps": 23
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "classic-films",
@@ -2360,7 +2360,7 @@
    "distinctValues": 192,
    "tightSteps": 102
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "clothing",
@@ -2428,7 +2428,7 @@
    "distinctValues": 290,
    "tightSteps": 92
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "colors",
@@ -2598,7 +2598,7 @@
    "distinctValues": 31,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "composers",
@@ -2666,7 +2666,7 @@
    "distinctValues": 324,
    "tightSteps": 182
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "containers",
@@ -2836,7 +2836,7 @@
    "distinctValues": 181,
    "tightSteps": 44
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "countries-of-europe",
@@ -2887,7 +2887,7 @@
    "distinctValues": 25,
    "tightSteps": 23
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "dances",
@@ -2921,7 +2921,7 @@
    "distinctValues": 21,
    "tightSteps": 19
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "dc-characters",
@@ -2938,7 +2938,7 @@
    "distinctValues": 530,
    "tightSteps": 175
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "dc-characters",
@@ -2955,7 +2955,7 @@
    "distinctValues": 26,
    "tightSteps": 23
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "department-stores-and-retailers",
@@ -2972,7 +2972,7 @@
    "distinctValues": 251,
    "tightSteps": 110
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "department-stores-and-retailers",
@@ -3023,7 +3023,7 @@
    "distinctValues": 255,
    "tightSteps": 129
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "deserts",
@@ -3040,7 +3040,7 @@
    "distinctValues": 23,
    "tightSteps": 19
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "desserts",
@@ -3057,7 +3057,7 @@
    "distinctValues": 114,
    "tightSteps": 72
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "desserts",
@@ -3142,7 +3142,7 @@
    "distinctValues": 36,
    "tightSteps": 35
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "dishes",
@@ -3159,7 +3159,7 @@
    "distinctValues": 359,
    "tightSteps": 138
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "dishes",
@@ -3193,7 +3193,7 @@
    "distinctValues": 91,
    "tightSteps": 72
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "disney-animated-films",
@@ -3295,7 +3295,7 @@
    "distinctValues": 28,
    "tightSteps": 25
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "egyptian-deities",
@@ -3380,7 +3380,7 @@
    "distinctValues": 106,
    "tightSteps": 46
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "english-counties",
@@ -3397,7 +3397,7 @@
    "distinctValues": 19,
    "tightSteps": 17
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "explorers",
@@ -3533,7 +3533,7 @@
    "distinctValues": 15,
    "tightSteps": 14
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "fashion-brands",
@@ -3601,7 +3601,7 @@
    "distinctValues": 391,
    "tightSteps": 106
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "fashion-designers",
@@ -3618,7 +3618,7 @@
    "distinctValues": 31,
    "tightSteps": 29
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "fashion-designers",
@@ -3652,7 +3652,7 @@
    "distinctValues": 185,
    "tightSteps": 94
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "fast-food-chains",
@@ -3669,7 +3669,7 @@
    "distinctValues": 29,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "fast-food-chains",
@@ -3703,7 +3703,7 @@
    "distinctValues": 594,
    "tightSteps": 165
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "film-directors",
@@ -3720,7 +3720,7 @@
    "distinctValues": 29,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "film-directors",
@@ -3771,7 +3771,7 @@
    "distinctValues": 22,
    "tightSteps": 20
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "films-1970s",
@@ -3805,7 +3805,7 @@
    "distinctValues": 31,
    "tightSteps": 29
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "films-1970s",
@@ -3856,7 +3856,7 @@
    "distinctValues": 31,
    "tightSteps": 29
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "films-1980s",
@@ -3890,7 +3890,7 @@
    "distinctValues": 179,
    "tightSteps": 139
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "films-1990s",
@@ -3958,7 +3958,7 @@
    "distinctValues": 30,
    "tightSteps": 25
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "films-2000s",
@@ -3992,7 +3992,7 @@
    "distinctValues": 263,
    "tightSteps": 198
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "films-2010s",
@@ -4009,7 +4009,7 @@
    "distinctValues": 30,
    "tightSteps": 27
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "films-2010s",
@@ -4043,7 +4043,7 @@
    "distinctValues": 212,
    "tightSteps": 107
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "fish",
@@ -4077,7 +4077,7 @@
    "distinctValues": 92,
    "tightSteps": 62
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "flowers",
@@ -4128,7 +4128,7 @@
    "distinctValues": 34,
    "tightSteps": 32
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "football-clubs",
@@ -4162,7 +4162,7 @@
    "distinctValues": 437,
    "tightSteps": 160
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "footballers",
@@ -4213,7 +4213,7 @@
    "distinctValues": 87,
    "tightSteps": 45
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "footwear",
@@ -4247,7 +4247,7 @@
    "distinctValues": 481,
    "tightSteps": 217
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "french-cities",
@@ -4264,7 +4264,7 @@
    "distinctValues": 20,
    "tightSteps": 19
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "french-dishes",
@@ -4315,7 +4315,7 @@
    "distinctValues": 126,
    "tightSteps": 88
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "fruits",
@@ -4349,7 +4349,7 @@
    "distinctValues": 148,
    "tightSteps": 81
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "furniture",
@@ -4383,7 +4383,7 @@
    "distinctValues": 110,
    "tightSteps": 84
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "gemstones",
@@ -4417,7 +4417,7 @@
    "distinctValues": 256,
    "tightSteps": 147
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "german-cities",
@@ -4434,7 +4434,7 @@
    "distinctValues": 26,
    "tightSteps": 23
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "golfers",
@@ -4451,7 +4451,7 @@
    "distinctValues": 384,
    "tightSteps": 143
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "golfers",
@@ -4502,7 +4502,7 @@
    "distinctValues": 310,
    "tightSteps": 178
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "grape-varieties",
@@ -4570,7 +4570,7 @@
    "distinctValues": 263,
    "tightSteps": 92
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "hairstyles",
@@ -4621,7 +4621,7 @@
    "distinctValues": 27,
    "tightSteps": 25
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "hats",
@@ -4672,7 +4672,7 @@
    "distinctValues": 236,
    "tightSteps": 125
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "herbs",
@@ -4706,7 +4706,7 @@
    "distinctValues": 217,
    "tightSteps": 64
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "hindu-deities",
@@ -4740,7 +4740,7 @@
    "distinctValues": 588,
    "tightSteps": 169
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "holidays",
@@ -4757,7 +4757,7 @@
    "distinctValues": 34,
    "tightSteps": 33
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "horse-breeds",
@@ -4825,7 +4825,7 @@
    "distinctValues": 24,
    "tightSteps": 22
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "indian-dishes",
@@ -4910,7 +4910,7 @@
    "distinctValues": 566,
    "tightSteps": 162
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "inventors",
@@ -4927,7 +4927,7 @@
    "distinctValues": 30,
    "tightSteps": 28
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "inventors",
@@ -5029,7 +5029,7 @@
    "distinctValues": 164,
    "tightSteps": 92
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "italian-dishes",
@@ -5131,7 +5131,7 @@
    "distinctValues": 187,
    "tightSteps": 115
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "japanese-prefectures",
@@ -5165,7 +5165,7 @@
    "distinctValues": 69,
    "tightSteps": 49
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "kitchen-utensils",
@@ -5233,7 +5233,7 @@
    "distinctValues": 529,
    "tightSteps": 159
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "lakes",
@@ -5284,7 +5284,7 @@
    "distinctValues": 18,
    "tightSteps": 16
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "languages",
@@ -5318,7 +5318,7 @@
    "distinctValues": 30,
    "tightSteps": 24
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "legendary-creatures",
@@ -5352,7 +5352,7 @@
    "distinctValues": 23,
    "tightSteps": 22
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "literary-genres",
@@ -5369,7 +5369,7 @@
    "distinctValues": 206,
    "tightSteps": 72
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "literary-genres",
@@ -5488,7 +5488,7 @@
    "distinctValues": 263,
    "tightSteps": 122
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "manga",
@@ -5556,7 +5556,7 @@
    "distinctValues": 31,
    "tightSteps": 30
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "mathematicians",
@@ -5590,7 +5590,7 @@
    "distinctValues": 333,
    "tightSteps": 100
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "medications",
@@ -5607,7 +5607,7 @@
    "distinctValues": 33,
    "tightSteps": 31
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "metals-and-alloys",
@@ -5641,7 +5641,7 @@
    "distinctValues": 13,
    "tightSteps": 12
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "mexican-cities",
@@ -5658,7 +5658,7 @@
    "distinctValues": 162,
    "tightSteps": 83
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "mexican-cities",
@@ -5726,7 +5726,7 @@
    "distinctValues": 220,
    "tightSteps": 115
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "military-ranks",
@@ -5777,7 +5777,7 @@
    "distinctValues": 24,
    "tightSteps": 20
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "moons",
@@ -5811,7 +5811,7 @@
    "distinctValues": 19,
    "tightSteps": 14
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "moons",
@@ -5896,7 +5896,7 @@
    "distinctValues": 480,
    "tightSteps": 191
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "mountain-ranges",
@@ -5930,7 +5930,7 @@
    "distinctValues": 482,
    "tightSteps": 189
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "mountains",
@@ -6015,7 +6015,7 @@
    "distinctValues": 468,
    "tightSteps": 171
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "music-genres",
@@ -6066,7 +6066,7 @@
    "distinctValues": 19,
    "tightSteps": 15
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "musicals",
@@ -6083,7 +6083,7 @@
    "distinctValues": 141,
    "tightSteps": 115
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "musicals",
@@ -6236,7 +6236,7 @@
    "distinctValues": 30,
    "tightSteps": 27
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "nobel-literature-laureates",
@@ -6321,7 +6321,7 @@
    "distinctValues": 461,
    "tightSteps": 159
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "noble-titles",
@@ -6338,7 +6338,7 @@
    "distinctValues": 30,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "norse-mythology",
@@ -6372,7 +6372,7 @@
    "distinctValues": 17,
    "tightSteps": 16
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "novelists",
@@ -6389,7 +6389,7 @@
    "distinctValues": 689,
    "tightSteps": 185
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "novelists",
@@ -6406,7 +6406,7 @@
    "distinctValues": 29,
    "tightSteps": 27
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "novelists",
@@ -6457,7 +6457,7 @@
    "distinctValues": 33,
    "tightSteps": 32
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "novels",
@@ -6525,7 +6525,7 @@
    "distinctValues": 204,
    "tightSteps": 125
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "operas",
@@ -6576,7 +6576,7 @@
    "distinctValues": 333,
    "tightSteps": 159
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "operating-systems",
@@ -6593,7 +6593,7 @@
    "distinctValues": 28,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "operating-systems",
@@ -6627,7 +6627,7 @@
    "distinctValues": 1444,
    "tightSteps": 234
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "painters",
@@ -6644,7 +6644,7 @@
    "distinctValues": 29,
    "tightSteps": 28
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "painters",
@@ -6678,7 +6678,7 @@
    "distinctValues": 338,
    "tightSteps": 163
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "paintings",
@@ -6695,7 +6695,7 @@
    "distinctValues": 29,
    "tightSteps": 28
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "paintings",
@@ -6729,7 +6729,7 @@
    "distinctValues": 401,
    "tightSteps": 177
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "palaces",
@@ -6746,7 +6746,7 @@
    "distinctValues": 25,
    "tightSteps": 24
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "pasta-shapes",
@@ -6797,7 +6797,7 @@
    "distinctValues": 146,
    "tightSteps": 84
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "pastries",
@@ -6831,7 +6831,7 @@
    "distinctValues": 372,
    "tightSteps": 166
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "peninsulas",
@@ -6848,7 +6848,7 @@
    "distinctValues": 25,
    "tightSteps": 22
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "philosophers",
@@ -6882,7 +6882,7 @@
    "distinctValues": 32,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "philosophers",
@@ -6933,7 +6933,7 @@
    "distinctValues": 28,
    "tightSteps": 19
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "physicists",
@@ -6950,7 +6950,7 @@
    "distinctValues": 999,
    "tightSteps": 313
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "physicists",
@@ -7001,7 +7001,7 @@
    "distinctValues": 604,
    "tightSteps": 165
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "playwrights",
@@ -7018,7 +7018,7 @@
    "distinctValues": 31,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "playwrights",
@@ -7035,7 +7035,7 @@
    "distinctValues": 124,
    "tightSteps": 95
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "poets",
@@ -7069,7 +7069,7 @@
    "distinctValues": 31,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "poets",
@@ -7154,7 +7154,7 @@
    "distinctValues": 25,
    "tightSteps": 21
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "primates",
@@ -7188,7 +7188,7 @@
    "distinctValues": 23,
    "tightSteps": 18
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "programming-languages",
@@ -7205,7 +7205,7 @@
    "distinctValues": 299,
    "tightSteps": 153
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "programming-languages",
@@ -7222,7 +7222,7 @@
    "distinctValues": 36,
    "tightSteps": 35
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "programming-languages",
@@ -7256,7 +7256,7 @@
    "distinctValues": 463,
    "tightSteps": 125
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "rappers",
@@ -7307,7 +7307,7 @@
    "distinctValues": 286,
    "tightSteps": 145
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "record-labels",
@@ -7358,7 +7358,7 @@
    "distinctValues": 445,
    "tightSteps": 142
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "religions",
@@ -7375,7 +7375,7 @@
    "distinctValues": 30,
    "tightSteps": 28
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "reptiles",
@@ -7409,7 +7409,7 @@
    "distinctValues": 21,
    "tightSteps": 20
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "revolutions",
@@ -7426,7 +7426,7 @@
    "distinctValues": 165,
    "tightSteps": 69
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "revolutions",
@@ -7528,7 +7528,7 @@
    "distinctValues": 21,
    "tightSteps": 19
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "rockets",
@@ -7579,7 +7579,7 @@
    "distinctValues": 138,
    "tightSteps": 100
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "rocks",
@@ -7630,7 +7630,7 @@
    "distinctValues": 24,
    "tightSteps": 22
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "roman-emperors",
@@ -7664,7 +7664,7 @@
    "distinctValues": 33,
    "tightSteps": 32
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "roman-emperors",
@@ -7698,7 +7698,7 @@
    "distinctValues": 173,
    "tightSteps": 89
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "rooms",
@@ -7749,7 +7749,7 @@
    "distinctValues": 27,
    "tightSteps": 23
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "salads",
@@ -7834,7 +7834,7 @@
    "distinctValues": 153,
    "tightSteps": 88
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "sauces",
@@ -7902,7 +7902,7 @@
    "distinctValues": 657,
    "tightSteps": 135
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "sculptors",
@@ -7919,7 +7919,7 @@
    "distinctValues": 32,
    "tightSteps": 27
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "sculptors",
@@ -7953,7 +7953,7 @@
    "distinctValues": 316,
    "tightSteps": 171
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "sculptures",
@@ -8021,7 +8021,7 @@
    "distinctValues": 21,
    "tightSteps": 20
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "shakespeare-plays",
@@ -8038,7 +8038,7 @@
    "distinctValues": 99,
    "tightSteps": 43
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "shakespeare-plays",
@@ -8055,7 +8055,7 @@
    "distinctValues": 24,
    "tightSteps": 23
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "shapes",
@@ -8140,7 +8140,7 @@
    "distinctValues": 224,
    "tightSteps": 82
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "simpsons-characters",
@@ -8174,7 +8174,7 @@
    "distinctValues": 160,
    "tightSteps": 116
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "sitcoms",
@@ -8225,7 +8225,7 @@
    "distinctValues": 353,
    "tightSteps": 152
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "skyscrapers",
@@ -8242,7 +8242,7 @@
    "distinctValues": 32,
    "tightSteps": 29
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "skyscrapers",
@@ -8327,7 +8327,7 @@
    "distinctValues": 24,
    "tightSteps": 21
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "soft-drinks",
@@ -8378,7 +8378,7 @@
    "distinctValues": 269,
    "tightSteps": 250
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "songs",
@@ -8395,7 +8395,7 @@
    "distinctValues": 26,
    "tightSteps": 23
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "songs",
@@ -8463,7 +8463,7 @@
    "distinctValues": 298,
    "tightSteps": 150
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "space-probes",
@@ -8480,7 +8480,7 @@
    "distinctValues": 32,
    "tightSteps": 28
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "space-probes",
@@ -8548,7 +8548,7 @@
    "distinctValues": 124,
    "tightSteps": 36
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "spanish-provinces",
@@ -8633,7 +8633,7 @@
    "distinctValues": 24,
    "tightSteps": 21
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "sports-equipment",
@@ -8701,7 +8701,7 @@
    "distinctValues": 32,
    "tightSteps": 30
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "stadiums",
@@ -8803,7 +8803,7 @@
    "distinctValues": 360,
    "tightSteps": 141
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "straits",
@@ -8854,7 +8854,7 @@
    "distinctValues": 28,
    "tightSteps": 24
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "swords-and-blades",
@@ -8871,7 +8871,7 @@
    "distinctValues": 119,
    "tightSteps": 77
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "swords-and-blades",
@@ -8939,7 +8939,7 @@
    "distinctValues": 368,
    "tightSteps": 142
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "tech-companies",
@@ -8956,7 +8956,7 @@
    "distinctValues": 35,
    "tightSteps": 33
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "tech-companies",
@@ -8990,7 +8990,7 @@
    "distinctValues": 561,
    "tightSteps": 182
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "tennis-players",
@@ -9007,7 +9007,7 @@
    "distinctValues": 27,
    "tightSteps": 23
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "tennis-players",
@@ -9041,7 +9041,7 @@
    "distinctValues": 111,
    "tightSteps": 70
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "tools",
@@ -9075,7 +9075,7 @@
    "distinctValues": 253,
    "tightSteps": 116
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "trees",
@@ -9109,7 +9109,7 @@
    "distinctValues": 374,
    "tightSteps": 233
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "tv-series",
@@ -9126,7 +9126,7 @@
    "distinctValues": 29,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "tv-series",
@@ -9211,7 +9211,7 @@
    "distinctValues": 21,
    "tightSteps": 19
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "uk-prime-ministers",
@@ -9228,7 +9228,7 @@
    "distinctValues": 213,
    "tightSteps": 49
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "uk-prime-ministers",
@@ -9245,7 +9245,7 @@
    "distinctValues": 31,
    "tightSteps": 29
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "uk-prime-ministers",
@@ -9279,7 +9279,7 @@
    "distinctValues": 503,
    "tightSteps": 217
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "units-of-measurement",
@@ -9296,7 +9296,7 @@
    "distinctValues": 26,
    "tightSteps": 20
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "universities",
@@ -9330,7 +9330,7 @@
    "distinctValues": 36,
    "tightSteps": 35
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "universities",
@@ -9381,7 +9381,7 @@
    "distinctValues": 28,
    "tightSteps": 24
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "us-presidents",
@@ -9415,7 +9415,7 @@
    "distinctValues": 22,
    "tightSteps": 21
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "us-sports-teams",
@@ -9449,7 +9449,7 @@
    "distinctValues": 25,
    "tightSteps": 23
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "us-sports-teams",
@@ -9568,7 +9568,7 @@
    "distinctValues": 124,
    "tightSteps": 64
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "vegetables",
@@ -9636,7 +9636,7 @@
    "distinctValues": 408,
    "tightSteps": 168
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "video-game-companies",
@@ -9653,7 +9653,7 @@
    "distinctValues": 35,
    "tightSteps": 33
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "video-game-companies",
@@ -9687,7 +9687,7 @@
    "distinctValues": 317,
    "tightSteps": 97
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "video-game-consoles",
@@ -9704,7 +9704,7 @@
    "distinctValues": 31,
    "tightSteps": 26
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "video-game-consoles",
@@ -9738,7 +9738,7 @@
    "distinctValues": 214,
    "tightSteps": 128
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "video-game-franchises",
@@ -9772,7 +9772,7 @@
    "distinctValues": 421,
    "tightSteps": 226
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "video-games",
@@ -9789,7 +9789,7 @@
    "distinctValues": 30,
    "tightSteps": 27
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "video-games",
@@ -9840,7 +9840,7 @@
    "distinctValues": 23,
    "tightSteps": 22
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "wars",
@@ -9925,7 +9925,7 @@
    "distinctValues": 22,
    "tightSteps": 18
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "weapons",
@@ -9976,7 +9976,7 @@
    "distinctValues": 153,
    "tightSteps": 87
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "weather",
@@ -10027,7 +10027,7 @@
    "distinctValues": 33,
    "tightSteps": 29
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "websites",
@@ -10044,7 +10044,7 @@
    "distinctValues": 58,
    "tightSteps": 46
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "whales-and-dolphins",
@@ -10078,7 +10078,7 @@
    "distinctValues": 25,
    "tightSteps": 22
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "wild-cats",
@@ -10112,7 +10112,7 @@
    "distinctValues": 21,
    "tightSteps": 19
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "world-cities",
@@ -10146,7 +10146,7 @@
    "distinctValues": 31,
    "tightSteps": 28
   },
-  "band": "medium"
+  "band": "easy"
  },
  {
   "categoryId": "writing-systems",
@@ -10163,7 +10163,7 @@
    "distinctValues": 607,
    "tightSteps": 177
   },
-  "band": "easy"
+  "band": "medium"
  },
  {
   "categoryId": "writing-systems",
@@ -10180,6 +10180,6 @@
    "distinctValues": 31,
    "tightSteps": 29
   },
-  "band": "medium"
+  "band": "easy"
  }
 ]

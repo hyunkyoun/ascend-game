@@ -18,8 +18,9 @@
  * So a pair right at the thresholds with no tight steps scores 1; one with 4x the common chain,
  * 8x the common pool and all-tight steps scores 0.
  *
- * Band: tertiles of difficulty across playable pairs (lowest third easy, middle medium, top hard).
- * Unplayable pairs get the band their difficulty would fall into, since the column is NOT NULL.
+ * Band: tertiles of difficulty within each axis' playable pairs (lowest third easy, middle medium,
+ * top hard), so every axis has pairs in every band. Unplayable pairs get the band their difficulty
+ * would fall into for their axis, since the column is NOT NULL.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -78,21 +79,29 @@ export function bandFor(difficulty: number, cuts: [number, number]): Band {
 }
 
 /**
- * Assign tertile bands by rank across playable pairs (ties broken by ids, so bands are balanced
- * and deterministic); unplayable pairs get the band of the cut their difficulty falls under.
+ * Assign tertile bands PER AXIS: within each axis, its playable pairs are ranked by difficulty
+ * (ties broken by category id, so bands are balanced and deterministic) and split into thirds.
+ * Every axis therefore offers easy, medium and hard pairs, so the scheduler can match any weekday
+ * band with any axis. Unplayable pairs get the band of their axis' cut their difficulty falls under.
  */
 export function assignBands(pairs: Omit<ScoredPair, 'band'>[]): ScoredPair[] {
-  const playable = pairs
-    .filter((p) => p.playable)
-    .sort((a, b) => a.difficulty - b.difficulty || a.categoryId.localeCompare(b.categoryId) || a.axisId.localeCompare(b.axisId));
   const byKey = new Map<string, Band>();
-  const n = playable.length;
-  playable.forEach((p, i) => {
-    const band: Band = i < n / 3 ? 'easy' : i < (2 * n) / 3 ? 'medium' : 'hard';
-    byKey.set(`${p.categoryId}\u0000${p.axisId}`, band);
-  });
-  const cuts = bandCuts(playable.map((p) => p.difficulty));
-  return pairs.map((p) => ({ ...p, band: byKey.get(`${p.categoryId}\u0000${p.axisId}`) ?? bandFor(p.difficulty, cuts) }));
+  const cutsByAxis = new Map<string, [number, number]>();
+  for (const axisId of new Set(pairs.map((p) => p.axisId))) {
+    const playable = pairs
+      .filter((p) => p.axisId === axisId && p.playable)
+      .sort((a, b) => a.difficulty - b.difficulty || a.categoryId.localeCompare(b.categoryId));
+    const n = playable.length;
+    playable.forEach((p, i) => {
+      const band: Band = i < n / 3 ? 'easy' : i < (2 * n) / 3 ? 'medium' : 'hard';
+      byKey.set(`${p.categoryId}\u0000${p.axisId}`, band);
+    });
+    cutsByAxis.set(axisId, bandCuts(playable.map((p) => p.difficulty)));
+  }
+  return pairs.map((p) => ({
+    ...p,
+    band: byKey.get(`${p.categoryId}\u0000${p.axisId}`) ?? bandFor(p.difficulty, cutsByAxis.get(p.axisId)!),
+  }));
 }
 
 /** Score every fitting category x axis pair. Axis errors are collected, not thrown. */

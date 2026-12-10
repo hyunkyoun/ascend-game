@@ -48,7 +48,9 @@ select t.ok((select count(*) from puzzles) = (select count(*) from puzzles where
 select t.ok((select count(*) from puzzles) between 1 and 3, 'anon: 1-3 live puzzles');
 select t.ok((select count(*) from get_today_puzzles()) = (select count(*) from puzzles), 'anon: get_today_puzzles = live puzzles');
 select t.ok((select category ->> 'id' from get_today_puzzles() where date = current_date) = 'test-animals', 'anon: today is test-animals with category meta');
-select t.ok(jsonb_array_length(get_answer_list(t.id('today'))) = 34, 'anon: today''s answer list');
+select t.ok(jsonb_array_length(get_answer_list(t.id('today')) -> 'items') = 34, 'anon: today''s answer list');
+select t.ok((get_answer_list(t.id('today')) ->> 'version')::int = 1, 'anon: get_answer_list returns version');
+select t.fails('select * from answer_list_versions', '42501', 'anon: no answer_list_versions');
 select t.fails('select get_answer_list(t.id(''old''))', 'ASP01', 'anon: old puzzle list blocked');
 select t.fails('select get_answer_list(t.id(''future''))', 'ASP01', 'anon: future puzzle list blocked');
 select t.ok(get_puzzle_by_number(31) ->> 'status' = 'ok' and get_puzzle_by_number(31) ->> 'mode' = 'daily', 'anon: #31 ok daily');
@@ -105,6 +107,15 @@ select t.ok(not has_column_privilege('authenticated', 'public.profiles', 'is_adm
   and has_column_privilege('authenticated', 'public.profiles', 'username', 'update'), 'grants: profiles update only username');
 select t.ok(not exists (select 1 from information_schema.role_table_grants where grantee in ('anon','authenticated') and table_schema = 'public'
   and privilege_type in ('INSERT','DELETE','TRUNCATE','REFERENCES','TRIGGER')), 'grants: no insert/delete/truncate for clients on any table');
+create function public.zz_default_priv() returns int language sql as 'select 1';
+create table public.zz_default_tbl (x int);
+select t.ok(not has_function_privilege('anon', 'public.zz_default_priv()', 'execute')
+  and not has_function_privilege('authenticated', 'public.zz_default_priv()', 'execute')
+  and has_function_privilege('service_role', 'public.zz_default_priv()', 'execute'), 'default privileges: new functions not executable by PUBLIC/anon/authenticated');
+select t.ok(not has_table_privilege('anon', 'public.zz_default_tbl', 'select')
+  and not has_table_privilege('authenticated', 'public.zz_default_tbl', 'select'), 'default privileges: new tables closed to clients');
+drop function public.zz_default_priv();
+drop table public.zz_default_tbl;
 
 -- ================================================================ alice
 :as_alice
@@ -195,14 +206,26 @@ insert into auth.users (id, email, raw_user_meta_data, created_at) values
   ('20000000-0000-4000-8000-000000000004', 'gina@ascend.test', '{"username":"admin","referral_code":"!!bad!!"}', now()),
   ('20000000-0000-4000-8000-000000000005', 'hal@ascend.test', '{"username":"hal"}', now() - interval '2 days');
 select t.ok((select username::text from profiles where id = '20000000-0000-4000-8000-000000000001') = 'dave', 'signup: username from metadata');
-select t.ok((select referred_by from profiles where id = '20000000-0000-4000-8000-000000000001') = :'BOB', 'signup: referred_by set');
+select t.ok((select referred_by from profiles where id = '20000000-0000-4000-8000-000000000001') is null
+  and not exists (select 1 from friendships where '20000000-0000-4000-8000-000000000001' in (user_a, user_b)), 'signup: unconfirmed -> referral deferred');
+update auth.users set email_confirmed_at = now() where id = '20000000-0000-4000-8000-000000000001';
+select t.ok((select referred_by from profiles where id = '20000000-0000-4000-8000-000000000001') = :'BOB', 'signup: referred_by set on email confirmation');
 select t.ok(exists (select 1 from friendships where source = 'referral' and :'BOB' in (user_a, user_b) and '20000000-0000-4000-8000-000000000001' in (user_a, user_b)), 'signup: referral friendship');
 select t.ok(exists (select 1 from invites where inviter_id = :'BOB' and status = 'joined' and joined_user_id = '20000000-0000-4000-8000-000000000001'), 'signup: invites row joined');
 select t.ok((select username from profiles where id = '20000000-0000-4000-8000-000000000002') is null, 'signup: taken username -> null');
 select t.ok((select username from profiles where id = '20000000-0000-4000-8000-000000000004') is null, 'signup: reserved username -> null');
 select t.ok((select referred_by from profiles where id = '20000000-0000-4000-8000-000000000004') is null, 'signup: bad referral ignored, signup ok');
+update auth.users set email_confirmed_at = now() where id = '20000000-0000-4000-8000-000000000001';
+select t.ok((select count(*) from invites where joined_user_id = '20000000-0000-4000-8000-000000000001') = 1, 'signup: re-confirming does not apply twice');
+insert into auth.users (id, email, raw_user_meta_data, created_at, email_confirmed_at) values
+  ('20000000-0000-4000-8000-000000000006', 'oauth.olive@ascend.test', '{"username":"olive","referral_code":"carol22222"}', now(), now());
+select t.ok((select referred_by from profiles where id = '20000000-0000-4000-8000-000000000006') = :'CAROL', 'signup: already confirmed (OAuth) -> referral applied at insert');
 select t.ok((select count(*) from profiles where referral_code !~ '^[a-z2-9]{10}$') = 0 and (select count(distinct referral_code) from profiles) = (select count(*) from profiles), 'signup: referral codes valid and unique');
 do $$ begin perform set_config('request.jwt.claims', '{"sub":"20000000-0000-4000-8000-000000000003","role":"authenticated"}', false); end $$;
+set role authenticated;
+select t.fails('select claim_referral(''alice22222'')', 'ASR05', 'claim: email not confirmed');
+reset role;
+update auth.users set email_confirmed_at = now() where id = '20000000-0000-4000-8000-000000000003';
 set role authenticated;
 select t.fails('select claim_referral(''zzzzzzzzzz'')', 'ASR01', 'claim: unknown code');
 select t.fails('select claim_referral((select referral_code from profiles where id = auth.uid()))', 'ASR04', 'claim: own code');
@@ -217,8 +240,22 @@ select t.ok(my_referral_count() = 1, 'alice: referral count 1 (frank)');
 
 -- ================================================================ results trigger rules
 :as_pg
+select t.fails($q$insert into results (user_id, puzzle_id, mode, score, altitude, best_combo, chain, attempts, started_at, ended_at)
+  values ('20000000-0000-4000-8000-000000000001', (select id from puzzles where date = current_date - 3), 'daily', 100, 1, 0, '[]', '[]', now(), now())$q$, 'ASX02', 'results guard: daily for a past puzzle rejected');
+select t.fails($q$insert into results (user_id, puzzle_id, mode, score, altitude, best_combo, chain, attempts, started_at, ended_at)
+  values ('20000000-0000-4000-8000-000000000001', t.id('future'), 'daily', 100, 1, 0, '[]', '[]', now(), now())$q$, 'ASX02', 'results guard: daily for a future puzzle rejected');
+select t.fails($q$insert into results (user_id, puzzle_id, mode, score, altitude, best_combo, chain, attempts, started_at, ended_at)
+  values ('20000000-0000-4000-8000-000000000001', t.id('today'), 'archive', 100, 1, 0, '[]', '[]', now(), now())$q$, 'ASX02', 'results guard: archive for a live puzzle rejected');
+:as_pg
+set session authorization service_role;
+select set_config('ascend.backfill', 'on', false);
+select t.fails($q$insert into results (user_id, puzzle_id, mode, score, altitude, best_combo, chain, attempts, started_at, ended_at)
+  values ('20000000-0000-4000-8000-000000000001', t.id('future'), 'daily', 100, 1, 0, '[]', '[]', now(), now())$q$, 'ASX02', 'results guard: backfill flag ignored outside a postgres session');
+reset session authorization;
+select set_config('ascend.backfill', 'on', false);
 insert into results (user_id, puzzle_id, mode, score, altitude, best_combo, chain, attempts, started_at, ended_at)
 values ('20000000-0000-4000-8000-000000000001', (select id from puzzles where date = current_date - 3), 'daily', 100, 1, 0, '[]', '[]', now(), now());
+select set_config('ascend.backfill', 'off', false);
 insert into results (user_id, puzzle_id, mode, score, altitude, best_combo, chain, attempts, started_at, ended_at)
 values ('20000000-0000-4000-8000-000000000001', t.id('today'), 'daily', 50, 1, 0, '[]', '[]', now(), now());
 select t.ok((select streak from profiles where id = '20000000-0000-4000-8000-000000000001') = 1, 'trigger: gap resets streak to 1');
@@ -232,6 +269,11 @@ select t.fails($q$insert into results (user_id, puzzle_id, mode, score, altitude
 insert into auth.users (id, email, raw_user_meta_data) values ('20000000-0000-4000-8000-000000000009', 'ivy@ascend.test', '{"username":"ivy"}');
 insert into results (user_id, puzzle_id, mode, score, altitude, best_combo, chain, attempts, started_at, ended_at)
 values ('20000000-0000-4000-8000-000000000009', t.id('today'), 'daily', 50, 1, 0, '[]', '[]', now(), now());
+insert into auth.users (id, email, raw_user_meta_data) values ('20000000-0000-4000-8000-000000000010', 'kim@ascend.test', '{"username":"kim"}');
+select claim_guest_streak('20000000-0000-4000-8000-000000000010', t.id('today'), 5, 5);
+select t.ok((select streak from profiles where id = '20000000-0000-4000-8000-000000000010') = 0, 'claim_guest_streak: ignored without a daily result');
+select claim_guest_streak('20000000-0000-4000-8000-000000000009', t.id('future'), 5, 5);
+select t.ok((select streak from profiles where id = '20000000-0000-4000-8000-000000000009') = 1, 'claim_guest_streak: ignored for a non-live puzzle');
 select claim_guest_streak('20000000-0000-4000-8000-000000000009', t.id('today'), 500, 600);
 select t.ok((select streak from profiles where id = '20000000-0000-4000-8000-000000000009') = 31
   and (select max_streak from profiles where id = '20000000-0000-4000-8000-000000000009') = 31, 'claim_guest_streak: capped at puzzle number');
@@ -243,7 +285,7 @@ select t.ok(not (grant_entitlement(:'CAROL', 'archive', 'admin', null, 'smoke') 
 :as_carol
 select t.ok(my_entitlements() = '{archive}', 'carol: my_entitlements');
 select t.ok(get_puzzle_by_number(1) ->> 'status' = 'ok' and get_puzzle_by_number(1) ->> 'mode' = 'archive', 'carol: archive #1 ok');
-select t.ok(jsonb_array_length(get_answer_list(t.id('old'))) > 0, 'carol: archive answer list');
+select t.ok(jsonb_array_length(get_answer_list(t.id('old')) -> 'items') > 0, 'carol: archive answer list');
 select t.ok(not exists (select 1 from puzzles where date > live_window_end()), 'carol: still no future puzzles');
 select t.fails('select get_answer_list(t.id(''future''))', 'ASP01', 'carol: future list blocked');
 :as_service
@@ -252,18 +294,70 @@ select t.ok(revoke_entitlement('admin', 'smoke') = 1, 'revoke_entitlement');
 select t.ok(get_puzzle_by_number(1) ->> 'status' = 'locked', 'carol: locked after revoke');
 
 -- ================================================================ invites (service role)
+:as_pg
+select t.ok(_invite_email_key('John.Doe+promo@GoogleMail.com') = 'johndoe@gmail.com'
+  and _invite_email_key(' A.B+c@Example.com ') = 'a.b@example.com'
+  and _invite_email_key('plain@example.com') = 'plain@example.com'
+  and _invite_email_key(null) is null, 'invite key: +tag stripped, gmail dots stripped');
+insert into auth.users (id, email, raw_user_meta_data, created_at) values
+  ('20000000-0000-4000-8000-000000000007', 'unconfirmed.uma@ascend.test', '{"username":"uma"}', now());
+insert into invites (inviter_id, email, email_key, code, emailed) values (:'BOB', 'quiet@example.com', 'quiet@example.com', 'bobbb22222', false);
 :as_service
 select t.ok(prepare_invite(:'ALICE', 'New.Person@Example.com') ->> 'action' = 'email', 'invite: new address -> email');
 select t.ok(prepare_invite(:'BOB', 'new.person@example.com') ->> 'action' = 'skip', 'invite: same address within 7 days -> skip');
-select t.ok(prepare_invite(:'ALICE', 'bob@ascend.test') ->> 'action' = 'friend_request', 'invite: existing account -> friend_request');
+select t.ok(prepare_invite(:'CAROL', 'new.person+x@example.com') ->> 'action' = 'skip', 'M11: +tag variant -> skip');
+select t.ok(prepare_invite(:'ALICE', 'John.Doe@gmail.com') ->> 'action' = 'email', 'invite: gmail address -> email');
+select t.ok(prepare_invite(:'CAROL', 'johndoe+x@googlemail.com') ->> 'action' = 'skip', 'M11: gmail dot/+tag/googlemail variant -> skip');
+select t.ok(prepare_invite(:'CAROL', 'quiet@example.com') ->> 'action' = 'email', 'M2: un-emailed rows do not count for the 7-day rule');
+select t.ok(prepare_invite(:'ALICE', 'unconfirmed.uma@ascend.test') ->> 'action' = 'email', 'M3: unconfirmed account treated as no account');
+select t.ok(not exists (select 1 from friend_requests where to_id = '20000000-0000-4000-8000-000000000007'), 'M3: no request to unconfirmed account');
+select t.ok((select string_agg(emailed::text, ',' order by created_at, emailed desc) from invites where email_key = 'new.person@example.com') = 'true,false,false', 'M2: emailed flag only on the sent one');
+select t.ok(prepare_invite(:'ALICE', 'bob@ascend.test') ->> 'action' = 'friend_request', 'invite: existing account (already friends) -> friend_request');
+select t.ok(not exists (select 1 from friend_requests where from_id = :'ALICE' and to_id = :'BOB'), 'C1: already friends -> no request');
 select t.ok(prepare_invite(:'ALICE', 'alice@ascend.test') ->> 'action' = 'skip', 'invite: own address -> skip');
-select t.ok(prepare_invite(:'CAROL', 'alice@ascend.test') ->> 'action' = 'friend_request', 'invite: carol -> alice account');
-select t.ok(exists (select 1 from friend_requests where from_id = :'CAROL' and to_id = :'ALICE' and status = 'pending'), 'invite: created friend request');
-select prepare_invite(:'ALICE', 'x' || g || '@example.com') from generate_series(1, 7) g;
+select t.ok(prepare_invite(:'CAROL', 'alice@ascend.test') ->> 'action' = 'friend_request', 'invite: carol -> alice (has request history)');
+select t.ok(not exists (select 1 from friend_requests where from_id = :'CAROL' and to_id = :'ALICE'), 'C1: existing request history -> nothing created');
+select t.ok(prepare_invite(:'CAROL', 'BOB@ascend.test') ->> 'action' = 'friend_request', 'invite: carol -> bob account');
+select t.ok(exists (select 1 from friend_requests where from_id = :'CAROL' and to_id = :'BOB' and status = 'pending' and origin = 'invite'), 'C1: created invite-origin request');
+:as_carol
+select t.ok(not exists (select 1 from friend_requests where to_id = :'BOB'), 'C1: sender cannot see invite-origin request');
+select t.ok(not exists (select 1 from list_friend_requests() where user_id = :'BOB'), 'C1: not in sender''s list_friend_requests');
+select t.ok(not exists (select 1 from profile_public where id = :'BOB'), 'C1: recipient not in sender''s profile_public');
+:as_bob
+select t.ok((select origin from list_friend_requests() where user_id = :'CAROL' and direction = 'incoming') = 'invite', 'C1: recipient sees it with origin invite');
+select t.ok(exists (select 1 from profile_public where id = :'CAROL'), 'C1: sender in recipient''s profile_public');
+select t.ok(respond_friend_request((select id from list_friend_requests() where user_id = :'CAROL'), false) ->> 'status' = 'declined', 'bob declines carol''s invite request');
+:as_carol
+select t.ok(not exists (select 1 from friend_requests where to_id = :'BOB'), 'I4: sender never sees a declined request');
+select t.ok(send_friend_request('bob') ->> 'status' = 'sent', 'I4: re-send after decline looks like sent');
+:as_admin
+select t.ok(send_friend_request('carol') ->> 'status' = 'sent', 'admin -> carol direct request');
+select t.ok(exists (select 1 from friend_requests where from_id = :'ADMIN' and to_id = :'CAROL' and status = 'pending'), 'I4: sender sees own pending direct request');
+:as_service
+select t.ok(prepare_invite(:'CAROL', 'admin@ascend.test') ->> 'action' = 'friend_request', 'invite: carol -> admin (admin already asked carol)');
+select t.ok(exists (select 1 from friend_requests where from_id = :'ADMIN' and to_id = :'CAROL' and status = 'pending')
+  and not are_friends(:'CAROL', :'ADMIN'), 'C1: invite path never auto-accepts');
+:as_carol
+select t.ok(respond_friend_request((select id from list_friend_requests() where user_id = :'ADMIN'), false) ->> 'status' = 'declined', 'carol declines admin');
+:as_admin
+select t.ok(not exists (select 1 from friend_requests where to_id = :'CAROL'), 'I4: admin does not see the decline');
+select t.ok(not exists (select 1 from list_friend_requests()), 'I4: list_friend_requests empty for admin');
+select t.ok(not exists (select 1 from profile_public where id = :'CAROL'), 'I4: declined recipient not in profile_public');
+:as_service
+select t.ok(prepare_invite(:'ADMIN', 'oauth.olive@ascend.test') ->> 'action' = 'friend_request', 'invite: admin -> olive');
+:as_admin
+select t.ok(not exists (select 1 from list_friend_requests()), 'C1: invite request to olive invisible to admin');
+select t.ok(send_friend_request('olive') ->> 'status' = 'sent', 'C1: direct send over a hidden invite request -> sent');
+select t.ok((select origin from list_friend_requests() where user_id = '20000000-0000-4000-8000-000000000006') = 'direct', 'C1: request upgraded to direct, now visible');
+:as_service
+select prepare_invite(:'ALICE', 'x' || g || '@example.com') from generate_series(1, 5) g;
 select t.ok(prepare_invite(:'ALICE', 'y@example.com') ->> 'action' = 'rate_limited', 'invite: 11th in 24h rate limited');
 select t.ok((select count(*) from invites where inviter_id = :'ALICE' and email is not null) = 10, 'invite: rate-limited call not recorded');
 :as_alice
 select t.ok((select count(*) from invites) = (select count(*) from invites where inviter_id = :'ALICE'), 'alice: sees only own invites');
+select t.ok((select count(*) from (select id, email, code, status, created_at, joined_user_id from invites) x) >= 10, 'alice: reads sent/joined columns');
+select t.fails('select emailed from invites', '42501', 'alice: emailed flag hidden');
+select t.fails('select email_key from invites', '42501', 'alice: email_key hidden');
 
 -- ================================================================ admin
 :as_admin
@@ -294,6 +388,27 @@ select t.ok((select count(*) from admin_puzzle_stats()) > 0, 'admin_puzzle_stats
 select t.ok(scheduler_apply('[{"date":"2000-01-01","number":1,"categoryId":"test-fruits","axisId":"longer","band":"easy","source":"scheduler"}]') = 0, 'scheduler_apply skips past dates');
 select t.ok(scheduler_apply(jsonb_build_array(jsonb_build_object('date', current_date + 6, 'number', 37, 'categoryId', 'test-colors', 'axisId', 'longer', 'band', 'medium', 'source', 'scheduler'))) = 1, 'scheduler_apply upserts future');
 select t.ok((select count(*) from scheduler_runs) = 2, 'scheduler_runs recorded');
+select t.ok(scheduler_apply(jsonb_build_array(jsonb_build_object('date', live_window_end() + 1, 'number', (select number from puzzles where date = live_window_end() + 1), 'categoryId', 'test-colors', 'axisId', 'longer', 'band', 'medium', 'source', 'scheduler'))) = 0
+  and (select source from puzzles where date = live_window_end() + 1) = 'admin', 'I5: scheduler does not overwrite an admin row');
+select t.ok(scheduler_apply((select jsonb_build_array(jsonb_build_object('date', v.date, 'number', 99, 'categoryId', v.category_id, 'axisId', v.axis_id, 'band', 'easy', 'source', 'scheduler')) from puzzle_vetoes v limit 1)) = 0, 'I5: vetoed pair skipped');
+select t.ok(scheduler_apply(jsonb_build_array(jsonb_build_object('date', current_date + 8, 'number', 39, 'categoryId', 'test-albums', 'axisId', 'newer', 'band', 'medium', 'source', 'pinned'))) = 0, 'I5: pinned row without a matching pin skipped');
+select t.ok((select warnings::text from scheduler_runs order by id desc limit 1) like '%pin changed%', 'I5: skip reason recorded');
+:as_admin
+select admin_pin(current_date + 8, 'test-albums', 'newer', 'pin');
+:as_service
+select t.ok(scheduler_apply(jsonb_build_array(jsonb_build_object('date', current_date + 8, 'number', 39, 'categoryId', 'test-colors', 'axisId', 'longer', 'band', 'medium', 'source', 'scheduler'))) = 0, 'I5: pinned date not overwritten by scheduler row');
+select t.ok(scheduler_apply(jsonb_build_array(jsonb_build_object('date', current_date + 8, 'number', 39, 'categoryId', 'test-albums', 'axisId', 'newer', 'band', 'medium', 'source', 'pinned'))) = 1, 'I5: matching pin applied');
+:as_admin
+select t.ok((select count(*) from answer_list_versions where category_id = 'test-animals') = 3, 'I1: one version row per list change');
+select t.ok((select jsonb_array_length(items) from answer_list_versions where category_id = 'test-animals' and version = 1) = 34, 'I1: version 1 kept');
+:as_alice
+select t.ok(not exists (select 1 from answer_list_versions), 'I1: answer_list_versions admin-only');
+:as_pg
+update answer_lists set items = items || '[{"id":"a100","name":"Zebu","aliases":[]}]' where category_id = 'test-animals';
+select t.ok((select version from answer_lists where category_id = 'test-animals') = 4
+  and exists (select 1 from answer_list_versions where category_id = 'test-animals' and version = 4)
+  and (select item_count from categories where id = 'test-animals') = 36, 'I1: direct content change bumps version, records it, syncs item_count');
+select t.fails($q$update answer_lists set version = 1 where category_id = 'test-animals'$q$, 'ASD08', 'I1: version cannot go backwards');
 :as_pg
 select t.ok(invoke_schedule_puzzles() is not null, 'cron: invoke_schedule_puzzles returns request id');
 select t.ok((select headers ->> 'x-scheduler-secret' = 'local-scheduler-secret' and url = 'http://host.docker.internal:54321/functions/v1/schedule-puzzles' from net.requests order by id desc limit 1), 'cron: posts to schedule-puzzles with secret');

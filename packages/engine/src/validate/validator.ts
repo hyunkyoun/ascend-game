@@ -8,8 +8,8 @@ export interface ValidationContext {
   axis: Axis;
   /** The last accepted answer, or null for the first answer. */
   prev: Answer | null;
-  /** itemId -> the form the player used for it. */
-  used: ReadonlyMap<ItemId, string>;
+  /** itemId -> the form the player used for it (a ReadonlyMap works; only get() is used). */
+  used: { get(id: ItemId): string | undefined };
 }
 
 export type ValidationResult =

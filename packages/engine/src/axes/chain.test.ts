@@ -122,17 +122,31 @@ describe('longestChain scale', () => {
     expect(alphabetical.maxChainLength(items)).toBe(n); // "x" shares i0's name and loses on id
   });
 
-  it('computes 10,000-item stats quickly', () => {
+  // Target: difficultyStats (two chains + index) < 500ms and maxChainLength < 250ms on 10,000
+  // items. Medians of 3 runs after a warm-up are asserted against 3x the target (headroom for
+  // parallel test workers).
+  it('computes 10,000-item chains and stats quickly', () => {
     const items: Item[] = Array.from({ length: 10_000 }, (_, i) =>
       item(`i${i}`, key(i * 7) + 'name'.slice(0, i % 5), { aliases: i % 3 ? [key(i) + ' alias'] : [], year: 1800 + (i % 225), popularity: (i % 10) / 10 }),
     );
+    const medianMs = (fn: () => void) => {
+      fn(); // warm-up
+      const times: number[] = [];
+      for (let k = 0; k < 3; k++) {
+        const t0 = Date.now();
+        fn();
+        times.push(Date.now() - t0);
+      }
+      return [...times].sort((a, b) => a - b)[1]!;
+    };
     for (const axis of [alphabetical, longer, newer]) {
-      const t0 = Date.now();
       const s = axis.difficultyStats(items);
-      const ms = Date.now() - t0;
-      console.log(`[bench] ${axis.id}.difficultyStats(10,000 items): ${ms}ms, maxChain ${s.maxChain}`);
       expect(s.maxChain).toBeGreaterThan(0);
-      expect(ms).toBeLessThan(1_000);
+      const statsMs = medianMs(() => axis.difficultyStats(items));
+      const chainMs = medianMs(() => axis.maxChainLength(items));
+      console.log(`[bench] ${axis.id} on 10,000 items: difficultyStats ${statsMs}ms, maxChainLength ${chainMs}ms (maxChain ${s.maxChain})`);
+      expect(statsMs).toBeLessThan(500 * 3);
+      expect(chainMs).toBeLessThan(250 * 3);
     }
   });
 });

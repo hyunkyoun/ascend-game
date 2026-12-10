@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boundedEditDistance, editDistance, letterCount, normalize } from './normalize.ts';
+import { boundedEditDistance, editDistance, foldLatin, letterCount, normalize } from './normalize.ts';
 
 describe('normalize', () => {
   it('matches the documented example', () => {
@@ -56,9 +56,28 @@ describe('letterCount', () => {
     expect(letterCount('')).toBe(0);
   });
 
-  it('folds accents and does not drop "the"', () => {
+  it('folds accents (one letter each)', () => {
     expect(letterCount('Amélie')).toBe(6);
-    expect(letterCount('The Matrix')).toBe(9);
+    expect(letterCount('Straße')).toBe(6);
+  });
+
+  it('ignores a leading "the " exactly like normalize', () => {
+    expect(letterCount('The Lion King')).toBe(8);
+    expect(letterCount('Lion King')).toBe(8);
+    expect(letterCount('the   matrix')).toBe(6);
+    expect(letterCount('  "The Matrix"')).toBe(6);
+    expect(letterCount('The')).toBe(3); // no following word: kept, like normalize("The") === "the"
+    expect(letterCount('Theodore')).toBe(8);
+    expect(letterCount('Back to the Future')).toBe(15);
+    for (const s of ['The Lion King', 'The Matrix', 'Theodore', 'The', 'T. rex', 'R2-D2']) {
+      expect(letterCount(s), s).toBe(normalize(s).length);
+    }
+  });
+});
+
+describe('foldLatin', () => {
+  it('lowercases, strips accents, folds ß/æ/ø... and keeps spaces and punctuation', () => {
+    expect(foldLatin('Strauß Café-Ørsted')).toBe('strauss cafe-orsted');
   });
 });
 

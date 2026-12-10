@@ -2,6 +2,7 @@ import type { Item } from '../types.ts';
 import { TYPO } from '../scoring/config.ts';
 import { boundedEditDistance, editDistance, normalize } from './normalize.ts';
 import { pluralForms } from './plurals.ts';
+import { compareItems } from '../axes/fields.ts';
 
 /** Opaque, precomputed lookup structure for one answer list. Build once per run. */
 export interface MatchIndex {
@@ -26,7 +27,10 @@ interface Entry {
   form: string;
   /** Normalized length of `form`; drives the typo allowance. */
   formKeyLen: number;
-  /** exact: 0 = name, 1 = alias. plural: 0 = explicit plural, 1 = rule plural of name, 2 = of alias. */
+  /**
+   * exact: 0 = name, 1 = alias. plural: 0 = explicit plural, 1 = rule plural of name, 2 = of alias.
+   * Remaining ties go to the smaller item id (items are indexed in id order, first one wins).
+   */
   rank: number;
 }
 
@@ -37,6 +41,35 @@ interface Candidate {
   allowed: number;
   /** Tie-break within one item: name before alias, exact key before plural key. */
   pref: number;
+  /** charMask(key), for a cheap lower bound on the edit distance. */
+  mask: number;
+}
+
+/** Bit set of the characters in a key: a-z -> bits 0..25, digits share bits 26..31. */
+/** @internal exported for tests */
+export function charMask(key: string): number {
+  let m = 0;
+  for (let i = 0; i < key.length; i++) {
+    const c = key.charCodeAt(i);
+    m |= 1 << (c >= 97 ? c - 97 : 26 + ((c - 48) % 6));
+  }
+  return m;
+}
+
+function popcount(x: number): number {
+  x -= (x >>> 1) & 0x55555555;
+  x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+  return (Math.imul((x + (x >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24);
+}
+
+/**
+ * Lower bound on the edit distance between two keys: every character present in one key and
+ * absent from the other needs its own edit (transpositions never add or remove characters).
+ */
+export function maskBound(a: number, b: number): number {
+  const x = popcount(a & ~b);
+  const y = popcount(b & ~a);
+  return x > y ? x : y;
 }
 
 /** Edit distance allowed by TYPO for a candidate whose normalized name has `len` characters. */
@@ -62,7 +95,9 @@ class Index implements MatchIndex {
       if (!prev || entry.rank < prev.rank) map.set(key, entry);
     };
 
-    items.forEach((item, itemIdx) => {
+    // Index in id order so every tie-break is independent of the list order.
+    const sorted = [...items].sort(compareItems);
+    sorted.forEach((item, itemIdx) => {
       const forms: { form: string; key: string; rank: number }[] = [];
       for (const [form, rank] of [[item.name, 0] as const, ...(item.aliases ?? []).map((a) => [a, 1] as const)]) {
         if (typeof form !== 'string') continue;
@@ -99,12 +134,14 @@ class Index implements MatchIndex {
     });
 
     const addCandidate = (key: string, entry: Entry, isPlural: boolean) => {
-      const allowed = allowedTypos(entry.formKeyLen);
+      // Never more tolerance than the key itself allows: a short irregular plural ("mice")
+      // is exact-only even though its singular ("mouse") allows one edit.
+      const allowed = Math.min(allowedTypos(entry.formKeyLen), allowedTypos(key.length));
       if (allowed === 0) return;
       let bucket = this.byLength.get(key.length);
       if (!bucket) this.byLength.set(key.length, (bucket = []));
       const pref = (entry.form === entry.item.name ? 0 : 2) + (isPlural ? 1 : 0);
-      bucket.push({ key, entry, allowed, pref });
+      bucket.push({ key, entry, allowed, pref, mask: charMask(key) });
     };
     for (const [key, entry] of this.exact) addCandidate(key, entry, false);
     for (const [key, entry] of this.plural) if (!this.exact.has(key)) addCandidate(key, entry, true);
@@ -113,6 +150,7 @@ class Index implements MatchIndex {
   /** Unique closest item within its allowed distance, or null when none or ambiguous. */
   typo(key: string): Entry | null {
     const len = key.length;
+    const mask = charMask(key);
     let best = MAX_TYPOS + 1;
     let winner: Candidate | null = null;
     let ambiguous = false;
@@ -123,7 +161,7 @@ class Index implements MatchIndex {
       for (const c of bucket) {
         if (lenDiff > c.allowed) continue;
         const limit = c.allowed < best ? c.allowed : best;
-        if (lenDiff > limit) continue;
+        if (lenDiff > limit || maskBound(mask, c.mask) > limit) continue;
         const d = boundedEditDistance(key, c.key, limit);
         if (d > limit) continue;
         if (d < best) {
@@ -132,8 +170,8 @@ class Index implements MatchIndex {
           ambiguous = false;
         } else if (winner && c.entry.item !== winner.entry.item) {
           ambiguous = true;
-        } else if (winner && c.pref < winner.pref) {
-          winner = c; // same item via several keys: prefer its name
+        } else if (winner && (c.pref < winner.pref || (c.pref === winner.pref && c.key < winner.key))) {
+          winner = c; // same item via several keys: prefer its name, then a fixed key order
         }
       }
     }

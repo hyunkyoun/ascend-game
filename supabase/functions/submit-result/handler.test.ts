@@ -54,7 +54,8 @@ function makeDeps(over: Partial<SubmitDeps> = {}) {
   const deps: SubmitDeps = {
     now: () => NOW,
     getUser: async (t) => (t === 'good' ? USER : t === 'anon' ? { ...USER, isAnonymous: true } : null),
-    loadPuzzle: async (id) => (puzzles[id] ? { puzzle: puzzles[id]!, listVersion: 3 } : null),
+    // Versions 2 and 3 exist in answer_list_versions; 3 is current.
+    loadPuzzle: async (id, v) => (puzzles[id] ? { puzzle: puzzles[id]!, listVersion: v === 2 ? 2 : 3 } : null),
     hasEntitlement: async () => false,
     insertResult: async (row): Promise<InsertOutcome> => {
       inserted.push(row);
@@ -149,15 +150,25 @@ describe('submit-result: replay is authoritative', () => {
     expect(res.body).toMatchObject({ result: { score: 210, altitude: 2, bestCombo: 2, puzzleId: PUZZLE_ID }, profile: { streak: 1, gamesPlayed: 1 }, claimed: false });
   });
 
-  it('rejects an attempt after the deadline', async () => {
-    const { deps } = makeDeps();
+  it('drops attempts after the replayed deadline and stores the rest', async () => {
+    const { deps, inserted } = makeDeps();
     const late = [{ input: 'Aardvark', atMs: 1_000 }, { input: 'Bear', atMs: 24_500 }, { input: 'Camel', atMs: 25_500 }];
-    // deadline after Aardvark = 25s, so Bear at 24.5s counts, Camel at 25.5s < 30s counts too; make one truly late:
+    // deadline after Aardvark = 25s, so Bear at 24.5s counts, Camel at 25.5s < 30s counts too.
     const res1 = await handleSubmitResult(post(body({ attempts: late })), deps);
     expect(res1.status).toBe(200);
+    expect(inserted[0]!.attempts).toEqual(late);
+    // Zzz is wrong (deadline 19s), so Bear at 19.5s is after the timer: dropped, not a 400.
     const tooLate = [{ input: 'Zzz', atMs: 1_000 }, { input: 'Bear', atMs: 19_500 }];
     const res2 = await handleSubmitResult(post(body({ attempts: tooLate })), deps);
-    expect(res2).toMatchObject({ status: 400, body: { error: 'invalid_run' } });
+    expect(res2.status).toBe(200);
+    expect(inserted[1]!.attempts).toEqual([{ input: 'Zzz', atMs: 1_000 }]);
+    expect(inserted[1]).toMatchObject({ score: 0, altitude: 0 });
+    expect(deps.log).toHaveBeenCalledWith('submit-result: dropped attempts after the deadline', expect.objectContaining({ dropped: 1 }));
+  });
+
+  it('403 puzzle_not_live when the database window guard refuses the insert', async () => {
+    const { deps } = makeDeps({ insertResult: async () => ({ ok: false, notLive: true }) });
+    expect(await handleSubmitResult(post(body()), deps)).toMatchObject({ status: 403, body: { error: 'puzzle_not_live' } });
   });
 
   it('rejects runs that have not finished, started in the future, or are too old', async () => {
@@ -188,14 +199,18 @@ describe('submit-result: replay is authoritative', () => {
     await expect(handleSubmitResult(post(body()), boom.deps)).rejects.toThrow('boom');
   });
 
-  it('stores both list versions and logs when the client played an older list', async () => {
+  it('replays against the client\'s list version when it exists, else the current one (logged)', async () => {
     const same = makeDeps();
     await handleSubmitResult(post(body({ listVersion: 3 })), same.deps);
     expect(same.inserted[0]).toMatchObject({ list_version: 3, client_list_version: 3 });
     expect(same.deps.log).not.toHaveBeenCalled();
+    const older = makeDeps();
+    await handleSubmitResult(post(body({ listVersion: 2 })), older.deps);
+    expect(older.inserted[0]).toMatchObject({ list_version: 2, client_list_version: 2 });
+    expect(older.deps.log).not.toHaveBeenCalled();
     const old = makeDeps();
-    await handleSubmitResult(post(body({ listVersion: 2 })), old.deps);
-    expect(old.inserted[0]).toMatchObject({ list_version: 3, client_list_version: 2 });
+    await handleSubmitResult(post(body({ listVersion: 1 })), old.deps);
+    expect(old.inserted[0]).toMatchObject({ list_version: 3, client_list_version: 1 });
     expect(old.deps.log).toHaveBeenCalledTimes(1);
     const none = makeDeps();
     await handleSubmitResult(post(body()), none.deps);
@@ -257,6 +272,14 @@ describe('submit-result: with the real engine', () => {
     const expected = replayRun(puzzles[PUZZLE_ID]!, row.attempts);
     expect(row.score).toBe(expected.score);
     expect(row.score).toBeGreaterThan(0);
+  });
+
+  it('stores only the attempts the engine used when some came after the deadline', async () => {
+    const { deps, inserted } = makeDeps({ replay: replayRun });
+    const sent = [{ input: 'Zzz', atMs: 1_000 }, { input: 'Bear', atMs: 19_500 }, { input: 'Camel', atMs: 19_800 }];
+    expect((await handleSubmitResult(post(body({ attempts: sent })), deps)).status).toBe(200);
+    expect(inserted[0]!.attempts).toEqual([{ input: 'Zzz', atMs: 1_000 }]);
+    expect(inserted[0]!.score).toBe(0);
   });
 });
 

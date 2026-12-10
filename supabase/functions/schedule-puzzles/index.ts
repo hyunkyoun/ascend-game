@@ -95,7 +95,8 @@ Deno.serve(async (req) => {
     );
     return toResponse(res, cors);
   } catch (e) {
+    // Details go to the function logs only; the response never echoes database/internal errors.
     console.error('schedule-puzzles error', e);
-    return toResponse({ status: 500, body: { error: 'server_error', message: String(e instanceof Error ? e.message : e) } }, cors);
+    return toResponse({ status: 500, body: { error: 'server_error', message: 'Something went wrong. Please try again.' } }, cors);
   }
 });

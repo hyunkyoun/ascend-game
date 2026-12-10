@@ -1,0 +1,217 @@
+/**
+ * submit-result core (pure: all I/O and the clock are injected). See docs/API.md.
+ *
+ * The server never trusts the client's score: it replays the submitted attempts with the engine
+ * against the answer list it loads itself, and stores the replayed chain/score/altitude/combo.
+ */
+import type { Attempt, Puzzle, PuzzleMode, RunState } from '../_shared/engine/types.ts';
+import { type AuthUser, type HandlerResponse, UUID_RE, dateToMs, fail, isRecord, liveWindow, ok } from '../_shared/core.ts';
+
+export const LIMITS = {
+  maxAttempts: 400,
+  maxInputLength: 100,
+  /** Accept clocks up to this far ahead of the server. */
+  clockSkewMs: 5 * 60_000,
+  /** Oldest accepted run start (claims of a guest run played earlier in the live window). */
+  maxRunAgeMs: 36 * 60 * 60_000,
+} as const;
+
+export interface StoredResult {
+  id: string;
+  user_id: string;
+  puzzle_id: string;
+  mode: PuzzleMode;
+  score: number;
+  altitude: number;
+  best_combo: number;
+  chain: unknown;
+  started_at: string;
+  ended_at: string;
+  created_at: string;
+}
+
+export interface NewResultRow {
+  user_id: string;
+  puzzle_id: string;
+  mode: PuzzleMode;
+  score: number;
+  altitude: number;
+  best_combo: number;
+  chain: unknown;
+  attempts: Attempt[];
+  started_at: string;
+  ended_at: string;
+}
+
+export interface ProfileStats {
+  streak: number;
+  max_streak: number;
+  games_played: number;
+  best_score: number;
+  last_daily_number: number | null;
+}
+
+export type InsertOutcome = { ok: true; row: StoredResult } | { ok: false; conflict: true; existing: StoredResult | null };
+
+export interface SubmitDeps {
+  now(): number;
+  getUser(token: string): Promise<AuthUser | null>;
+  /** The full puzzle (with answer list), loaded with the service role, or null. */
+  loadPuzzle(puzzleId: string): Promise<Puzzle | null>;
+  hasEntitlement(userId: string, entitlement: 'archive'): Promise<boolean>;
+  insertResult(row: NewResultRow): Promise<InsertOutcome>;
+  claimGuestStreak(userId: string, puzzleId: string, streak: number, maxStreak: number): Promise<void>;
+  getProfileStats(userId: string): Promise<ProfileStats | null>;
+  /** Engine replayRun(puzzle, attempts). */
+  replay(puzzle: Puzzle, attempts: Attempt[]): RunState;
+}
+
+export interface SubmitRequest {
+  method: string;
+  token: string | null;
+  body: unknown;
+}
+
+interface ParsedBody {
+  puzzleId: string;
+  mode: PuzzleMode;
+  attempts: Attempt[];
+  startedAtMs: number;
+  claim: boolean;
+  guestStreak: { streak: number; maxStreak: number } | null;
+}
+
+function parseBody(body: unknown): ParsedBody | string {
+  if (!isRecord(body)) return 'Body must be a JSON object.';
+  const { puzzleId, mode, attempts, startedAt, claim, guestStreak } = body;
+  if (typeof puzzleId !== 'string' || !UUID_RE.test(puzzleId)) return 'puzzleId must be a uuid.';
+  if (mode !== 'daily' && mode !== 'archive') return "mode must be 'daily' or 'archive'.";
+  if (!Array.isArray(attempts)) return 'attempts must be an array.';
+  if (attempts.length > LIMITS.maxAttempts) return `At most ${LIMITS.maxAttempts} attempts.`;
+  if (typeof startedAt !== 'string') return 'startedAt must be an ISO timestamp.';
+  const startedAtMs = Date.parse(startedAt);
+  if (!Number.isFinite(startedAtMs)) return 'startedAt must be an ISO timestamp.';
+  if (claim !== undefined && typeof claim !== 'boolean') return 'claim must be a boolean.';
+
+  const parsed: Attempt[] = [];
+  let prev = 0;
+  for (const a of attempts) {
+    if (!isRecord(a) || typeof a.input !== 'string' || typeof a.atMs !== 'number') return 'Each attempt needs { input, atMs }.';
+    if (!Number.isInteger(a.atMs) || a.atMs < 0) return 'attempt.atMs must be a non-negative integer.';
+    if (a.atMs < prev) return 'attempts must be sorted by atMs.';
+    if (a.input.trim() === '') return 'attempt.input must not be empty.';
+    if (a.input.length > LIMITS.maxInputLength) return `attempt.input is limited to ${LIMITS.maxInputLength} characters.`;
+    // Plausibility: the clock starts at 20s and each attempt can add at most 5s.
+    if (a.atMs > 20_000 + 5_000 * attempts.length) return 'attempt.atMs is implausibly large.';
+    prev = a.atMs;
+    parsed.push({ input: a.input, atMs: a.atMs });
+  }
+
+  let gs: ParsedBody['guestStreak'] = null;
+  if (guestStreak !== undefined && guestStreak !== null) {
+    if (!isRecord(guestStreak) || !Number.isInteger(guestStreak.streak) || !Number.isInteger(guestStreak.maxStreak)) {
+      return 'guestStreak must be { streak, maxStreak } integers.';
+    }
+    gs = { streak: Math.max(0, guestStreak.streak as number), maxStreak: Math.max(0, guestStreak.maxStreak as number) };
+  }
+  return { puzzleId, mode, attempts: parsed, startedAtMs, claim: claim === true, guestStreak: gs };
+}
+
+export function toResultDto(r: StoredResult) {
+  return {
+    id: r.id,
+    puzzleId: r.puzzle_id,
+    mode: r.mode,
+    score: r.score,
+    altitude: r.altitude,
+    bestCombo: r.best_combo,
+    chain: r.chain,
+    startedAt: r.started_at,
+    endedAt: r.ended_at,
+    createdAt: r.created_at,
+  };
+}
+
+function toProfileDto(p: ProfileStats | null) {
+  if (!p) return null;
+  return {
+    streak: p.streak,
+    maxStreak: p.max_streak,
+    gamesPlayed: p.games_played,
+    bestScore: p.best_score,
+    lastDailyNumber: p.last_daily_number,
+  };
+}
+
+export async function handleSubmitResult(req: SubmitRequest, deps: SubmitDeps): Promise<HandlerResponse> {
+  if (req.method !== 'POST') return fail(405, 'method_not_allowed', 'Use POST.');
+  if (!req.token) return fail(401, 'unauthorized', 'Sign in to save your result.');
+  const user = await deps.getUser(req.token);
+  if (!user) return fail(401, 'unauthorized', 'Your session has expired. Please sign in again.');
+  if (user.isAnonymous) return fail(403, 'account_required', 'Create an account to save your result.');
+
+  const body = parseBody(req.body);
+  if (typeof body === 'string') return fail(400, 'invalid_request', body);
+
+  const now = deps.now();
+  const puzzle = await deps.loadPuzzle(body.puzzleId);
+  if (!puzzle) return fail(404, 'puzzle_not_found', 'That puzzle does not exist.');
+
+  // Access: daily = live only; archive = past only, with the 'archive' entitlement.
+  const window = liveWindow(now);
+  const isPast = puzzle.date < window.start;
+  const isLive = !isPast && puzzle.date <= window.end;
+  if (!isPast && !isLive) return fail(404, 'puzzle_not_found', 'That puzzle does not exist.');
+  if (body.mode === 'daily') {
+    if (!isLive) return fail(403, 'puzzle_not_live', "This puzzle is no longer today's puzzle.");
+  } else {
+    if (isLive) return fail(400, 'invalid_mode', "Today's puzzle must be submitted with mode 'daily'.");
+    if (!(await deps.hasEntitlement(user.id, 'archive'))) return fail(403, 'archive_locked', 'The archive is locked.');
+  }
+
+  // Timestamps: not in the future, not too old, and (daily) not before the puzzle went live anywhere.
+  if (body.startedAtMs > now + LIMITS.clockSkewMs) return fail(400, 'invalid_run', 'startedAt is in the future.');
+  if (body.startedAtMs < now - LIMITS.maxRunAgeMs) return fail(400, 'invalid_run', 'That run is too old to submit.');
+  if (body.mode === 'daily' && body.startedAtMs < dateToMs(puzzle.date) - 14 * 3_600_000 - LIMITS.clockSkewMs) {
+    return fail(400, 'invalid_run', 'That run started before the puzzle was available.');
+  }
+
+  // Authoritative replay.
+  const state = deps.replay(puzzle, body.attempts);
+  if (state.status !== 'ended' || state.deadline === null || state.startedAt === null) {
+    return fail(400, 'invalid_run', 'The run did not end.');
+  }
+  if (state.attempts.length !== body.attempts.length) {
+    return fail(400, 'invalid_run', 'An attempt was made after the timer ran out.');
+  }
+  const durationMs = state.deadline - state.startedAt;
+  const endedAtMs = body.startedAtMs + durationMs;
+  if (endedAtMs > now + LIMITS.clockSkewMs) return fail(400, 'invalid_run', 'That run has not finished yet.');
+
+  const outcome = await deps.insertResult({
+    user_id: user.id,
+    puzzle_id: puzzle.id,
+    mode: body.mode,
+    score: state.score,
+    altitude: state.chain.length,
+    best_combo: state.bestComboStreak,
+    chain: state.chain,
+    attempts: body.attempts,
+    started_at: new Date(body.startedAtMs).toISOString(),
+    ended_at: new Date(endedAtMs).toISOString(),
+  });
+  if (!outcome.ok) {
+    return fail(409, 'already_played', "You've already played this puzzle.", {
+      result: outcome.existing ? toResultDto(outcome.existing) : null,
+    });
+  }
+
+  if (body.claim && body.mode === 'daily' && body.guestStreak) {
+    await deps.claimGuestStreak(user.id, puzzle.id, body.guestStreak.streak, body.guestStreak.maxStreak);
+  }
+  const profile = await deps.getProfileStats(user.id);
+  return ok({ result: toResultDto(outcome.row), profile: toProfileDto(profile), claimed: body.claim });
+}
+
+// Exported for tests.
+export const _internal = { parseBody };

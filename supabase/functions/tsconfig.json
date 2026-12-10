@@ -1,0 +1,9 @@
+{
+  // Node-side typecheck of the runtime-neutral handler code: npx tsc -p supabase/functions
+  // The Deno entrypoints (*/index.ts) and _shared/supabaseAdmin.ts use Deno globals and npm:
+  // imports; the Supabase edge runtime checks them when they are served/deployed.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": ["node"], "lib": ["ES2023", "DOM"] },
+  "include": ["**/*.ts"],
+  "exclude": ["*/index.ts", "_shared/supabaseAdmin.ts", "vitest.config.ts"]
+}

@@ -186,11 +186,17 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://127.0.0.1:3000",
+    // Local Vite dev server. Hosted: set Site URL to the production origin in the dashboard.
+    "site_url": "http://localhost:5173",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    "additional_redirect_urls": [
+      "http://localhost:5173",
+      "http://localhost:5173/auth/callback",
+      "http://127.0.0.1:5173",
+      "http://127.0.0.1:5173/auth/callback"
+    ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -258,6 +264,9 @@
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
       // If enabled, users need to confirm their email address before signing in.
+      // LOCAL: off (sign-ups are auto-confirmed, which keeps tests simple; confirmation emails would
+      // land in Mailpit at http://127.0.0.1:54324 anyway). HOSTED: turn ON in the dashboard
+      // (Authentication -> Providers -> Email -> Confirm email). See supabase/README.md.
       "enable_confirmations": false,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
       "secure_password_change": false,
@@ -271,15 +280,16 @@
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 3600,
 
-      // Use a production-ready SMTP server
+      // Custom SMTP via Resend for auth emails (HOSTED only; local auth emails go to Mailpit).
+      // Configure it in the dashboard (Authentication -> SMTP Settings) or uncomment for `config push`:
       // "smtp": {
       //   "enabled": true,
-      //   "host": "smtp.sendgrid.net",
-      //   "port": 587,
-      //   "user": "apikey",
-      //   "pass": "env(SENDGRID_API_KEY)",
-      //   "admin_email": "admin@email.com",
-      //   "sender_name": "Admin"
+      //   "host": "smtp.resend.com",
+      //   "port": 465,
+      //   "user": "resend",
+      //   "pass": "env(RESEND_API_KEY)",
+      //   "admin_email": "auth@your-verified-domain.example",
+      //   "sender_name": "Ascend"
       // },
 
       // Uncomment to customize email template
@@ -379,6 +389,20 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // Google sign-in. Set SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID / _SECRET in the shell (or a
+      // root .env file read by the CLI) before `npx supabase start`. Authorized redirect URI in the
+      // Google console: http://127.0.0.1:54321/auth/v1/callback (local) and
+      // https://<project-ref>.supabase.co/auth/v1/callback (hosted).
+      "google": {
+        "enabled": true,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "redirect_uri": "",
+        "url": "",
+        // Required for local sign in with Google auth.
+        "skip_nonce_check": true,
+        "email_optional": false
+      },
       "apple": {
         "enabled": false,
         "client_id": "",
@@ -449,6 +473,15 @@
     }
   },
 
+  // Edge Functions. submit-result and send-invite also verify the user JWT inside the function.
+  // schedule-puzzles is called by pg_cron with the x-scheduler-secret header (no JWT), or by an
+  // admin with their JWT; it authenticates the request itself.
+  "functions": {
+    "submit-result": { "verify_jwt": true },
+    "send-invite": { "verify_jwt": true },
+    "schedule-puzzles": { "verify_jwt": false }
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.
@@ -460,9 +493,9 @@
     // The Deno major version to use.
     "deno_version": 2,
 
-    // "secrets": {
-    //   "secret_key": "env(SECRET_VALUE)"
-    // },
+    // Function secrets for local dev come from supabase/functions/.env (copy .env.example there).
+    // Hosted: `npx supabase secrets set RESEND_API_KEY=... INVITE_FROM_EMAIL=... PUBLIC_URL=... SCHEDULER_SECRET=...`
+    // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY / SUPABASE_ANON_KEY are provided automatically.
   },
 
   "analytics": {

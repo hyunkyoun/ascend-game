@@ -1,5 +1,7 @@
 import type { Item } from '../types.ts';
-import { notImplemented } from '../notImplemented.ts';
+import { TYPO } from '../scoring/config.ts';
+import { boundedEditDistance, editDistance, normalize } from './normalize.ts';
+import { pluralForms } from './plurals.ts';
 
 /** Opaque, precomputed lookup structure for one answer list. Build once per run. */
 export interface MatchIndex {
@@ -16,13 +18,136 @@ export type MatchResult =
     }
   | { ok: false };
 
+/** One lookup key. Lower rank wins when two items share a key; ties keep the earlier item. */
+interface Entry {
+  item: Item;
+  itemIdx: number;
+  /** The original name or alias string. */
+  form: string;
+  /** Normalized length of `form`; drives the typo allowance. */
+  formKeyLen: number;
+  /** exact: 0 = name, 1 = alias. plural: 0 = explicit plural, 1 = rule plural of name, 2 = of alias. */
+  rank: number;
+}
+
+interface Candidate {
+  key: string;
+  entry: Entry;
+  /** Max edit distance allowed for this candidate. */
+  allowed: number;
+  /** Tie-break within one item: name before alias, exact key before plural key. */
+  pref: number;
+}
+
+/** Edit distance allowed by TYPO for a candidate whose normalized name has `len` characters. */
+function allowedTypos(len: number): number {
+  if (len <= TYPO.exactMaxLen) return 0;
+  if (len <= TYPO.oneEditMaxLen) return 1;
+  return 2;
+}
+const MAX_TYPOS = 2;
+
+class Index implements MatchIndex {
+  readonly itemCount: number;
+  readonly exact = new Map<string, Entry>();
+  readonly plural = new Map<string, Entry>();
+  /** Typo candidates bucketed by key length. */
+  readonly byLength = new Map<number, Candidate[]>();
+
+  constructor(items: Item[]) {
+    this.itemCount = items.length;
+    const put = (map: Map<string, Entry>, key: string, entry: Entry) => {
+      if (!key) return;
+      const prev = map.get(key);
+      if (!prev || entry.rank < prev.rank) map.set(key, entry);
+    };
+
+    items.forEach((item, itemIdx) => {
+      const forms: { form: string; key: string; rank: number }[] = [];
+      for (const [form, rank] of [[item.name, 0] as const, ...(item.aliases ?? []).map((a) => [a, 1] as const)]) {
+        if (typeof form !== 'string') continue;
+        const key = normalize(form);
+        if (key) forms.push({ form, key, rank });
+      }
+      if (forms.length === 0) return;
+      for (const f of forms) put(this.exact, f.key, { item, itemIdx, form: f.form, formKeyLen: f.key.length, rank: f.rank });
+
+      // Explicit plurals: attribute each to the closest name/alias (the name on ties).
+      for (const p of item.plurals ?? []) {
+        if (typeof p !== 'string') continue;
+        const key = normalize(p);
+        if (!key) continue;
+        let best = forms[0]!;
+        let bestD = Infinity;
+        for (const f of forms) {
+          const d = editDistance(key, f.key);
+          if (d < bestD) {
+            bestD = d;
+            best = f;
+          }
+        }
+        put(this.plural, key, { item, itemIdx, form: best.form, formKeyLen: best.key.length, rank: 0 });
+      }
+      // Rule-based plurals of the name and each alias.
+      for (const f of forms) {
+        for (const p of pluralForms(f.form)) {
+          const key = normalize(p);
+          if (key === f.key) continue;
+          put(this.plural, key, { item, itemIdx, form: f.form, formKeyLen: f.key.length, rank: f.rank + 1 });
+        }
+      }
+    });
+
+    const addCandidate = (key: string, entry: Entry, isPlural: boolean) => {
+      const allowed = allowedTypos(entry.formKeyLen);
+      if (allowed === 0) return;
+      let bucket = this.byLength.get(key.length);
+      if (!bucket) this.byLength.set(key.length, (bucket = []));
+      const pref = (entry.form === entry.item.name ? 0 : 2) + (isPlural ? 1 : 0);
+      bucket.push({ key, entry, allowed, pref });
+    };
+    for (const [key, entry] of this.exact) addCandidate(key, entry, false);
+    for (const [key, entry] of this.plural) if (!this.exact.has(key)) addCandidate(key, entry, true);
+  }
+
+  /** Unique closest item within its allowed distance, or null when none or ambiguous. */
+  typo(key: string): Entry | null {
+    const len = key.length;
+    let best = MAX_TYPOS + 1;
+    let winner: Candidate | null = null;
+    let ambiguous = false;
+    for (let l = len - MAX_TYPOS; l <= len + MAX_TYPOS; l++) {
+      const bucket = this.byLength.get(l);
+      if (!bucket) continue;
+      const lenDiff = Math.abs(l - len);
+      for (const c of bucket) {
+        if (lenDiff > c.allowed) continue;
+        const limit = c.allowed < best ? c.allowed : best;
+        if (lenDiff > limit) continue;
+        const d = boundedEditDistance(key, c.key, limit);
+        if (d > limit) continue;
+        if (d < best) {
+          best = d;
+          winner = c;
+          ambiguous = false;
+        } else if (winner && c.entry.item !== winner.entry.item) {
+          ambiguous = true;
+        } else if (winner && c.pref < winner.pref) {
+          winner = c; // same item via several keys: prefer its name
+        }
+      }
+    }
+    return ambiguous || !winner ? null : winner.entry;
+  }
+}
+
 /**
  * Indexes item.name, item.aliases, item.plurals and rule-based plurals
  * (s, es, ies, ves, plus common irregulars) of the name and each alias.
  * When two items share a key, a canonical-name match wins over an alias match.
  */
 export function buildMatchIndex(items: Item[]): MatchIndex {
-  return notImplemented('buildMatchIndex');
+  return new Index(items);
 }
 
 /**
@@ -31,5 +156,14 @@ export function buildMatchIndex(items: Item[]): MatchIndex {
  * at the minimum distance found.
  */
 export function matchInput(index: MatchIndex, input: string): MatchResult {
-  return notImplemented('matchInput');
+  if (!(index instanceof Index)) throw new Error('matchInput: index was not built by buildMatchIndex');
+  const key = normalize(input);
+  if (!key) return { ok: false };
+  const exact = index.exact.get(key);
+  if (exact) return { ok: true, item: exact.item, form: exact.form, via: 'exact' };
+  const plural = index.plural.get(key);
+  if (plural) return { ok: true, item: plural.item, form: plural.form, via: 'plural' };
+  const typo = index.typo(key);
+  if (typo) return { ok: true, item: typo.item, form: typo.form, via: 'typo' };
+  return { ok: false };
 }

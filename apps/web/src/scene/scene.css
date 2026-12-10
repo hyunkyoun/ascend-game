@@ -1,0 +1,399 @@
+/* Ascent scene. Every ambient loop animates transform/opacity only. */
+
+.as-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+  contain: strict;
+  background: #6fa9db;
+}
+
+.as-world {
+  position: absolute;
+  inset: 0;
+}
+
+.as-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--sky-top, #6fa9db) 0%,
+    var(--sky-mid, #a3cdea) 58%,
+    var(--sky-bot, #f2dcc2) 100%
+  );
+}
+
+.as-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.as-layer.as-fixed {
+  will-change: opacity;
+}
+
+.as-bld {
+  display: block;
+}
+
+.as-room,
+.as-washer-clip {
+  overflow: hidden;
+}
+
+.as-shadow {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(28, 26, 66, 0.38), rgba(28, 26, 66, 0));
+}
+
+/* ------------------------------------------------------------ ambient life */
+
+.as-flicker {
+  animation: as-flicker 8s steps(1, end) infinite;
+}
+@keyframes as-flicker {
+  0% { opacity: 1; }
+  40% { opacity: 1; }
+  42% { opacity: 0.12; }
+  44% { opacity: 0.85; }
+  46% { opacity: 0.08; }
+  72% { opacity: 0.08; }
+  74% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.as-pace {
+  position: absolute;
+  animation: as-pace 9s ease-in-out infinite;
+}
+@keyframes as-pace {
+  0%, 8% { transform: translateX(0); }
+  46%, 56% { transform: translateX(var(--dx)); }
+  94%, 100% { transform: translateX(0); }
+}
+
+.as-party-light {
+  opacity: 0;
+  animation: as-party-light 1.6s steps(1, end) infinite;
+}
+.as-party-light-b {
+  animation-delay: -0.8s;
+}
+@keyframes as-party-light {
+  0% { opacity: 0; }
+  25% { opacity: 0.55; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.as-party-bob {
+  animation: as-party-bob 0.46s ease-in-out infinite;
+}
+@keyframes as-party-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.as-washer {
+  animation: as-washer 16s ease-in-out infinite;
+}
+@keyframes as-washer {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-40px); }
+}
+
+.as-wipe {
+  transform-origin: 0 50%;
+  animation: as-wipe 1.3s ease-in-out infinite;
+}
+@keyframes as-wipe {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(18deg); }
+}
+
+.as-sway {
+  transform-origin: 50% 100%;
+  animation: as-sway 3.2s ease-in-out infinite;
+}
+.as-sway-b {
+  animation-duration: 4.1s;
+  animation-delay: -1s;
+}
+@keyframes as-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.as-drip {
+  opacity: 0;
+  animation: as-drip 1s linear infinite;
+}
+@keyframes as-drip {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(24px); opacity: 0; }
+}
+
+.as-beacon {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ff5a4a 0%, #ff5a4a 34%, rgba(255, 90, 74, 0.35) 56%, rgba(255, 90, 74, 0));
+  animation: as-blink 2s linear infinite;
+}
+.as-beacon-sm {
+  animation-duration: 1.4s;
+}
+@keyframes as-blink {
+  0%, 100% { opacity: 0.15; }
+  8% { opacity: 1; }
+  22% { opacity: 0.15; }
+}
+
+.as-cross {
+  animation: as-cross 20s linear infinite;
+}
+@keyframes as-cross {
+  from { transform: translateX(var(--from)); }
+  to { transform: translateX(var(--to)); }
+}
+
+.as-flap {
+  display: block;
+  transform-origin: 50% 70%;
+  animation: as-flap 0.5s ease-in-out infinite;
+}
+@keyframes as-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(-0.55); }
+}
+
+.as-rotor {
+  animation: as-rotor 0.16s linear infinite;
+}
+.as-rotor-fast {
+  animation-name: as-rotor-y;
+  animation-duration: 0.1s;
+}
+@keyframes as-rotor {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.1); }
+}
+@keyframes as-rotor-y {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
+}
+
+.as-drift {
+  animation: as-drift 24s ease-in-out infinite;
+}
+@keyframes as-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(var(--dx)); }
+}
+
+.as-bob {
+  animation: as-bob 6s ease-in-out infinite;
+}
+@keyframes as-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--amp)); }
+}
+
+.as-twinkle {
+  animation: as-twinkle 3s ease-in-out infinite;
+}
+@keyframes as-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.65); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.as-spin {
+  animation: as-spin 60s linear infinite;
+}
+.as-orbit {
+  animation: as-spin 26s linear infinite;
+}
+@keyframes as-spin {
+  to { transform: rotate(360deg); }
+}
+
+.as-aurora {
+  animation: as-aurora 10s ease-in-out infinite;
+}
+@keyframes as-aurora {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(5%); opacity: 1; }
+}
+
+.as-meteor {
+  opacity: 0;
+  animation: as-meteor 7s linear infinite;
+}
+@keyframes as-meteor {
+  0% { opacity: 0; transform: rotate(-24deg) translateX(0); }
+  3% { opacity: 1; }
+  9% { opacity: 0; transform: rotate(-24deg) translateX(-160px); }
+  100% { opacity: 0; transform: rotate(-24deg) translateX(-160px); }
+}
+
+.as-comet {
+  animation: as-comet 60s ease-in-out infinite;
+}
+@keyframes as-comet {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(var(--dx)); }
+}
+
+.as-step {
+  animation: as-step 0.5s ease-in-out infinite;
+}
+.as-step-fast {
+  animation-duration: 0.3s;
+}
+@keyframes as-step {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.as-peck {
+  display: block;
+  transform-origin: 40% 90%;
+  animation: as-peck 2.6s ease-in-out infinite;
+}
+@keyframes as-peck {
+  0%, 60%, 100% { transform: rotate(0); }
+  68% { transform: rotate(20deg); }
+  76% { transform: rotate(0); }
+  84% { transform: rotate(20deg); }
+}
+
+.as-signal {
+  opacity: 0.18;
+  animation: 9s steps(1, end) infinite;
+}
+.as-signal-0 { animation-name: as-sig0; }
+.as-signal-1 { animation-name: as-sig1; }
+.as-signal-2 { animation-name: as-sig2; }
+@keyframes as-sig0 {
+  0% { opacity: 1; }
+  45% { opacity: 0.18; }
+  100% { opacity: 0.18; }
+}
+@keyframes as-sig1 {
+  0% { opacity: 0.18; }
+  45% { opacity: 1; }
+  55% { opacity: 0.18; }
+  100% { opacity: 0.18; }
+}
+@keyframes as-sig2 {
+  0% { opacity: 0.18; }
+  55% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+/* ------------------------------------------------------------------ sprite */
+
+.as-sprite {
+  position: absolute;
+  z-index: 120;
+}
+
+.as-sprite-light,
+.as-sprite-bob,
+.as-sprite-react {
+  position: absolute;
+}
+.as-sprite-bob,
+.as-sprite-react {
+  inset: 0;
+}
+
+.as-sprite-glow,
+.as-sprite-flare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.as-sprite-glow {
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 224, 156, 0.92),
+    rgba(255, 178, 96, 0.45) 36%,
+    rgba(255, 140, 80, 0.12) 68%,
+    rgba(255, 140, 80, 0)
+  );
+}
+.as-sprite-flare {
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 246, 214, 0.95), rgba(255, 200, 120, 0.35) 40%, rgba(255, 180, 100, 0));
+}
+
+.as-sprite-bob.is-ground {
+  transform-origin: 50% 90%;
+  animation: as-breathe 3.4s ease-in-out infinite;
+}
+.as-sprite-bob.is-floating {
+  animation: as-hover 2.8s ease-in-out infinite;
+}
+.as-sprite-bob.is-ended {
+  animation: as-hover 4.4s ease-in-out infinite;
+}
+@keyframes as-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(0.985, 1.03); }
+}
+@keyframes as-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.as-sprite-arm {
+  position: absolute;
+}
+.as-sprite-arm-l {
+  transform-origin: 100% 50%;
+  transform: rotate(-30deg);
+}
+.as-sprite-arm-r {
+  transform-origin: 0% 50%;
+  transform: rotate(30deg);
+}
+
+.as-sprite-ember {
+  position: absolute;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff2c2, #ffb24f 60%, rgba(255, 150, 70, 0));
+}
+.as-sprite-spark {
+  position: absolute;
+  opacity: 0;
+}
+
+/* --------------------------------------------------------- reduced motion */
+
+.as-scene.is-reduced .as-amb,
+.as-scene.is-reduced .as-sprite-bob {
+  animation: none !important;
+}
+.as-scene.is-reduced .as-meteor {
+  opacity: 0;
+}
+.as-scene.is-reduced .as-signal-0 {
+  opacity: 1;
+}
+.as-scene.is-reduced .as-party-light {
+  opacity: 0.25;
+}
+.as-scene.is-reduced .as-drip {
+  opacity: 0;
+}

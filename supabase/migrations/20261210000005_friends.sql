@@ -58,7 +58,7 @@ begin
     raise exception using errcode = 'ASU05', message = 'Choose a username first.';
   end if;
   select id into v_to from public.profiles
-  where username = trim(coalesce(p_username, ''))::public.citext;
+  where lower(username::text) = lower(trim(coalesce(p_username, '')));
   if v_to is null then
     raise exception using errcode = 'ASF01', message = 'No player with that username.';
   end if;

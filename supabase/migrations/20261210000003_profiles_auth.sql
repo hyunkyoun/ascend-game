@@ -1,6 +1,12 @@
 -- Ascend: profiles, sign-up trigger, usernames and referral claims.
+-- citext note: with `search_path = ''` the citext `=` operator (in whichever schema the extension
+-- lives) is not visible, so comparisons use lower(col::text) = lower(value), backed by expression
+-- indexes below.
 -- Error convention for RPCs: RAISE with a custom SQLSTATE (documented in docs/API.md) and a
 -- friendly message. PostgREST returns { code, message, details, hint } with HTTP 400.
+
+create index if not exists profiles_username_lower_idx on public.profiles (lower(username::text));
+create index if not exists invites_email_lower_idx on public.invites (lower(email::text), created_at desc) where email is not null;
 
 -- ---------------------------------------------------------------- helpers
 
@@ -87,7 +93,7 @@ begin
 
   if p_email is not null then
     select id into v_invite from public.invites
-    where inviter_id = v_referrer and status = 'sent' and email = p_email::public.citext
+    where inviter_id = v_referrer and status = 'sent' and lower(email::text) = lower(p_email)
     order by created_at desc limit 1;
   end if;
   if v_invite is not null then
@@ -111,7 +117,7 @@ begin
   if v_username is not null and (
        v_username !~ '^[A-Za-z0-9_]{3,20}$'
        or public._username_reserved(v_username)
-       or exists (select 1 from public.profiles where username = v_username::public.citext)) then
+       or exists (select 1 from public.profiles where lower(username::text) = lower(v_username))) then
     v_username := null; -- the client prompts for a username later
   end if;
 
@@ -177,7 +183,7 @@ begin
     raise exception using errcode = 'ASA01', message = 'Please sign in first.';
   end if;
   perform public._check_username(v_name);
-  if exists (select 1 from public.profiles where username = v_name::public.citext and id <> v_uid) then
+  if exists (select 1 from public.profiles where lower(username::text) = lower(v_name) and id <> v_uid) then
     raise exception using errcode = 'ASU02', message = 'That username is taken. Please pick another.';
   end if;
   begin

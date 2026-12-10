@@ -12,7 +12,7 @@
 create or replace function public.prepare_invite(p_inviter uuid, p_email text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
-  v_email public.citext := lower(trim(coalesce(p_email, '')))::public.citext;
+  v_email text := lower(trim(coalesce(p_email, '')));
   v_username text;
   v_code text;
   v_inviter_email text;
@@ -34,9 +34,9 @@ begin
   end if;
 
   select u.email into v_inviter_email from auth.users u where u.id = p_inviter;
-  select u.id into v_target from auth.users u where lower(u.email) = lower(v_email::text) limit 1;
+  select u.id into v_target from auth.users u where lower(u.email) = v_email limit 1;
 
-  if v_target = p_inviter or lower(coalesce(v_inviter_email, '')) = lower(v_email::text) then
+  if v_target = p_inviter or lower(coalesce(v_inviter_email, '')) = v_email then
     insert into public.invites (inviter_id, email, code) values (p_inviter, v_email, v_code);
     return jsonb_build_object('action', 'skip', 'username', v_username, 'code', v_code);
   end if;
@@ -51,7 +51,7 @@ begin
     return jsonb_build_object('action', 'friend_request', 'username', v_username, 'code', v_code);
   end if;
 
-  if exists (select 1 from public.invites where email = v_email and created_at > now() - interval '7 days') then
+  if exists (select 1 from public.invites where lower(email::text) = v_email and created_at > now() - interval '7 days') then
     insert into public.invites (inviter_id, email, code) values (p_inviter, v_email, v_code);
     return jsonb_build_object('action', 'skip', 'username', v_username, 'code', v_code);
   end if;

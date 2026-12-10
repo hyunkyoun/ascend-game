@@ -1742,7 +1742,7 @@
   {
     "id": "musicals",
     "name": "Musicals",
-    "item_count": 550,
+    "item_count": 120,
     "available_fields": [],
     "tags": [
       "theatre",
@@ -2498,7 +2498,7 @@
   {
     "id": "superheroes",
     "name": "Superheroes",
-    "item_count": 1011,
+    "item_count": 208,
     "available_fields": [],
     "tags": [
       "fiction",

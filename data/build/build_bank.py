@@ -161,7 +161,7 @@ class CategoryBuild:
                 continue
             m = members[qid]
             taxon_names = set(m.get("taxon_names", []))
-            if taxon_names and not keep_taxon and m["label"].lower() in taxon_names:
+            if taxon_names and not keep_taxon and origin != "candidate" and m["label"].lower() in taxon_names:
                 self.drops["scientific name only"] += 1
                 continue
             rec = {
@@ -184,7 +184,9 @@ class CategoryBuild:
         words = clean_label(label).split()
         if len(words) >= 2 and not out:
             last = words[-1]
-            if last[:1].isupper() and len(last) > 3 and last.lower() not in {"jr.", "sr.", "iii", "ii"}:
+            # Skip ordinary nouns, so fictional names don't yield "Woman" (Wonder Woman) or "Mouse".
+            if (last[:1].isupper() and len(last) > 3 and last.lower() not in {"jr.", "sr.", "iii", "ii"}
+                    and not wnet.is_noun(last.lower())):
                 out.append(last)
         return out
 
@@ -254,9 +256,21 @@ class CategoryBuild:
         still = [n for n in pending if n not in verified_qids]
         if verified_qids and src:
             qids = sorted(set(verified_qids.values()), key=_qid_sort)
-            sub = {"where": "VALUES ?item { " + " ".join(f"wd:{q}" for q in qids) + " }"}
+            sub = {"where": "VALUES ?item { " + " ".join(f"wd:{q}" for q in qids) + " }",
+                   "taxon_names": "taxon" in src}
             before = len(self.records)
             self.add_wikidata(client, sub, 1, origin="candidate")
+            # A candidate that resolved to a taxon labelled with its scientific name ("Elephantidae")
+            # is shown under the common name that was verified ("elephant").
+            by_qid = {}
+            for name, qid in verified_qids.items():
+                by_qid.setdefault(qid, name)
+            for rec in self.records[before:]:
+                name = by_qid.get(rec["qid"])
+                if name and rec["label"].lower() in rec["taxon_names"]:
+                    rec["aliases_raw"].append(rec["label"])
+                    rec["label"] = name
+                    rec["common"] = name == name.lower()
             self.counts["candidates_verified_wikidata"] = len(self.records) - before
         wn_src = self.cat.get("wordnet")
         for name in still:

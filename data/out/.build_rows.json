@@ -2164,17 +2164,15 @@
  },
  {
   "id": "musicals",
-  "count": 550,
+  "count": 120,
   "counts": {
-   "wikidata_raw": 577
+   "wikidata_raw": 124
   },
   "drops": {
-   "name too long": 16,
-   "untypeable name": 2,
-   "duplicate name": 9
+   "name too long": 4
   },
   "coverage": {
-   "year": 0.49272727272727274
+   "year": 0.8333333333333334
   },
   "rejected": []
  },
@@ -3121,12 +3119,12 @@
  },
  {
   "id": "superheroes",
-  "count": 1011,
+  "count": 208,
   "counts": {
-   "wikidata_raw": 1083
+   "wikidata_raw": 211
   },
   "drops": {
-   "duplicate name": 72
+   "duplicate name": 3
   },
   "coverage": {},
   "rejected": []

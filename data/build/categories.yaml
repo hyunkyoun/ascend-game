@@ -2077,7 +2077,7 @@ categories:
     wikidata:
       class: Q188784
       path: wdt:P31/wdt:P279*|wdt:P106
-      min_sitelinks: 1
+      min_sitelinks: 10
     fields:
       year: [P4584]
 
@@ -2317,7 +2317,7 @@ categories:
     plurals: never
     wikidata:
       where: "{ ?item wdt:P31 wd:Q2743 } UNION { ?item wdt:P7937 wd:Q2743 }"
-      min_sitelinks: 3
+      min_sitelinks: 10
     fields:
       year: [P1191, P577, P571]
 

@@ -36,7 +36,7 @@
 {"id":"Q11820","name":"Martin Van Buren","aliases":["Buren","Van Buren","Martin van Ruin","President Van Buren","President Martin Van Buren","Old Kinderhook","The Mistletoe Politician"],"popularity":0.86,"qid":"Q11820","year":1782},
 {"id":"Q12306","name":"Millard Fillmore","aliases":["Fillmore","President Fillmore"],"popularity":0.852,"qid":"Q12306","year":1800},
 {"id":"Q47622","name":"Mr. Garrison","aliases":["Garrison","Janet Garrison","Herbert Garrison"],"popularity":0.439,"qid":"Q47622"},
-{"id":"Q7241241","name":"President Robert L. Booth","aliases":["Booth"],"popularity":0.0,"qid":"Q7241241"},
+{"id":"Q7241241","name":"President Robert L. Booth","aliases":[],"popularity":0.0,"qid":"Q7241241"},
 {"id":"Q7241251","name":"President Winthrop","aliases":["Winthrop"],"popularity":0.0,"qid":"Q7241251"},
 {"id":"Q7242478","name":"Prez","aliases":[],"popularity":0.139,"qid":"Q7242478"},
 {"id":"Q113227667","name":"Quentin Trembley","aliases":["Trembley","Quentin Trembley III"],"popularity":0.0,"qid":"Q113227667"},

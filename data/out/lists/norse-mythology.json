@@ -236,8 +236,8 @@
 {"id":"Q1470067","name":"Vingólf","aliases":[],"popularity":0.05,"qid":"Q1470067"},
 {"id":"Q1263694","name":"Völsung","aliases":["Wæls"],"popularity":0.217,"qid":"Q1263694"},
 {"id":"Q2070934","name":"Vör","aliases":[],"popularity":0.475,"qid":"Q2070934"},
-{"id":"Q33150","name":"Wayland the Smith","aliases":["Smith","Wayland","Völund","Weland"],"popularity":0.54,"qid":"Q33150"},
+{"id":"Q33150","name":"Wayland the Smith","aliases":["Wayland","Völund","Weland"],"popularity":0.54,"qid":"Q33150"},
 {"id":"Q1300497","name":"Ýdalir","aliases":[],"popularity":0.217,"qid":"Q1300497"},
 {"id":"Q131135","name":"Yggdrasil","aliases":["Iggdrasil","Weltesche"],"popularity":1.0,"qid":"Q131135"},
-{"id":"Q1715040","name":"Yule Lads","aliases":["Lads"],"popularity":0.374,"qid":"Q1715040"}
+{"id":"Q1715040","name":"Yule Lads","aliases":[],"popularity":0.374,"qid":"Q1715040"}
 ]

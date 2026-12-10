@@ -20,7 +20,7 @@ import { TIMER } from '../scoring/config.ts';
 import { scoreAnswer } from '../scoring/scoring.ts';
 import { buildMatchIndex } from '../validate/matcher.ts';
 import { validateAnswer } from '../validate/validator.ts';
-import { ATTEMPT_LIMITS, InvalidAttemptsError, validateAttempts } from './attempts.ts';
+import { ATTEMPT_LIMITS, InvalidAttemptsError, sanitizeInput, validateAttempts } from './attempts.ts';
 
 export interface RunEngine {
   readonly puzzle: Puzzle;
@@ -47,9 +47,11 @@ export interface RunEngine {
    *   (20s + 5s per correct - 1s per wrong), so a replay from t=0 makes exactly the same
    *   decisions as the live run, even with fractional epoch timestamps.
    * - Recorded attempts always pass validateAttempts: atMs never goes below 0 or below the
-   *   previous attempt (a clock that jumps back counts as "no time passed"), input longer than
-   *   ATTEMPT_LIMITS.maxInputLength is cut to that length, submits beyond maxAttempts are
-   *   ignored, and the run ends once atMs passes maxAtMs.
+   *   previous attempt (a clock that jumps back counts as "no time passed"), unpaired
+   *   surrogates become U+FFFD, input longer than ATTEMPT_LIMITS.maxInputLength is cut to that
+   *   length without splitting a surrogate pair, submits beyond maxAttempts are ignored, and the
+   *   run ends once atMs passes maxAtMs.
+   * - Any action whose `now` is not a finite number is ignored.
    */
   reduce(state: RunState, action: RunAction): RunState;
   /** max(0, deadline - now); 20s before start; 0 after end. */
@@ -126,20 +128,21 @@ function buildRunContext(puzzle: Puzzle): RunContext {
   for (const item of [...items].sort(compareItems)) if (!byId.has(item.id)) byId.set(item.id, item);
 
   function decide(view: RunView, rawInput: string, now: number): Decision {
-    if (typeof now !== 'number' || Number.isNaN(now)) return { kind: 'ignore' };
+    if (typeof now !== 'number' || !Number.isFinite(now)) return { kind: 'ignore' };
     const lastAttempt = view.attempts[view.attempts.length - 1];
     const atMs = Math.max(0, now - view.startedAt, lastAttempt ? lastAttempt.atMs : 0);
     if (outOfTime(atMs, view.chain.length, view.wrongCount)) return { kind: 'end' };
     if (typeof rawInput !== 'string' || rawInput.trim() === '') return { kind: 'ignore' };
     if (view.attempts.length >= ATTEMPT_LIMITS.maxAttempts) return { kind: 'ignore' };
-    const input = rawInput.length > ATTEMPT_LIMITS.maxInputLength ? rawInput.slice(0, ATTEMPT_LIMITS.maxInputLength) : rawInput;
+    // Identity for attempts that passed validateAttempts, so replay sees the same input.
+    const input = sanitizeInput(rawInput, ATTEMPT_LIMITS.maxInputLength);
     const attempt: Attempt = { input, atMs };
 
     const last = view.chain[view.chain.length - 1];
     const lastItem = last ? byId.get(last.itemId) : undefined;
     const prev: Answer | null = last && lastItem ? { item: lastItem, form: last.form, typed: last.typed } : null;
-    // The validator only reads used.get(); a view avoids building a Map from the whole chain.
-    const used = { get: (id: ItemId) => view.usedForm(id) } as unknown as ReadonlyMap<ItemId, string>;
+    // A lookup view avoids building a Map from the whole chain.
+    const used = { get: (id: ItemId) => view.usedForm(id) };
     const result = validateAnswer({ category: puzzle.category, index, axis, prev, used }, input);
 
     if (!result.ok) {
@@ -220,6 +223,7 @@ export function createRunEngine(puzzle: Puzzle): RunEngine {
     axis,
     initialState: freshState,
     reduce(state, action) {
+      if (typeof action.now !== 'number' || !Number.isFinite(action.now)) return state;
       switch (action.type) {
         case 'start':
           if (state.status !== 'ready') return state;

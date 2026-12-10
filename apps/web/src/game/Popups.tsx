@@ -8,7 +8,7 @@ interface Live extends PopupSpec {
   order: number;
 }
 
-const LIFETIME_MS = 1500;
+const LIFETIME_MS = 1200;
 const STAGGER_MS = 140;
 
 interface Props {
@@ -32,9 +32,13 @@ export function Popups({ event, eventSeq, filter, className }: Props) {
     if (eventSeq === seen.current) return;
     seen.current = eventSeq;
     const specs = popupsForEvent(event).filter(filterRef.current);
-    if (specs.length === 0) return;
+    if (specs.length === 0) {
+      setItems([]);
+      return;
+    }
     const fresh = specs.map((s, order) => ({ ...s, order, id: nextId.current++ }));
-    setItems((cur) => [...cur, ...fresh]);
+    // A new event replaces the previous one's callouts, so fast typing never piles them up.
+    setItems(fresh);
     const ids = new Set(fresh.map((f) => f.id));
     const t = setTimeout(() => {
       timers.current.delete(t);

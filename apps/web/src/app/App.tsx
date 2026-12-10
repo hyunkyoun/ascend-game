@@ -27,6 +27,11 @@ function createServices(): Services {
 
 const services = createServices();
 
+// Dev-only handle for debugging and e2e checks (e.g. window.__ascend.data.results.submitted).
+if (import.meta.env.DEV && typeof window !== 'undefined') {
+  (window as unknown as { __ascend: Services }).__ascend = services;
+}
+
 function RouteError() {
   const error = useRouteError();
   console.error(error);

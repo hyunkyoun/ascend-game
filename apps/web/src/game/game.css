@@ -389,13 +389,16 @@
 .popups--points {
   left: 0;
   right: 0;
-  bottom: calc(100% + 12px);
-  height: 0;
+  bottom: calc(100% + 10px);
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  gap: 6px;
 }
 
 .popups--timer {
-  left: 50%;
-  top: calc(100% + 10px);
+  right: calc(100% + 8px);
+  top: 50%;
 }
 
 .popup {
@@ -409,19 +412,18 @@
   font-size: 1.05rem;
   line-height: 1.2;
   opacity: 0;
-  animation: popup-rise 1.25s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation: popup-rise 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
 
-/* stacked up from the top edge of the category card, in the open sky above it */
+/* one row in the open sky just above the category card (stays short when the keyboard is up) */
 .popups--points .popup {
-  left: 50%;
-  bottom: calc(var(--slot, 0) * 36px);
-  translate: -50% 0;
+  position: relative;
 }
 
 .popups--timer .popup {
+  right: 0;
   top: 0;
-  translate: -50% 0;
+  translate: 0 -50%;
 }
 
 .popup--points { color: var(--paper); font-size: 1.25rem; }

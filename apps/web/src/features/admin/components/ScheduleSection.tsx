@@ -1,5 +1,5 @@
 /** Upcoming queue: next N days from admin_upcoming, per-row Swap / Veto / Pin / Unpin, scheduler. */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   AdminError,
@@ -514,7 +514,7 @@ function ConfirmDialog(props: {
   confirmLabel: string;
   danger?: boolean;
   withRefill?: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
   onClose: () => void;
   onConfirm: (refill: boolean) => Promise<void>;
 }) {

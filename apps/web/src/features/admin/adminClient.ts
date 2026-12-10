@@ -180,17 +180,54 @@ export async function fetchCatalog(client: SupabaseClient): Promise<Catalog> {
   };
 }
 
-/** A category's answer list (admins can read every answer_lists row). */
-export async function fetchAnswerList(client: SupabaseClient, categoryId: string): Promise<AnswerList> {
-  const { data, error } = await client
-    .from('answer_lists')
-    .select('items, version')
-    .eq('category_id', categoryId)
-    .maybeSingle();
-  if (error) throw toAdminError(error);
-  if (!data) throw new AdminError('ASD03', 'That category has no answer list.');
-  const row = data as { items: unknown; version: unknown };
-  return { items: Array.isArray(row.items) ? (row.items as AnswerItem[]) : [], version: num(row.version) };
+/**
+ * Accepts every answer-list shape the backend has used or may use: a bare `Item[]`
+ * (get_answer_list today), `{ items, version }` (planned get_answer_list shape, and the
+ * answer_lists row), or a row whose `items` is itself `{ items, version }`. Items without a
+ * string id and name are dropped. Returns null if nothing recognizable was given.
+ */
+export function parseAnswerList(raw: unknown, fallbackVersion: number | null = null): AnswerList | null {
+  let items: unknown = null;
+  let version: unknown = fallbackVersion;
+  if (Array.isArray(raw)) {
+    items = raw;
+  } else if (raw && typeof raw === 'object') {
+    const o = raw as { items?: unknown; version?: unknown };
+    if (o.version !== undefined && o.version !== null) version = o.version;
+    if (Array.isArray(o.items)) items = o.items;
+    else if (o.items && typeof o.items === 'object') return parseAnswerList(o.items, version === null ? null : num(version));
+  }
+  if (!Array.isArray(items)) return null;
+  const clean = items.filter(
+    (i): i is AnswerItem => !!i && typeof i === 'object' && typeof (i as AnswerItem).id === 'string' && typeof (i as AnswerItem).name === 'string',
+  );
+  const v = version === null || version === undefined ? NaN : num(version);
+  return { items: clean, version: Number.isFinite(v) ? v : 0 };
+}
+
+/**
+ * A category's answer list. Primary path: the `answer_lists` row (admins can read every row).
+ * Fallback (if that read fails or returns nothing and a puzzle id is known): `get_answer_list`,
+ * which admins may call for any puzzle; either of its shapes is accepted.
+ */
+export async function fetchAnswerList(client: SupabaseClient, categoryId: string, puzzleId?: string | null): Promise<AnswerList> {
+  let firstError: AdminError | null = null;
+  const { data, error } = await client.from('answer_lists').select('items, version').eq('category_id', categoryId).maybeSingle();
+  if (error) firstError = toAdminError(error);
+  else if (data) {
+    const parsed = parseAnswerList(data);
+    if (parsed) return parsed;
+  }
+  if (puzzleId) {
+    const res = await client.rpc('get_answer_list', { p_puzzle_id: puzzleId });
+    if (!res.error) {
+      const parsed = parseAnswerList(res.data);
+      if (parsed) return parsed;
+    } else if (!firstError) {
+      firstError = toAdminError(res.error);
+    }
+  }
+  throw firstError ?? new AdminError('ASD03', 'That category has no answer list.');
 }
 
 // ---------------------------------------------------------------- rejected answers

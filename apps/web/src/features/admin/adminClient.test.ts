@@ -10,6 +10,7 @@ import {
   fetchSchedulerRuns,
   fetchUpcoming,
   normalizeWarnings,
+  parseAnswerList,
   pinPuzzle,
   resolveRejection,
   runScheduler,
@@ -170,5 +171,29 @@ describe('against the fake client', () => {
   it('missing answer list maps to ASD03', async () => {
     const c = createFakeAdminClient({ now: NOW, size: 'small' });
     await expect(fetchAnswerList(c, 'nope')).rejects.toMatchObject({ code: 'ASD03' });
+  });
+});
+
+describe('answer list shapes (get_answer_list may return Item[] or { items, version })', () => {
+  const items = [{ id: 'a1', name: 'Lion', aliases: [] }, { id: 7, name: 'bad' }, null, { id: 'a2', name: 'Puma' }];
+  it('parses a bare array, an object, a table row and a nested object', () => {
+    expect(parseAnswerList(items)).toEqual({ items: [items[0], items[3]], version: 0 });
+    expect(parseAnswerList({ items, version: 5 })).toMatchObject({ version: 5 });
+    expect(parseAnswerList({ items: { items, version: 9 }, version: '4' })).toMatchObject({ version: 9 });
+    expect(parseAnswerList({ items: [...items] , version: '4' })!.items).toHaveLength(2);
+    expect(parseAnswerList({ items: items.slice(0, 1) }, 3)).toMatchObject({ version: 3 });
+    expect(parseAnswerList('nope')).toBeNull();
+    expect(parseAnswerList({ version: 2 })).toBeNull();
+  });
+
+  it('falls back to get_answer_list (either shape) when the table read gives nothing', async () => {
+    for (const shape of ['array', 'object'] as const) {
+      const c = createFakeAdminClient({ now: NOW, size: 'small', hideAnswerListsTable: true, answerListShape: shape });
+      const [r] = await fetchRejections(c, { limit: 1, offset: 0, onlyUnreviewed: true });
+      await expect(fetchAnswerList(c, r!.category_id)).rejects.toMatchObject({ code: 'ASD03' });
+      const list = await fetchAnswerList(c, r!.category_id, r!.puzzle_id);
+      expect(list.items.length).toBeGreaterThan(0);
+      expect(list.version).toBe(shape === 'object' ? 3 : 0);
+    }
   });
 });

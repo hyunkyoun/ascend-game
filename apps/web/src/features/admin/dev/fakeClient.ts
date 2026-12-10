@@ -29,6 +29,10 @@ export interface FakeOptions {
   latencyMs?: number;
   /** RPC names that fail with a generic error (to exercise rollback). */
   failRpcs?: string[];
+  /** get_answer_list return shape: bare Item[] (current) or { items, version } (planned). Default 'object'. */
+  answerListShape?: 'array' | 'object';
+  /** Make the answer_lists table read return no rows (exercises the get_answer_list fallback). */
+  hideAnswerListsTable?: boolean;
   /** Seed data size: 'full' (dev page) or 'small' (tests). */
   size?: 'full' | 'small';
 }
@@ -261,6 +265,14 @@ export function createFakeAdminClient(opts: FakeOptions = {}): SupabaseClient & 
 
   const rpcs: Record<string, (a: Record<string, unknown>) => Result> = {
     is_admin: () => ok(!!session && isAdmin),
+    get_answer_list: (a) => {
+      const p = [...puzzles.values()].find((x) => x.id === a.p_puzzle_id);
+      const readable = p && (isAdmin || (p.date >= liveStart && p.date <= liveEnd));
+      if (!p || !readable) return pgError('ASP01', 'Puzzle not found.');
+      const l = lists.get(p.category_id)!;
+      const items = l.items.map((i) => ({ ...i }));
+      return ok(opts.answerListShape === 'array' ? items : { items, version: l.version });
+    },
     admin_upcoming: (a) => {
       const denied = requireAdmin();
       if (denied) return denied;
@@ -420,7 +432,7 @@ export function createFakeAdminClient(opts: FakeOptions = {}): SupabaseClient & 
     category_axis_pairs: () => (session && isAdmin ? pairs.map((p) => ({ ...p })) : []),
     scheduler_runs: () => (session && isAdmin ? runs.map((r) => ({ ...r })) : []),
     answer_lists: () =>
-      session && isAdmin
+      session && isAdmin && !opts.hideAnswerListsTable
         ? [...lists.entries()].map(([category_id, l]) => ({ category_id, items: l.items.map((i) => ({ ...i })), version: l.version }))
         : [],
   };

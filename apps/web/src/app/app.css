@@ -1,0 +1,228 @@
+/*
+ * Ascend UI. Cut-paper layers over the ascent scene: every surface is a solid sheet of
+ * coloured paper with a hard offset "under-sheet" instead of a soft drop shadow.
+ * Palette is drawn from the scene: night indigo, plum, slate, lantern amber, and
+ * coral / teal / mustard accents.
+ */
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+
+:root {
+  --ink: #1f1b4d;
+  --ink-2: #2b2565;
+  --plum: #5a2f63;
+  --plum-deep: #3a1e3a;
+  --slate: #aeb1dc;
+  --paper: #fff6e8;
+  --amber: #ffb347;
+  --amber-deep: #c8742a;
+  --coral: #ff6b5e;
+  --teal: #3fd0bd;
+  --mustard: #f4c84a;
+
+  --font: 'Bricolage Grotesque Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --sheet-radius: 20px 24px 18px 22px;
+  --under: 0 5px 0 var(--plum);
+  --lift: 0 16px 32px -14px rgba(14, 10, 44, 0.6);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: dark;
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  color: var(--paper);
+  background: #0b1026;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#root {
+  height: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ sheets */
+
+.card {
+  position: relative;
+  background: var(--ink);
+  border-radius: var(--sheet-radius);
+  box-shadow: var(--under), var(--lift);
+  padding: 20px 20px 22px;
+}
+
+.card--paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 14px 16px 14px 15px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+
+.btn:active {
+  transform: translateY(3px);
+}
+
+.btn--amber {
+  background: var(--amber);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--amber-deep);
+}
+.btn--amber:active {
+  box-shadow: 0 1px 0 var(--amber-deep);
+}
+
+.btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 4px 0 var(--plum);
+}
+.btn--ink:active {
+  box-shadow: 0 1px 0 var(--plum);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--slate);
+}
+
+.btn--big {
+  min-height: 58px;
+  padding: 14px 40px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* ------------------------------------------------------------------ simple pages */
+
+.page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.page__body {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 12vh) 18px calc(var(--safe-bottom) + 24px);
+}
+
+.page__card {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 26px 24px 26px;
+}
+
+.page__kicker {
+  margin: 0;
+  color: var(--slate);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.page__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 8vw, 2.4rem);
+  line-height: 1.02;
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.page__name {
+  color: var(--amber);
+}
+
+.page__title-loading {
+  opacity: 0.7;
+}
+
+.page__text {
+  margin: 0 0 6px;
+  color: #e4e2f6;
+  max-width: 34ch;
+}
+
+.page__fine {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--slate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

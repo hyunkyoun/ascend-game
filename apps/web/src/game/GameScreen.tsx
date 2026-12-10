@@ -143,10 +143,13 @@ export function GameScreen({ puzzle, mode, onRunningChange }: Props) {
               <AltitudeStat altitude={altitude} />
             </div>
 
+            <div className="play__spacer" />
             <div className="play__stack">
-              <CategoryCard puzzle={puzzle} last={last} acceptSeq={acceptSeq} />
-              <div className="play__input">
+              <div className="play__card">
                 <Popups className="popups--points" event={state.lastEvent} eventSeq={state.eventSeq} filter={isPointsPopup} />
+                <CategoryCard puzzle={puzzle} last={last} acceptSeq={acceptSeq} />
+              </div>
+              <div className="play__input">
                 <AnswerInput
                   ref={inputRef}
                   disabled={!running}

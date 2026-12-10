@@ -1,0 +1,728 @@
+/* Game screen: the scene full-bleed, one overlay column on top. */
+
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0b1026;
+}
+
+.game__overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 12px);
+  z-index: 1;
+}
+
+.loading-note {
+  position: fixed;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  box-shadow: var(--under);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ pre-run */
+
+.prerun {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.prerun::before {
+  content: '';
+  flex: 0.55 1 0;
+}
+.prerun::after {
+  content: '';
+  flex: 1.45 1 0;
+}
+
+.prerun__card {
+  width: min(100%, 400px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 22px 24px;
+}
+
+.prerun__wordmark {
+  margin: -2px 0 2px;
+  font-size: clamp(3.4rem, 17vw, 4.6rem);
+  line-height: 0.9;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  color: var(--amber);
+  /* the lantern's glow, cut from paper: a hard plum under-layer */
+  text-shadow: 0 4px 0 var(--plum);
+}
+
+.prerun__title {
+  margin: 6px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.prerun__date {
+  margin: 0 0 12px;
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+
+.prerun__rules {
+  margin: 0 0 20px;
+  max-width: 32ch;
+  color: #e4e2f6;
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+
+.prerun__streak {
+  margin: 14px 0 0;
+  font-weight: 600;
+  color: var(--mustard);
+}
+
+/* ------------------------------------------------------------------ play */
+
+.play {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.play::after {
+  content: '';
+  flex: 1.5 1 0;
+}
+
+.hud {
+  width: min(100%, 440px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 10px;
+  flex: none;
+}
+
+.hud__center {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 7px 12px 8px;
+  background: var(--ink);
+  border-radius: 14px 16px 13px 15px;
+  box-shadow: 0 4px 0 var(--plum);
+  line-height: 1.05;
+}
+.hud-stat--score {
+  justify-self: start;
+}
+.hud-stat--alt {
+  justify-self: end;
+  text-align: right;
+}
+
+.hud-stat__value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-stat__label {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-timer {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--amber), 0 5px 0 var(--plum);
+  transition: background-color 160ms ease-out;
+}
+
+.hud-timer__value {
+  font-size: 2rem;
+  font-weight: 800;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hud-timer.is-urgent {
+  background: var(--coral);
+  box-shadow: inset 0 0 0 4px var(--paper), 0 5px 0 var(--plum-deep);
+  color: var(--ink);
+  animation: timer-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes timer-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.play__stack {
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  flex: none;
+}
+
+/* spacer + ::after: the stack sits a little above centre, leaving the lantern visible below;
+   both collapse when the keyboard shrinks the visual viewport */
+.play__spacer {
+  flex: 1 1 0;
+}
+
+.category-card {
+  padding: 18px 20px 16px;
+}
+
+.category-card__name {
+  margin: 0;
+  font-size: clamp(2.2rem, 10vw, 2.8rem);
+  line-height: 0.95;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.category-card__rule {
+  margin: 8px 0 0;
+  color: #dcdaf2;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* a scissor line between the rule and the answer to beat */
+.category-card__cut {
+  margin: 14px -4px 12px;
+  border-top: 2px dashed rgba(174, 177, 220, 0.4);
+}
+
+.beat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 2.4rem;
+}
+
+.beat__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.beat__word {
+  font-size: clamp(1.7rem, 7.5vw, 2.1rem);
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--amber);
+  overflow-wrap: anywhere;
+  animation: beat-land 360ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.beat__word.is-tight {
+  color: var(--teal);
+}
+
+@keyframes beat-land {
+  from { transform: translateY(-10px) scale(1.12); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.beat__hint {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e4e2f6;
+}
+
+/* ------------------------------------------------------------------ answer input */
+
+.play__card,
+.play__input {
+  position: relative;
+}
+
+.answer {
+  margin: 0;
+}
+
+.answer__field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 5px 5px 16px;
+  background: var(--paper);
+  border-radius: 16px 18px 15px 17px;
+  box-shadow: 0 5px 0 var(--amber-deep), var(--lift);
+}
+
+.answer__field:focus-within {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.answer__input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.3rem; /* >= 16px so iOS doesn't zoom on focus */
+  font-weight: 700;
+  caret-color: var(--plum);
+}
+.answer__input:focus {
+  outline: none;
+}
+.answer__input::placeholder {
+  color: #8a86ad;
+  font-weight: 500;
+}
+
+.answer__go {
+  flex: none;
+  min-width: 56px;
+  height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px 13px 11px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.answer__go:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.answer__field.is-rejected {
+  animation: answer-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both, answer-flash 520ms ease-out both;
+}
+
+@keyframes answer-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(5px); }
+  30%, 50%, 70% { transform: translateX(-9px); }
+  40%, 60% { transform: translateX(9px); }
+}
+
+@keyframes answer-flash {
+  0% { background: #ffd2cc; box-shadow: 0 5px 0 var(--coral), var(--lift); }
+  100% { background: var(--paper); }
+}
+
+.answer__reject {
+  margin: 12px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--plum-deep);
+  color: #ffc4bd;
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.answer__reject:empty {
+  visibility: hidden;
+}
+
+.play__over {
+  margin: 0 auto;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: var(--coral);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* ------------------------------------------------------------------ popups */
+
+.popups {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.popups--points {
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 12px);
+  height: 0;
+}
+
+.popups--timer {
+  left: 50%;
+  top: calc(100% + 10px);
+}
+
+.popup {
+  position: absolute;
+  white-space: nowrap;
+  padding: 3px 10px 4px;
+  border-radius: 10px 12px 9px 11px;
+  background: var(--ink);
+  box-shadow: 0 3px 0 var(--plum);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  opacity: 0;
+  animation: popup-rise 1.25s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* stacked up from the top edge of the category card, in the open sky above it */
+.popups--points .popup {
+  left: 50%;
+  bottom: calc(var(--slot, 0) * 36px);
+  translate: -50% 0;
+}
+
+.popups--timer .popup {
+  top: 0;
+  translate: -50% 0;
+}
+
+.popup--points { color: var(--paper); font-size: 1.25rem; }
+.popup--tight { color: var(--teal); }
+.popup--combo { color: var(--mustard); }
+.popup--fast { color: var(--amber); }
+.popup--time-plus { color: var(--teal); }
+.popup--time-minus { color: var(--ink); background: var(--coral); box-shadow: 0 3px 0 var(--plum-deep); }
+
+@keyframes popup-rise {
+  0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  14% { opacity: 1; transform: translateY(0) scale(1); }
+  70% { opacity: 1; transform: translateY(-6px); }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+/* ------------------------------------------------------------------ results */
+
+.game.is-results .game__overlay {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.results {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 28px;
+  animation: results-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes results-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+.results__hero {
+  padding: 18px 20px 18px;
+}
+
+.results__eyebrow {
+  margin: 0;
+  color: var(--slate);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.results__zone {
+  margin: 2px 0 0;
+  font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 76%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.results__zone:focus {
+  outline: none;
+}
+
+.results__score {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.results__score > span:first-child {
+  font-size: clamp(3rem, 15vw, 3.8rem);
+  line-height: 0.95;
+  font-weight: 800;
+  font-stretch: 80%;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+.results__score-unit {
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.results__stats {
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.results__stats > div {
+  padding: 8px 10px 9px;
+  border-radius: 12px 14px 11px 13px;
+  background: var(--ink-2);
+}
+.results__stats dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+.results__stats dd {
+  margin: 2px 0 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.results__stats dd small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--slate);
+  margin-top: 2px;
+}
+
+.results__actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.results__actions .btn {
+  flex: 1 1 140px;
+}
+
+.results__feedback {
+  margin: 8px 0 0;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: #ffc4bd;
+  overflow-wrap: anywhere;
+}
+.results__feedback:empty {
+  display: none;
+}
+
+.results__guest-invite {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+.results__next {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+.results__account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 5px 0 var(--amber-deep), var(--lift);
+}
+.results__account p {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 30ch;
+}
+
+.results__chain {
+  padding: 16px 16px 10px;
+}
+
+.results__chain-title {
+  margin: 0 4px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.results__chain-title span {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.results__empty {
+  margin: 4px 4px 10px;
+  color: #dcdaf2;
+}
+
+.chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chain__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 4px;
+  border-top: 1px dashed rgba(174, 177, 220, 0.22);
+}
+.chain__row:first-child {
+  border-top: 0;
+}
+
+.chain__n {
+  flex: none;
+  width: 2ch;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+.chain__form {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.chain__tight,
+.chain__fast {
+  flex: none;
+  padding: 1px 7px 2px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.chain__tight {
+  background: rgba(63, 208, 189, 0.16);
+  color: var(--teal);
+}
+.chain__fast {
+  background: rgba(255, 179, 71, 0.14);
+  color: var(--amber);
+}
+
+.chain__pts {
+  flex: none;
+  min-width: 3.5ch;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ larger screens */
+
+@media (min-width: 720px) {
+  .game__overlay {
+    padding-top: calc(var(--safe-top) + 24px);
+  }
+  .hud-timer {
+    width: 88px;
+    height: 88px;
+  }
+  .hud-timer__value {
+    font-size: 2.3rem;
+  }
+  .card {
+    padding: 22px 24px 24px;
+  }
+}
+
+/* wide screens: results move off-centre so the settled lantern stays in view beside them */
+@media (min-width: 1000px) {
+  .results {
+    margin: 0 auto 0 max(24px, calc(50% - 560px));
+  }
+}
+
+/* ------------------------------------------------------------------ reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-timer,
+  .hud-timer.is-urgent {
+    animation: none;
+    transition: none;
+  }
+  .beat__word {
+    animation: fade-in 200ms ease-out both;
+  }
+  /* no shake translation: a colour flash only */
+  .answer__field.is-rejected {
+    animation: answer-flash 700ms ease-out both;
+  }
+  .popup {
+    animation-name: popup-fade;
+  }
+  .results {
+    animation: fade-in 250ms ease-out both;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popup-fade {
+  0% { opacity: 0; }
+  15%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}

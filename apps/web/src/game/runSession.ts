@@ -7,6 +7,7 @@ import {
   InvalidAttemptsError,
   resumeRun,
   toRunResult,
+  validateAttempts,
   type Attempt,
   type Puzzle,
   type PuzzleMode,
@@ -31,17 +32,18 @@ export type RestoredRun =
  */
 export function recoverableAttempts(attempts: unknown): Attempt[] {
   if (!Array.isArray(attempts)) return [];
-  const out: Attempt[] = [];
-  let prev = 0;
-  for (const a of attempts.slice(0, ATTEMPT_LIMITS.maxAttempts)) {
-    if (typeof a !== 'object' || a === null) break;
-    const { input, atMs } = a as { input?: unknown; atMs?: unknown };
-    if (typeof input !== 'string' || input.length > ATTEMPT_LIMITS.maxInputLength) break;
-    if (typeof atMs !== 'number' || !Number.isFinite(atMs) || atMs < prev || atMs > ATTEMPT_LIMITS.maxAtMs) break;
-    prev = atMs;
-    out.push({ input, atMs });
+  const list = attempts.slice(0, ATTEMPT_LIMITS.maxAttempts);
+  // Prefix validity is monotone (a valid prefix's prefixes are valid), so binary-search the
+  // longest one, letting the engine own the rules.
+  let lo = 0;
+  let hi = list.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (validateAttempts(list.slice(0, mid)).ok) lo = mid;
+    else hi = mid - 1;
   }
-  return out;
+  const checked = validateAttempts(list.slice(0, lo));
+  return checked.ok ? checked.attempts : [];
 }
 
 /** Closes out a saved run from its snapshot (no replay). Used for unreplayable or stale saves. */
@@ -77,8 +79,8 @@ export function finishRun(puzzle: Puzzle, state: RunState, mode: PuzzleMode, now
  * Decides what to show when a puzzle screen opens, given the saved guest state.
  * - a stored daily result locks the puzzle;
  * - a saved in-progress run for this puzzle resumes, or finishes if its time ran out;
- * - attempts the engine refuses are trimmed to the valid prefix; if even that fails the run
- *   is closed out from its last snapshot.
+ * - attempts the engine refuses (tampering, corruption) end the run with the valid prefix;
+ *   if even that can't be replayed the run is closed out from its last snapshot.
  */
 export function restoreRun(puzzle: Puzzle, mode: PuzzleMode, store: StoreV1, nowEpochMs: number): RestoredRun {
   const done = store.results[puzzle.id];
@@ -87,18 +89,24 @@ export function restoreRun(puzzle: Puzzle, mode: PuzzleMode, store: StoreV1, now
   if (!saved || saved.puzzleId !== puzzle.id) return { kind: 'fresh' };
   const runMode = saved.mode ?? mode;
 
-  const attempt = (attempts: Attempt[]): RunState | null => {
+  const attempt = (attempts: Attempt[], at: number): RunState | null => {
     try {
-      return resumeRun(puzzle, attempts, saved.startedAtEpochMs, nowEpochMs);
+      return resumeRun(puzzle, attempts, saved.startedAtEpochMs, at);
     } catch (err) {
       if (err instanceof InvalidAttemptsError) return null;
       throw err;
     }
   };
-  const state = attempt(saved.attempts) ?? attempt(recoverableAttempts(saved.attempts));
-  if (!state) return { kind: 'finished', result: resultFromSnapshot({ ...saved, mode: runMode }, nowEpochMs) };
-  if (state.status === 'running') return { kind: 'resumed', state };
-  return { kind: 'finished', result: finishRun(puzzle, state, runMode, nowEpochMs) };
+  const state = attempt(saved.attempts, nowEpochMs);
+  if (state) {
+    if (state.status === 'running') return { kind: 'resumed', state };
+    return { kind: 'finished', result: finishRun(puzzle, state, runMode, nowEpochMs) };
+  }
+  // The save was tampered with or corrupted: end the run with what can be recovered
+  // (the valid prefix, replayed to its own deadline) rather than letting it continue.
+  const recovered = attempt(recoverableAttempts(saved.attempts), saved.startedAtEpochMs + ATTEMPT_LIMITS.maxAtMs + 1);
+  if (recovered) return { kind: 'finished', result: finishRun(puzzle, recovered, runMode, nowEpochMs) };
+  return { kind: 'finished', result: resultFromSnapshot({ ...saved, mode: runMode }, nowEpochMs) };
 }
 
 /**

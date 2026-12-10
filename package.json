@@ -1,0 +1,35 @@
+{
+  "name": "ascend",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @ascend/web",
+    "build": "npm run build -w @ascend/web",
+    "typecheck": "tsc -p packages/engine && tsc -p packages/scheduler && tsc -p apps/web && tsc -p tests",
+    "test": "vitest run",
+    "test:unit": "vitest run --project engine --project scheduler --project spec",
+    "test:security": "vitest run --project security",
+    "test:e2e": "playwright test",
+    "score-pairs": "tsx scripts/score-pairs.ts",
+    "upload-bank": "tsx scripts/upload-bank.ts",
+    "sync-shared": "tsx scripts/sync-shared.ts",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "@types/node": "^26.6.11",
+    "supabase": "^3.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

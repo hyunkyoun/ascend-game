@@ -60,11 +60,19 @@ export interface ProfileStats {
   last_daily_number: number | null;
 }
 
-export type InsertOutcome = { ok: true; row: StoredResult } | { ok: false; conflict: true; existing: StoredResult | null };
+export type InsertOutcome =
+  | { ok: true; row: StoredResult }
+  | { ok: false; conflict: true; existing: StoredResult | null }
+  /** The database's results window guard (ASX02) refused the row, e.g. the day rolled over. */
+  | { ok: false; notLive: true };
 
 export interface LoadedPuzzle {
+  /** The puzzle, with the answer list that the run is replayed against. */
   puzzle: Puzzle;
-  /** Current answer_lists.version for the puzzle's category. */
+  /**
+   * Version of that answer list: the client's listVersion when answer_list_versions still has
+   * it, otherwise the current answer_lists.version.
+   */
   listVersion: number;
 }
 
@@ -72,8 +80,11 @@ export interface SubmitDeps {
   /** Server receive time (epoch ms). */
   now(): number;
   getUser(token: string): Promise<AuthUser | null>;
-  /** The full puzzle (with answer list), loaded with the service role, or null. */
-  loadPuzzle(puzzleId: string): Promise<LoadedPuzzle | null>;
+  /**
+   * The full puzzle, loaded with the service role, or null. With a listVersion, the answer list of
+   * that version if it still exists (answer_list_versions), else the current list.
+   */
+  loadPuzzle(puzzleId: string, listVersion: number | null): Promise<LoadedPuzzle | null>;
   hasEntitlement(userId: string, entitlement: 'archive'): Promise<boolean>;
   insertResult(row: NewResultRow): Promise<InsertOutcome>;
   claimGuestStreak(userId: string, puzzleId: string, streak: number, maxStreak: number): Promise<void>;
@@ -186,7 +197,7 @@ export async function handleSubmitResult(req: SubmitRequest, deps: SubmitDeps): 
   if (typeof body === 'string') return fail(400, 'invalid_request', body);
 
   const now = deps.now();
-  const loaded = await deps.loadPuzzle(body.puzzleId);
+  const loaded = await deps.loadPuzzle(body.puzzleId, body.listVersion);
   if (!loaded) return fail(404, 'puzzle_not_found', 'That puzzle does not exist.');
   const { puzzle, listVersion } = loaded;
 
@@ -216,7 +227,11 @@ export async function handleSubmitResult(req: SubmitRequest, deps: SubmitDeps): 
   }
 
   if (body.listVersion !== null && body.listVersion !== listVersion) {
-    deps.log('submit-result: answer list version differs', { puzzleId: puzzle.id, client: body.listVersion, server: listVersion });
+    deps.log('submit-result: client list version not found, replaying against current', {
+      puzzleId: puzzle.id,
+      client: body.listVersion,
+      server: listVersion,
+    });
   }
 
   // Authoritative replay.
@@ -230,8 +245,14 @@ export async function handleSubmitResult(req: SubmitRequest, deps: SubmitDeps): 
   if (state.status !== 'ended' || state.deadline === null || state.startedAt === null) {
     return fail(400, 'invalid_run', 'The run did not end.');
   }
-  if (state.attempts.length !== body.attempts.length) {
-    return fail(400, 'invalid_run', 'An attempt was made after the timer ran out.');
+  // Attempts after the replayed deadline never counted: drop them and store what the engine
+  // used (an exact prefix, since parseBody rejects everything the engine would ignore).
+  const keptAttempts = body.attempts.slice(0, state.attempts.length);
+  if (keptAttempts.length !== body.attempts.length) {
+    deps.log('submit-result: dropped attempts after the deadline', {
+      puzzleId: puzzle.id,
+      dropped: body.attempts.length - keptAttempts.length,
+    });
   }
   const durationMs = state.deadline - state.startedAt;
   const endedAtMs = body.startedAtMs + durationMs;
@@ -245,12 +266,15 @@ export async function handleSubmitResult(req: SubmitRequest, deps: SubmitDeps): 
     altitude: state.chain.length,
     best_combo: state.bestComboStreak,
     chain: state.chain,
-    attempts: body.attempts,
+    attempts: keptAttempts,
     started_at: new Date(body.startedAtMs).toISOString(),
     ended_at: new Date(endedAtMs).toISOString(),
     list_version: listVersion,
     client_list_version: body.listVersion,
   });
+  if (!outcome.ok && 'notLive' in outcome) {
+    return fail(403, 'puzzle_not_live', "This puzzle is no longer today's puzzle.");
+  }
   if (!outcome.ok) {
     return fail(409, 'already_played', "You've already played this puzzle.", {
       result: outcome.existing ? toResultDto(outcome.existing) : null,

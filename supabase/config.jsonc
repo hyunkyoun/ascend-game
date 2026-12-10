@@ -481,6 +481,7 @@
   "functions": {
     "submit-result": { "verify_jwt": true },
     "send-invite": { "verify_jwt": true },
+    "delete-account": { "verify_jwt": true },
     "schedule-puzzles": { "verify_jwt": false }
   },
 

@@ -9,7 +9,7 @@ import { type InsertOutcome, LIMITS, type LoadedPuzzle, type StoredResult, handl
 const admin = createAdminClient();
 const RESULT_COLUMNS = 'id, user_id, puzzle_id, mode, score, altitude, best_combo, chain, started_at, ended_at, created_at';
 
-async function loadPuzzle(puzzleId: string): Promise<LoadedPuzzle | null> {
+async function loadPuzzle(puzzleId: string, clientVersion: number | null): Promise<LoadedPuzzle | null> {
   const { data: p, error } = await admin
     .from('puzzles')
     .select('id, number, date, axis_id, category_id')
@@ -17,17 +17,28 @@ async function loadPuzzle(puzzleId: string): Promise<LoadedPuzzle | null> {
     .maybeSingle();
   if (error) throw new Error(`load puzzle: ${error.message}`);
   if (!p) return null;
-  const [{ data: c, error: ce }, { data: list, error: le }] = await Promise.all([
+  const [{ data: c, error: ce }, { data: current, error: le }, { data: versioned, error: ve }] = await Promise.all([
     admin.from('categories').select('id, name, item_count, available_fields, tags').eq('id', p.category_id).single(),
     admin.from('answer_lists').select('items, version').eq('category_id', p.category_id).single(),
+    clientVersion === null
+      ? Promise.resolve({ data: null, error: null })
+      : admin
+          .from('answer_list_versions')
+          .select('items, version')
+          .eq('category_id', p.category_id)
+          .eq('version', clientVersion)
+          .maybeSingle(),
   ]);
-  if (ce || le || !c || !list) throw new Error(`load category ${p.category_id}: ${(ce ?? le)?.message ?? 'missing'}`);
+  if (ce || le || !c || !current) throw new Error(`load category ${p.category_id}: ${(ce ?? le)?.message ?? 'missing'}`);
+  if (ve) throw new Error(`load answer list version: ${ve.message}`);
+  const list = (versioned as { items: unknown; version: number } | null) ?? current;
+  const items = list.items as Item[];
   const puzzle: Puzzle = {
     id: p.id,
     number: p.number,
     date: p.date,
     axisId: p.axis_id,
-    category: { ...c, items: list.items as Item[] },
+    category: { ...c, item_count: items.length, items },
   };
   return { puzzle, listVersion: list.version };
 }
@@ -74,6 +85,7 @@ Deno.serve(async (req) => {
               .maybeSingle();
             return { ok: false, conflict: true, existing: (existing as StoredResult | null) ?? null };
           }
+          if (error.code === 'ASX02') return { ok: false, notLive: true };
           throw new Error(`insert result: ${error.message}`);
         },
         claimGuestStreak: async (userId, puzzleId, streak, maxStreak) => {

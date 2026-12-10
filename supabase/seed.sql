@@ -11,6 +11,18 @@
 --   * a few past daily results for alice and bob
 --   * scheduler cooldowns relaxed (only 7 categories exist locally)
 
+-- ---------------------------------------------------------------- safety guard
+-- Refuse to run anywhere that already has real data: any user outside @ascend.test, or any puzzle.
+do $$
+begin
+  if exists (select 1 from auth.users where email is null or email not like '%@ascend.test') then
+    raise exception 'seed.sql refused: auth.users contains non-test accounts. This seed is for local dev only.';
+  end if;
+  if exists (select 1 from public.puzzles) then
+    raise exception 'seed.sql refused: puzzles already exist. Run it only on a fresh local database (npx supabase db reset).';
+  end if;
+end $$;
+
 -- ---------------------------------------------------------------- settings
 update public.app_settings set launch_date = current_date - 30, updated_at = now() where id;
 
@@ -193,6 +205,9 @@ values ('10000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-0000000
 -- ---------------------------------------------------------------- past daily results
 -- Hand-written (not engine-replayed) so history/friends features have data. The results trigger
 -- updates streaks and puzzle_stats. alice: days -3, -2, -1 (streak 3); bob: days -2, -1.
+-- Rows are inserted oldest day first (streaks depend on order). These dates are mostly before the
+-- live window, so the results window guard (migration 0018) is switched off for this session only.
+select set_config('ascend.backfill', 'on', false);
 create or replace function pg_temp.entry(item text, form text, n int, at_ms int)
 returns jsonb language sql as $$
   select jsonb_build_object('itemId', item, 'form', form, 'typed', form, 'atMs', at_ms, 'tight', false,
@@ -226,7 +241,9 @@ from (values
                      pg_temp.entry('k7', 'Germany', 3, 12000), pg_temp.entry('k20', 'Thailand', 4, 18000),
                      pg_temp.entry('k1', 'Argentina', 5, 25000)))
 ) as r(user_id, o, score, chain)
-join public.puzzles p on p.date = current_date + r.o;
+join public.puzzles p on p.date = current_date + r.o
+order by r.o, r.user_id;
+select set_config('ascend.backfill', 'off', false);
 
 -- ---------------------------------------------------------------- entitlements
 -- Nobody has the archive entitlement by default. To test the archive locally:

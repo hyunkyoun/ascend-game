@@ -21,12 +21,20 @@ supabase/
     20261210000009_admin.sql           admin_rejections, admin_resolve_rejection, admin_puzzle_stats
     20261210000010_grants.sql          THE function EXECUTE allowlist (audit here)
     20261210000011_results_list_version.sql  results.list_version / client_list_version
+    20261210000012_default_privileges.sql    new functions/tables start closed (EXECUTE revoked from PUBLIC)
+    20261210000013_friend_request_origin.sql friend_requests.origin; invite requests recipient-only; no declines for senders
+    20261210000014_invites_hardening.sql     prepare_invite v2 (email key, emailed flag, email lock, confirmed accounts only)
+    20261210000015_referral_on_confirmation.sql  referrals applied on email confirmation
+    20261210000016_answer_list_versions.sql  answer list history; get_answer_list -> { items, version }
+    20261210000017_schedule_locks.sql        scheduler/admin advisory lock; scheduler skips admin/pinned/vetoed rows
+    20261210000018_results_guards.sql        results window guard (ASX02); stricter claim_guest_streak
   functions/
     _shared/                   core.ts (pure helpers), http.ts, supabaseAdmin.ts (Deno), entitlements.ts,
                                engine/ + scheduler/ (GENERATED copies, see below)
     submit-result/             index.ts (Deno wrapper) + handler.ts (pure, unit-tested)
     send-invite/               index.ts + handler.ts (+ email template)
     schedule-puzzles/          index.ts + handler.ts
+    delete-account/            index.ts + handler.ts (admin deleteUser; FK cascades)
     payments-webhook/          README only (payments seam; see docs/PAYMENTS.md)
     vitest.config.ts, tsconfig.json   Node-side tests/typecheck of the handlers
   harness/                     Docker-free SQL harness (plain Postgres + platform stub) and smoke.sql
@@ -38,7 +46,7 @@ supabase/
 npm ci
 cp supabase/functions/.env.example supabase/functions/.env   # function secrets (local values)
 npx supabase start            # needs Docker Desktop running
-npx supabase db reset         # migrations + seed.sql
+npx supabase db reset         # migrations + seed.sql (seed refuses to run on a DB with real users or puzzles)
 npx supabase status           # API URL, anon + service_role keys, Studio, Mailpit
 npx supabase functions serve --env-file supabase/functions/.env   # Edge Functions with hot reload
 ```
@@ -74,7 +82,11 @@ All test users have the password **`password123`**.
   only 7 categories exist.
 - Nobody has the `archive` entitlement. To test the archive:
   `select public.grant_entitlement('10000000-0000-4000-8000-000000000004', 'archive', 'admin', null, 'local-test');`
-- Seeded results are hand-written (not engine-replayed).
+- Seeded results are hand-written (not engine-replayed), inserted oldest day first. The seed turns
+  the results window guard off for its own session (`ascend.backfill`, honoured only for a direct
+  `postgres` session, never through PostgREST).
+- `seed.sql` starts with a guard: it raises if `auth.users` has any non-`@ascend.test` account or
+  any puzzle exists, so it can't damage a real database.
 
 ## Security model (summary)
 
@@ -86,9 +98,14 @@ All test users have the password **`password123`**.
   Functions using the service role after their own checks. `results` is written only by
   `submit-result` (server-side replay) and is immutable.
 - Function EXECUTE is an allowlist (`20261210000010_grants.sql`): everything in `public` is
-  revoked from `PUBLIC/anon/authenticated`, then client RPCs are granted back. **New migrations that
-  add client-callable functions must grant them explicitly** (and revoke from `PUBLIC`, which
-  Postgres grants by default).
+  revoked from `PUBLIC/anon/authenticated`, then client RPCs are granted back. Since `0012`, new
+  functions/tables created by `postgres` start closed (default privileges); **new migrations that
+  add client-callable functions must grant them explicitly**.
+- Privacy: inviting an email never reveals whether it has an account (invite-created friend
+  requests are visible only to the recipient; `invites.emailed`/`email_key` are not readable by
+  clients), and senders never see declined requests.
+- Every Edge Function authenticates the caller itself; don't rely on `verify_jwt` alone (with the
+  new-style API keys the gateway lets a publishable-key-only request reach the handler).
 - citext note: inside `search_path = ''` functions, citext's `=` operator is not visible, so
   username/email comparisons use `lower(col::text) = lower(value)` (with expression indexes).
 
@@ -124,7 +141,9 @@ If they are missing the job logs a warning and does nothing. Check runs with
 `/functions/v1/schedule-puzzles` with your JWT (the admin page's "Run now").
 
 `schedule-puzzles` has `verify_jwt = false` (the cron call has no JWT); it authenticates the secret
-or an admin JWT itself.
+or an admin JWT itself. `scheduler_apply` and the admin schedule RPCs share an advisory lock, and
+the scheduler never overwrites `admin`/`pinned` rows or re-adds a vetoed pair (skips are recorded in
+`scheduler_runs.warnings`).
 
 ## Hosted setup checklist
 
@@ -134,7 +153,8 @@ or an admin JWT itself.
 4. Auth → Providers → Email: **Confirm email ON**. Google: client id/secret from Google Cloud.
 5. Auth → SMTP: Resend (`smtp.resend.com`, port 465, user `resend`, password = Resend API key,
    sender on a verified domain). See the commented block in `config.jsonc`.
-6. Function secrets (table above), then `npx supabase functions deploy submit-result send-invite schedule-puzzles`.
+6. Function secrets (table above), then
+   `npx supabase functions deploy submit-result send-invite schedule-puzzles delete-account`.
 7. Vault secrets for the cron job (above). Promote an admin:
    `update public.profiles set is_admin = true where id = '<uuid>';`
 8. Upload the category bank (`npm run upload-bank`, `npm run score-pairs`), then run the scheduler once.
@@ -160,3 +180,5 @@ npm run sync-shared -- --check # CI: fails if stale
   `psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -q -X -t -f supabase/harness/smoke.sql`
   (prints `ALL SMOKE TESTS PASSED`). The harness stubs `auth`, `vault`, `cron`, `net` and the
   Supabase roles; the real check is still `npx supabase db reset` + `tests/security`.
+  `smoke.sql` writes test data and expects a freshly seeded database: run it against the local
+  stack only right after `db reset`, and reset again afterwards.

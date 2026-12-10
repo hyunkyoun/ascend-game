@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RunState } from '../types.ts';
 import { animals, films, makePuzzle } from '../../../../tests/fixtures/puzzles.ts';
-import { createRunEngine, replayRun, toRunResult } from './runEngine.ts';
+import { createRunEngine, replayRun, resumeRun, toRunResult } from './runEngine.ts';
 
 const S = 1_700_000_000_000; // epoch ms of the run start
 const puzzle = makePuzzle(animals, 'alphabetical');
@@ -271,6 +271,43 @@ describe('newer axis', () => {
     expect(s.chain[1]!.tight).toBe(true);
     expect(s.lastEvent).toMatchObject({ reject: 'rule', message: "Must be newer than 'Alien' (1979)" });
   });
+
+  const withYearless = {
+    ...films,
+    items: [
+      ...films.items,
+      { id: 'n1', name: 'Nosferatu', aliases: [] },
+      { id: 'n2', name: 'Napoleon', aliases: [], year: null as unknown as number },
+    ],
+  };
+
+  it('leaves items without the required fields out of the puzzle (rejected as unknown)', () => {
+    const e = createRunEngine(makePuzzle(withYearless, 'newer'));
+    let s = e.reduce(e.initialState(), { type: 'start', now: 0 });
+    s = e.reduce(s, { type: 'submit', input: 'Nosferatu', now: 1_000 });
+    expect(s.lastEvent).toEqual({ kind: 'rejected', reject: 'unknown', message: "'Nosferatu' isn't in Films", typed: 'Nosferatu' });
+    expect(s.chain).toHaveLength(0);
+    s = e.reduce(s, { type: 'submit', input: 'Napoleon', now: 2_000 });
+    expect(s.lastEvent).toMatchObject({ reject: 'unknown' });
+    s = e.reduce(s, { type: 'submit', input: 'Jaws', now: 3_000 });
+    expect(s.chain.map((c) => c.form)).toEqual(['Jaws']);
+  });
+
+  it('keeps every item for axes without required fields', () => {
+    const e = createRunEngine(makePuzzle(withYearless, 'alphabetical'));
+    let s = e.reduce(e.initialState(), { type: 'start', now: 0 });
+    s = e.reduce(s, { type: 'submit', input: 'Nosferatu', now: 1_000 });
+    expect(s.chain.map((c) => c.form)).toEqual(['Nosferatu']);
+  });
+
+  it('replayRun applies the same filter', () => {
+    const s = replayRun(makePuzzle(withYearless, 'newer'), [
+      { input: 'Nosferatu', atMs: 1_000 },
+      { input: 'Jaws', atMs: 2_000 },
+    ]);
+    expect(s.chain.map((c) => c.form)).toEqual(['Jaws']);
+    expect(s.wrongCount).toBe(1);
+  });
 });
 
 // ---- replay ------------------------------------------------------------------------------
@@ -382,6 +419,55 @@ describe('replayRun', () => {
     expect(s.status).toBe('ended');
     expect(s.chain).toEqual([]);
     expect(s.deadline).toBe(20_000);
+  });
+});
+
+describe('resumeRun', () => {
+  function liveRun() {
+    let live = started();
+    live = submit(live, 'Aardvark', 2_000);
+    live = submit(live, 'Bear', 4_000);
+    live = submit(live, 'Dragon', 5_000); // deadline S + 29_000
+    return live;
+  }
+
+  it('returns the live state on the real clock when time remains', () => {
+    const live = liveRun();
+    const resumed = resumeRun(puzzle, live.attempts, S, S + 6_000);
+    expect(resumed.status).toBe('running');
+    expect(resumed.startedAt).toBe(S);
+    expect(resumed.deadline).toBe(live.deadline);
+    expect(comparable(resumed)).toEqual(comparable(live));
+    expect(engine.timeLeftMs(resumed, S + 6_000)).toBe(23_000);
+  });
+
+  it('can be fed back into the live reducer and continues identically', () => {
+    const live = liveRun();
+    const resumed = resumeRun(puzzle, live.attempts, S, S + 6_000);
+    const a = submit(live, 'Camel', 7_000);
+    const b = submit(resumed, 'Camel', 7_000);
+    expect(comparable(b)).toEqual(comparable(a));
+    expect(b.deadline).toBe(a.deadline);
+    expect(b.chain[2]!.atMs).toBe(7_000);
+  });
+
+  it('ends the run if the deadline has passed (now >= deadline)', () => {
+    const live = liveRun();
+    const atDeadline = resumeRun(puzzle, live.attempts, S, S + 29_000);
+    expect(atDeadline.status).toBe('ended');
+    expect(atDeadline.startedAt).toBe(S);
+    expect(atDeadline.deadline).toBe(S + 29_000);
+    expect(atDeadline.chain).toHaveLength(2);
+    expect(engine.timeLeftMs(atDeadline, S + 29_000)).toBe(0);
+    expect(resumeRun(puzzle, live.attempts, S, S + 28_999).status).toBe('running');
+    expect(resumeRun(puzzle, live.attempts, S, S + 999_999).status).toBe('ended');
+  });
+
+  it('resumes a run with no attempts yet', () => {
+    const s = resumeRun(puzzle, [], S, S + 5_000);
+    expect(s.status).toBe('running');
+    expect(s.deadline).toBe(S + 20_000);
+    expect(engine.timeLeftMs(s, S + 5_000)).toBe(15_000);
   });
 });
 

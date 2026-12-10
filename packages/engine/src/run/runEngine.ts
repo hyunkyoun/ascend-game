@@ -68,9 +68,16 @@ function ended(state: RunState, extraEvents = 0): RunState {
   return { ...state, status: 'ended', eventSeq: state.eventSeq + 1 + extraEvents, lastEvent };
 }
 
+/**
+ * Builds the reducer for one puzzle. Only items that have every field in axis.requiredFields
+ * (not null/undefined) are part of the puzzle's answer list; the rest are rejected as 'unknown',
+ * so e.g. a film without a year can never start a "Newer" chain it couldn't continue.
+ */
 export function createRunEngine(puzzle: Puzzle): RunEngine {
   const axis = getAxis(puzzle.axisId);
-  const items = puzzle.category.items;
+  const items = puzzle.category.items.filter((item) =>
+    axis.requiredFields.every((f) => item[f] !== undefined && item[f] !== null),
+  );
   const index = buildMatchIndex(items);
   const byId = new Map<ItemId, Item>();
   for (const item of items) if (!byId.has(item.id)) byId.set(item.id, item);
@@ -183,6 +190,21 @@ export function replayRun(puzzle: Puzzle, attempts: Attempt[], nowMs?: number): 
   }
   const tickAt = nowMs ?? state.deadline ?? 0;
   return engine.reduce(state, { type: 'tick', now: tickAt });
+}
+
+/**
+ * Reload-resume: replays `attempts` and returns the state on the real clock, with startedAt and
+ * deadline in epoch ms (chain/attempt atMs stay relative to run start, as always). The result
+ * is 'running' if time remains at `nowEpochMs`, otherwise 'ended'. Feed it straight back into
+ * the live reducer.
+ */
+export function resumeRun(puzzle: Puzzle, attempts: Attempt[], startedAtEpochMs: number, nowEpochMs: number): RunState {
+  const state = replayRun(puzzle, attempts, nowEpochMs - startedAtEpochMs);
+  return {
+    ...state,
+    startedAt: startedAtEpochMs,
+    deadline: state.deadline === null ? null : state.deadline + startedAtEpochMs,
+  };
 }
 
 /** Builds the result to save/submit from an ended (or ending) run. */

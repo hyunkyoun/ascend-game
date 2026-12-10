@@ -15,10 +15,12 @@ import type {
 } from '../types.ts';
 import '../axes/index.ts'; // registers the built-in axes
 import { getAxis } from '../axes/registry.ts';
+import { compareItems, hasRequiredFields } from '../axes/fields.ts';
 import { TIMER } from '../scoring/config.ts';
 import { scoreAnswer } from '../scoring/scoring.ts';
 import { buildMatchIndex } from '../validate/matcher.ts';
 import { validateAnswer } from '../validate/validator.ts';
+import { ATTEMPT_LIMITS, InvalidAttemptsError, validateAttempts } from './attempts.ts';
 
 export interface RunEngine {
   readonly puzzle: Puzzle;
@@ -41,6 +43,13 @@ export interface RunEngine {
    * - A rejection that runs the clock out produces two events (rejected, then ended):
    *   eventSeq goes up by 2 and lastEvent is { kind: 'ended' }.
    * - Ignored actions return the same state object.
+   * - Time is compared as ms since start against the time budget
+   *   (20s + 5s per correct - 1s per wrong), so a replay from t=0 makes exactly the same
+   *   decisions as the live run, even with fractional epoch timestamps.
+   * - Recorded attempts always pass validateAttempts: atMs never goes below 0 or below the
+   *   previous attempt (a clock that jumps back counts as "no time passed"), input longer than
+   *   ATTEMPT_LIMITS.maxInputLength is cut to that length, submits beyond maxAttempts are
+   *   ignored, and the run ends once atMs passes maxAtMs.
    */
   reduce(state: RunState, action: RunAction): RunState;
   /** max(0, deadline - now); 20s before start; 0 after end. */
@@ -64,84 +73,146 @@ function freshState(): RunState {
   };
 }
 
-function ended(state: RunState, extraEvents = 0): RunState {
-  const lastEvent: RunEvent = { kind: 'ended' };
-  return { ...state, status: 'ended', eventSeq: state.eventSeq + 1 + extraEvents, lastEvent };
+const ENDED: RunEvent = { kind: 'ended' };
+
+function ended(state: RunState): RunState {
+  return { ...state, status: 'ended', eventSeq: state.eventSeq + 1, lastEvent: ENDED };
+}
+
+/** ms after start at which the run ends: 20s + 5s per correct answer - 1s per wrong one. */
+function budgetMs(chainLength: number, wrongCount: number): number {
+  return TIMER.startMs + TIMER.perCorrectMs * chainLength - TIMER.wrongPenaltyMs * wrongCount;
+}
+
+/** True when a running run is out of time at `atMs` (ms since start). */
+function outOfTime(atMs: number, chainLength: number, wrongCount: number): boolean {
+  return atMs >= budgetMs(chainLength, wrongCount) || atMs > ATTEMPT_LIMITS.maxAtMs;
+}
+
+/** What a running run needs to decide a submit. Read-only. */
+interface RunView {
+  readonly startedAt: number;
+  readonly chain: readonly ChainEntry[];
+  readonly attempts: readonly Attempt[];
+  readonly wrongCount: number;
+  readonly comboStreak: number;
+  /** The form used for an item already in the chain, else undefined. */
+  usedForm(id: ItemId): string | undefined;
+}
+
+/** The outcome of one submit, applied immutably by the live reducer and in place by replay. */
+type Decision =
+  | { kind: 'ignore' }
+  | { kind: 'end' }
+  | { kind: 'reject'; attempt: Attempt; event: RunEvent; ends: boolean }
+  | { kind: 'accept'; attempt: Attempt; entry: ChainEntry; comboStreak: number };
+
+interface RunContext {
+  axis: Axis;
+  decide(view: RunView, input: string, now: number): Decision;
 }
 
 /**
- * Builds the reducer for one puzzle. Only items that have every field in axis.requiredFields
- * (not null/undefined) are part of the puzzle's answer list; the rest are rejected as 'unknown',
- * so e.g. a film without a year can never start a "Newer" chain it couldn't continue.
+ * The per-puzzle core shared by the live reducer and replay. Only items that have every field
+ * in axis.requiredFields, with the right type (see axes/fields.ts), are part of the puzzle's
+ * answer list; the rest are rejected as 'unknown', so e.g. a film without a year can never
+ * start a "Newer" chain it couldn't continue.
  */
-export function createRunEngine(puzzle: Puzzle): RunEngine {
+function buildRunContext(puzzle: Puzzle): RunContext {
   const axis = getAxis(puzzle.axisId);
-  const items = puzzle.category.items.filter((item) =>
-    axis.requiredFields.every((f) => item[f] !== undefined && item[f] !== null),
-  );
+  const items = puzzle.category.items.filter((item) => hasRequiredFields(item, axis.requiredFields));
   const index = buildMatchIndex(items);
   const byId = new Map<ItemId, Item>();
-  for (const item of items) if (!byId.has(item.id)) byId.set(item.id, item);
+  for (const item of [...items].sort(compareItems)) if (!byId.has(item.id)) byId.set(item.id, item);
 
-  function submit(state: RunState, input: string, now: number): RunState {
-    const startedAt = state.startedAt!;
-    const deadline = state.deadline!;
-    if (now >= deadline) return ended(state);
-    if (input.trim() === '') return state;
+  function decide(view: RunView, rawInput: string, now: number): Decision {
+    if (typeof now !== 'number' || Number.isNaN(now)) return { kind: 'ignore' };
+    const lastAttempt = view.attempts[view.attempts.length - 1];
+    const atMs = Math.max(0, now - view.startedAt, lastAttempt ? lastAttempt.atMs : 0);
+    if (outOfTime(atMs, view.chain.length, view.wrongCount)) return { kind: 'end' };
+    if (typeof rawInput !== 'string' || rawInput.trim() === '') return { kind: 'ignore' };
+    if (view.attempts.length >= ATTEMPT_LIMITS.maxAttempts) return { kind: 'ignore' };
+    const input = rawInput.length > ATTEMPT_LIMITS.maxInputLength ? rawInput.slice(0, ATTEMPT_LIMITS.maxInputLength) : rawInput;
+    const attempt: Attempt = { input, atMs };
 
-    const attempts: Attempt[] = [...state.attempts, { input, atMs: now - startedAt }];
-    const used = new Map<ItemId, string>();
-    for (const e of state.chain) used.set(e.itemId, e.form);
-    const last = state.chain[state.chain.length - 1];
+    const last = view.chain[view.chain.length - 1];
     const lastItem = last ? byId.get(last.itemId) : undefined;
     const prev: Answer | null = last && lastItem ? { item: lastItem, form: last.form, typed: last.typed } : null;
-
+    // The validator only reads used.get(); a view avoids building a Map from the whole chain.
+    const used = { get: (id: ItemId) => view.usedForm(id) } as unknown as ReadonlyMap<ItemId, string>;
     const result = validateAnswer({ category: puzzle.category, index, axis, prev, used }, input);
 
     if (!result.ok) {
-      const lastEvent: RunEvent = { kind: 'rejected', reject: result.reject, message: result.message, typed: input };
-      const next: RunState = {
-        ...state,
-        deadline: deadline - TIMER.wrongPenaltyMs,
-        attempts,
-        wrongCount: state.wrongCount + 1,
-        eventSeq: state.eventSeq + 1,
-        lastEvent,
-      };
-      return now >= next.deadline! ? ended(next) : next;
+      const event: RunEvent = { kind: 'rejected', reject: result.reject, message: result.message, typed: input };
+      return { kind: 'reject', attempt, event, ends: outOfTime(atMs, view.chain.length, view.wrongCount + 1) };
     }
-
-    const comboStreak = result.tight ? state.comboStreak + 1 : 0;
-    const previousAt = last ? last.atMs : 0;
-    const atMs = now - startedAt;
+    const comboStreak = result.tight ? view.comboStreak + 1 : 0;
     const points = scoreAnswer({
-      answerNumber: state.chain.length + 1,
+      answerNumber: view.chain.length + 1,
       tight: result.tight,
       comboStreak,
-      msSincePrevious: atMs - previousAt,
+      msSincePrevious: atMs - (last ? last.atMs : 0),
     });
-    const entry: ChainEntry = {
-      itemId: result.answer.item.id,
-      form: result.answer.form,
-      typed: input,
-      atMs,
-      tight: result.tight,
-      points,
+    const entry: ChainEntry = { itemId: result.answer.item.id, form: result.answer.form, typed: input, atMs, tight: result.tight, points };
+    return { kind: 'accept', attempt, entry, comboStreak };
+  }
+
+  return { axis, decide };
+}
+
+/** Builds the reducer for one puzzle (see buildRunContext for which items take part). */
+export function createRunEngine(puzzle: Puzzle): RunEngine {
+  const { axis, decide } = buildRunContext(puzzle);
+
+  function submit(state: RunState, input: string, now: number): RunState {
+    const startedAt = state.startedAt!;
+    const view: RunView = {
+      startedAt,
+      chain: state.chain,
+      attempts: state.attempts,
+      wrongCount: state.wrongCount,
+      comboStreak: state.comboStreak,
+      usedForm(id) {
+        if (!state.usedItemIds.has(id)) return undefined;
+        for (let k = state.chain.length - 1; k >= 0; k--) if (state.chain[k]!.itemId === id) return state.chain[k]!.form;
+        return undefined;
+      },
     };
-    const usedItemIds = new Set(state.usedItemIds);
-    usedItemIds.add(entry.itemId);
-    return {
-      ...state,
-      deadline: deadline + TIMER.perCorrectMs,
-      chain: [...state.chain, entry],
-      attempts,
-      usedItemIds,
-      score: state.score + points.total,
-      comboStreak,
-      bestComboStreak: Math.max(state.bestComboStreak, comboStreak),
-      eventSeq: state.eventSeq + 1,
-      lastEvent: { kind: 'accepted', entry, comboStreak },
-    };
+    const d = decide(view, input, now);
+    switch (d.kind) {
+      case 'ignore':
+        return state;
+      case 'end':
+        return ended(state);
+      case 'reject': {
+        const wrongCount = state.wrongCount + 1;
+        const next: RunState = {
+          ...state,
+          deadline: startedAt + budgetMs(state.chain.length, wrongCount),
+          attempts: [...state.attempts, d.attempt],
+          wrongCount,
+          eventSeq: state.eventSeq + 1,
+          lastEvent: d.event,
+        };
+        return d.ends ? ended(next) : next;
+      }
+      case 'accept': {
+        const usedItemIds = new Set(state.usedItemIds);
+        usedItemIds.add(d.entry.itemId);
+        return {
+          ...state,
+          deadline: startedAt + budgetMs(state.chain.length + 1, state.wrongCount),
+          chain: [...state.chain, d.entry],
+          attempts: [...state.attempts, d.attempt],
+          usedItemIds,
+          score: state.score + d.entry.points.total,
+          comboStreak: d.comboStreak,
+          bestComboStreak: Math.max(state.bestComboStreak, d.comboStreak),
+          eventSeq: state.eventSeq + 1,
+          lastEvent: { kind: 'accepted', entry: d.entry, comboStreak: d.comboStreak },
+        };
+      }
+    }
   }
 
   return {
@@ -157,7 +228,8 @@ export function createRunEngine(puzzle: Puzzle): RunEngine {
           if (state.status !== 'running') return state;
           return submit(state, action.input, action.now);
         case 'tick':
-          if (state.status !== 'running' || action.now < state.deadline!) return state;
+          if (state.status !== 'running') return state;
+          if (!outOfTime(action.now - state.startedAt!, state.chain.length, state.wrongCount)) return state;
           return ended(state);
         default:
           return state;
@@ -176,28 +248,95 @@ export function createRunEngine(puzzle: Puzzle): RunEngine {
  * then tick at the final deadline). Used by the server to verify submitted runs
  * and by the client to resume after a reload.
  *
- * All times in the returned state are relative to run start (startedAt = 0).
- * With `nowMs` (ms since run start) the final tick happens at nowMs instead, so a run
- * with time left stays 'running'; to keep playing live, add the real start epoch to
- * startedAt and deadline. Attempts are processed in the order given; callers that
- * accept attempts from outside (the server) should check that atMs never decreases.
+ * Throws InvalidAttemptsError unless validateAttempts accepts `attempts` (default limits);
+ * the live reducer never records attempts that fail it. Runs in linear time: it makes the
+ * same decisions as the live reducer but updates one state in place.
+ *
+ * All times in the returned state are relative to run start (startedAt = 0). With `nowMs`
+ * (ms since run start) the final tick happens at nowMs instead, so a run with time left stays
+ * 'running'. To continue on the real clock use resumeRun.
  */
 export function replayRun(puzzle: Puzzle, attempts: Attempt[], nowMs?: number): RunState {
-  const engine = createRunEngine(puzzle);
-  let state = engine.reduce(engine.initialState(), { type: 'start', now: 0 });
-  for (const a of attempts) {
-    if (state.status !== 'running') break;
-    state = engine.reduce(state, { type: 'submit', input: a.input, now: a.atMs });
+  const checked = validateAttempts(attempts);
+  if (!checked.ok) throw new InvalidAttemptsError(checked.reason);
+  const { decide } = buildRunContext(puzzle);
+
+  const chain: ChainEntry[] = [];
+  const recorded: Attempt[] = [];
+  const usedForms = new Map<ItemId, string>();
+  const usedItemIds = new Set<ItemId>();
+  let status: RunState['status'] = 'running';
+  let score = 0;
+  let bestComboStreak = 0;
+  let eventSeq = 0;
+  let lastEvent: RunEvent | null = null;
+  const view = {
+    startedAt: 0,
+    chain,
+    attempts: recorded,
+    wrongCount: 0,
+    comboStreak: 0,
+    usedForm: (id: ItemId) => usedForms.get(id),
+  };
+
+  for (const a of checked.attempts) {
+    const d = decide(view, a.input, a.atMs);
+    if (d.kind === 'ignore') continue;
+    if (d.kind === 'end') {
+      status = 'ended';
+      eventSeq++;
+      lastEvent = ENDED;
+      break;
+    }
+    recorded.push(d.attempt);
+    eventSeq++;
+    if (d.kind === 'reject') {
+      view.wrongCount++;
+      lastEvent = d.event;
+      if (d.ends) {
+        status = 'ended';
+        eventSeq++;
+        lastEvent = ENDED;
+        break;
+      }
+    } else {
+      chain.push(d.entry);
+      usedForms.set(d.entry.itemId, d.entry.form);
+      usedItemIds.add(d.entry.itemId);
+      score += d.entry.points.total;
+      view.comboStreak = d.comboStreak;
+      bestComboStreak = Math.max(bestComboStreak, d.comboStreak);
+      lastEvent = { kind: 'accepted', entry: d.entry, comboStreak: d.comboStreak };
+    }
   }
-  const tickAt = nowMs ?? state.deadline ?? 0;
-  return engine.reduce(state, { type: 'tick', now: tickAt });
+
+  const budget = budgetMs(chain.length, view.wrongCount);
+  if (status === 'running' && outOfTime(nowMs ?? budget, chain.length, view.wrongCount)) {
+    status = 'ended';
+    eventSeq++;
+    lastEvent = ENDED;
+  }
+  return {
+    status,
+    startedAt: 0,
+    deadline: budget,
+    chain,
+    attempts: recorded,
+    usedItemIds,
+    score,
+    comboStreak: view.comboStreak,
+    bestComboStreak,
+    wrongCount: view.wrongCount,
+    eventSeq,
+    lastEvent,
+  };
 }
 
 /**
  * Reload-resume: replays `attempts` and returns the state on the real clock, with startedAt and
  * deadline in epoch ms (chain/attempt atMs stay relative to run start, as always). The result
  * is 'running' if time remains at `nowEpochMs`, otherwise 'ended'. Feed it straight back into
- * the live reducer.
+ * the live reducer. Throws InvalidAttemptsError like replayRun.
  */
 export function resumeRun(puzzle: Puzzle, attempts: Attempt[], startedAtEpochMs: number, nowEpochMs: number): RunState {
   const state = replayRun(puzzle, attempts, nowEpochMs - startedAtEpochMs);
@@ -208,8 +347,18 @@ export function resumeRun(puzzle: Puzzle, attempts: Attempt[], startedAtEpochMs:
   };
 }
 
-/** Builds the result to save/submit from an ended (or ending) run. */
-export function toRunResult(puzzle: Puzzle, state: RunState, mode: PuzzleMode, endedAt: number): RunResult {
+/**
+ * Builds the result to save/submit from an ended (or ending) run. `endedAt` is epoch ms.
+ * Live and resumeRun states carry the real start time; for a replayRun state (startedAt = 0,
+ * relative) pass the real start as `startedAtEpochMs`, which always wins when given.
+ */
+export function toRunResult(
+  puzzle: Puzzle,
+  state: RunState,
+  mode: PuzzleMode,
+  endedAt: number,
+  startedAtEpochMs?: number,
+): RunResult {
   return {
     puzzleId: puzzle.id,
     puzzleNumber: puzzle.number,
@@ -219,7 +368,7 @@ export function toRunResult(puzzle: Puzzle, state: RunState, mode: PuzzleMode, e
     bestComboStreak: state.bestComboStreak,
     chain: state.chain,
     attempts: state.attempts,
-    startedAt: new Date(state.startedAt ?? endedAt).toISOString(),
+    startedAt: new Date(startedAtEpochMs ?? state.startedAt ?? endedAt).toISOString(),
     endedAt: new Date(endedAt).toISOString(),
   };
 }

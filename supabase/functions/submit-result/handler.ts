@@ -6,11 +6,12 @@
  */
 import type { Attempt, Puzzle, PuzzleMode, RunState } from '../_shared/engine/types.ts';
 import { type AuthUser, type HandlerResponse, UUID_RE, dateToMs, fail, isRecord, liveWindow, ok } from '../_shared/core.ts';
-import { isInvalidAttemptsError, validateAttempts } from './validateAttempts.ts';
+import { InvalidAttemptsError, validateAttempts } from '../_shared/engine/index.ts';
 
 export const LIMITS = {
   /** Request bodies larger than this are rejected before parsing. */
   maxBodyBytes: 256 * 1024,
+  /** Passed to the engine's validateAttempts (stricter than its ATTEMPT_LIMITS default of 2000). */
   maxAttempts: 400,
   maxInputLength: 100,
   maxAtMs: 3_600_000,
@@ -223,7 +224,7 @@ export async function handleSubmitResult(req: SubmitRequest, deps: SubmitDeps): 
   try {
     state = deps.replay(puzzle, body.attempts);
   } catch (e) {
-    if (isInvalidAttemptsError(e)) return fail(400, 'invalid_request', e instanceof Error ? e.message : 'Invalid attempts.');
+    if (e instanceof InvalidAttemptsError) return fail(400, 'invalid_request', e.message);
     throw e;
   }
   if (state.status !== 'ended' || state.deadline === null || state.startedAt === null) {

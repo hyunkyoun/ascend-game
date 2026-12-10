@@ -2,10 +2,11 @@
 import type { Answer, Axis, Item } from '../types.ts';
 import { normalize } from '../validate/normalize.ts';
 import { longestChain, scalarDifficultyStats, type ChainOption, type ScalarAxisModel } from './chain.ts';
+import { hasField } from './fields.ts';
 
+/** The item's year if it has a valid one (an integer), else null. */
 function yearOf(item: Item): number | null {
-  const y = item.year;
-  return typeof y === 'number' && Number.isFinite(y) ? y : null;
+  return hasField(item, 'year') ? (item.year as number) : null;
 }
 
 /** An item has one year whichever form is used; items without a year can't be chained. */

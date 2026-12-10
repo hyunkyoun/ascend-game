@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Attempt, ChainEntry, Puzzle, RunState } from '../_shared/engine/types.ts';
-import { replayRun } from '../_shared/engine/index.ts';
+import { InvalidAttemptsError, replayRun } from '../_shared/engine/index.ts';
 import { type InsertOutcome, type NewResultRow, type StoredResult, type SubmitDeps, handleSubmitResult } from './handler.ts';
-import { validateAttemptsShim } from './validateAttempts.ts';
 
 // Most tests use a small fake replay with the engine's timer semantics (so they don't depend on
 // matching/scoring details); one block at the end runs the real engine (synced into _shared): start at 0 with 20s, +5s per accepted answer,
@@ -97,7 +96,7 @@ describe('submit-result: auth and input', () => {
     ['unsorted attempts', body({ attempts: [{ input: 'Bear', atMs: 5000 }, { input: 'Camel', atMs: 4000 }] })],
     ['empty input', body({ attempts: [{ input: '  ', atMs: 1000 }] })],
     ['negative atMs', body({ attempts: [{ input: 'Bear', atMs: -1 }] })],
-    ['fractional atMs', body({ attempts: [{ input: 'Bear', atMs: 1.5 }] })],
+    ['non-finite atMs', body({ attempts: [{ input: 'Bear', atMs: null }] })],
     ['long input', body({ attempts: [{ input: 'x'.repeat(101), atMs: 1000 }] })],
     ['too many attempts', body({ attempts: Array.from({ length: 401 }, (_, i) => ({ input: 'Bear', atMs: i })) })],
     ['implausible atMs', body({ attempts: [{ input: 'Bear', atMs: 26_000 }] })],
@@ -183,9 +182,6 @@ describe('submit-result: replay is authoritative', () => {
   });
 
   it('maps InvalidAttemptsError from the engine to 400, other replay errors propagate', async () => {
-    class InvalidAttemptsError extends Error {
-      override name = 'InvalidAttemptsError';
-    }
     const bad = makeDeps({ replay: () => { throw new InvalidAttemptsError('bad attempts'); } });
     expect(await handleSubmitResult(post(body()), bad.deps)).toMatchObject({ status: 400, body: { error: 'invalid_request' } });
     const boom = makeDeps({ replay: () => { throw new Error('boom'); } });
@@ -264,13 +260,3 @@ describe('submit-result: with the real engine', () => {
   });
 });
 
-describe('validateAttemptsShim', () => {
-  it('applies the documented defaults and limits', () => {
-    expect(validateAttemptsShim('x')).toMatchObject({ ok: false });
-    expect(validateAttemptsShim([{ input: 'a', atMs: 3_600_001 }])).toMatchObject({ ok: false });
-    expect(validateAttemptsShim([{ input: 'a'.repeat(101), atMs: 1 }])).toMatchObject({ ok: false });
-    expect(validateAttemptsShim(Array.from({ length: 2001 }, () => ({ input: 'a', atMs: 1 })))).toMatchObject({ ok: false });
-    expect(validateAttemptsShim([{ input: 'a', atMs: 2 }, { input: 'b', atMs: 1 }])).toMatchObject({ ok: false });
-    expect(validateAttemptsShim([{ input: 'a', atMs: 1, extra: true }])).toEqual({ ok: true, attempts: [{ input: 'a', atMs: 1 }] });
-  });
-});

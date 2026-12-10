@@ -221,24 +221,31 @@ export function ScheduleSection(props: { client: SupabaseClient; catalog: Catalo
                       {r.number ?? '—'}
                     </td>
                     <td data-label="Category">
-                      {r.category_id ? (
-                        <>
-                          {r.category_name ?? categoryName(r.category_id)} <code className="adm-id">{r.category_id}</code>
-                        </>
-                      ) : (
-                        <span className="adm-warn-text">Empty{r.editable ? ': run the scheduler or set one' : ''}</span>
-                      )}
-                      {r.pinned && r.pin_note && <div className="adm-note">“{r.pin_note}”</div>}
+                      <div>
+                        {r.category_id ? (
+                          <>
+                            {r.category_name ?? categoryName(r.category_id)} <code className="adm-id">{r.category_id}</code>
+                          </>
+                        ) : (
+                          <span className="adm-warn-text">Empty{r.editable ? ': run the scheduler or set one' : ''}</span>
+                        )}
+                        {r.category_id && (
+                          <div className="adm-mobile-meta">
+                            {r.axis_id} <BandBadge band={r.band} /> <SourceBadge source={label} />
+                          </div>
+                        )}
+                        {r.pinned && r.pin_note && <div className="adm-note">“{r.pin_note}”</div>}
+                      </div>
                     </td>
-                    <td data-label="Axis">{r.axis_id ?? <span className="adm-muted">—</span>}</td>
-                    <td data-label="Band">
+                    <td data-label="Axis" className="adm-hide-m">{r.axis_id ?? <span className="adm-muted">—</span>}</td>
+                    <td data-label="Band" className="adm-hide-m">
                       <BandBadge band={r.band} />
                     </td>
-                    <td data-label="Source">{label === 'empty' ? <span className="adm-muted">—</span> : <SourceBadge source={label} />}</td>
+                    <td data-label="Source" className="adm-hide-m">{label === 'empty' ? <span className="adm-muted">—</span> : <SourceBadge source={label} />}</td>
                     <td data-label="" className="adm-actions-col">
                       {lock ? (
                         <span className="adm-locked" title={lockMessage(lock)}>
-                          Read-only · {lockMessage(lock)}
+                          Read-only: {lock === 'live' ? 'live now' : 'past'}
                         </span>
                       ) : (
                         <div className="adm-actions">

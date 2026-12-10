@@ -483,6 +483,15 @@
 .adm-num {
   text-align: right !important;
 }
+.adm-table td.adm-num {
+  font-family: inherit;
+  font-size: 13px;
+}
+.adm-mobile-meta,
+.adm-mobile-only,
+.adm-tab__short {
+  display: none;
+}
 .adm-table tr.is-locked td {
   background: rgba(127, 200, 255, 0.035);
 }
@@ -729,7 +738,7 @@
   all: unset;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) auto;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) 230px;
   gap: 10px;
   align-items: center;
   padding: 6px 10px;
@@ -796,6 +805,34 @@
 
 /* ---------------------------------------------------------------- narrow screens: rows become cards */
 @media (max-width: 820px) {
+  .adm-tab__long,
+  .adm-table td.adm-hide-m {
+    display: none;
+  }
+  .adm-tab__short {
+    display: inline;
+  }
+  .adm-mobile-only {
+    display: flex;
+  }
+  .adm-table.adm-table--stats tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+  .adm-table--stats td[data-label]::before {
+    flex-basis: 64px;
+  }
+  .adm-table.adm-table--stats td.adm-span-2 {
+    grid-column: 1 / -1;
+  }
+  .adm-mobile-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    color: var(--muted);
+  }
   .adm-top__inner {
     padding: 0 12px;
     gap: 12px;
@@ -907,10 +944,29 @@
     grid-column: 1 / -1;
     justify-content: flex-start;
   }
+  .adm-table--queue td[data-label='Category']::before {
+    display: none;
+  }
   .adm-dialog {
     max-height: 92vh;
   }
   .adm-dialog__body {
     max-height: 92vh;
+  }
+}
+
+.adm-picker__list--items .adm-picker__opt {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 110px;
+}
+.adm-picker__list--items .adm-picker__opt > code {
+  text-align: right;
+}
+@media (max-width: 820px) {
+  .adm-picker__list--items .adm-picker__opt {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .adm-picker__list--items .adm-picker__opt > span:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }

@@ -14,10 +14,10 @@ import { Spinner } from './components/ui.tsx';
 import './admin.css';
 
 type Tab = 'schedule' | 'rejections' | 'stats';
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'schedule', label: 'Schedule' },
-  { id: 'rejections', label: 'Rejected answers' },
-  { id: 'stats', label: 'Puzzle stats' },
+const TABS: { id: Tab; label: string; short: string }[] = [
+  { id: 'schedule', label: 'Schedule', short: 'Schedule' },
+  { id: 'rejections', label: 'Rejected answers', short: 'Rejections' },
+  { id: 'stats', label: 'Puzzle stats', short: 'Stats' },
 ];
 
 function tabFromHash(): Tab {
@@ -105,7 +105,8 @@ export function AdminPage(props: { client: SupabaseClient; banner?: string }) {
                 className={`adm-tab${tab === t.id ? ' is-active' : ''}`}
                 onClick={() => setTab(t.id)}
               >
-                {t.label}
+                <span className="adm-tab__long">{t.label}</span>
+                <span className="adm-tab__short">{t.short}</span>
               </a>
             ))}
           </nav>

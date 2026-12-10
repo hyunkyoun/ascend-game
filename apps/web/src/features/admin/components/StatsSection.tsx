@@ -68,6 +68,26 @@ export function StatsSection(props: { client: SupabaseClient }) {
             <span>To</span>
             <input type="date" className="adm-input" value={range.to} onChange={(e) => setRange((r) => ({ ...r, to: e.target.value }))} />
           </label>
+          <label className="adm-field adm-field--inline adm-mobile-only">
+            <span>Sort</span>
+            <select
+              className="adm-input"
+              value={`${sort.key}:${sort.dir}`}
+              onChange={(e) => {
+                const [key, dir] = e.target.value.split(':') as [StatsSortKey, 'asc' | 'desc'];
+                setSort({ key, dir });
+              }}
+            >
+              {COLUMNS.flatMap((c) => [
+                <option key={`${c.key}:desc`} value={`${c.key}:desc`}>
+                  {c.label} ↓
+                </option>,
+                <option key={`${c.key}:asc`} value={`${c.key}:asc`}>
+                  {c.label} ↑
+                </option>,
+              ])}
+            </select>
+          </label>
           <label className="adm-check">
             <input type="checkbox" checked={playedOnly} onChange={(e) => setPlayedOnly(e.target.checked)} /> Played only
           </label>
@@ -139,7 +159,7 @@ export function StatsSection(props: { client: SupabaseClient }) {
                     <td data-label="#" className="adm-num adm-mono">
                       {r.number}
                     </td>
-                    <td data-label="Category">
+                    <td data-label="Category" className="adm-span-2">
                       {r.category_name} <code className="adm-id">{r.category_id}</code>
                     </td>
                     <td data-label="Axis">{r.axis_id}</td>
@@ -150,7 +170,7 @@ export function StatsSection(props: { client: SupabaseClient }) {
                       {formatInt(r.plays)}
                       <span className="adm-small adm-muted"> ({formatInt(r.account_plays)}/{formatInt(r.guest_plays)})</span>
                     </td>
-                    <td data-label="Avg altitude" className="adm-num adm-mono">
+                    <td data-label="Avg alt." className="adm-num adm-mono">
                       {formatDecimal(r.avg_altitude)}
                     </td>
                     <td data-label="Avg score" className="adm-num adm-mono">

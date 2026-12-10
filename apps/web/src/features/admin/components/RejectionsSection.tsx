@@ -60,7 +60,11 @@ export function RejectionsSection(props: { client: SupabaseClient; catalog: Cata
     try {
       const result = await resolveRejection(client, row.id, action);
       if (result.changed) props.lists.invalidate(row.category_id);
-      dispatch({ type: 'resolve-success', id: row.id, result, notice: resolveNotice(row, action.action, result, targetName) });
+      // Name the text that was actually added (the admin may have edited the player's input).
+      const added =
+        action.action === 'added_item' ? action.item.name : action.action === 'added_alias' ? (action.alias ?? row.example_input) : row.example_input;
+      const notice = resolveNotice({ example_input: added, category_name: row.category_name }, action.action, result, targetName);
+      dispatch({ type: 'resolve-success', id: row.id, result, notice });
     } catch (e) {
       dispatch({ type: 'resolve-failure', id: row.id, message: errMsg(e) });
     }
@@ -158,17 +162,21 @@ export function RejectionsSection(props: { client: SupabaseClient; catalog: Cata
                     </td>
                     <td data-label="Puzzle">
                       <div>
+                      <div>
                         <span className="adm-mono">#{r.puzzle_number}</span> {r.category_name} <span className="adm-muted">× {r.axis_id}</span>
                       </div>
                       <div className="adm-small adm-muted">
                         <code className="adm-id">{r.category_id}</code> · {formatDayWithYear(r.puzzle_date)}
                       </div>
+                      </div>
                     </td>
                     <td data-label="Prev form">{r.prev_form ?? <span className="adm-muted">—</span>}</td>
                     <td data-label="Seen" className="adm-small">
+                      <div>
                       <div title={formatTimestamp(r.last_seen)}>last {relativeTime(r.last_seen, props.nowMs)}</div>
                       <div className="adm-muted" title={formatTimestamp(r.first_seen)}>
                         first {relativeTime(r.first_seen, props.nowMs)}
+                      </div>
                       </div>
                     </td>
                     <td data-label="" className="adm-actions-col">
@@ -346,7 +354,10 @@ function AddItemDialog(props: {
       {!list && !listError && <Spinner label="Loading answer list…" />}
       {listError && <ErrorBanner message={`Couldn't load the answer list: ${listError}`} />}
       {check.ok ? (
-        <pre className="adm-preview">{JSON.stringify(check.item)}</pre>
+        <div className="adm-field">
+          <span>Will be stored as</span>
+          <pre className="adm-preview">{JSON.stringify(check.item)}</pre>
+        </div>
       ) : (
         <p className="adm-row-error">{check.error}</p>
       )}

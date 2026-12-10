@@ -389,12 +389,14 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
-      // Google sign-in. Set SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID / _SECRET in the shell (or a
-      // root .env file read by the CLI) before `npx supabase start`. Authorized redirect URI in the
-      // Google console: http://127.0.0.1:54321/auth/v1/callback (local) and
-      // https://<project-ref>.supabase.co/auth/v1/callback (hosted).
+      // Google sign-in. Credentials come from env: export SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID and
+      // SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET (shell or a root .env read by the CLI), set "enabled" to
+      // true, then `npx supabase start`. It is false by default because the CLI refuses to start when
+      // an enabled provider has an empty client_id. Authorized redirect URI in the Google console:
+      // http://127.0.0.1:54321/auth/v1/callback (local), https://<project-ref>.supabase.co/auth/v1/callback
+      // (hosted; enable Google in the dashboard there).
       "google": {
-        "enabled": true,
+        "enabled": false,
         "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
         "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
         "redirect_uri": "",

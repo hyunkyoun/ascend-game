@@ -13,6 +13,7 @@ export default defineConfig({
       { test: { name: 'scheduler', include: ['packages/scheduler/src/**/*.test.ts'] } },
       { test: { name: 'spec', include: ['tests/spec/**/*.test.ts'] } },
       { test: { name: 'security', include: ['tests/security/**/*.test.ts'], testTimeout: 30000, fileParallelism: false } },
+      { test: { name: 'scripts', include: ['scripts/**/*.test.ts'] } },
       { test: { name: 'functions', include: ['supabase/functions/**/*.test.ts'] } },
       { test: { name: 'web', include: ['apps/web/src/**/*.test.{ts,tsx}'], environment: 'node' } },
     ],

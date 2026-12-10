@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Attempt, ChainEntry, Puzzle, RunState } from '../_shared/engine/types.ts';
+import { replayRun } from '../_shared/engine/index.ts';
 import { type InsertOutcome, type NewResultRow, type StoredResult, type SubmitDeps, handleSubmitResult } from './handler.ts';
+import { validateAttemptsShim } from './validateAttempts.ts';
 
-// The real engine is implemented by another agent (a stub in this worktree), so these tests use a
-// small fake replay with the same timer semantics: start at 0 with 20s, +5s per accepted answer,
+// Most tests use a small fake replay with the engine's timer semantics (so they don't depend on
+// matching/scoring details); one block at the end runs the real engine (synced into _shared): start at 0 with 20s, +5s per accepted answer,
 // -1s per rejection; an attempt at/after the deadline ends the run and is discarded.
 function fakeReplay(puzzle: Puzzle, attempts: Attempt[]): RunState {
   let deadline = 20_000;
@@ -53,7 +55,7 @@ function makeDeps(over: Partial<SubmitDeps> = {}) {
   const deps: SubmitDeps = {
     now: () => NOW,
     getUser: async (t) => (t === 'good' ? USER : t === 'anon' ? { ...USER, isAnonymous: true } : null),
-    loadPuzzle: async (id) => puzzles[id] ?? null,
+    loadPuzzle: async (id) => (puzzles[id] ? { puzzle: puzzles[id]!, listVersion: 3 } : null),
     hasEntitlement: async () => false,
     insertResult: async (row): Promise<InsertOutcome> => {
       inserted.push(row);
@@ -63,6 +65,7 @@ function makeDeps(over: Partial<SubmitDeps> = {}) {
     claimGuestStreak: vi.fn(async () => {}),
     getProfileStats: async () => ({ streak: 1, max_streak: 1, games_played: 1, best_score: 210, last_daily_number: 32 }),
     replay: fakeReplay,
+    log: vi.fn(),
     ...over,
   };
   return { deps, inserted };
@@ -75,12 +78,12 @@ const attempts: Attempt[] = [
 ];
 const startedAt = new Date(NOW - 10 * 60_000).toISOString();
 const body = (over: Record<string, unknown> = {}) => ({ puzzleId: PUZZLE_ID, mode: 'daily', attempts, startedAt, ...over });
-const post = (b: unknown, token: string | null = 'good') => ({ method: 'POST', token, body: b });
+const post = (b: unknown, token: string | null = 'good') => ({ method: 'POST', token, bodyBytes: JSON.stringify(b ?? null).length, body: b });
 
 describe('submit-result: auth and input', () => {
   it('rejects non-POST, missing/invalid tokens and anonymous users', async () => {
     const { deps } = makeDeps();
-    expect((await handleSubmitResult({ method: 'GET', token: 'good', body: body() }, deps)).status).toBe(405);
+    expect((await handleSubmitResult({ method: 'GET', token: 'good', bodyBytes: 10, body: body() }, deps)).status).toBe(405);
     expect((await handleSubmitResult(post(body(), null), deps)).status).toBe(401);
     expect((await handleSubmitResult(post(body(), 'bad'), deps)).status).toBe(401);
     expect((await handleSubmitResult(post(body(), 'anon'), deps)).status).toBe(403);
@@ -100,6 +103,7 @@ describe('submit-result: auth and input', () => {
     ['implausible atMs', body({ attempts: [{ input: 'Bear', atMs: 26_000 }] })],
     ['bad startedAt', body({ startedAt: 'yesterday' })],
     ['bad guestStreak', body({ claim: true, guestStreak: { streak: 'many' } })],
+    ['bad listVersion', body({ listVersion: 'v2' })],
   ])('400 for %s', async (_name, b) => {
     const { deps, inserted } = makeDeps();
     const res = await handleSubmitResult(post(b), deps);
@@ -159,9 +163,47 @@ describe('submit-result: replay is authoritative', () => {
 
   it('rejects runs that have not finished, started in the future, or are too old', async () => {
     const { deps } = makeDeps();
-    expect((await handleSubmitResult(post(body({ startedAt: new Date(NOW - 5_000).toISOString() })), deps)).status).toBe(200); // ends at +24s: within skew
-    expect((await handleSubmitResult(post(body({ startedAt: new Date(NOW + 10 * 60_000).toISOString() })), deps)).status).toBe(400);
+    // deadline is 29s after start: submitting 25s after start means the run can't have ended (> 5s slack)
+    expect((await handleSubmitResult(post(body({ startedAt: new Date(NOW - 23_000).toISOString() })), deps)).body).toMatchObject({ error: 'invalid_run' });
+    expect((await handleSubmitResult(post(body({ startedAt: new Date(NOW - 25_000).toISOString() })), deps)).status).toBe(200); // ends at +4s
+    expect((await handleSubmitResult(post(body({ startedAt: new Date(NOW + 6_000).toISOString() })), deps)).status).toBe(400);
     expect((await handleSubmitResult(post(body({ startedAt: new Date(NOW - 37 * 3600_000).toISOString() })), deps)).status).toBe(400);
+  });
+
+  it('rejects attempt times later than the time elapsed since startedAt (+5s slack)', async () => {
+    const { deps } = makeDeps({ replay: () => { throw new Error('must not replay'); } });
+    const res = await handleSubmitResult(post(body({ startedAt: new Date(NOW - 2_000).toISOString(), attempts: [{ input: 'Bear', atMs: 7_500 }] })), deps);
+    expect(res).toMatchObject({ status: 400, body: { error: 'invalid_run' } });
+  });
+
+  it('400 payload_too_large above 256 KB, before anything else', async () => {
+    const { deps } = makeDeps({ getUser: async () => { throw new Error('must not be called'); } });
+    const res = await handleSubmitResult({ method: 'POST', token: 'good', bodyBytes: 256 * 1024 + 1, body: undefined }, deps);
+    expect(res).toMatchObject({ status: 400, body: { error: 'payload_too_large' } });
+  });
+
+  it('maps InvalidAttemptsError from the engine to 400, other replay errors propagate', async () => {
+    class InvalidAttemptsError extends Error {
+      override name = 'InvalidAttemptsError';
+    }
+    const bad = makeDeps({ replay: () => { throw new InvalidAttemptsError('bad attempts'); } });
+    expect(await handleSubmitResult(post(body()), bad.deps)).toMatchObject({ status: 400, body: { error: 'invalid_request' } });
+    const boom = makeDeps({ replay: () => { throw new Error('boom'); } });
+    await expect(handleSubmitResult(post(body()), boom.deps)).rejects.toThrow('boom');
+  });
+
+  it('stores both list versions and logs when the client played an older list', async () => {
+    const same = makeDeps();
+    await handleSubmitResult(post(body({ listVersion: 3 })), same.deps);
+    expect(same.inserted[0]).toMatchObject({ list_version: 3, client_list_version: 3 });
+    expect(same.deps.log).not.toHaveBeenCalled();
+    const old = makeDeps();
+    await handleSubmitResult(post(body({ listVersion: 2 })), old.deps);
+    expect(old.inserted[0]).toMatchObject({ list_version: 3, client_list_version: 2 });
+    expect(old.deps.log).toHaveBeenCalledTimes(1);
+    const none = makeDeps();
+    await handleSubmitResult(post(body()), none.deps);
+    expect(none.inserted[0]).toMatchObject({ list_version: 3, client_list_version: null });
   });
 
   it('rejects a daily run that started before the puzzle could be live', async () => {
@@ -202,5 +244,33 @@ describe('submit-result: guest claim', () => {
     const { deps } = makeDeps();
     const res = await handleSubmitResult(post(body({ claim: true, puzzleId: PAST_ID, startedAt: new Date(NOW - 3600_000).toISOString() })), deps);
     expect(res.status).toBe(403);
+  });
+});
+
+describe('submit-result: with the real engine', () => {
+  it('replays the attempts and stores the engine\'s score', async () => {
+    const { deps, inserted } = makeDeps({ replay: replayRun });
+    const res = await handleSubmitResult(
+      post(body({ attempts: [{ input: 'aardvark', atMs: 1_000 }, { input: 'Bears', atMs: 2_500 }, { input: 'Aardvark', atMs: 4_000 }, { input: 'Camel', atMs: 9_000 }] })),
+      deps,
+    );
+    expect(res.status).toBe(200);
+    const row = inserted[0]!;
+    expect(row.altitude).toBe(3);
+    expect((row.chain as { itemId: string }[]).map((c) => c.itemId)).toEqual(['a1', 'a3', 'a5']);
+    const expected = replayRun(puzzles[PUZZLE_ID]!, row.attempts);
+    expect(row.score).toBe(expected.score);
+    expect(row.score).toBeGreaterThan(0);
+  });
+});
+
+describe('validateAttemptsShim', () => {
+  it('applies the documented defaults and limits', () => {
+    expect(validateAttemptsShim('x')).toMatchObject({ ok: false });
+    expect(validateAttemptsShim([{ input: 'a', atMs: 3_600_001 }])).toMatchObject({ ok: false });
+    expect(validateAttemptsShim([{ input: 'a'.repeat(101), atMs: 1 }])).toMatchObject({ ok: false });
+    expect(validateAttemptsShim(Array.from({ length: 2001 }, () => ({ input: 'a', atMs: 1 })))).toMatchObject({ ok: false });
+    expect(validateAttemptsShim([{ input: 'a', atMs: 2 }, { input: 'b', atMs: 1 }])).toMatchObject({ ok: false });
+    expect(validateAttemptsShim([{ input: 'a', atMs: 1, extra: true }])).toEqual({ ok: true, attempts: [{ input: 'a', atMs: 1 }] });
   });
 });

@@ -2,14 +2,14 @@
 import { replayRun } from '../_shared/engine/index.ts';
 import type { Item, Puzzle } from '../_shared/engine/types.ts';
 import { bearerToken } from '../_shared/core.ts';
-import { corsHeaders, readJson, toResponse } from '../_shared/http.ts';
+import { corsHeaders, toResponse } from '../_shared/http.ts';
 import { createAdminClient, getUser } from '../_shared/supabaseAdmin.ts';
-import { type InsertOutcome, type StoredResult, handleSubmitResult } from './handler.ts';
+import { type InsertOutcome, LIMITS, type LoadedPuzzle, type StoredResult, handleSubmitResult } from './handler.ts';
 
 const admin = createAdminClient();
 const RESULT_COLUMNS = 'id, user_id, puzzle_id, mode, score, altitude, best_combo, chain, started_at, ended_at, created_at';
 
-async function loadPuzzle(puzzleId: string): Promise<Puzzle | null> {
+async function loadPuzzle(puzzleId: string): Promise<LoadedPuzzle | null> {
   const { data: p, error } = await admin
     .from('puzzles')
     .select('id, number, date, axis_id, category_id')
@@ -19,24 +19,39 @@ async function loadPuzzle(puzzleId: string): Promise<Puzzle | null> {
   if (!p) return null;
   const [{ data: c, error: ce }, { data: list, error: le }] = await Promise.all([
     admin.from('categories').select('id, name, item_count, available_fields, tags').eq('id', p.category_id).single(),
-    admin.from('answer_lists').select('items').eq('category_id', p.category_id).single(),
+    admin.from('answer_lists').select('items, version').eq('category_id', p.category_id).single(),
   ]);
   if (ce || le || !c || !list) throw new Error(`load category ${p.category_id}: ${(ce ?? le)?.message ?? 'missing'}`);
-  return {
+  const puzzle: Puzzle = {
     id: p.id,
     number: p.number,
     date: p.date,
     axisId: p.axis_id,
     category: { ...c, items: list.items as Item[] },
   };
+  return { puzzle, listVersion: list.version };
+}
+
+/** Reads the body with a size cap; oversized bodies are reported by size and not parsed. */
+async function readBody(req: Request): Promise<{ bytes: number; body: unknown }> {
+  const declared = Number(req.headers.get('content-length') ?? '0');
+  if (declared > LIMITS.maxBodyBytes) return { bytes: declared, body: undefined };
+  const buf = new Uint8Array(await req.arrayBuffer());
+  if (buf.byteLength > LIMITS.maxBodyBytes) return { bytes: buf.byteLength, body: undefined };
+  try {
+    return { bytes: buf.byteLength, body: buf.byteLength ? JSON.parse(new TextDecoder().decode(buf)) : undefined };
+  } catch {
+    return { bytes: buf.byteLength, body: undefined };
+  }
 }
 
 Deno.serve(async (req) => {
   const cors = corsHeaders(req.headers.get('origin'), Deno.env.get('ALLOWED_ORIGINS'));
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
+    const { bytes, body } = await readBody(req);
     const res = await handleSubmitResult(
-      { method: req.method, token: bearerToken(req.headers.get('authorization')), body: await readJson(req) },
+      { method: req.method, token: bearerToken(req.headers.get('authorization')), bodyBytes: bytes, body },
       {
         now: () => Date.now(),
         getUser: (token) => getUser(admin, token),
@@ -79,6 +94,7 @@ Deno.serve(async (req) => {
           return data ?? null;
         },
         replay: (puzzle, attempts) => replayRun(puzzle, attempts),
+        log: (message, extra) => console.warn(message, extra ?? ''),
       },
     );
     return toResponse(res, cors);

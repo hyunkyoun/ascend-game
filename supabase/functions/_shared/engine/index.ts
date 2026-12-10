@@ -10,7 +10,7 @@ export { validateAnswer } from './validate/validator.ts';
 export type { ValidationContext, ValidationResult } from './validate/validator.ts';
 export { comboMultiplier, scoreAnswer } from './scoring/scoring.ts';
 export type { ScoreInput } from './scoring/scoring.ts';
-export { createRunEngine, replayRun, toRunResult } from './run/runEngine.ts';
+export { createRunEngine, replayRun, resumeRun, toRunResult } from './run/runEngine.ts';
 export type { RunEngine } from './run/runEngine.ts';
 export { ZONES, zoneForAltitude } from './altitude.ts';
 export type { ZoneInfo } from './altitude.ts';

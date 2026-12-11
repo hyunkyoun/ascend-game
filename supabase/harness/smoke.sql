@@ -330,6 +330,14 @@ select t.ok(respond_friend_request((select id from list_friend_requests() where 
 :as_carol
 select t.ok(not exists (select 1 from friend_requests where to_id = :'BOB'), 'I4: sender never sees a declined request');
 select t.ok(send_friend_request('bob') ->> 'status' = 'sent', 'I4: re-send after decline looks like sent');
+select t.ok((select count(*) from friend_requests where to_id = :'BOB' and status = 'pending' and origin = 'direct') = 1
+  and exists (select 1 from list_friend_requests() where user_id = :'BOB' and direction = 'outgoing'),
+  'oracle fix: a declined INVITE request does not suppress a later direct request (visible pending row)');
+:as_bob
+select t.ok(respond_friend_request((select id from list_friend_requests() where user_id = :'CAROL'), false) ->> 'status' = 'declined', 'bob declines carol''s direct request');
+:as_carol
+select t.ok(send_friend_request('bob') ->> 'status' = 'sent'
+  and not exists (select 1 from friend_requests where to_id = :'BOB'), 'oracle fix: a declined DIRECT request still suppresses re-sends for 30 days');
 :as_admin
 select t.ok(send_friend_request('carol') ->> 'status' = 'sent', 'admin -> carol direct request');
 select t.ok(exists (select 1 from friend_requests where from_id = :'ADMIN' and to_id = :'CAROL' and status = 'pending'), 'I4: sender sees own pending direct request');
@@ -345,10 +353,20 @@ select t.ok(not exists (select 1 from list_friend_requests()), 'I4: list_friend_
 select t.ok(not exists (select 1 from profile_public where id = :'CAROL'), 'I4: declined recipient not in profile_public');
 :as_service
 select t.ok(prepare_invite(:'ADMIN', 'oauth.olive@ascend.test') ->> 'action' = 'friend_request', 'invite: admin -> olive');
+:as_pg
+update friend_requests set created_at = now() - interval '1 hour'
+where from_id = :'ADMIN' and to_id = '20000000-0000-4000-8000-000000000006' and origin = 'invite';
+insert into t.ids select 'olive_invite', id from friend_requests
+where from_id = :'ADMIN' and to_id = '20000000-0000-4000-8000-000000000006' and origin = 'invite';
 :as_admin
 select t.ok(not exists (select 1 from list_friend_requests()), 'C1: invite request to olive invisible to admin');
 select t.ok(send_friend_request('olive') ->> 'status' = 'sent', 'C1: direct send over a hidden invite request -> sent');
-select t.ok((select origin from list_friend_requests() where user_id = '20000000-0000-4000-8000-000000000006') = 'direct', 'C1: request upgraded to direct, now visible');
+select t.ok((select origin from list_friend_requests() where user_id = '20000000-0000-4000-8000-000000000006') = 'direct', 'C1: request replaced by a direct one, now visible');
+select t.ok((select created_at > now() - interval '1 minute' and id <> t.id('olive_invite') and responded_at is null
+             from friend_requests where to_id = '20000000-0000-4000-8000-000000000006'),
+  'oracle fix: the visible request is brand new (fresh id and created_at, not the invite''s)');
+:as_pg
+select t.ok(not exists (select 1 from friend_requests where id = t.id('olive_invite')), 'oracle fix: hidden invite row removed');
 :as_service
 select prepare_invite(:'ALICE', 'x' || g || '@example.com') from generate_series(1, 5) g;
 select t.ok(prepare_invite(:'ALICE', 'y@example.com') ->> 'action' = 'rate_limited', 'invite: 11th in 24h rate limited');

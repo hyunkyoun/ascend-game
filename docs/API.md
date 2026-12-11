@@ -178,13 +178,18 @@ Accounts whose `referred_by` is the caller.
 Requests have an `origin`: `'direct'` (`send_friend_request`) or `'invite'` (send-invite to an
 address that has a confirmed account). An invite-origin request is visible only to its recipient
 until accepted, so inviting someone by email never reveals whether the address has an account.
-Senders never see declines: a declined request simply disappears from their view.
+Senders never see declines: a declined request simply disappears from their view. A hidden
+invite-origin request never changes what `send_friend_request` does for its sender (no timestamp,
+id, status or row-visibility difference), so it can't be used to learn whose address was invited.
 
 #### `send_friend_request(p_username text)` → jsonb `{ status }` — user
-`status`: `'sent'` (created; also returned silently if the target declined you in the last 30
-days, and when it turns your own hidden invite-origin request into a visible direct one),
-`'pending'` (already pending from you), `'accepted'` (they had already asked you: now friends),
-`'already_friends'`. Errors `ASA01, ASU05, ASF01, ASF04, ASF06` (30 direct requests per 24h).
+`status`: `'sent'` (a new pending request, visible to you), `'pending'` (already pending from
+you), `'accepted'` (they had already asked you: now friends), `'already_friends'`.
+`'sent'` is also returned, with no visible row, if the target declined a **direct** request from
+you in the last 30 days. If you had a hidden invite-origin request to the target, it is replaced
+by a brand-new direct request (fresh id and `created_at`); a declined invite request is ignored
+(you get a normal pending request). Errors `ASA01, ASU05, ASF01, ASF04, ASF06` (30 direct
+requests per 24h).
 
 #### `respond_friend_request(p_id uuid, p_accept boolean)` → jsonb `{ status: 'accepted' | 'declined' }` — user
 Recipient only, pending only. Accept creates the friendship. Error `ASF05`.

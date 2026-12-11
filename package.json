@@ -12,7 +12,7 @@
     "typecheck": "tsc -p packages/engine && tsc -p packages/scheduler && tsc -p apps/web && tsc -p tests && tsc -p supabase/functions",
     "test": "vitest run",
     "test:unit": "vitest run --project engine --project scheduler --project spec --project functions",
-    "test:security": "vitest run --project security",
+    "test:security": "vitest run --project security --mode security",
     "test:e2e": "playwright test",
     "score-pairs": "tsx scripts/score-pairs.ts",
     "upload-bank": "tsx scripts/upload-bank.ts",

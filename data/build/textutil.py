@@ -27,6 +27,7 @@ _SPECIAL_FOLDS = {
 _TYPEABLE_RE = re.compile(r"^[A-Za-z0-9 '\-.,&!?:/+]+$")
 _PAREN_RE = re.compile(r"\s*[\(\[].*?[\)\]]\s*")
 _SPACE_RE = re.compile(r"\s+")
+_WIKI_QUOTES_RE = re.compile(r"'{2,}")
 
 MAX_NAME_LEN = 40
 MAX_ALIAS_WORDS = 6
@@ -60,6 +61,7 @@ _QUOTE_FIXES = {"‘": "'", "’": "'", "ʼ": "'", "“": '"', "”": '"',
 def clean_label(label: str) -> str:
     """Strip disambiguation suffixes like " (planet)", straighten quotes and collapse whitespace."""
     label = "".join(_QUOTE_FIXES.get(ch, ch) for ch in label)
+    label = _WIKI_QUOTES_RE.sub("", label)  # "'' The Wild Bunch ''" (wiki italics markup)
     label = _PAREN_RE.sub(" ", label)
     label = _SPACE_RE.sub(" ", label).strip(" ,;")
     return label
@@ -105,15 +107,20 @@ def looks_like_code(alias: str) -> bool:
     return False
 
 
-def alias_ok(alias: str, name: str, other_names: list[str], taxon_names: set[str]) -> bool:
+def alias_ok(alias: str, name: str, other_names: list[str], taxon_names: set[str],
+             allowed_codes: frozenset[str] | set[str] = frozenset()) -> bool:
     """Decide whether a Wikidata/WordNet alias is worth keeping.
 
     Drops: parentheses, overly long or wordy strings, untypeable text, scientific binomials
     (when known from P225), codes, and short all-caps strings unless they are the acronym of
     the name or another alias ("USA" for "United States of America" is kept; "GAB" is dropped).
+    `allowed_codes` (matcher keys, from overrides.yaml) lets known abbreviations such as "PS4",
+    "N64" or "GTA V" through the code filter.
     """
     if not alias or alias == name:
         return False
+    if normalize_key(alias) in allowed_codes and is_typeable(alias):
+        return True
     if any(ch in alias for ch in "()[]{};|\"=_@#"):
         return False
     if len(alias) > MAX_NAME_LEN or len(alias.split()) > MAX_ALIAS_WORDS:
@@ -156,6 +163,19 @@ def is_scientific_alias(alias: str, taxon_names: set[str]) -> bool:
         if words[0].lower() in genera:
             return True
     return False
+
+
+def surname_variants(surname: str) -> list[str]:
+    """The surname plus its form without leading particles: "van Beethoven" -> ["van Beethoven",
+    "Beethoven"], "da Vinci" -> ["da Vinci", "Vinci"], "de la Fontaine" -> [..., "Fontaine"]."""
+    out = [surname]
+    words = surname.split()
+    while len(words) > 1 and words[0].lower().rstrip("'") in _PARTICLES:
+        words = words[1:]
+        out.append(" ".join(words))
+    if len(words) == 1 and re.match(r"^(d'|D'|l'|L')\w", words[0]):
+        out.append(words[0][2:])
+    return list(dict.fromkeys(out))
 
 
 def person_alias_ok(alias: str, name: str = "") -> bool:
@@ -205,12 +225,14 @@ def singular_of(form: str) -> str | None:
 
 def plurals_for(form: str, irregular: dict[str, list[str]] | None = None,
                 known_word=None) -> list[str]:
-    """Plural forms of a singular noun phrase, plus WordNet irregular plurals of the last word.
+    """Candidate plural forms of a singular noun phrase, plus WordNet irregular plurals of the
+    last word.
 
     inflect is run on the lowercased phrase (it treats capitalized words as proper nouns and
     would give "Berrys"); capitalization is copied back afterwards. When the last word is not a
-    known English noun (`known_word` callback), only a plain "-s" plural is offered, which avoids
-    pseudo-Latin forms like "Perdigueroes" or "pedes".
+    known English noun (`known_word` callback), nothing rule-based is offered: the engine already
+    pluralizes every name by rule, and guessing here gave forms like "Caddisflys". The build
+    later drops every candidate the engine's own rules produce, so only irregular plurals ship.
     """
     out: list[str] = []
     if is_plural_form(form):
@@ -225,8 +247,6 @@ def plurals_for(form: str, irregular: dict[str, list[str]] | None = None,
             plural = None
         if plural and re.search(r"[^aeiouz]zzes$", plural):
             plural = plural[:-4] + "zes"
-    elif last[-1:].isalpha() and not re.search(r"(s|x|z|ch|sh)$", last):
-        plural = lower + "s"
     if plural and plural != lower:
         out.append(_transfer_case(form, plural))
     if irregular:

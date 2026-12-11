@@ -17,7 +17,11 @@
 #   fields: {name: [props]} year: earliest year of the first date property present;
 #                           *_m / *_km / *_km2: quantities converted to metres / km / km2;
 #                           anything else: largest numeric value (population, atomic_number)
-#   person: true            people: surname aliases, stricter alias filter, no plurals
+#   person: true            people: surname aliases, stricter alias filter, no plurals; tagged `people`
+#                           (except myth categories) so Newer reads "born later"
+#   office: [Qxx]           office holders: year = earliest term start (P39 = office, P580 qualifier);
+#                           tagged `office-holders` so Newer reads "took office later"
+#   prehistory: true        keep years before -3500 (otherwise such items are dropped, as are future years)
 #   plurals: auto|always|never   auto = pluralize common-noun (lowercase) labels only
 #   keep_taxon_names: true  keep items whose label is the scientific name (dinosaur genera)
 #   require: [field]        drop items missing these fields
@@ -1778,51 +1782,48 @@ categories:
     name: US presidents
     tags: [people, history, usa, politics]
     person: true
+    office: [Q11696]
+    require: [year]
     wikidata:
-      where: "?item wdt:P39 wd:Q11696 ."
+      where: "?item wdt:P39 wd:Q11696 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 1
-    fields:
-      year: [P569]
 
   - id: uk-prime-ministers
     name: UK prime ministers
     tags: [people, history, uk, politics]
     person: true
+    office: [Q14211]
+    require: [year]
     wikidata:
-      where: "?item wdt:P39 wd:Q14211 ."
+      where: "?item wdt:P39 wd:Q14211 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 1
-    fields:
-      year: [P569]
 
   - id: british-monarchs
     name: English and British monarchs
     tags: [people, history, uk, royalty]
     person: true
+    office: [Q18810062, Q9134365, Q110324075]
     wikidata:
-      where: "VALUES ?office { wd:Q18810062 wd:Q9134365 wd:Q110324075 } ?item wdt:P39 ?office ."
+      where: "VALUES ?office { wd:Q18810062 wd:Q9134365 wd:Q110324075 } ?item wdt:P39 ?office ; wdt:P31 wd:Q5 ."
       min_sitelinks: 1
-    fields:
-      year: [P569]
 
   - id: roman-emperors
     name: Roman emperors
     tags: [people, history, ancient, royalty]
     person: true
+    office: [Q842606]
     wikidata:
-      where: "?item wdt:P39 wd:Q842606 ."
+      where: "?item wdt:P39 wd:Q842606 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 15
-    fields:
-      year: [P569]
 
   - id: popes
     name: Popes
     tags: [people, history, religion]
     person: true
+    office: [Q19546]
     wikidata:
-      where: "?item wdt:P39 wd:Q19546 ."
+      where: "?item wdt:P39 wd:Q19546 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 35
-    fields:
-      year: [P569]
 
   - id: painters
     name: Painters
@@ -2141,7 +2142,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1970 && ?y < 1980)
       min_sitelinks: 30
     fields:
@@ -2153,7 +2154,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1980 && ?y < 1990)
       min_sitelinks: 30
     fields:
@@ -2165,7 +2166,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1990 && ?y < 2000)
       min_sitelinks: 40
     fields:
@@ -2177,7 +2178,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 2000 && ?y < 2010)
       min_sitelinks: 45
     fields:
@@ -2189,7 +2190,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 2010 && ?y < 2020)
       min_sitelinks: 45
     fields:
@@ -2201,7 +2202,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y < 1970)
       min_sitelinks: 40
     fields:

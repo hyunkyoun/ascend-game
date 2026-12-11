@@ -5,32 +5,52 @@ Usage (from the repo root):
     data/build/.venv/Scripts/python data/build/build_bank.py            # full build
     data/build/.venv/Scripts/python data/build/build_bank.py --only countries,us-states
     data/build/.venv/Scripts/python data/build/build_bank.py --offline  # cache only
+    data/build/.venv/Scripts/python data/build/build_bank.py --only fruits --refresh fruits
 
-Reads ``data/build/categories.yaml`` (and optional ``data/candidates/<id>.txt``) and writes:
+Reads ``data/build/categories.yaml``, ``data/build/overrides.yaml``, ``data/build/musts.yaml``
+(and optional ``data/candidates/<id>.txt``) and writes:
 
-* ``data/out/categories.json``   CategoryMeta[] (sorted by id)
+* ``data/out/categories.json``   CategoryMeta[] (sorted by id), plus ``musts`` ("pass"/"fail")
+                                 and ``active: false`` for categories that miss > 2 musts
 * ``data/out/lists/<id>.json``   Item[] for each category (sorted by name, one item per line)
-* ``data/out/report.md``         counts, dropped categories, field coverage, rejected candidates
+* ``data/out/report.md``         counts, dropped/inactive categories, musts, alias collisions
 
 The build is resumable: every SPARQL response is cached in ``data/build/.cache/sparql``, so an
-interrupted run picks up where it stopped. With ``--only`` the other categories' previous outputs
-are kept and the index/report are regenerated from all list files on disk.
+interrupted run picks up where it stopped (``--refresh <ids|all>`` refetches those categories).
+With ``--only`` the other categories' previous outputs are kept and the index/report are
+regenerated from all list files on disk.
 
-Popularity
-----------
-``popularity = clamp01((ln(1+s) - ln(1+lo)) / (ln(1+hi) - ln(1+lo)))`` where ``s`` is the item's
-sitelink count, ``lo`` the smallest positive count in the category and ``hi`` its 95th percentile
-(so one runaway outlier doesn't squash everyone else). WordNet-only items get the sitelinks of
-the best non-misleading Wikidata item with the same English label, or 0.
+At the end, ``scripts/bank-postbuild.ts`` runs the game engine itself over the output: it drops
+explicit plurals the engine already derives by rule (only irregular plurals ship) and checks
+every category's musts with the engine matcher.
+
+Popularity (absolute)
+---------------------
+Every item stores its raw Wikidata ``sitelinks`` count. Popularity uses fixed global anchors,
+so it means the same thing in every category::
+
+    popularity = clamp01((ln(1+s) - ln(1+POP_LO)) / (ln(1+POP_HI) - ln(1+POP_LO)))
+
+with ``POP_LO = 10`` and ``POP_HI = 200`` sitelinks. The engine's "well-known" threshold
+(popularity >= 0.5) is therefore about 46 sitelinks everywhere: a big list of obscure items is no
+longer "easy" just because its own top 5% are well known within the list. WordNet-only items
+take ``s`` from the Wikidata item that carries their WordNet 3.1 synset id (P8814); failing
+that, from a same-label item, but only when that synset is the label's primary WordNet sense
+(so the "Empire" apple doesn't inherit the sitelinks of the political empire); failing that
+``s = 0`` (popularity 0).
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import math
+import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter
 from pathlib import Path
@@ -52,10 +72,12 @@ from textutil import (  # noqa: E402
     person_alias_ok,
     plurals_for,
     singular_of,
+    surname_variants,
 )
 
 BUILD_DIR = Path(__file__).resolve().parent
 DATA_DIR = BUILD_DIR.parent
+REPO_ROOT = DATA_DIR.parent
 OUT_DIR = DATA_DIR / "out"
 LISTS_DIR = OUT_DIR / "lists"
 CANDIDATES_DIR = DATA_DIR / "candidates"
@@ -64,7 +86,14 @@ CACHE_DIR = BUILD_DIR / ".cache"
 MIN_ITEMS = 40
 FIELD_COVERAGE = 0.9
 MAX_ALIASES = 15
-CORE_KEYS = ("id", "name", "aliases", "plurals", "popularity", "qid")
+MAX_PERSON_ALIASES = 8
+MAX_MUSTS_MISSED = 2
+POP_LO = 10  # sitelinks at popularity 0
+POP_HI = 200  # sitelinks at popularity 1
+WORDNET_COUNT_SITELINKS = 50  # stand-in sitelinks for unmapped WordNet words seen in SemCor (count >= 2)
+CURRENT_YEAR = datetime.date.today().year
+MIN_YEAR = -3500  # older years are only kept in categories marked `prehistory: true`
+CORE_KEYS = ("id", "name", "aliases", "plurals", "popularity", "qid", "sitelinks")
 NON_AXIS_FIELDS = set(CORE_KEYS)
 
 
@@ -127,19 +156,54 @@ def collect_fields(client: wd.SparqlClient, src: dict[str, Any], min_sl: int,
     return out
 
 
+# --------------------------------------------------------------------------- overrides
+
+class Overrides:
+    """Curated per-item fixes from overrides.yaml, applied at the end of each category build.
+
+    ``items: {<QID or wn:synset>: {name, add_aliases, drop_aliases, drop, categories}}`` and
+    ``allow_codes: [...]`` (abbreviations allowed through the code filter wherever they occur).
+    An entry applies to every category containing the item unless ``categories`` restricts it.
+    """
+
+    def __init__(self, data: dict[str, Any] | None):
+        data = data or {}
+        self.items: dict[str, dict[str, Any]] = {str(k): v or {} for k, v in (data.get("items") or {}).items()}
+        self.allow_codes = frozenset(normalize_key(c) for c in data.get("allow_codes") or [])
+        self.used: set[str] = set()
+
+    def get(self, item_id: str | None, category: str) -> dict[str, Any] | None:
+        entry = self.items.get(item_id or "")
+        if entry is None:
+            return None
+        cats = entry.get("categories")
+        if cats and category not in cats:
+            return None
+        self.used.add(item_id or "")
+        return entry
+
+    @classmethod
+    def load(cls, path: Path) -> "Overrides":
+        if not path.exists():
+            return cls(None)
+        return cls(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
 # --------------------------------------------------------------------------- per-category build
 
 class CategoryBuild:
     """Accumulates the records, counters and notes of one category build."""
 
-    def __init__(self, cat: dict[str, Any], defaults: dict[str, Any]):
+    def __init__(self, cat: dict[str, Any], defaults: dict[str, Any], overrides: Overrides | None = None):
         self.cat = cat
         self.id: str = cat["id"]
         self.defaults = defaults
+        self.overrides = overrides or Overrides(None)
         self.records: list[dict[str, Any]] = []
         self.drops: Counter[str] = Counter()
         self.counts: Counter[str] = Counter()
         self.rejected_candidates: list[str] = []
+        self.collisions: list[tuple[str, str, str]] = []  # (alias, wanted by, owned by)
         self.notes: list[str] = []
 
     # -- sources
@@ -151,19 +215,21 @@ class CategoryBuild:
         if not members:
             return
         fields = collect_fields(client, src, min_sl, self.cat.get("fields", {}))
+        if self.cat.get("office"):
+            # Office holders are ordered by when they took office, not by birth.
+            fields["year"] = wd.fetch_term_starts(client, src, min_sl, list(self.cat["office"]))
         surnames: dict[str, list[str]] = {}
         if self.cat.get("person"):
             surnames = wd.fetch_label_values(client, src, min_sl, "P734")
-        keep_taxon = bool(self.cat.get("keep_taxon_names"))
+        wn31: dict[str, list[str]] = {}
+        if self.cat.get("wordnet"):
+            wn31 = wd.fetch_values(client, src, min_sl, ["P8814"], literal=True)
         existing = {r.get("qid") for r in self.records}
         for qid in sorted(members, key=_qid_sort):
             if qid in existing:
                 continue
             m = members[qid]
             taxon_names = set(m.get("taxon_names", []))
-            if taxon_names and not keep_taxon and origin != "candidate" and m["label"].lower() in taxon_names:
-                self.drops["scientific name only"] += 1
-                continue
             rec = {
                 "id": qid,
                 "qid": qid,
@@ -173,62 +239,103 @@ class CategoryBuild:
                 "sitelinks": m["sitelinks"],
                 "common": m["label"] == m["label"].lower(),
                 "taxon_names": taxon_names,
+                # Label is only the scientific name; WordNet or a candidate may supply a common name.
+                "scientific_label": bool(taxon_names) and m["label"].lower() in taxon_names,
                 "fields": {f: vals[qid] for f, vals in fields.items() if qid in vals},
                 "origin": origin,
+                "wn31": set(wn31.get(qid, [])),
             }
             self.records.append(rec)
 
     def _person_aliases(self, label: str, surnames: list[str]) -> list[str]:
-        """Surname aliases for people ("Picasso" for "Pablo Picasso")."""
-        out = [s for s in surnames if s and s.lower() in label.lower()]
+        """Surname aliases for people: "Picasso" for "Pablo Picasso", and "Beethoven" as well as
+        "van Beethoven" for "Ludwig van Beethoven" (P734 family names, particles stripped)."""
+        lower = label.lower()
+        out: list[str] = []
+        for surname in surnames:
+            if surname and surname.lower() in lower:
+                out.extend(v for v in surname_variants(surname) if v.lower() in lower)
         words = clean_label(label).split()
         if len(words) >= 2 and not out:
             last = words[-1]
-            # Skip ordinary nouns, so fictional names don't yield "Woman" (Wonder Woman) or "Mouse".
+            # Skip ordinary nouns, so fictional names don't yield "Woman" (Wonder Woman) or "Mouse";
+            # only lowercase WordNet lemmas count, so "Beethoven" or "Haydn" are still surnames.
             if (last[:1].isupper() and len(last) > 3 and last.lower() not in {"jr.", "sr.", "iii", "ii"}
-                    and not wnet.is_noun(last.lower())):
+                    and not wnet.is_common_noun(last.lower())):
                 out.append(last)
+        return list(dict.fromkeys(out))
+
+    def _wordnet_aliases(self, member: wnet.WordNetMember) -> list[str]:
+        """The synset's lemmas, minus secondary lemmas that head another synset (a different
+        concept: "hedgehog" in the porcupine synset, "gold" in the amber colour synset)."""
+        out = [member.names[0]]
+        for name in member.names[1:]:
+            if wnet.names_other_concept(name, member.synset):
+                self.drops["wordnet lemma naming another concept"] += 1
+                continue
+            out.append(name)
         return out
 
     def add_wordnet(self, src: dict[str, Any]) -> None:
-        """Merge WordNet lemmas into matching records; add unmatched synsets as members if configured."""
+        """Merge WordNet synsets into matching records; add unmatched synsets as members if configured.
+
+        A synset merges into the record whose Wikidata item carries its WordNet 3.1 id (P8814);
+        otherwise into the record whose name (or alias) equals the synset's FIRST lemma, unless
+        that record is mapped to a different synset. Secondary lemmas never decide a merge.
+        """
         mode = src.get("mode", "members")
         wn_members = wnet.members(src["synset"], exclude=src.get("exclude"), max_depth=src.get("max_depth"),
                                   include_root=src.get("include_root", False),
                                   leaves_only=src.get("leaves_only", False))
         self.counts["wordnet_raw"] += len(wn_members)
         index = self._key_index()
+        by_wn31: dict[str, int] = {}
+        for i, rec in enumerate(self.records):
+            for w in rec.get("wn31", ()):
+                by_wn31.setdefault(w, i)
         for member in wn_members:
-            keys = [normalize_key(n) for n in member.names]
-            hits = {index[k] for k in keys[:1] if k in index} or {index[k] for k in keys if k in index}
-            if len(hits) == 1:
-                rec = self.records[hits.pop()]
-                rec["aliases_raw"].extend(member.names)
+            wid = wnet.wn31_id(member.synset)
+            names = self._wordnet_aliases(member)
+            hit = by_wn31.get(wid) if wid else None
+            if hit is not None:
+                self.counts["wordnet_merged_p8814"] += 1
+            else:
+                cand = index.get(normalize_key(member.names[0]))
+                if cand is not None and not self.records[cand].get("wn31"):
+                    hit = cand
+                    self.counts["wordnet_merged_label"] += 1
+            if hit is not None:
+                rec = self.records[hit]
+                if rec.get("scientific_label"):
+                    # A taxon labelled "Erinaceus europaeus" is shown under WordNet's common name.
+                    rec["aliases_raw"].append(rec["label"])
+                    rec["label"] = member.names[0]
+                    rec["common"] = member.common
+                    rec["scientific_label"] = False
+                rec["aliases_raw"].extend(names)
                 rec.setdefault("synsets", []).append(member.synset)
                 self.counts["wordnet_merged"] += 1
-                continue
-            if hits:
-                self.drops["wordnet ambiguous merge"] += 1
                 continue
             if mode != "members":
                 continue
             rec = {
                 "id": f"wn:{member.synset}",
                 "qid": None,
-                "label": member.names[0],
-                "aliases_raw": member.names[1:],
+                "label": names[0],
+                "aliases_raw": names[1:],
                 "sitelinks": 0,
                 "common": member.common,
                 "taxon_names": set(),
+                "scientific_label": False,
                 "fields": {},
                 "origin": "wordnet",
                 "wn_count": member.count,
                 "synsets": [member.synset],
+                "wn31": {wid} if wid else set(),
             }
             idx = len(self.records)
             self.records.append(rec)
-            for k in keys:
-                index.setdefault(k, idx)
+            index.setdefault(normalize_key(names[0]), idx)
             self.counts["wordnet_added"] += 1
 
     def add_candidates(self, client: wd.SparqlClient) -> None:
@@ -267,10 +374,11 @@ class CategoryBuild:
                 by_qid.setdefault(qid, name)
             for rec in self.records[before:]:
                 name = by_qid.get(rec["qid"])
-                if name and rec["label"].lower() in rec["taxon_names"]:
+                if name and (rec["scientific_label"] or rec["label"].lower() in rec["taxon_names"]):
                     rec["aliases_raw"].append(rec["label"])
                     rec["label"] = name
                     rec["common"] = name == name.lower()
+                    rec["scientific_label"] = False
             self.counts["candidates_verified_wikidata"] = len(self.records) - before
         wn_src = self.cat.get("wordnet")
         for name in still:
@@ -280,10 +388,12 @@ class CategoryBuild:
                 owner["aliases_raw"].append(name)  # same WordNet sense as an existing item
                 self.counts["candidates_verified_wordnet"] += 1
             elif synset:
+                wid = wnet.wn31_id(synset)
                 self.records.append({
                     "id": f"wn:{synset}", "qid": None, "label": name, "aliases_raw": [],
                     "sitelinks": 0, "common": name == name.lower(), "taxon_names": set(),
-                    "fields": {}, "origin": "candidate-wordnet", "synsets": [synset],
+                    "scientific_label": False, "fields": {}, "origin": "candidate-wordnet",
+                    "synsets": [synset], "wn31": {wid} if wid else set(),
                 })
                 self.counts["candidates_verified_wordnet"] += 1
             else:
@@ -299,32 +409,81 @@ class CategoryBuild:
         return index
 
     def lookup_wordnet_popularity(self, client: wd.SparqlClient) -> None:
-        """Give WordNet-only records the sitelinks of a same-label Wikidata item (best effort)."""
+        """Give WordNet-only records the sitelinks of their Wikidata item: the one carrying their
+        WordNet 3.1 id (P8814), else a same-label item if the synset is the label's primary sense."""
         targets = [r for r in self.records if r["qid"] is None]
         if not targets:
             return
-        names = sorted({clean_label(r["label"]) for r in targets})
-        hits = wd.lookup_labels(client, names, None, min_sitelinks=1)
+        by_wid = wd.lookup_wordnet_ids(client, sorted({w for r in targets for w in r.get("wn31", ())}))
+        unresolved = []
         for rec in targets:
-            found = hits.get(clean_label(rec["label"]))
+            found = [hit for w in rec.get("wn31", ()) for hit in by_wid.get(w, [])]
             if found:
-                rec["sitelinks"] = found[0][1]
-                rec["lookup_qid"] = found[0][0]
+                best = max(found, key=lambda kv: kv[1])
+                rec["sitelinks"], rec["lookup_qid"] = best[1], best[0]
+                self.counts["wordnet_popularity_p8814"] += 1
+            elif any(wnet.is_primary_sense(clean_label(rec["label"]), s) for s in rec.get("synsets", [])):
+                unresolved.append(rec)
+        if unresolved:
+            names = sorted({clean_label(r["label"]) for r in unresolved})
+            hits = wd.lookup_labels(client, names, None, min_sitelinks=1)
+            for rec in unresolved:
+                found = hits.get(clean_label(rec["label"]))
+                if found:
+                    rec["sitelinks"], rec["lookup_qid"] = found[0][1], found[0][0]
+                    self.counts["wordnet_popularity_label"] += 1
         wn_src = self.cat.get("wordnet") or {}
         floor = int(wn_src.get("min_sitelinks", 0))
         if floor:
             before = len(self.records)
-            self.records = [r for r in self.records if r["origin"] != "wordnet" or r["sitelinks"] >= floor]
+            self.records = [r for r in self.records
+                            if r["origin"] != "wordnet" or _effective_sitelinks(r) >= floor]
             self.drops["wordnet below min_sitelinks"] += before - len(self.records)
 
     # -- finishing
 
+    def _apply_overrides(self) -> None:
+        kept = []
+        for rec in self.records:
+            entry = self.overrides.get(rec["id"], self.id) or self.overrides.get(rec.get("qid"), self.id)
+            if entry is None:
+                kept.append(rec)
+                continue
+            if entry.get("drop"):
+                self.drops["dropped by overrides.yaml"] += 1
+                continue
+            if entry.get("name") and entry["name"] != rec["label"]:
+                rec["aliases_raw"].append(rec["label"])
+                rec["label"] = entry["name"]
+                rec["scientific_label"] = False
+            rec["forced_aliases"] = list(entry.get("add_aliases") or [])
+            rec["dropped_alias_keys"] = {normalize_key(a) for a in entry.get("drop_aliases") or []}
+            kept.append(rec)
+        self.records = kept
+
+    def _year_ok(self, rec: dict[str, Any]) -> bool:
+        year = rec["fields"].get("year")
+        if year is None:
+            return True
+        if year > CURRENT_YEAR:
+            self.drops["future year"] += 1
+            return False
+        if year < MIN_YEAR and not self.cat.get("prehistory"):
+            self.drops["year before -3500"] += 1
+            return False
+        return True
+
     def finish(self) -> list[dict[str, Any]]:
         """Filter, dedupe, alias-clean, pluralize and score popularity. Returns Item dicts."""
+        self._apply_overrides()
         plural_mode = self.cat.get("plurals", "auto")
         irregular = wnet.irregular_plurals()
+        keep_taxon = bool(self.cat.get("keep_taxon_names"))
         prepared = []
         for rec in self.records:
+            if rec.get("scientific_label") and not keep_taxon:
+                self.drops["scientific name only"] += 1
+                continue
             name = display_case(clean_label(rec["label"]))
             if not name or not is_typeable(name):
                 self.drops["untypeable name"] += 1
@@ -336,12 +495,15 @@ class CategoryBuild:
                 if any(f not in rec["fields"] for f in self.cat["require"]):
                     self.drops["missing required field"] += 1
                     continue
+            if not self._year_ok(rec):
+                continue
             rec["name"] = name
             prepared.append(rec)
 
         # Popular items claim names first, so collisions drop the obscure duplicate.
-        prepared.sort(key=lambda r: (-r["sitelinks"], r["origin"] != "wikidata", _qid_sort(r["id"])))
+        prepared.sort(key=lambda r: (-_effective_sitelinks(r), r["origin"] != "wikidata", _qid_sort(r["id"])))
         claimed: dict[str, int] = {}
+        names_by_owner: dict[int, str] = {}
         kept = []
         for rec in prepared:
             key = normalize_key(rec["name"])
@@ -349,22 +511,28 @@ class CategoryBuild:
                 self.drops["duplicate name"] += 1
                 continue
             claimed[key] = id(rec)
+            names_by_owner[id(rec)] = rec["name"]
             kept.append(rec)
+        # Curated aliases claim their keys before any harvested alias can.
+        for rec in kept:
+            for alias in rec.get("forced_aliases", []):
+                key = normalize_key(alias)
+                if key and key not in claimed:
+                    claimed[key] = id(rec)
         person = bool(self.cat.get("person"))
-        max_aliases = 8 if person else MAX_ALIASES
+        max_aliases = MAX_PERSON_ALIASES if person else MAX_ALIASES
         all_taxa = set().union(*(r["taxon_names"] for r in kept)) if kept else set()
         for rec in kept:
             aliases: list[str] = []
             rec["plural_aliases"] = []
+            dropped_keys = rec.get("dropped_alias_keys", set())
             raw = [display_case(clean_label(a)) for a in rec["aliases_raw"]]
-            raw = list(dict.fromkeys(a for a in raw if a))
+            raw = list(dict.fromkeys(a for a in raw if a and normalize_key(a) not in dropped_keys))
             own_keys = {normalize_key(rec["name"])} | {normalize_key(a) for a in raw}
-            if person:
-                # Most useful first: names sharing a word with the canonical name, then shorter ones.
-                name_words = {w.lower() for w in rec["name"].split()}
-                raw.sort(key=lambda a: (not (name_words & {w.lower() for w in a.split()}), len(a.split()), len(a)))
+            forced = [a for a in rec.get("forced_aliases", []) if claimed.get(normalize_key(a)) == id(rec)]
+            candidates = []
             for alias in raw:
-                if not alias_ok(alias, rec["name"], raw, all_taxa):
+                if not alias_ok(alias, rec["name"], raw, all_taxa, self.overrides.allow_codes):
                     continue
                 if person and not person_alias_ok(alias, rec["name"]):
                     continue
@@ -372,15 +540,23 @@ class CategoryBuild:
                 if singular and normalize_key(singular) in own_keys and normalize_key(singular) != normalize_key(alias):
                     rec["plural_aliases"].append(alias)  # "Mutts" next to "Mutt": a plural, not an alias
                     continue
+                candidates.append(alias)
+            # Rank by usefulness BEFORE applying the cap.
+            name_words = {w.lower() for w in rec["name"].split()}
+            candidates.sort(key=lambda a: _alias_rank(a, name_words, person))
+            for alias in [*forced, *candidates]:
                 key = normalize_key(alias)
+                if not key or key == normalize_key(rec["name"]):
+                    continue
                 owner = claimed.get(key)
                 if owner is not None and owner != id(rec):
+                    self.collisions.append((alias, rec["name"], names_by_owner.get(owner, "?")))
                     continue
                 if owner is None:
                     claimed[key] = id(rec)
-                if alias not in aliases and normalize_key(alias) != normalize_key(rec["name"]):
+                if alias not in aliases:
                     aliases.append(alias)
-                if len(aliases) >= max_aliases:
+                if len(aliases) >= max_aliases + len(forced):
                     break
             # Keep only one spelling per matcher key.
             seen_keys = {normalize_key(rec["name"])}
@@ -408,10 +584,37 @@ class CategoryBuild:
                     plurals.append(plural)
             rec["plurals"] = plurals
 
-        _assign_popularity(kept)
+        for rec in kept:
+            rec["popularity"] = popularity_for(_effective_sitelinks(rec))
         items = [_to_item(rec) for rec in kept]
         items.sort(key=lambda it: (normalize_key(it["name"]), it["name"], it["id"]))
         return items
+
+
+def _alias_rank(alias: str, name_words: set[str], person: bool) -> tuple:
+    """Sort key: most useful aliases first. For people, names sharing a word with the canonical
+    name; for everything, fewer words, then shorter, then alphabetical (stable)."""
+    words = alias.split()
+    shares = bool(name_words & {w.lower() for w in words})
+    return ((not shares) if person else False, len(words), len(alias), alias.lower())
+
+
+def _effective_sitelinks(rec: dict[str, Any]) -> int:
+    """Sitelinks, or a fixed stand-in for WordNet words that SemCor shows in real use."""
+    if rec["sitelinks"] > 0:
+        return rec["sitelinks"]
+    if rec.get("wn_count", 0) >= 2:
+        return WORDNET_COUNT_SITELINKS
+    return 0
+
+
+def popularity_for(sitelinks: int) -> float:
+    """Absolute popularity from sitelinks (see module docstring)."""
+    if sitelinks <= 0:
+        return 0.0
+    span = math.log1p(POP_HI) - math.log1p(POP_LO)
+    value = (math.log1p(sitelinks) - math.log1p(POP_LO)) / span
+    return round(min(1.0, max(0.0, value)), 3)
 
 
 def _qid_sort(value: str) -> tuple[int, str]:
@@ -419,30 +622,12 @@ def _qid_sort(value: str) -> tuple[int, str]:
     return (int(m.group(1)), "") if m else (sys.maxsize, value or "")
 
 
-def _assign_popularity(records: list[dict[str, Any]]) -> None:
-    positive = sorted(r["sitelinks"] for r in records if r["sitelinks"] > 0)
-    if not positive:
-        for r in records:
-            r["popularity"] = 0.0
-        return
-    lo = positive[0]
-    hi = positive[min(len(positive) - 1, int(math.floor(0.95 * (len(positive) - 1))))]
-    span = math.log1p(hi) - math.log1p(lo)
-    for r in records:
-        s = r["sitelinks"]
-        if s <= 0:
-            r["popularity"] = 0.0
-        elif span <= 0:
-            r["popularity"] = 1.0
-        else:
-            r["popularity"] = round(min(1.0, max(0.0, (math.log1p(s) - math.log1p(lo)) / span)), 3)
-
-
 def _to_item(rec: dict[str, Any]) -> dict[str, Any]:
     item: dict[str, Any] = {"id": rec["id"], "name": rec["name"], "aliases": rec["aliases"]}
     if rec["plurals"]:
         item["plurals"] = rec["plurals"]
     item["popularity"] = rec["popularity"]
+    item["sitelinks"] = rec["sitelinks"]
     if rec["qid"]:
         item["qid"] = rec["qid"]
     for fname in sorted(rec["fields"]):
@@ -450,9 +635,10 @@ def _to_item(rec: dict[str, Any]) -> dict[str, Any]:
     return item
 
 
-def build_category(cat: dict[str, Any], defaults: dict[str, Any], client: wd.SparqlClient) -> CategoryBuild:
+def build_category(cat: dict[str, Any], defaults: dict[str, Any], client: wd.SparqlClient,
+                   overrides: Overrides | None = None) -> CategoryBuild:
     """Run every configured source for one category definition."""
-    build = CategoryBuild(cat, defaults)
+    build = CategoryBuild(cat, defaults, overrides)
     src = cat.get("wikidata")
     if src:
         min_sl = int(src.get("min_sitelinks", defaults.get("min_sitelinks", 10)))
@@ -481,6 +667,18 @@ def field_coverage(items: list[dict[str, Any]]) -> dict[str, float]:
     return {k: counts[k] / len(items) for k in sorted(counts)} if items else {}
 
 
+def category_tags(cat: dict[str, Any]) -> list[str]:
+    """Configured tags plus `people` for real-person categories and `office-holders` for
+    categories whose year is a term start (the engine words Newer as "born later" /
+    "took office later" from these)."""
+    tags = list(cat.get("tags", []))
+    if cat.get("person") and "myth" not in tags and "people" not in tags:
+        tags.append("people")
+    if cat.get("office") and "office-holders" not in tags:
+        tags.append("office-holders")
+    return tags
+
+
 def category_meta(cat: dict[str, Any], items: list[dict[str, Any]]) -> dict[str, Any]:
     coverage = field_coverage(items)
     return {
@@ -488,29 +686,55 @@ def category_meta(cat: dict[str, Any], items: list[dict[str, Any]]) -> dict[str,
         "name": cat["name"],
         "item_count": len(items),
         "available_fields": sorted(f for f, c in coverage.items() if c >= FIELD_COVERAGE),
-        "tags": list(cat.get("tags", [])),
+        "tags": category_tags(cat),
     }
 
 
+def run_postbuild(musts: dict[str, list[str]]) -> dict[str, Any] | None:
+    """Run scripts/bank-postbuild.ts (engine plural pruning + musts check). Returns its result,
+    or None if node/tsx is unavailable."""
+    with tempfile.TemporaryDirectory() as tmp:
+        musts_path = Path(tmp) / "musts.json"
+        result_path = Path(tmp) / "result.json"
+        musts_path.write_text(json.dumps(musts, ensure_ascii=False), encoding="utf-8")
+        cmd = ["npx", "tsx", "scripts/bank-postbuild.ts", "--dir", str(OUT_DIR),
+               "--musts", str(musts_path), "--out", str(result_path)]
+        try:
+            proc = subprocess.run(cmd, cwd=REPO_ROOT, shell=os.name == "nt", capture_output=True, text=True,
+                                  encoding="utf-8", timeout=900)
+        except (OSError, subprocess.TimeoutExpired) as err:
+            print(f"postbuild: could not run ({err}); plurals not pruned, musts not checked", file=sys.stderr)
+            return None
+        if proc.returncode != 0 or not result_path.exists():
+            print(f"postbuild failed ({proc.returncode}):\n{proc.stdout[-2000:]}\n{proc.stderr[-2000:]}",
+                  file=sys.stderr)
+            return None
+        return json.loads(result_path.read_text(encoding="utf-8"))
+
+
 def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str, Any]],
-                 failed: list[dict[str, Any]], client_stats: dict[str, Any], metas: list[dict[str, Any]]) -> None:
+                 failed: list[dict[str, Any]], client_stats: dict[str, Any], metas: list[dict[str, Any]],
+                 musts_result: dict[str, Any] | None, musts: dict[str, list[str]]) -> None:
     total_items = sum(m["item_count"] for m in metas)
+    inactive = [m for m in metas if m.get("active") is False]
     lines = [
         "# Category bank build report",
         "",
         "Generated by `data/build/build_bank.py`. Do not edit by hand.",
         "",
-        f"- Categories in output: **{len(metas)}**",
+        f"- Categories in output: **{len(metas)}** ({len(inactive)} inactive: missed > {MAX_MUSTS_MISSED} musts)",
         f"- Items in output: **{total_items}**",
         f"- Categories with `year` (Newer axis): **{sum('year' in m['available_fields'] for m in metas)}**",
+        f"- Well-known items (popularity >= 0.5, about {_sitelinks_at(0.5)}+ sitelinks): "
+        f"**{sum(r.get('common', 0) for r in rows if r['id'] in {m['id'] for m in metas})}**",
         f"- Dropped (< {MIN_ITEMS} items after filtering): {len(dropped)}",
         f"- Failed to build this run: {len(failed)}",
         f"- SPARQL endpoints used this run: {', '.join(sorted(client_stats.get('endpoints_used', []))) or 'cache only'}",
         "",
         "## Categories",
         "",
-        "| id | items | fields (>=90%) | other field coverage | wikidata raw | wordnet raw / merged / added | drops |",
-        "|---|---:|---|---|---:|---|---|",
+        "| id | items | well-known | fields (>=90%) | other field coverage | wikidata raw | wordnet raw / merged / added | drops |",
+        "|---|---:|---:|---|---|---:|---|---|",
     ]
     by_id = {r["id"]: r for r in rows}
     for meta in metas:
@@ -523,9 +747,52 @@ def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str,
         if counts.get("wordnet_raw"):
             wn_info = f"{counts.get('wordnet_raw', 0)} / {counts.get('wordnet_merged', 0)} / {counts.get('wordnet_added', 0)}"
         lines.append(
-            f"| {meta['id']} | {meta['item_count']} | {', '.join(meta['available_fields'])} | {others} | "
-            f"{counts.get('wikidata_raw', '')} | {wn_info} | {drops} |"
+            f"| {meta['id']} | {meta['item_count']} | {r.get('common', '')} | {', '.join(meta['available_fields'])} | "
+            f"{others} | {counts.get('wikidata_raw', '')} | {wn_info} | {drops} |"
         )
+
+    lines += ["", "## Musts (data/build/musts.yaml, checked with the engine matcher)", ""]
+    if musts_result is None:
+        lines.append("Not checked this run (postbuild step unavailable).")
+    else:
+        results = musts_result.get("musts", {})
+        passed = sorted(c for c, r in results.items() if len(r["missed"]) <= MAX_MUSTS_MISSED)
+        lines.append(f"{len(results)} categories have musts; {len(passed)} pass (missed <= {MAX_MUSTS_MISSED}).")
+        lines.append("")
+        lines.append("| category | musts | missed |")
+        lines.append("|---|---:|---|")
+        for cat_id in sorted(results):
+            r = results[cat_id]
+            flag = " **(inactive)**" if len(r["missed"]) > MAX_MUSTS_MISSED else ""
+            lines.append(f"| {cat_id}{flag} | {r['total']} | {', '.join(r['missed'])} |")
+        missing_lists = sorted(set(musts) - set(results))
+        if missing_lists:
+            lines += ["", f"Musts for categories not in the output: {', '.join(missing_lists)}"]
+        pruned = musts_result.get("pluralsPruned", 0)
+        lines += ["", f"Explicit plurals dropped because the engine derives them by rule: {pruned}."]
+
+    lines += ["", "## Top alias collisions", "",
+              "An alias wanted by one item but already taken by another item's name or alias in the "
+              "same category (the more popular item keeps it). Most frequent alias texts first.", ""]
+    collision_counts: Counter[str] = Counter()
+    examples: dict[str, list[str]] = {}
+    for r in rows:
+        for alias, wanted, owner in r.get("collisions", []):
+            k = normalize_key(alias)
+            collision_counts[k] += 1
+            ex = examples.setdefault(k, [])
+            if len(ex) < 3:
+                ex.append(f"{r['id']}: {wanted} -> kept by {owner}")
+    if collision_counts:
+        lines.append(f"Total: {sum(collision_counts.values())} collisions, {len(collision_counts)} distinct alias keys.")
+        lines.append("")
+        lines.append("| alias key | collisions | examples |")
+        lines.append("|---|---:|---|")
+        for k, n in collision_counts.most_common(40):
+            lines.append(f"| {k} | {n} | {'; '.join(examples[k])} |")
+    else:
+        lines.append("None.")
+
     lines += ["", "## Dropped categories", ""]
     if dropped:
         lines += [f"- `{d['id']}`: {d['count']} items after filtering" for d in dropped]
@@ -552,15 +819,25 @@ def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str,
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+def _sitelinks_at(popularity: float) -> int:
+    lo, hi = math.log1p(POP_LO), math.log1p(POP_HI)
+    return round(math.expm1(lo + popularity * (hi - lo)))
+
+
 # --------------------------------------------------------------------------- main
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", default=str(BUILD_DIR / "categories.yaml"))
+    parser.add_argument("--overrides", default=str(BUILD_DIR / "overrides.yaml"))
+    parser.add_argument("--musts", default=str(BUILD_DIR / "musts.yaml"))
     parser.add_argument("--only", help="comma-separated category ids to (re)build")
+    parser.add_argument("--refresh", help="comma-separated category ids (or 'all') whose cached SPARQL "
+                                          "responses are ignored and refetched")
     parser.add_argument("--endpoint", default="auto", help="auto | wdqs | qlever | <url> (default auto)")
     parser.add_argument("--offline", action="store_true", help="use cached responses only")
     parser.add_argument("--min-interval", type=float, default=1.5, help="seconds between requests")
+    parser.add_argument("--skip-postbuild", action="store_true", help="don't run scripts/bank-postbuild.ts")
     args = parser.parse_args(argv)
 
     config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
@@ -570,6 +847,11 @@ def main(argv: list[str] | None = None) -> int:
     dupes = [i for i, n in Counter(ids).items() if n > 1]
     if dupes:
         raise SystemExit(f"duplicate category ids: {dupes}")
+    overrides = Overrides.load(Path(args.overrides))
+    musts_path = Path(args.musts)
+    musts: dict[str, list[str]] = {}
+    if musts_path.exists():
+        musts = {k: [str(x) for x in v] for k, v in (yaml.safe_load(musts_path.read_text(encoding="utf-8")) or {}).items()}
 
     wnet.init(CACHE_DIR / "nltk_data")
     client = wd.SparqlClient(CACHE_DIR / "sparql", mode=args.endpoint, offline=args.offline,
@@ -577,6 +859,7 @@ def main(argv: list[str] | None = None) -> int:
     LISTS_DIR.mkdir(parents=True, exist_ok=True)
 
     only = set(args.only.split(",")) if args.only else None
+    refresh = set(args.refresh.split(",")) if args.refresh else set()
     rows_path = OUT_DIR / ".build_rows.json"
     previous_rows = {}
     if rows_path.exists():
@@ -590,8 +873,9 @@ def main(argv: list[str] | None = None) -> int:
                 rows.append(previous_rows[cat["id"]])
             continue
         started = time.monotonic()
+        client.refresh = "all" in refresh or cat["id"] in refresh
         try:
-            build = build_category(cat, defaults, client)
+            build = build_category(cat, defaults, client, overrides)
             items = build.finish()
         except Exception as err:  # one broken definition must not stop the whole build
             if isinstance(err, KeyboardInterrupt):
@@ -601,22 +885,38 @@ def main(argv: list[str] | None = None) -> int:
             if cat["id"] in previous_rows:
                 rows.append(previous_rows[cat["id"]])
             continue
+        finally:
+            client.refresh = False
         list_path = LISTS_DIR / f"{cat['id']}.json"
         row = {
             "id": cat["id"],
             "count": len(items),
+            "common": sum(1 for it in items if it["popularity"] >= 0.5),
             "counts": dict(build.counts),
             "drops": dict(build.drops),
             "coverage": field_coverage(items),
             "rejected": build.rejected_candidates,
+            "collisions": [list(c) for c in build.collisions[:100]],
         }
         rows.append(row)
         if len(items) >= MIN_ITEMS:
             write_list(list_path, items)
         elif list_path.exists():
             list_path.unlink()
-        print(f"[{n}/{len(categories)}] {cat['id']}: {len(items)} items "
+        print(f"[{n}/{len(categories)}] {cat['id']}: {len(items)} items, {row['common']} well-known "
               f"({time.monotonic() - started:.1f}s)", file=sys.stderr)
+
+    known = {c["id"] for c in categories}
+    for stray in LISTS_DIR.glob("*.json"):
+        if stray.stem not in known:
+            stray.unlink()
+
+    # Engine-side checks over everything on disk (plural pruning rewrites list files).
+    musts_result = None if args.skip_postbuild else run_postbuild(musts)
+    musts_status = {}
+    if musts_result is not None:
+        for cat_id, r in musts_result.get("musts", {}).items():
+            musts_status[cat_id] = "fail" if len(r["missed"]) > MAX_MUSTS_MISSED else "pass"
 
     # Index and report from what is on disk, so partial (--only) runs stay consistent.
     metas, dropped = [], []
@@ -630,21 +930,25 @@ def main(argv: list[str] | None = None) -> int:
         if not list_path.exists():
             continue
         items = json.loads(list_path.read_text(encoding="utf-8"))
-        metas.append(category_meta(cat, items))
-    known = {c["id"] for c in categories}
-    for stray in LISTS_DIR.glob("*.json"):
-        if stray.stem not in known:
-            stray.unlink()
+        meta = category_meta(cat, items)
+        if cat["id"] in musts_status:
+            meta["musts"] = musts_status[cat["id"]]
+            if musts_status[cat["id"]] == "fail":
+                meta["active"] = False
+        metas.append(meta)
 
     (OUT_DIR / "categories.json").write_text(
         json.dumps(metas, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     rows_path.write_text(json.dumps(sorted(rows, key=lambda r: r["id"]), ensure_ascii=False, indent=1) + "\n",
                          encoding="utf-8", newline="\n")
     write_report(OUT_DIR / "report.md", sorted(rows, key=lambda r: r["id"]), dropped, failed,
-                 client.stats, metas)
-    print(f"done: {len(metas)} categories, {sum(m['item_count'] for m in metas)} items, "
-          f"{len(dropped)} dropped, {len(failed)} failed; requests={client.stats['requests']} "
-          f"cache_hits={client.stats['cache_hits']}", file=sys.stderr)
+                 client.stats, metas, musts_result, musts)
+    unused = sorted(set(overrides.items) - overrides.used)
+    if unused and not only:
+        print(f"overrides.yaml entries that matched no item: {', '.join(unused)}", file=sys.stderr)
+    print(f"done: {len(metas)} categories ({sum(1 for m in metas if m.get('active') is False)} inactive), "
+          f"{sum(m['item_count'] for m in metas)} items, {len(dropped)} dropped, {len(failed)} failed; "
+          f"requests={client.stats['requests']} cache_hits={client.stats['cache_hits']}", file=sys.stderr)
     return 1 if failed else 0
 
 

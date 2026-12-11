@@ -465,3 +465,50 @@ SELECT ?s ?item ?sl WHERE {{
         name: sorted(hits.items(), key=lambda kv: (-kv[1], kv[0]))
         for name, hits in sorted(results.items())
     }
+
+
+def fetch_term_starts(client: SparqlClient, src: dict[str, Any], min_sitelinks: int,
+                      offices: list[str]) -> dict[str, int]:
+    """Earliest term start (P39 position held, P580 start time qualifier) for any of `offices`:
+    {qid: year}. Used as the Newer year of office holders (presidents, PMs, monarchs, popes)."""
+    pattern = membership_pattern(src)
+    values = " ".join(f"wd:{o}" for o in offices)
+    body = f"""
+SELECT ?item ?start WHERE {{
+  {{ SELECT DISTINCT ?item WHERE {{
+  {pattern}
+  }} }}
+  ?item wikibase:sitelinks ?sl . FILTER(?sl >= {int(min_sitelinks)})
+  VALUES ?office {{ {values} }}
+  ?item p:P39 ?st .
+  ?st ps:P39 ?office ; pq:P580 ?start .
+}}
+"""
+    out: dict[str, int] = {}
+    for row in client.query(body):
+        year = parse_year(row.get("start", ""))
+        if year is None:
+            continue
+        qid = qid_of(row["item"])
+        out[qid] = min(year, out.get(qid, year))
+    return out
+
+
+def lookup_wordnet_ids(client: SparqlClient, wn31_ids: list[str],
+                       chunk: int = 400) -> dict[str, list[tuple[str, int]]]:
+    """Wikidata items carrying a WordNet 3.1 synset id (P8814): {id: [(qid, sitelinks), ...]}
+    sorted by sitelinks descending."""
+    out: dict[str, dict[str, int]] = {}
+    ids = sorted(set(wn31_ids))
+    for start in range(0, len(ids), chunk):
+        part = ids[start:start + chunk]
+        values = " ".join(f'"{i}"' for i in part)
+        body = f"""
+SELECT ?w ?item ?sl WHERE {{
+  VALUES ?w {{ {values} }}
+  ?item wdt:P8814 ?w ; wikibase:sitelinks ?sl .
+}}
+"""
+        for row in client.query(body):
+            out.setdefault(row["w"], {})[qid_of(row["item"])] = int(float(row["sl"]))
+    return {w: sorted(h.items(), key=lambda kv: (-kv[1], kv[0])) for w, h in out.items()}

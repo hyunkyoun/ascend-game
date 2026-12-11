@@ -1,0 +1,140 @@
+# Curated per-item fixes, applied by build_bank.py at the end of every category build.
+#
+# items:
+#   <QID or wn:synset>:
+#     name: Display name             replaces the label (the old label is kept as an alias)
+#     add_aliases: [..]              always added (bypass the alias filters, claim their keys first)
+#     drop_aliases: [..]             removed (compared by matcher key)
+#     drop: true                     remove the item
+#     categories: [ids]              optional: only apply in these categories (default: everywhere)
+# allow_codes: [..]                  short codes / abbreviations allowed through the code filter
+#                                    whenever they appear as an alias (compared by matcher key)
+#
+# The build prints entries that matched no item.
+
+allow_codes: [USA, US, UK, UAE, DRC, PRC, USSR, NES, SNES, N64, PS1, PS2, PS3, PS4, PS5, PSP, DS, 3DS, GBA,
+  BMW, VW, GMC, KFC, JFK, FDR, LBJ, IBM, HP, NASA, GTA, GTA V, GTA IV, GTA III, WoW, LoL, CSS, HTML, SQL, PHP]
+
+items:
+  # ------------------------------------------------------------------ countries
+  Q30:  # United States
+    add_aliases: [USA, US, United States of America, America, U.S., U.S.A.]
+    drop_aliases: [Merica, "'Murica", US of A, U.S. of America]
+  Q145:  # United Kingdom
+    add_aliases: [UK, Britain, Great Britain, U.K.]
+    drop_aliases: [G B, U K]
+  Q148:  # People's Republic of China
+    name: China
+    add_aliases: [People's Republic of China, PRC, Mainland China]
+    drop_aliases: [Red China, Communist China]
+  Q29999:  # Kingdom of the Netherlands (the sovereign state)
+    name: Netherlands
+    add_aliases: [Holland, The Netherlands, Kingdom of the Netherlands]
+  Q55:  # Netherlands (constituent country), when listed next to the kingdom
+    add_aliases: [Holland]
+  Q756617:  # Kingdom of Denmark (the sovereign state)
+    name: Denmark
+    add_aliases: [Kingdom of Denmark]
+  Q836:  # Myanmar
+    add_aliases: [Burma]
+  Q43:  # Turkey
+    add_aliases: [Türkiye, Turkiye]
+  Q1050:  # Eswatini
+    add_aliases: [Swaziland]
+  Q213:  # Czech Republic
+    add_aliases: [Czechia]
+  Q1008:  # Ivory Coast
+    add_aliases: [Cote d'Ivoire]
+  Q974:  # Democratic Republic of the Congo
+    add_aliases: [DRC, DR Congo]
+  Q878:  # United Arab Emirates
+    add_aliases: [UAE, Emirates]
+  Q574:  # Timor-Leste
+    add_aliases: [East Timor]
+  Q221:  # North Macedonia
+    add_aliases: [Macedonia]
+  Q1011:  # Cape Verde
+    add_aliases: [Cabo Verde]
+  Q237:  # Vatican City
+    add_aliases: [Vatican, Holy See]
+  Q96:  # Mexico
+    drop_aliases: [US of M, United States of Mexico, Mexican United States]
+  Q334:  # Singapore
+    drop_aliases: ["S'pore"]
+  Q686:  # Vanuatu
+    drop_aliases: [Van, Vut]
+  Q865:  # Taiwan
+    drop_aliases: [Free China, Nationalist China, Chinese Republic]
+  Q159:  # Russia
+    add_aliases: [Russian Federation]
+  Q884:  # South Korea
+    add_aliases: [Korea, Republic of Korea]
+  Q423:  # North Korea
+    add_aliases: [DPRK]
+
+  # ------------------------------------------------------------------ cars
+  Q44294:  # Ford Motor Company
+    name: Ford
+    add_aliases: [Ford Motor Company]
+  Q36008:  # Mercedes-Benz
+    add_aliases: [Mercedes, Merc, Mercedes Benz, Benz]
+  Q246:  # Volkswagen
+    add_aliases: [VW]
+  Q478214:  # Tesla, Inc.
+    name: Tesla
+    add_aliases: [Tesla Motors, Tesla Inc]
+  Q29570:  # Chevrolet
+    add_aliases: [Chevy]
+  Q26678:  # BMW
+    add_aliases: [Bayerische Motoren Werke]
+
+  # ------------------------------------------------------------------ games and consoles
+  Q10677:  # PlayStation
+    add_aliases: [PS1, PSX, PS one]
+  Q10680:  # PlayStation 2
+    add_aliases: [PS2]
+  Q5014725:  # PlayStation 4
+    add_aliases: [PS4]
+  Q63184502:  # PlayStation 5
+    add_aliases: [PS5]
+  Q184839:  # Nintendo 64
+    add_aliases: [N64]
+  Q172742:  # Nintendo Entertainment System
+    add_aliases: [NES]
+    drop_aliases: [Hyundai Comboy, Tata Famicom, Comboy]
+  Q183259:  # Super Nintendo Entertainment System
+    add_aliases: [SNES, Super Nintendo]
+    drop_aliases: [Super Comboy]
+  Q170325:  # PlayStation Portable
+    add_aliases: [PSP]
+  Q17452:  # Grand Theft Auto V
+    add_aliases: [GTA V, GTA 5, GTA Five]
+
+  # ------------------------------------------------------------------ science and nature
+  Q14332:  # Tyrannosaurus
+    add_aliases: [T. rex, T rex, Trex, Tyrannosaurus rex]
+  Q37227:  # Go (programming language)
+    add_aliases: [Golang]
+  Q28865:  # Python
+    drop_aliases: [Python.org]
+
+  # ------------------------------------------------------------------ people
+  Q255:  # Ludwig van Beethoven
+    add_aliases: [Beethoven]
+  Q7349:  # Joseph Haydn
+    add_aliases: [Haydn, Franz Joseph Haydn]
+  Q7317:  # Giuseppe Verdi
+    add_aliases: [Verdi]
+  Q7311:  # Giacomo Puccini
+    add_aliases: [Puccini]
+  Q9726:  # Gioachino Rossini
+    add_aliases: [Rossini]
+  Q8016:  # Winston Churchill
+    add_aliases: [Churchill]
+    drop_aliases: [Mr Green, Colonel Warden, Mr. Green]
+  Q9696:  # John F. Kennedy
+    add_aliases: [JFK, Kennedy]
+  Q8007:  # Franklin D. Roosevelt
+    add_aliases: [FDR]
+  Q9640:  # Lyndon B. Johnson
+    add_aliases: [LBJ]

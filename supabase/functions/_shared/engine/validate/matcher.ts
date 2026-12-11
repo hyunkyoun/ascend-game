@@ -44,6 +44,13 @@ interface Candidate {
   pref: number;
   /** charMask(key), for a cheap lower bound on the edit distance. */
   mask: number;
+  /** The key's digits in order ("playstation4" -> "4"); a typo match needs identical digits. */
+  digits: string;
+}
+
+/** Digits of a normalized key, in order. Typos never change them: "Halo" is not "Halo 3". */
+function digitsOf(key: string): string {
+  return key.replace(/[^0-9]/g, '');
 }
 
 /** Bit set of the characters in a key: a-z -> bits 0..25, digits share bits 26..31. */
@@ -142,16 +149,21 @@ class Index implements MatchIndex {
       let bucket = this.byLength.get(key.length);
       if (!bucket) this.byLength.set(key.length, (bucket = []));
       const pref = (entry.form === entry.item.name ? 0 : 2) + (isPlural ? 1 : 0);
-      bucket.push({ key, entry, allowed, pref, mask: charMask(key) });
+      bucket.push({ key, entry, allowed, pref, mask: charMask(key), digits: digitsOf(key) });
     };
     for (const [key, entry] of this.exact) addCandidate(key, entry, false);
     for (const [key, entry] of this.plural) if (!this.exact.has(key)) addCandidate(key, entry, true);
   }
 
-  /** Unique closest item within its allowed distance, or null when none or ambiguous. */
+  /**
+   * Unique closest item within its allowed distance, or null when none or ambiguous.
+   * Candidates whose digits differ from the input's are never considered, so a typo can't
+   * credit a different numbered item ("playstation 4" vs "PlayStation 3", "doom" vs "Doom 3").
+   */
   typo(key: string): Entry | null {
     const len = key.length;
     const mask = charMask(key);
+    const digits = digitsOf(key);
     let best = MAX_TYPOS + 1;
     let winner: Candidate | null = null;
     let ambiguous = false;
@@ -160,7 +172,7 @@ class Index implements MatchIndex {
       if (!bucket) continue;
       const lenDiff = Math.abs(l - len);
       for (const c of bucket) {
-        if (lenDiff > c.allowed) continue;
+        if (lenDiff > c.allowed || c.digits !== digits) continue;
         const limit = c.allowed < best ? c.allowed : best;
         if (lenDiff > limit || maskBound(mask, c.mask) > limit) continue;
         const d = boundedEditDistance(key, c.key, limit);
@@ -192,7 +204,8 @@ export function buildMatchIndex(items: Item[]): MatchIndex {
 /**
  * Exact key match first (name/alias), then plural, then typo tolerance (see TYPO):
  * a typo match is accepted only if exactly one item is within the allowed distance
- * at the minimum distance found.
+ * at the minimum distance found. A typo match also needs the same digits as the input
+ * ("playstation 4" never matches "PlayStation 3", "halo" never matches "Halo 3").
  */
 export function matchInput(index: MatchIndex, input: string): MatchResult {
   if (!(index instanceof Index)) throw new Error('matchInput: index was not built by buildMatchIndex');

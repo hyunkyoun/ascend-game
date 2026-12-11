@@ -18,6 +18,9 @@ changes anywhere else.
      The run engine leaves items without a valid value out of the puzzle (see `hasField` in
      `axes/fields.ts`; add a type check there for a new field if it needs one), and
      `isValidNext` should still return false for them.
+   - `instruction(category)` may adapt its wording to `category.tags` (Newer says "born later"
+     for `people` and "taken office later" for `office-holders`). `rejectReason(prev, next)` gets
+     no category, so keep it generic.
    - Keep it pure: no DOM, Node or Deno APIs, no dependencies, relative imports ending in `.ts`.
    - If the rule is "a number/string derived from the form or item must strictly increase",
      reuse `axes/chain.ts`: describe each item's values with a `ScalarAxisModel` and get

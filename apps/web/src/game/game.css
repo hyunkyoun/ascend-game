@@ -114,7 +114,7 @@
 .hud {
   width: min(100%, 440px);
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: start;
   gap: 10px;
   flex: none;
@@ -130,6 +130,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  max-width: 100%;
   padding: 7px 12px 8px;
   background: var(--ink);
   border-radius: 14px 16px 13px 15px;
@@ -150,14 +151,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* a long zone name in a narrow column (320px, 125% text) wraps, hyphenated, rather than
+   crowding the timer or truncating */
 .hud-stat__label {
   margin-top: 2px;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--slate);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .hud-timer {
@@ -442,6 +444,7 @@
 
 /* ------------------------------------------------------------------ results */
 
+.game.is-ready .game__overlay,
 .game.is-results .game__overlay {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -541,7 +544,11 @@
   margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px 10px;
+}
+/* the invite row under the actions (signed in): same spacing, the buttons never touch */
+.results__hero .invite {
+  margin-top: 14px;
 }
 .results__actions .btn {
   flex: 1 1 140px;
@@ -591,15 +598,23 @@
 
 .results__chain-title {
   margin: 0 4px 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+/* "Your climb" with the category beside it (a separate line for screen readers) */
+.results__chain-head {
+  margin: 0 4px 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 12px;
-  font-size: 1.2rem;
-  font-weight: 800;
 }
-.results__chain-title span {
+.results__chain-head .results__chain-title {
+  margin: 0;
+}
+.results__chain-sub {
+  margin: 0;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--slate);
@@ -727,4 +742,304 @@
   0% { opacity: 0; }
   15%, 70% { opacity: 1; }
   100% { opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ compact play */
+
+/* A short visible area: short landscape phones, or the on-screen keyboard up (GameScreen sets
+   .is-compact below 520px of visible height, .is-tiny below 340px). Nothing scrolls: the
+   input is pinned to the bottom edge of the visible area, just above the keyboard; the HUD is
+   one short row; the card gives way (clamped lines, type sized from the visible height
+   --vvh), and if it still can't fit it is the card that is clipped, never the input. The
+   scene behind is not touched. */
+
+.game__overlay.is-compact {
+  padding-top: calc(var(--safe-top) + 6px);
+  padding-bottom: calc(var(--safe-bottom) + 6px);
+}
+.game__overlay.is-compact.is-keyboard {
+  padding-bottom: 6px;
+}
+
+.is-compact .play::after,
+.is-compact .play__spacer {
+  display: none;
+}
+
+.is-compact .hud {
+  gap: 8px;
+  align-items: center;
+}
+.is-compact .hud-stat {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px 5px;
+  border-radius: 11px 12px 10px 12px;
+  box-shadow: 0 3px 0 var(--plum);
+}
+.is-compact .hud-stat__value {
+  font-size: 1.1rem;
+}
+.is-compact .hud-stat__label {
+  margin-top: 0;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.is-compact .hud-timer {
+  width: 46px;
+  height: 46px;
+  box-shadow: inset 0 0 0 3px var(--amber), 0 3px 0 var(--plum);
+}
+.is-compact .hud-timer.is-urgent {
+  box-shadow: inset 0 0 0 3px var(--paper), 0 3px 0 var(--plum-deep);
+}
+.is-compact .hud-timer__value {
+  font-size: 1.35rem;
+}
+
+.is-compact .play__stack {
+  flex: 1 1 auto;
+  min-height: 0;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 6px;
+}
+.is-compact .play__card {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.is-compact .play__input {
+  flex: none;
+}
+
+.is-compact .category-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 9px 14px 10px;
+}
+.is-compact .category-card__name {
+  font-size: clamp(1.2rem, calc(var(--vvh) * 0.072), 2rem);
+  line-height: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.is-compact .category-card__rule {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.is-compact .category-card__cut {
+  margin: 7px -2px 6px;
+}
+.is-compact .beat {
+  min-height: 0;
+  gap: 8px;
+}
+.is-compact .beat__label {
+  flex: none;
+  font-size: 0.85rem;
+}
+.is-compact .beat__word {
+  min-width: 0;
+  font-size: clamp(1.1rem, calc(var(--vvh) * 0.058), 1.7rem);
+  line-height: 1.12;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.is-compact .beat__hint {
+  font-size: 1rem;
+}
+
+/* the reject reason moves above the field as one truncated line, its row always reserved so
+   the field never moves */
+.is-compact .answer {
+  display: flex;
+  flex-direction: column;
+}
+.is-compact .answer__reject {
+  order: -1;
+  margin: 0 auto 6px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  min-height: calc(0.85rem * 1.35 + 4px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.is-compact .answer__field {
+  padding: 3px 3px 3px 14px;
+  box-shadow: 0 4px 0 var(--amber-deep), var(--lift);
+}
+.is-compact .answer__input {
+  height: 44px;
+}
+.is-compact .answer__go {
+  height: 44px;
+  min-width: 52px;
+}
+.is-compact .play__over {
+  font-size: 1rem;
+  padding: 4px 14px;
+}
+.is-compact .play__tap {
+  margin-top: 6px;
+}
+
+/* wide and short (landscape phones): a wider column, so long answers stay on one line */
+@media (min-width: 560px) {
+  .is-compact .hud,
+  .is-compact .play__stack {
+    width: min(100%, 640px);
+  }
+}
+
+/* tiny: the category name keeps one line, the HUD pieces get smaller still */
+.game__overlay.is-tiny {
+  padding-top: calc(var(--safe-top) + 4px);
+}
+.is-tiny .hud-timer {
+  width: 38px;
+  height: 38px;
+}
+.is-tiny .hud-timer__value {
+  font-size: 1.15rem;
+}
+.is-tiny .hud-stat {
+  padding: 3px 9px 4px;
+}
+.is-tiny .play__stack {
+  gap: 4px;
+  padding-top: 4px;
+}
+.is-tiny .category-card {
+  padding: 6px 12px 7px;
+}
+.is-tiny .category-card__name {
+  font-size: 1.15rem;
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.is-tiny .category-card__cut {
+  margin: 5px -2px 4px;
+}
+.is-tiny .beat__word {
+  font-size: 1.1rem;
+}
+.is-tiny .answer__reject {
+  margin-bottom: 3px;
+}
+
+/* tiny and wide (a landscape phone with the keyboard up, under 200px visible): the rule
+   folds onto the category line (it truncates first), and the reject reason becomes a tab
+   on the field's top edge instead of a row of its own */
+@media (min-width: 560px) {
+  .is-tiny .category-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+  }
+  .is-tiny .category-card__name {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .is-tiny .category-card__rule {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .is-tiny .category-card__cut,
+  .is-tiny .beat {
+    flex: 1 0 100%;
+  }
+  .is-tiny .answer {
+    position: relative;
+  }
+  .is-tiny .answer__reject {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: calc(100% - 9px);
+    translate: -50% 0;
+    max-width: calc(100% - 140px);
+    min-height: 0;
+    margin: 0;
+    padding: 1px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ------------------------------------------------------------------ narrow phones */
+
+/* 320-380px: no room between the score box and the timer, so the +5s / -1s callouts drop
+   below the timer instead of sitting to its left */
+@media (max-width: 380px) {
+  .popups--timer {
+    right: auto;
+    left: 50%;
+    top: calc(100% + 6px);
+  }
+  .popups--timer .popup {
+    right: auto;
+    left: 0;
+    translate: -50% 0;
+  }
+  .hud {
+    gap: 8px;
+  }
+}
+
+/* ------------------------------------------------------------------ forced colors */
+
+/* Windows high contrast drops box-shadows (the timer ring, the button and card edges are all
+   shadows) and repaints backgrounds: give the shapes real borders. */
+@media (forced-colors: active) {
+  .hud-timer {
+    border: 2px solid CanvasText;
+  }
+  .hud-timer.is-urgent {
+    border-color: Highlight;
+  }
+  .hud-stat {
+    border: 1px solid CanvasText;
+  }
+  .answer__field {
+    border: 2px solid CanvasText;
+  }
+  .answer__go {
+    border: 1px solid ButtonText;
+  }
+  .answer__go:disabled {
+    border-color: GrayText;
+  }
+  .popup {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .answer__reject {
+    border: 1px solid CanvasText;
+  }
 }

@@ -73,9 +73,24 @@ function AdminWithClient() {
 
 const lazyRoute = (load: () => Promise<{ Component: React.ComponentType }>) => ({ lazy: load });
 
+/**
+ * Shown while a lazy route's chunk loads on a direct visit (e.g. opening /account): the router
+ * renders the root route's hydrate fallback until the first match is ready.
+ */
+function RouteLoading() {
+  return (
+    <PageShell testId="route-loading">
+      <p className="page__text" aria-busy="true">
+        Loading…
+      </p>
+    </PageShell>
+  );
+}
+
 const router = createBrowserRouter([
   {
     errorElement: <RouteError />,
+    hydrateFallbackElement: <RouteLoading />,
     children: [
       { path: '/', element: <TodayRoute /> },
       { path: '/puzzle/:number', element: <PuzzleNumberRoute /> },

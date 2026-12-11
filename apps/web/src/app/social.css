@@ -1,7 +1,9 @@
 /* Accounts, friends, invites (phase 2). Builds on the tokens and .btn/.card/.page in app.css. */
 
+/* Text-styled buttons keep their small look but get a full 44x44 hit area. */
 .btn--link {
-  min-height: 40px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 6px 4px;
   background: none;
   color: var(--amber);
@@ -14,7 +16,7 @@
   transform: none;
 }
 .btn--small {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   font-size: 0.95rem;
 }
@@ -36,24 +38,30 @@
 
 .topbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
   margin-bottom: 8px;
   position: relative;
   z-index: 2;
 }
+/* Usernames run to 20 characters: the account link takes what the row has (on the narrowest
+   phones it wraps under Friends), and only a name wider than the whole row breaks onto a
+   second line; nothing is truncated. 28px line + 16px padding = a 44px target. */
 .topbar__link {
+  display: block;
+  min-height: 44px;
+  min-width: 44px;
+  line-height: 28px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 22px; /* a pill on one line, a rounded box if a long name wraps */
   background: rgba(31, 27, 77, 0.72);
   color: var(--paper);
   font-weight: 650;
   font-size: 0.95rem;
   text-decoration: none;
-  max-width: 14ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .topbar__link:focus-visible {
   outline: 3px solid var(--amber);
@@ -112,7 +120,7 @@
 }
 .auth__tab {
   flex: 1;
-  min-height: 42px;
+  min-height: 44px;
   border: 0;
   border-radius: 11px;
   background: transparent;

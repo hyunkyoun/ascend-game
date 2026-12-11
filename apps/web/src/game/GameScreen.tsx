@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import { TIMER, type Puzzle, type PuzzleMode } from '@ascend/engine';
 import { AscentScene } from '../scene/index.ts';
@@ -32,6 +32,14 @@ interface Props {
 
 /** Pause between the clock hitting zero and the results sliding in. */
 const RESULTS_DELAY_MS = 1200;
+
+/**
+ * Visible heights below these switch the play screen to its compact layouts (game.css): the
+ * input pinned to the bottom of the visible area, the HUD in one short row, the card clamped.
+ * Short landscape phones (360px and less) and portrait phones with the keyboard up land here.
+ */
+const COMPACT_BELOW_PX = 520;
+const TINY_BELOW_PX = 340;
 
 const isTimePopup = (p: PopupSpec) => p.tone === 'time-plus' || p.tone === 'time-minus';
 const isPointsPopup = (p: PopupSpec) => !isTimePopup(p);
@@ -124,14 +132,16 @@ export function GameScreen({ puzzle, mode, listVersion, preview, onBusyChange }:
   const altitude = result ? result.altitude : state.chain.length;
 
   const phase = showResults && result ? 'results' : status === 'ready' ? 'ready' : 'play';
+  const compact = viewport.keyboard || viewport.height < COMPACT_BELOW_PX;
 
   return (
     <div className={`game is-${phase}`} data-testid="game-screen" data-status={status}>
       <AscentScene altitude={altitude} status={status} lastEvent={state.lastEvent} eventSeq={state.eventSeq} />
 
       <div
-        className={`game__overlay${viewport.keyboard ? ' is-keyboard' : ''}`}
-        style={{ top: viewport.offsetTop, height: viewport.height }}
+        className={`game__overlay${viewport.keyboard ? ' is-keyboard' : ''}${compact ? ' is-compact' : ''}${compact && viewport.height < TINY_BELOW_PX ? ' is-tiny' : ''}`}
+        // --vvh: the visible height, for height-based type sizes (vh units ignore the iOS keyboard).
+        style={{ top: viewport.offsetTop, height: viewport.height, '--vvh': `${viewport.height}px` } as CSSProperties}
       >
         {phase !== 'play' && <TopBar />}
         {phase === 'ready' && (
@@ -164,6 +174,10 @@ export function GameScreen({ puzzle, mode, listVersion, preview, onBusyChange }:
 
         {phase === 'play' && (
           <div className="play">
+            <h1 className="sr-only">
+              Ascend #{puzzle.number}
+              {preview ? ' (preview)' : ''}
+            </h1>
             <div className="hud">
               <ScoreStat score={state.score} />
               <div className="hud__center">

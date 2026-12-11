@@ -379,7 +379,7 @@ describe('replayRun', () => {
     expect(longest).toBeGreaterThanOrEqual(5);
     expect(rejections).toBeGreaterThan(100);
     expect(tights).toBeGreaterThan(20);
-  });
+  }, 30_000); // 300 live runs + replays: generous timeout for loaded machines
 
   it('starts at 0 and ends at the final deadline', () => {
     const s = replayRun(puzzle, [

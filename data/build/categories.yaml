@@ -686,7 +686,7 @@ categories:
     name: Body parts
     tags: [body, words]
     wordnet:
-      synset: [external_body_part.n.01, organ.n.01]
+      synset: [external_body_part.n.01, organ.n.01, joint.n.01]
       min_sitelinks: 10
 
   - id: units-of-measurement
@@ -817,7 +817,7 @@ categories:
     tags: [animals, nature, mammals]
     wikidata:
       taxon: Q7377
-      min_sitelinks: 90
+      min_sitelinks: 80
     wordnet:
       synset: mammal.n.01
       min_sitelinks: 60
@@ -1709,7 +1709,8 @@ categories:
     tags: [myth, religion, greek]
     person: true
     wikidata:
-      class: [Q22989102, Q178885]
+      # Greek deity, Greek goddess, Olympian god (Hermes), titan (Cronus), primordial deity (Gaia)
+      class: [Q22989102, Q178885, Q113103481, Q45713, Q878099]
       path: wdt:P31
       extra: "FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 }"
       min_sitelinks: 15

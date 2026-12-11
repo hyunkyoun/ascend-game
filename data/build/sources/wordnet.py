@@ -205,6 +205,9 @@ def names_other_concept(lemma: str, synset_name: str) -> bool:
 
 
 _NATURAL_LEXNAMES = {"noun.plant", "noun.food", "noun.animal"}
+_ABSTRACT_LEXNAMES = {"noun.cognition", "noun.attribute", "noun.feeling", "noun.act", "noun.state",
+                      "noun.communication", "noun.event", "noun.process", "noun.relation",
+                      "noun.time", "noun.quantity", "noun.motive", "noun.phenomenon", "noun.Tops"}
 _PLANT_FOOD = {"noun.plant", "noun.food"}
 
 
@@ -243,14 +246,24 @@ def sibling_wn31_ids(synset_name: str) -> tuple[str, ...]:
 
 
 @lru_cache(maxsize=None)
-def is_primary_sense(lemma: str, synset_name: str) -> bool:
-    """True if `synset_name` is the most frequent noun sense of `lemma` (WordNet sense order)."""
+def is_primary_sense(lemma: str, synset_name: str, max_rank: int = 0) -> bool:
+    """True if `synset_name` is the most frequent noun sense of `lemma` (WordNet sense order),
+    ignoring abstract senses ranked above it: the organ is the primary concrete "heart"
+    (heart.n.01 is "the locus of feelings"), so it is still the heart players mean.
+    `max_rank=1` also accepts the second concrete sense (table.n.02 the furniture after
+    table.n.01 the data table; skirt.n.02 the garment), but not kettle.n.04 "kettledrum"."""
     wn = _wn()
     synsets = wn.synsets(lemma.strip().replace(" ", "_"), pos="n")
     if not synsets:
         return False
-    if synsets[0].name() == synset_name:
-        return True
+    concrete_before = 0
+    for synset in synsets:
+        if synset.name() == synset_name:
+            if concrete_before <= max_rank:
+                return True
+            break
+        if synset.lexname() not in _ABSTRACT_LEXNAMES:
+            concrete_before += 1
     # Primary sense is the plant and this is the food (or vice versa): same thing.
     try:
         own_lex = wn.synset(synset_name).lexname()

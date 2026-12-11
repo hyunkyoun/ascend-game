@@ -95,7 +95,7 @@ WORDNET_COUNT_SITELINKS = 50  # stand-in sitelinks for unmapped WordNet words se
 # kingdom, superorder, magnorder. Dropped from taxon categories unless `keep_high_ranks: true`.
 HIGH_TAXON_RANKS = {"Q37517", "Q5867051", "Q3504061", "Q38348", "Q1153785", "Q36732", "Q5868144", "Q6054237"}
 CURRENT_YEAR = datetime.date.today().year
-MIN_YEAR = -3500  # older years are only kept in categories marked `prehistory: true`
+MIN_YEAR = -3500  # older years are removed (item kept) unless the category is `prehistory: true`
 CORE_KEYS = ("id", "name", "aliases", "plurals", "popularity", "qid", "sitelinks")
 NON_AXIS_FIELDS = set(CORE_KEYS)
 
@@ -249,7 +249,12 @@ class CategoryBuild:
                 "common": m["label"] == m["label"].lower(),
                 "taxon_names": taxon_names,
                 # Label is only the scientific name; WordNet or a candidate may supply a common name.
-                "scientific_label": bool(taxon_names) and m["label"].lower() in taxon_names,
+                # Genus names that are ordinary English nouns ("Gorilla", "Triceratops") are fine,
+                # as are all taxon names in `keep_taxon_names` categories (dinosaurs).
+                "scientific_label": (bool(taxon_names) and m["label"].lower() in taxon_names
+                                     and not self.cat.get("keep_taxon_names")
+                                     and not (" " not in m["label"].strip()
+                                              and wnet.is_common_noun(m["label"]))),
                 "fields": {f: vals[qid] for f, vals in fields.items() if qid in vals},
                 "origin": origin,
                 "wn31": set(wn31.get(qid, [])),
@@ -296,7 +301,7 @@ class CategoryBuild:
                 out.append(name)
                 continue
             if wnet.names_other_concept(name, member.synset) and (
-                    i > 0 or not wnet.is_primary_sense(name, member.synset)):
+                    i > 0 or not wnet.is_primary_sense(name, member.synset, max_rank=1)):
                 self.drops["wordnet lemma naming another concept"] += 1
                 continue
             out.append(name)
@@ -514,8 +519,13 @@ class CategoryBuild:
             self.drops["future year"] += 1
             return False
         if year < MIN_YEAR and not self.cat.get("prehistory"):
-            self.drops["year before -3500"] += 1
-            return False
+            # An absurd/prehistoric date (copper, gold, the wheel) only spoils the Newer
+            # axis: keep the item, drop its year. Items that need a year are dropped.
+            if "year" in (self.cat.get("require") or []):
+                self.drops["year before -3500"] += 1
+                return False
+            del rec["fields"]["year"]
+            self.drops["year before -3500 (year removed)"] += 1
         return True
 
     def finish(self) -> list[dict[str, Any]]:

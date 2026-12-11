@@ -7,15 +7,16 @@
 
 countries: [United States, USA, America, United Kingdom, UK, Britain, France, Germany, China, Japan, India,
   Brazil, Canada, Australia, Mexico, Russia, Italy, Spain, Netherlands, Holland, Denmark, Norway, Egypt,
-  South Africa, Turkey, Burma]
+  South Africa, Turkey]
 countries-of-europe: [France, Germany, Italy, Spain, Portugal, United Kingdom, UK, Ireland, Netherlands,
   Holland, Belgium, Denmark, Norway, Sweden, Finland, Poland, Greece, Austria, Switzerland, Russia, Ukraine,
   Czech Republic, Hungary, Iceland]
-countries-of-africa: [Egypt, Nigeria, Kenya, South Africa, Morocco, Ethiopia, Ghana, Algeria, Tanzania, Uganda,
-  Zimbabwe, Senegal, Somalia, Sudan, Libya, Tunisia, Madagascar, Cameroon, Angola, Ivory Coast, Swaziland]
+countries-of-africa: [Egypt, Nigeria, Kenya, South Africa, Morocco, Ethiopia, Ghana, Algeria, Tanzania,
+  Uganda, Zimbabwe, Senegal, Somalia, Sudan, Libya, Tunisia, Madagascar, Cameroon, Angola, Ivory Coast,
+  Swaziland]
 countries-of-asia: [China, Japan, India, South Korea, North Korea, Vietnam, Thailand, Indonesia, Philippines,
-  Malaysia, Singapore, Pakistan, Bangladesh, Nepal, Iran, Iraq, Saudi Arabia, Israel, Mongolia, Burma, Myanmar,
-  Afghanistan, Sri Lanka]
+  Malaysia, Singapore, Pakistan, Bangladesh, Nepal, Iran, Iraq, Saudi Arabia, Israel, Mongolia, Burma,
+  Myanmar, Afghanistan, Sri Lanka]
 capital-cities: [London, Paris, Berlin, Rome, Madrid, Tokyo, Beijing, Moscow, Washington, Ottawa, Canberra,
   Cairo, Nairobi, New Delhi, Bangkok, Lisbon, Dublin, Athens, Vienna, Oslo, Copenhagen, Stockholm, Seoul,
   Buenos Aires, Mexico City]
@@ -27,7 +28,8 @@ us-state-capitals: [Sacramento, Austin, Albany, Tallahassee, Juneau, Honolulu, C
 world-cities: [London, Paris, New York, Tokyo, Los Angeles, Sydney, Rome, Berlin, Madrid, Moscow, Beijing,
   Shanghai, Mumbai, Istanbul, Cairo, Dubai, Rio de Janeiro, Toronto, Chicago, Hong Kong, Singapore, Bangkok]
 us-cities: [New York, Los Angeles, Chicago, Houston, Phoenix, Philadelphia, San Antonio, San Diego, Dallas,
-  San Francisco, Seattle, Boston, Miami, Denver, Las Vegas, Atlanta, Detroit, New Orleans, Portland, Nashville]
+  San Francisco, Seattle, Boston, Miami, Denver, Las Vegas, Atlanta, Detroit, New Orleans, Portland,
+  Nashville]
 uk-cities-and-towns: [London, Manchester, Birmingham, Liverpool, Leeds, Glasgow, Edinburgh, Cardiff, Belfast,
   Bristol, Sheffield, Newcastle, Oxford, Cambridge, York, Brighton, Nottingham, Leicester, Aberdeen, Bath]
 rivers: [Nile, Amazon, Mississippi, Thames, Danube, Rhine, Seine, Volga, Yangtze, Ganges, Mekong, Missouri,
@@ -36,12 +38,12 @@ mountains: [Everest, Mount Everest, K2, Kilimanjaro, Mont Blanc, Matterhorn, Mou
   Aconcagua, Mount Kenya, Ben Nevis, Annapurna, Kangchenjunga, Mount Olympus, Mount Rainier, Snowdon]
 islands: [Greenland, Madagascar, Borneo, Sumatra, Honshu, Great Britain, Iceland, Ireland, Sicily, Sardinia,
   Corsica, Crete, Cuba, Jamaica, Tasmania, Bali, Java, Hawaii, Cyprus, Malta, New Guinea]
-deserts: [Sahara, Gobi, Kalahari, Atacama, Mojave, Namib, Arabian Desert, Sonoran Desert, Great Victoria Desert,
-  Taklamakan, Thar Desert, Antarctic Desert, Death Valley, Negev, Syrian Desert]
+deserts: [Sahara, Gobi, Kalahari, Atacama, Mojave, Namib, Arabian Desert, Sonoran Desert,
+  Great Victoria Desert, Taklamakan, Thar Desert, Antarctic Desert, Death Valley, Negev, Syrian Desert]
 chemical-elements: [Hydrogen, Helium, Carbon, Nitrogen, Oxygen, Sodium, Iron, Copper, Silver, Gold, Mercury,
   Lead, Tin, Uranium, Zinc, Aluminium, Aluminum, Calcium, Neon, Sulfur, Sulphur, Platinum, Chlorine]
-constellations: [Orion, Ursa Major, Ursa Minor, Cassiopeia, Leo, Scorpius, Taurus, Gemini, Cancer, Virgo, Libra,
-  Sagittarius, Capricornus, Aquarius, Pisces, Aries, Cygnus, Draco, Pegasus, Andromeda, Lyra, Perseus]
+constellations: [Orion, Ursa Major, Ursa Minor, Cassiopeia, Leo, Scorpius, Taurus, Gemini, Cancer, Virgo,
+  Libra, Sagittarius, Capricornus, Aquarius, Pisces, Aries, Cygnus, Draco, Pegasus, Andromeda, Lyra, Perseus]
 body-parts: [Head, Arm, Leg, Hand, Foot, Eye, Ear, Nose, Mouth, Finger, Toe, Knee, Elbow, Shoulder, Neck,
   Heart, Brain, Liver, Lung, Stomach, Skin]
 bones: [Skull, Femur, Tibia, Fibula, Humerus, Radius, Ulna, Rib, Pelvis, Sternum, Clavicle, Scapula, Patella,
@@ -50,17 +52,17 @@ shapes: [Circle, Square, Triangle, Rectangle, Pentagon, Hexagon, Octagon, Oval, 
   Parallelogram, Heptagon, Sphere, Cube, Pyramid, Cylinder, Cone, Star, Heart]
 weather: [Rain, Snow, Hail, Sleet, Fog, Mist, Wind, Storm, Thunder, Lightning, Tornado, Hurricane, Drizzle,
   Frost, Cloud, Blizzard, Rainbow, Sunshine, Dew, Thunderstorm]
-animals: [Lion, Tiger, Elephant, Giraffe, Zebra, Dog, Cat, Horse, Cow, Pig, Sheep, Goat, Monkey, Bear, Wolf, Fox,
-  Rabbit, Mouse, Kangaroo, Penguin, Dolphin, Whale, Shark, Snake, Frog, Owl, Eagle, Hippo, Camel, Porcupine]
+animals: [Lion, Tiger, Elephant, Giraffe, Zebra, Dog, Cat, Horse, Cow, Pig, Sheep, Goat, Monkey, Bear, Wolf,
+  Fox, Rabbit, Mouse, Kangaroo, Penguin, Dolphin, Whale, Shark, Snake, Frog]
 mammals: [Lion, Tiger, Elephant, Giraffe, Zebra, Dog, Cat, Horse, Cow, Pig, Sheep, Bear, Wolf, Fox, Rabbit,
   Mouse, Kangaroo, Dolphin, Whale, Bat, Hippopotamus, Rhinoceros, Gorilla, Squirrel]
 birds: [Robin, Sparrow, Eagle, Hawk, Owl, Crow, Raven, Pigeon, Dove, Parrot, Penguin, Flamingo, Swan, Duck,
   Goose, Chicken, Turkey, Peacock, Ostrich, Emu, Hummingbird, Woodpecker, Seagull, Pelican, Puffin]
 fish: [Salmon, Trout, Tuna, Cod, Shark, Goldfish, Carp, Catfish, Herring, Mackerel, Sardine, Haddock, Halibut,
   Pike, Perch, Eel, Clownfish, Swordfish, Piranha, Anchovy, Bass]
-sharks: [Great white shark, Hammerhead shark, Tiger shark, Whale shark, Bull shark, Basking shark,
-  Mako shark, Blue shark, Nurse shark, Lemon shark, Megalodon, Goblin shark, Greenland shark,
-  Thresher shark, Oceanic whitetip shark]
+sharks: [Great white shark, Hammerhead shark, Tiger shark, Whale shark, Bull shark, Basking shark, Mako shark,
+  Blue shark, Nurse shark, Lemon shark, Megalodon, Goblin shark, Greenland shark, Thresher shark,
+  Oceanic whitetip shark]
 reptiles: [Snake, Lizard, Crocodile, Alligator, Turtle, Tortoise, Iguana, Gecko, Chameleon, Komodo dragon,
   Python, Cobra, Rattlesnake, Anaconda, Gila monster, Monitor lizard, Tuatara, Boa constrictor]
 snakes: [Python, Cobra, King cobra, Rattlesnake, Anaconda, Boa constrictor, Black mamba, Viper, Adder,
@@ -73,8 +75,9 @@ dinosaurs: [Tyrannosaurus, T. rex, T rex, Velociraptor, Triceratops, Stegosaurus
 dog-breeds: [Labrador, Golden retriever, Poodle, German shepherd, Bulldog, Beagle, Dachshund, Chihuahua, Pug,
   Boxer, Rottweiler, Husky, Great Dane, Corgi, Border collie, Dalmatian, Shih Tzu, Greyhound, Doberman,
   Pit bull, Cocker spaniel, Yorkshire terrier]
-cat-breeds: [Siamese, Persian, Maine Coon, Bengal, Sphynx, Ragdoll, British Shorthair, Scottish Fold, Abyssinian,
-  Russian Blue, Burmese, Birman, Siberian, Norwegian Forest Cat, Devon Rex, Manx, Savannah, Himalayan]
+cat-breeds: [Siamese, Persian, Maine Coon, Bengal, Sphynx, Ragdoll, British Shorthair, Scottish Fold,
+  Abyssinian, Russian Blue, Burmese, Birman, Siberian, Norwegian Forest Cat, Devon Rex, Manx, Savannah,
+  Himalayan]
 horse-breeds: [Arabian, Thoroughbred, Mustang, Appaloosa, Clydesdale, Shetland pony, Quarter Horse, Shire,
   Friesian, Andalusian, Lipizzaner, Morgan, Percheron, Pinto, Welsh pony, Connemara pony, Paint horse]
 trees: [Oak, Pine, Maple, Birch, Willow, Elm, Ash, Beech, Cedar, Spruce, Fir, Palm, Redwood, Sequoia, Cherry,
@@ -94,25 +97,25 @@ cheeses: [Cheddar, Brie, Camembert, Mozzarella, Parmesan, Gouda, Edam, Feta, Sti
   Pecorino, Wensleydale]
 pasta-shapes: [Spaghetti, Penne, Fusilli, Farfalle, Linguine, Fettuccine, Tagliatelle, Macaroni, Rigatoni,
   Lasagne, Ravioli, Tortellini, Orzo, Cannelloni, Conchiglie, Gnocchi, Vermicelli, Pappardelle]
-breads: [Baguette, Ciabatta, Focaccia, Naan, Pita, Bagel, Brioche, Croissant, Sourdough, Rye bread, Pumpernickel,
-  Tortilla, Challah, Soda bread, Cornbread, Chapati, Matzo, English muffin, Crumpet]
-cakes: [Cheesecake, Carrot cake, Sponge cake, Black Forest cake, Red velvet cake, Victoria sponge, Angel food cake,
-  Fruitcake, Pound cake, Chocolate cake, Battenberg, Tiramisu, Swiss roll, Cupcake, Madeira cake,
-  Upside-down cake]
+breads: [Baguette, Ciabatta, Focaccia, Naan, Pita, Bagel, Brioche, Croissant, Sourdough, Rye bread,
+  Pumpernickel, Tortilla, Challah, Soda bread, Cornbread, Chapati, Matzo, English muffin, Crumpet]
+cakes: [Cheesecake, Carrot cake, Sponge cake, Black Forest cake, Red velvet cake, Victoria sponge,
+  Angel food cake, Fruitcake, Pound cake, Chocolate cake, Battenberg, Tiramisu, Swiss roll, Cupcake,
+  Madeira cake, Upside-down cake]
 desserts: [Ice cream, Cheesecake, Tiramisu, Brownie, Pudding, Pie, Apple pie, Creme brulee, Mousse, Trifle,
   Pavlova, Sundae, Jelly, Custard, Panna cotta, Sorbet, Crumble, Baklava, Doughnut, Profiterole]
-cocktails: [Mojito, Margarita, Martini, Cosmopolitan, Pina colada, Daiquiri, Manhattan, Old fashioned, Negroni,
-  Bloody Mary, Mai Tai, Long Island iced tea, Gin and tonic, Caipirinha, Moscow mule, Tom Collins, Sex on the Beach,
-  Espresso martini, Aperol spritz, Sidecar]
+cocktails: [Mojito, Margarita, Martini, Cosmopolitan, Pina colada, Daiquiri, Manhattan, Old fashioned,
+  Negroni, Bloody Mary, Mai Tai, Long Island iced tea, Gin and tonic, Caipirinha, Moscow mule, Tom Collins,
+  Sex on the Beach, Espresso martini, Aperol spritz, Sidecar]
 soft-drinks: [Coca-Cola, Coke, Pepsi, Sprite, Fanta, 7 Up, Dr Pepper, Mountain Dew, Irn-Bru, Root beer,
   Ginger ale, Tango, Lucozade, Red Bull, Schweppes, Lilt, Tizer, Canada Dry]
 fast-food-chains: [McDonald's, Burger King, KFC, Subway, Wendy's, Taco Bell, Pizza Hut, Domino's, Starbucks,
   Dunkin', Chick-fil-A, Five Guys, Popeyes, Arby's, Papa John's, In-N-Out Burger, Chipotle, Tim Hortons,
   Greggs, Shake Shack]
-furniture: [Chair, Table, Sofa, Couch, Bed, Desk, Wardrobe, Bookcase, Cabinet, Stool, Bench, Dresser, Armchair,
-  Ottoman, Futon, Cupboard, Shelf, Chest of drawers, Hammock, Rocking chair]
-clothing: [Shirt, T-shirt, Trousers, Jeans, Dress, Skirt, Jacket, Coat, Sweater, Jumper, Hoodie, Shorts, Socks,
-  Scarf, Gloves, Tie, Suit, Blouse, Vest, Pyjamas, Cardigan]
+furniture: [Chair, Table, Sofa, Couch, Bed, Desk, Wardrobe, Bookcase, Cabinet, Stool, Bench, Dresser,
+  Armchair, Ottoman, Futon, Cupboard, Shelf, Chest of drawers, Hammock, Rocking chair]
+clothing: [Shirt, T-shirt, Trousers, Jeans, Dress, Skirt, Jacket, Coat, Sweater, Jumper, Hoodie, Shorts,
+  Socks, Scarf, Gloves, Tie, Suit, Blouse, Vest, Pyjamas, Cardigan]
 hats: [Baseball cap, Beanie, Beret, Bowler hat, Cowboy hat, Fedora, Top hat, Sombrero, Fez, Panama hat,
   Trilby, Turban, Bonnet, Helmet, Stetson, Deerstalker, Bucket hat, Flat cap, Balaclava]
 footwear: [Sneakers, Trainers, Boots, Sandals, Flip-flops, Slippers, High heels, Loafers, Moccasins, Clogs,
@@ -126,18 +129,19 @@ vehicles: [Car, Bus, Truck, Lorry, Bicycle, Motorcycle, Train, Tram, Van, Taxi, 
 boats: [Canoe, Kayak, Yacht, Sailboat, Rowboat, Ferry, Gondola, Catamaran, Raft, Dinghy, Submarine, Tugboat,
   Speedboat, Barge, Junk, Trawler, Cruise ship, Aircraft carrier, Lifeboat, Houseboat]
 musical-instruments: [Piano, Guitar, Violin, Cello, Viola, Double bass, Drum, Flute, Clarinet, Oboe, Bassoon,
-  Saxophone, Trumpet, Trombone, Tuba, French horn, Harp, Harmonica, Accordion, Banjo, Ukulele, Organ, Xylophone]
+  Saxophone, Trumpet, Trombone, Tuba, French horn, Harp, Harmonica, Accordion, Banjo, Ukulele, Organ,
+  Xylophone]
 sports-equipment: [Ball, Bat, Racket, Helmet, Golf club, Hockey stick, Skateboard, Skis, Snowboard, Surfboard,
   Goalpost, Net, Shuttlecock, Puck, Dumbbell, Treadmill, Javelin, Discus, Frisbee]
-colors: [Red, Blue, Green, Yellow, Orange, Purple, Pink, Brown, Black, White, Gray, Grey, Violet, Indigo, Cyan,
-  Magenta, Turquoise, Teal, Navy blue, Maroon, Beige, Lavender, Crimson, Scarlet]
+colors: [Red, Blue, Green, Yellow, Orange, Purple, Pink, Brown, Black, White, Gray, Grey, Violet, Indigo,
+  Cyan, Magenta, Turquoise, Teal, Navy blue, Maroon, Beige, Lavender, Crimson, Scarlet]
 emotions: [Happiness, Sadness, Anger, Fear, Joy, Love, Disgust, Surprise, Jealousy, Envy, Guilt, Shame, Pride,
   Hope, Anxiety, Boredom, Contempt, Gratitude, Grief, Loneliness]
 occupations: [Doctor, Nurse, Teacher, Lawyer, Engineer, Farmer, Chef, Pilot, Firefighter, Police officer,
   Plumber, Electrician, Carpenter, Dentist, Accountant, Architect, Scientist, Soldier, Artist, Journalist,
   Baker, Butcher]
-languages: [English, Spanish, French, German, Italian, Portuguese, Russian, Chinese, Mandarin, Japanese, Korean,
-  Arabic, Hindi, Bengali, Urdu, Turkish, Dutch, Swedish, Greek, Latin, Hebrew, Polish, Swahili]
+languages: [English, Spanish, French, German, Italian, Portuguese, Russian, Chinese, Mandarin, Japanese,
+  Korean, Arabic, Hindi, Bengali, Urdu, Turkish, Dutch, Swedish, Greek, Latin, Hebrew, Polish, Swahili]
 religions: [Christianity, Islam, Judaism, Hinduism, Buddhism, Sikhism, Jainism, Shinto, Taoism, Confucianism,
   Zoroastrianism, Bahai Faith, Rastafari, Paganism, Wicca, Scientology]
 currencies: [Dollar, US dollar, Euro, Pound sterling, Pound, Yen, Yuan, Renminbi, Rupee, Indian rupee, Ruble,
@@ -155,34 +159,37 @@ wild-cats: [Lion, Tiger, Leopard, Jaguar, Cheetah, Cougar, Puma, Lynx, Bobcat, O
 primates: [Gorilla, Chimpanzee, Orangutan, Bonobo, Gibbon, Baboon, Mandrill, Lemur, Macaque, Capuchin,
   Marmoset, Tamarin, Howler monkey, Spider monkey, Proboscis monkey, Tarsier, Human]
 us-presidents: [George Washington, Washington, Abraham Lincoln, Lincoln, Thomas Jefferson, Jefferson,
-  Theodore Roosevelt, Franklin D. Roosevelt, John F. Kennedy, Kennedy, JFK, Richard Nixon, Nixon, Ronald Reagan,
-  Reagan, Bill Clinton, Clinton, Barack Obama, Obama, Donald Trump, Trump, Joe Biden, Biden, Jimmy Carter]
-uk-prime-ministers: [Winston Churchill, Churchill, Margaret Thatcher, Thatcher, Tony Blair, Blair, Gordon Brown,
-  David Cameron, Cameron, Theresa May, Boris Johnson, Liz Truss, Truss, Rishi Sunak, Sunak, Keir Starmer,
-  Clement Attlee, Harold Wilson, John Major, Robert Peel, Benjamin Disraeli, William Gladstone]
+  Theodore Roosevelt, Franklin D. Roosevelt, John F. Kennedy, Kennedy, JFK, Richard Nixon, Nixon,
+  Ronald Reagan, Reagan, Bill Clinton, Clinton, Barack Obama, Obama, Donald Trump, Trump, Joe Biden, Biden,
+  Jimmy Carter]
+uk-prime-ministers: [Winston Churchill, Churchill, Margaret Thatcher, Thatcher, Tony Blair, Blair,
+  Gordon Brown, David Cameron, Cameron, Theresa May, Boris Johnson, Liz Truss, Truss, Rishi Sunak, Sunak,
+  Keir Starmer, Clement Attlee, Harold Wilson, John Major, Robert Peel, Benjamin Disraeli, William Gladstone]
 roman-emperors: [Augustus, Tiberius, Caligula, Claudius, Nero, Vespasian, Titus, Domitian, Trajan, Hadrian,
   Marcus Aurelius, Commodus, Constantine, Constantine the Great, Diocletian, Caracalla, Septimius Severus,
   Justinian]
-painters: [Picasso, Pablo Picasso, Van Gogh, Vincent van Gogh, Monet, Claude Monet, Rembrandt, Leonardo da Vinci,
-  Da Vinci, Michelangelo, Raphael, Dali, Salvador Dali, Frida Kahlo, Matisse, Cezanne, Renoir, Degas, Vermeer,
-  Caravaggio, Botticelli, Klimt, Goya, Turner, Warhol]
+painters: [Picasso, Pablo Picasso, Van Gogh, Vincent van Gogh, Monet, Claude Monet, Rembrandt,
+  Leonardo da Vinci, Da Vinci, Michelangelo, Raphael, Dali, Salvador Dali, Frida Kahlo, Matisse, Cezanne,
+  Renoir, Degas, Vermeer, Caravaggio, Botticelli, Klimt, Goya, Turner, Warhol]
 composers: [Mozart, Beethoven, Bach, Chopin, Tchaikovsky, Vivaldi, Handel, Haydn, Brahms, Schubert, Wagner,
-  Verdi, Puccini, Debussy, Ravel, Stravinsky, Mahler, Liszt, Mendelssohn, Dvorak, Rachmaninoff, Rossini, Elgar]
+  Verdi, Puccini, Debussy, Ravel, Stravinsky, Mahler, Liszt, Mendelssohn, Dvorak, Rachmaninoff, Rossini,
+  Elgar]
 novelists: [Charles Dickens, Dickens, Jane Austen, Austen, Leo Tolstoy, Tolstoy, Mark Twain, Ernest Hemingway,
   Hemingway, George Orwell, Orwell, Virginia Woolf, F. Scott Fitzgerald, Stephen King, J. K. Rowling,
   Agatha Christie, Victor Hugo, Fyodor Dostoevsky, Dostoevsky, James Joyce, Franz Kafka, Kafka]
 superheroes: [Superman, Batman, Spider-Man, Spiderman, Wonder Woman, Iron Man, Captain America, Thor, Hulk,
   The Flash, Flash, Aquaman, Green Lantern, Black Widow, Wolverine, Deadpool, Black Panther, Doctor Strange,
   Ant-Man, Hawkeye, Daredevil, Storm, Cyclops]
-pokemon: [Pikachu, Charizard, Bulbasaur, Squirtle, Charmander, Jigglypuff, Mewtwo, Mew, Eevee, Snorlax, Gengar,
-  Psyduck, Meowth, Magikarp, Gyarados, Lucario, Onix, Dragonite, Vaporeon, Lapras, Ditto, Machamp]
+pokemon: [Pikachu, Charizard, Bulbasaur, Squirtle, Charmander, Jigglypuff, Mewtwo, Mew, Eevee, Snorlax,
+  Gengar, Psyduck, Meowth, Magikarp, Gyarados, Lucario, Onix, Dragonite, Vaporeon, Lapras, Ditto, Machamp]
 disney-animated-films: [Snow White and the Seven Dwarfs, Pinocchio, Fantasia, Dumbo, Bambi, Cinderella,
   Peter Pan, Lady and the Tramp, Sleeping Beauty, The Jungle Book, The Little Mermaid, Beauty and the Beast,
   Aladdin, The Lion King, Pocahontas, Mulan, Tarzan, Frozen, Tangled, Moana, Zootopia, Encanto]
-films-1990s: [Titanic, Pulp Fiction, The Matrix, Jurassic Park, Forrest Gump, The Lion King, Toy Story, Fight Club,
-  Goodfellas, Home Alone, Schindler's List, The Shawshank Redemption, Independence Day, Men in Black,
-  Saving Private Ryan, The Silence of the Lambs, Fargo, Braveheart, Aladdin, The Sixth Sense, Good Will Hunting]
-novels: [Nineteen Eighty-Four, 1984, Pride and Prejudice, Moby-Dick, War and Peace, The Great Gatsby,
+films-1990s: [Titanic, Pulp Fiction, The Matrix, Jurassic Park, Forrest Gump, The Lion King, Toy Story,
+  Fight Club, Goodfellas, Home Alone, Schindler's List, The Shawshank Redemption, Independence Day,
+  Men in Black, Saving Private Ryan, The Silence of the Lambs, Fargo, Braveheart, Aladdin, The Sixth Sense,
+  Good Will Hunting]
+novels: [Nineteen Eighty-Four, '1984', Pride and Prejudice, Moby-Dick, War and Peace, The Great Gatsby,
   To Kill a Mockingbird, Jane Eyre, Wuthering Heights, Frankenstein, Dracula, Ulysses, Don Quixote,
   Crime and Punishment, Anna Karenina, Lolita, Catch-22, Brave New World, The Catcher in the Rye, Animal Farm,
   Les Miserables, The Hobbit, Great Expectations, Oliver Twist]
@@ -192,8 +199,9 @@ shakespeare-plays: [Hamlet, Macbeth, Othello, King Lear, Romeo and Juliet, A Mid
 musicals: [Cats, Hamilton, Les Miserables, The Phantom of the Opera, Phantom of the Opera, Wicked, Grease,
   Chicago, Cabaret, Rent, Hair, Oliver!, Mamma Mia!, The Lion King, West Side Story, The Sound of Music,
   Annie, Evita, Jesus Christ Superstar, My Fair Lady, Oklahoma!, Matilda, Dear Evan Hansen]
-dances: [Waltz, Tango, Salsa, Foxtrot, Ballet, Hip hop, Breakdance, Tap dance, Swing, Cha-cha-cha, Rumba, Samba,
-  Flamenco, Polka, Square dance, Line dance, Macarena, Twist, Jive, Lindy Hop, Charleston, Quickstep, Bachata]
+dances: [Waltz, Tango, Salsa, Foxtrot, Ballet, Hip hop, Breakdance, Tap dance, Swing, Cha-cha-cha, Rumba,
+  Samba, Flamenco, Polka, Square dance, Line dance, Macarena, Twist, Jive, Lindy Hop, Charleston, Quickstep,
+  Bachata]
 sports: [Football, Soccer, Basketball, Baseball, Tennis, Golf, Cricket, Rugby, Hockey, Ice hockey, Volleyball,
   Swimming, Boxing, Wrestling, Cycling, Skiing, Surfing, Badminton, Table tennis, Bowling, Archery, Fencing,
   Rowing, Gymnastics]
@@ -201,16 +209,16 @@ board-games: [Chess, Checkers, Draughts, Monopoly, Scrabble, Backgammon, Go, Clu
   Connect Four, Trivial Pursuit, Mahjong, Catan, Ludo, Snakes and Ladders, Othello, Pictionary, Stratego,
   Operation, Mouse Trap]
 video-games: [Minecraft, Tetris, Fortnite, Pac-Man, Super Mario Bros., Mario Kart, The Legend of Zelda, Halo,
-  The Sims, Doom, Half-Life, Portal, Skyrim, World of Warcraft, Overwatch, League of Legends, Among Us, Roblox,
-  Animal Crossing, Sonic the Hedgehog, Space Invaders, Pong, Grand Theft Auto V, GTA V, Elden Ring]
+  The Sims, Doom, Half-Life, Portal, Skyrim, World of Warcraft, Overwatch, League of Legends, Among Us,
+  Roblox, Animal Crossing, Sonic the Hedgehog, Space Invaders, Pong, Grand Theft Auto V, GTA V, Elden Ring]
 video-game-consoles: [PlayStation, PlayStation 2, PS2, PlayStation 4, PS4, PlayStation 5, PS5, Xbox, Xbox 360,
   Xbox One, Nintendo Switch, Switch, Wii, Wii U, GameCube, Nintendo 64, N64, NES, SNES, Game Boy,
-  Game Boy Advance, Nintendo DS, Sega Genesis, Mega Drive, Dreamcast, Atari 2600, PSP]
+  Game Boy Advance, Nintendo DS, Sega Genesis, Mega Drive, Dreamcast]
 programming-languages: [Python, Java, JavaScript, C, C++, C#, Go, Golang, Rust, Ruby, PHP, Swift, Kotlin,
-  TypeScript, Perl, Haskell, Lisp, Fortran, COBOL, BASIC, Pascal, Scala, R, MATLAB, SQL, Lua]
+  TypeScript, Perl, Haskell, Lisp, Fortran, COBOL, BASIC, Pascal, Scala, R, MATLAB, SQL]
 car-brands: [Ford, Toyota, Honda, BMW, Mercedes, Mercedes-Benz, Audi, Volkswagen, VW, Ferrari, Lamborghini,
   Porsche, Tesla, Chevrolet, Chevy, Nissan, Hyundai, Kia, Mazda, Subaru, Volvo, Jaguar, Land Rover, Fiat,
-  Peugeot, Renault, Jeep, Cadillac, Lexus, Bentley, Rolls-Royce, Aston Martin]
+  Peugeot]
 airlines: [British Airways, American Airlines, Delta Air Lines, United Airlines, Lufthansa, Air France, KLM,
   Emirates, Qatar Airways, Singapore Airlines, Qantas, Ryanair, easyJet, Southwest Airlines, Air Canada,
   Cathay Pacific, Turkish Airlines, Virgin Atlantic, Etihad Airways, Japan Airlines]
@@ -220,6 +228,6 @@ harry-potter-characters: [Harry Potter, Hermione Granger, Ron Weasley, Albus Dum
 simpsons-characters: [Homer Simpson, Homer, Marge Simpson, Marge, Bart Simpson, Bart, Lisa Simpson, Lisa,
   Maggie Simpson, Mr. Burns, Ned Flanders, Flanders, Krusty the Clown, Moe Szyslak, Apu, Milhouse,
   Ralph Wiggum, Chief Wiggum, Smithers, Sideshow Bob]
-star-wars-characters: [Luke Skywalker, Darth Vader, Han Solo, Princess Leia, Leia Organa, Yoda, Obi-Wan Kenobi,
-  Chewbacca, R2-D2, C-3PO, Palpatine, Anakin Skywalker, Padme Amidala, Boba Fett, Jabba the Hutt, Rey,
-  Kylo Ren, Lando Calrissian, Darth Maul, Mace Windu]
+star-wars-characters: [Luke Skywalker, Darth Vader, Han Solo, Princess Leia, Leia Organa, Yoda,
+  Obi-Wan Kenobi, Chewbacca, R2-D2, C-3PO, Palpatine, Anakin Skywalker, Padme Amidala, Boba Fett,
+  Jabba the Hutt, Rey, Kylo Ren, Lando Calrissian, Darth Maul, Mace Windu]

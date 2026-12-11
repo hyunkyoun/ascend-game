@@ -30,8 +30,6 @@ items:
   Q29999:  # Kingdom of the Netherlands (the sovereign state)
     name: Netherlands
     add_aliases: [Holland, The Netherlands, Kingdom of the Netherlands]
-  Q55:  # Netherlands (constituent country), when listed next to the kingdom
-    add_aliases: [Holland]
   Q756617:  # Kingdom of Denmark (the sovereign state)
     name: Denmark
     add_aliases: [Kingdom of Denmark]
@@ -220,3 +218,17 @@ items:
     categories: [colors]
   wn:gray.n.01:
     add_aliases: [Grey]
+  # Everyday words WordNet lists as secondary lemmas of a synset whose other senses they head
+  # (so the general rule drops them as aliases).
+  wn:cattle.n.01:
+    add_aliases: [Cow]
+  wn:cow.n.01:  # "female of domestic cattle": the answer is Cattle (alias Cow)
+    drop: true
+  wn:necktie.n.01:
+    add_aliases: [Tie]
+  wn:sofa.n.01:
+    add_aliases: [Couch]
+  wn:sweater.n.01:
+    add_aliases: [Jumper]
+  wn:chest_of_drawers.n.01:
+    add_aliases: [Dresser]

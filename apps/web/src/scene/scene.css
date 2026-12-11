@@ -337,20 +337,20 @@
   50% { transform: translateY(var(--amp)); }
 }
 
-.as-twinkle {
-  animation: as-twinkle 12s ease-in-out infinite;
+.as-twinkle-g {
+  animation: as-twinkle-g 12s ease-in-out infinite;
 }
-/* baked: 4 cycles per iteration (fewer iteration-boundary style recalcs) */
-@keyframes as-twinkle {
-  0% { opacity: 0.2; transform: scale(0.65); }
-  12.5% { opacity: 1; transform: scale(1); }
-  25% { opacity: 0.2; transform: scale(0.65); }
-  37.5% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.2; transform: scale(0.65); }
-  62.5% { opacity: 1; transform: scale(1); }
-  75% { opacity: 0.2; transform: scale(0.65); }
-  87.5% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0.2; transform: scale(0.65); }
+/* 4 cycles per iteration */
+@keyframes as-twinkle-g {
+  0% { opacity: 0.25; }
+  12.5% { opacity: 1; }
+  25% { opacity: 0.25; }
+  37.5% { opacity: 1; }
+  50% { opacity: 0.25; }
+  62.5% { opacity: 1; }
+  75% { opacity: 0.25; }
+  87.5% { opacity: 1; }
+  100% { opacity: 0.25; }
 }
 
 .as-spin {
@@ -571,6 +571,11 @@
 .as-sprite-spark {
   position: absolute;
   opacity: 0;
+}
+
+/* hidden but mounted (e.g. aurora below the fold): stop servicing it */
+.as-paused .as-amb {
+  animation-play-state: paused;
 }
 
 /* --------------------------------------------------------- reduced motion */

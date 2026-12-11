@@ -30,6 +30,8 @@ export interface RunController {
   resumed: boolean;
   /** The run hit the server's attempt cap: input is closed. */
   attemptLimitReached: boolean;
+  /** Bumped when the server has confirmed this result (friends' scores can be fetched then). */
+  syncSeq: number;
   start(): void;
   submit(input: string): void;
   /** Time left right now, for rAF-driven displays. */
@@ -78,6 +80,7 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
   );
   const [wasLocked, setWasLocked] = useState(initial.kind === 'locked');
   const [resumed, setResumed] = useState(initial.kind === 'resumed');
+  const [syncSeq, setSyncSeq] = useState(0);
   const finalizedRef = useRef(result !== null);
   const loggedRef = useRef(new Set<string>());
 
@@ -95,6 +98,7 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
         .then((outcome) => {
           if (!outcome?.ok) return;
           if (outcome.result) setResult(outcome.result);
+          setSyncSeq((n) => n + 1);
           if (outcome.profile) onStatsRef.current?.(outcome.profile);
         })
         .catch(() => {
@@ -250,6 +254,7 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
     wasLocked,
     resumed,
     attemptLimitReached: state.attempts.length >= SERVER_ATTEMPT_CAP,
+    syncSeq,
     start,
     submit,
     timeLeftMs,

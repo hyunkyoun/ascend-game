@@ -217,6 +217,7 @@ export function GameScreen({ puzzle, mode, listVersion, preview, onBusyChange }:
             authAvailable={auth.authAvailable}
             publicUrl={env.publicUrl}
             revisit={run.wasLocked}
+            syncSeq={run.syncSeq}
           />
         )}
       </div>

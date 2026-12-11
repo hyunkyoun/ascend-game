@@ -17,6 +17,8 @@ interface Props {
   publicUrl: string;
   /** True when the puzzle was finished on an earlier visit. */
   revisit: boolean;
+  /** Changes when the server confirms the result: re-fetch friends' scores then. */
+  syncSeq?: number;
 }
 
 type Feedback = { text: string; ok: boolean } | null;
@@ -35,7 +37,7 @@ function useFeedback(): [Feedback, (f: Feedback) => void] {
   ];
 }
 
-export function ResultsScreen({ puzzle, result, streak, authStatus, authAvailable, publicUrl, revisit }: Props) {
+export function ResultsScreen({ puzzle, result, streak, authStatus, authAvailable, publicUrl, revisit, syncSeq = 0 }: Props) {
   const zone = zoneForAltitude(result.altitude);
   const axis = getAxis(puzzle.axisId);
   const [copyFb, setCopyFb] = useFeedback();
@@ -143,7 +145,7 @@ export function ResultsScreen({ puzzle, result, streak, authStatus, authAvailabl
           <h2 id="friends-today-h" className="results__chain-title">
             Friends today
           </h2>
-          <FriendsToday puzzleId={result.puzzleId} refreshKey={result.score} />
+          <FriendsToday puzzleId={result.puzzleId} refreshKey={syncSeq} />
         </section>
       )}
 

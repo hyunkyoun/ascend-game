@@ -222,8 +222,10 @@ items:
   # (so the general rule drops them as aliases).
   wn:cattle.n.01:
     add_aliases: [Cow]
-  wn:cow.n.01:  # "female of domestic cattle": the answer is Cattle (alias Cow)
-    drop: true
+  Q38706:
+    name: Newfoundland
+  Q987:  # New Delhi
+    add_aliases: [Delhi]
   wn:necktie.n.01:
     add_aliases: [Tie]
   wn:sofa.n.01:
@@ -232,3 +234,12 @@ items:
     add_aliases: [Jumper]
   wn:chest_of_drawers.n.01:
     add_aliases: [Dresser]
+  # Wikidata aliases naming something else (regional/obsolete names that players would mean otherwise).
+  Q25382:  # Eurasian Bullfinch
+    drop_aliases: [Pope]
+  Q1079270:  # Jig
+    drop_aliases: [Port]
+  Q35694:  # Jaguar ("Panter" is Dutch; typo-matches "painter")
+    drop_aliases: [Panter]
+  Q15343:  # Platypus ("Watermole" typo-matches "water vole")
+    drop_aliases: [Watermole]

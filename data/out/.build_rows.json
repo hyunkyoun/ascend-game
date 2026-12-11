@@ -292,8 +292,8 @@
  },
  {
   "id": "animals",
-  "count": 733,
-  "common": 718,
+  "count": 734,
+  "common": 719,
   "counts": {
    "wikidata_raw": 785,
    "taxon renamed to common name": 220,
@@ -312,7 +312,7 @@
   "drops": {
    "taxon rank class or above": 49,
    "wordnet lemma naming another concept": 486,
-   "dropped by overrides.yaml": 2,
+   "dropped by overrides.yaml": 1,
    "scientific name only": 41,
    "duplicate name": 6
   },

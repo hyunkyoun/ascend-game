@@ -121,7 +121,7 @@
 {"id":"Q2467","name":"Nassau","aliases":["City of Nassau"],"popularity":0.885,"sitelinks":143,"qid":"Q2467","population":227940},
 {"id":"Q37400","name":"Naypyidaw","aliases":["Naypyitaw"],"popularity":0.919,"sitelinks":158,"qid":"Q37400","population":1160242},
 {"id":"Q3659","name":"N'Djamena","aliases":["Niǧāmīnā"],"popularity":0.936,"sitelinks":166,"qid":"Q3659","population":1092066},
-{"id":"Q987","name":"New Delhi","aliases":["Nai Dilli","NDMC area","Nayi Dilli","New Delhi Municipal Council Area"],"popularity":1.0,"sitelinks":223,"qid":"Q987","population":249998},
+{"id":"Q987","name":"New Delhi","aliases":["Delhi","Nai Dilli","NDMC area","Nayi Dilli","New Delhi Municipal Council Area"],"popularity":1.0,"sitelinks":223,"qid":"Q987","population":249998},
 {"id":"Q515229","name":"Ngerulmud","aliases":[],"popularity":0.72,"sitelinks":88,"qid":"Q515229","population":0},
 {"id":"Q3674","name":"Niamey","aliases":["Niamey Urban Community"],"popularity":0.932,"sitelinks":164,"qid":"Q3674","population":1496260},
 {"id":"Q3856","name":"Nicosia","aliases":["Ledra","Ledrae","Ledroi","Ledron","Lefkosa","Leuteon","Nicosie","Lefkosia","Leucosia","Leucopolis","Leucotheon","Leukoi Theoi"],"popularity":1.0,"sitelinks":204,"qid":"Q3856","population":56848},

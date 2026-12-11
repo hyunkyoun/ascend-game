@@ -272,7 +272,7 @@
 {"id":"Q37670","name":"Mudhol Hound","aliases":[],"popularity":0.15,"sitelinks":16,"qid":"Q37670"},
 {"id":"Q38690","name":"Mudi","aliases":[],"popularity":0.345,"sitelinks":29,"qid":"Q38690"},
 {"id":"Q38529","name":"Neapolitan Mastiff","aliases":[],"popularity":0.427,"sitelinks":37,"qid":"Q38529"},
-{"id":"Q38706","name":"Newfoundland dog","aliases":[],"popularity":0.535,"sitelinks":51,"qid":"Q38706"},
+{"id":"Q38706","name":"Newfoundland","aliases":["Newfoundland dog"],"popularity":0.535,"sitelinks":51,"qid":"Q38706"},
 {"id":"Q38884","name":"New Guinea singing dog","aliases":[],"popularity":0.388,"sitelinks":33,"qid":"Q38884"},
 {"id":"Q38940","name":"Norfolk Terrier","aliases":["Norfork Terrier"],"popularity":0.334,"sitelinks":28,"qid":"Q38940"},
 {"id":"Q38925","name":"Norrbottenspets","aliases":["Norbottenspitz","Pohjanpystykorva","Nordic Spitz","Spitz de Norboten"],"popularity":0.223,"sitelinks":20,"qid":"Q38925"},

@@ -42,7 +42,7 @@
 {"id":"Q153061","name":"Indochinese leopard","aliases":[],"popularity":0.388,"sitelinks":33,"qid":"Q153061"},
 {"id":"Q192742","name":"Indochinese tiger","aliases":[],"popularity":0.595,"sitelinks":61,"qid":"Q192742"},
 {"id":"Q376135","name":"Iriomote cat","aliases":[],"popularity":0.469,"sitelinks":42,"qid":"Q376135"},
-{"id":"Q35694","name":"Jaguar","aliases":["Panter","P. onca"],"popularity":0.855,"sitelinks":131,"qid":"Q35694"},
+{"id":"Q35694","name":"Jaguar","aliases":["P. onca"],"popularity":0.855,"sitelinks":131,"qid":"Q35694"},
 {"id":"Q182304","name":"Jaguarundi","aliases":["Herpailurus yaguarondi","Herpailurus yagouaroundi"],"popularity":0.661,"sitelinks":74,"qid":"Q182304"},
 {"id":"Q841950","name":"Javan leopard","aliases":[],"popularity":0.436,"sitelinks":38,"qid":"Q841950"},
 {"id":"Q200381","name":"Javan tiger","aliases":["Sunda tiger"],"popularity":0.56,"sitelinks":55,"qid":"Q200381"},

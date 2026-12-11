@@ -3,8 +3,9 @@ import { flushSync } from 'react-dom';
 import { TIMER, type Puzzle, type PuzzleMode } from '@ascend/engine';
 import { AscentScene } from '../scene/index.ts';
 import { useServices } from '../app/services.tsx';
-import { useProfile } from '../features/account/useProfile.ts';
+import { useAuth } from '../features/auth/AuthProvider.tsx';
 import { currentStreak } from '../features/streaks/streak.ts';
+import { TopBar } from '../app/TopBar.tsx';
 import { formatLongDate } from '../lib/dates.ts';
 import { useVisualViewport } from '../lib/hooks.ts';
 import { AnswerInput, type AnswerInputHandle } from './AnswerInput.tsx';
@@ -19,8 +20,14 @@ import './game.css';
 interface Props {
   puzzle: Puzzle;
   mode: PuzzleMode;
-  /** Lets the route hold back a midnight puzzle switch while a run is in progress. */
-  onRunningChange?: (running: boolean) => void;
+  listVersion?: number;
+  /** Admin preview of a future puzzle (never saved). */
+  preview?: boolean;
+  /**
+   * Lets the route hold back a midnight puzzle switch while the screen is busy: a run in
+   * progress, or the results of a run finished on this visit (until the player navigates).
+   */
+  onBusyChange?: (busy: boolean) => void;
 }
 
 /** Pause between the clock hitting zero and the results sliding in. */
@@ -29,20 +36,37 @@ const RESULTS_DELAY_MS = 1200;
 const isTimePopup = (p: PopupSpec) => p.tone === 'time-plus' || p.tone === 'time-minus';
 const isPointsPopup = (p: PopupSpec) => !isTimePopup(p);
 
-export function GameScreen({ puzzle, mode, onRunningChange }: Props) {
+export function GameScreen({ puzzle, mode, listVersion, preview, onBusyChange }: Props) {
   const { store, env, data } = useServices();
-  const run = useRun(puzzle, mode);
+  const auth = useAuth();
+  const { profile, owner } = auth;
+  const onStats = useCallback(() => void auth.refreshProfile(), [auth]);
+  const run = useRun(puzzle, mode, { owner, ...(listVersion !== undefined ? { listVersion } : {}), ...(preview ? { preview } : {}), onStats });
   const { state, result } = run;
-  const { profile } = useProfile();
   const viewport = useVisualViewport();
   const inputRef = useRef<AnswerInputHandle>(null);
 
   const status = result ? 'ended' : state.status;
   const running = status === 'running';
+  const busy = running || (result !== null && !run.wasLocked);
 
   useEffect(() => {
-    onRunningChange?.(running);
-  }, [running, onRunningChange]);
+    onBusyChange?.(busy);
+  }, [busy, onBusyChange]);
+
+  // Resumed after a reload: put the cursor back. Touch browsers (iOS) only open the keyboard
+  // for a focus() inside a tap, so they get a "Tap to continue" button instead.
+  const [needsTap, setNeedsTap] = useState(false);
+  useEffect(() => {
+    if (!run.resumed) return;
+    inputRef.current?.focus();
+    const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    if (coarse) setNeedsTap(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!running) setNeedsTap(false);
+  }, [running]);
 
   // Results appear straight away on a revisit, after a short beat when the clock just ran out.
   const [showResults, setShowResults] = useState(result !== null);
@@ -92,8 +116,9 @@ export function GameScreen({ puzzle, mode, onRunningChange }: Props) {
 
   const onUrgent = useCallback(() => setAnnouncement('5 seconds left'), []);
 
-  const stored = store.read();
-  const streak = currentStreak(stored, data.puzzles.calendar.todayNumber());
+  // Signed in: the server profile is the truth. Guests: the local store.
+  const todayNumber = data.puzzles.calendar.todayNumber();
+  const streak = profile ? currentStreak(profile, todayNumber) : currentStreak(store.read(), todayNumber);
 
   const last = state.chain[state.chain.length - 1];
   const altitude = result ? result.altitude : state.chain.length;
@@ -104,7 +129,11 @@ export function GameScreen({ puzzle, mode, onRunningChange }: Props) {
     <div className={`game is-${phase}`} data-testid="game-screen" data-status={status}>
       <AscentScene altitude={altitude} status={status} lastEvent={state.lastEvent} eventSeq={state.eventSeq} />
 
-      <div className="game__overlay" style={{ top: viewport.offsetTop, height: viewport.height }}>
+      <div
+        className={`game__overlay${viewport.keyboard ? ' is-keyboard' : ''}`}
+        style={{ top: viewport.offsetTop, height: viewport.height }}
+      >
+        {phase !== 'play' && <TopBar />}
         {phase === 'ready' && (
           <div className="prerun" data-testid="pre-run">
             <div className="card prerun__card">
@@ -128,6 +157,7 @@ export function GameScreen({ puzzle, mode, onRunningChange }: Props) {
                   {streak}-day streak. Keep it going.
                 </p>
               )}
+              {preview && <p className="prerun__preview">Admin preview: this run won’t be saved.</p>}
             </div>
           </div>
         )}
@@ -152,18 +182,28 @@ export function GameScreen({ puzzle, mode, onRunningChange }: Props) {
               <div className="play__input">
                 <AnswerInput
                   ref={inputRef}
-                  disabled={!running}
+                  disabled={!running || run.attemptLimitReached}
                   onSubmit={run.submit}
                   rejectSeq={rejectSeq}
-                  rejectMessage={rejectMessage}
+                  rejectMessage={run.attemptLimitReached && running ? 'Attempt limit reached' : rejectMessage}
                   categoryName={puzzle.category.name}
                 />
+                {needsTap && running && (
+                  <button
+                    type="button"
+                    className="btn btn--amber play__tap"
+                    data-testid="tap-to-continue"
+                    onClick={() => {
+                      inputRef.current?.focus();
+                      setNeedsTap(false);
+                    }}
+                  >
+                    Tap to continue
+                  </button>
+                )}
               </div>
-              {status === 'ended' && (
-                <p className="play__over" role="status">
-                  Time’s up
-                </p>
-              )}
+              {/* Announced once, by the live region below. */}
+              {status === 'ended' && <p className="play__over">Time’s up</p>}
             </div>
           </div>
         )}
@@ -173,7 +213,8 @@ export function GameScreen({ puzzle, mode, onRunningChange }: Props) {
             puzzle={puzzle}
             result={result}
             streak={streak}
-            profile={profile}
+            authStatus={auth.status}
+            authAvailable={auth.authAvailable}
             publicUrl={env.publicUrl}
             revisit={run.wasLocked}
           />

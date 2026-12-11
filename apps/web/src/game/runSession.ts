@@ -14,7 +14,10 @@ import {
   type RunResult,
   type RunState,
 } from '@ascend/engine';
-import type { InProgressRun, StoreV1 } from '../storage/localStore.ts';
+import { GUEST, resultsFor, type InProgressRun, type Owner, type StoreV1 } from '../storage/localStore.ts';
+
+/** How far in the future a saved start time may be before it counts as corrupt. */
+export const FUTURE_SLACK_MS = 5_000;
 
 export type RestoredRun =
   /** Already finished: show results, no replay. */
@@ -82,12 +85,17 @@ export function finishRun(puzzle: Puzzle, state: RunState, mode: PuzzleMode, now
  * - attempts the engine refuses (tampering, corruption) end the run with the valid prefix;
  *   if even that can't be replayed the run is closed out from its last snapshot.
  */
-export function restoreRun(puzzle: Puzzle, mode: PuzzleMode, store: StoreV1, nowEpochMs: number): RestoredRun {
-  const done = store.results[puzzle.id];
+export function restoreRun(puzzle: Puzzle, mode: PuzzleMode, store: StoreV1, nowEpochMs: number, owner: Owner = GUEST): RestoredRun {
+  const done = resultsFor(store, owner)[puzzle.id];
   if (done) return { kind: 'locked', result: done };
   const saved = store.inProgress;
-  if (!saved || saved.puzzleId !== puzzle.id) return { kind: 'fresh' };
+  if (!saved || saved.puzzleId !== puzzle.id || (saved.owner ?? GUEST) !== owner) return { kind: 'fresh' };
   const runMode = saved.mode ?? mode;
+  // A start time in the future can only be corruption (or a clock set back a lot): it would
+  // give an endless run. Close it out from the snapshot instead.
+  if (saved.startedAtEpochMs > nowEpochMs + FUTURE_SLACK_MS) {
+    return { kind: 'finished', result: resultFromSnapshot({ ...saved, mode: runMode, startedAtEpochMs: nowEpochMs }, nowEpochMs) };
+  }
 
   const attempt = (attempts: Attempt[], at: number): RunState | null => {
     try {
@@ -117,7 +125,7 @@ export function restoreRun(puzzle: Puzzle, mode: PuzzleMode, store: StoreV1, now
 export function staleRunResult(store: StoreV1, currentPuzzleId: string, nowEpochMs: number): RunResult | null {
   const saved = store.inProgress;
   if (!saved || saved.puzzleId === currentPuzzleId) return null;
-  if (store.results[saved.puzzleId]) return null;
+  if (resultsFor(store, saved.owner ?? GUEST)[saved.puzzleId]) return null;
   const deadline = saved.snapshot?.deadlineEpochMs ?? saved.startedAtEpochMs + ATTEMPT_LIMITS.maxAtMs;
   const hardStop = saved.startedAtEpochMs + ATTEMPT_LIMITS.maxAtMs;
   if (nowEpochMs < Math.min(deadline, hardStop)) return null;
@@ -125,9 +133,17 @@ export function staleRunResult(store: StoreV1, currentPuzzleId: string, nowEpoch
 }
 
 /** What to persist after every submit. */
-export function inProgressFrom(puzzle: Puzzle, mode: PuzzleMode, state: RunState): InProgressRun | null {
+export function inProgressFrom(
+  puzzle: Puzzle,
+  mode: PuzzleMode,
+  state: RunState,
+  owner: Owner = GUEST,
+  listVersion?: number,
+): InProgressRun | null {
   if (state.startedAt === null) return null;
   return {
+    owner,
+    ...(listVersion !== undefined ? { listVersion } : {}),
     puzzleId: puzzle.id,
     puzzleNumber: puzzle.number,
     mode,

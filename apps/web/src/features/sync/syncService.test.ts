@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { RunResult } from '@ascend/engine';
 import type { DataLayer, SubmitOptions, SubmitOutcome } from '../../data/types.ts';
 import { memoryStorage } from '../../lib/browserStorage.ts';
-import { createLocalStore, GUEST } from '../../storage/localStore.ts';
+import { createLocalStore, GUEST, PENDING_MAX_AGE_MS, setGuestListVersion } from '../../storage/localStore.ts';
 import { createSyncService, MAX_TRIES } from './syncService.ts';
 
 const result = (n: number, over: Partial<RunResult> = {}): RunResult => ({
@@ -19,12 +19,12 @@ const result = (n: number, over: Partial<RunResult> = {}): RunResult => ({
   ...over,
 });
 
-function setup(answer: (r: RunResult, o: SubmitOptions | undefined) => SubmitOutcome) {
-  const submit = vi.fn(async (r: RunResult, o?: SubmitOptions) => answer(r, o));
+function setup(answer: (r: RunResult, userId: string, o: SubmitOptions | undefined) => SubmitOutcome, clock = { t: 1_000_000 }) {
+  const submit = vi.fn(async (r: RunResult, userId: string, o?: SubmitOptions) => answer(r, userId, o));
   const recordGuestPlay = vi.fn(async () => {});
   const data = { results: { submit, recordGuestPlay } } as unknown as DataLayer;
   const store = createLocalStore(memoryStorage());
-  return { submit, recordGuestPlay, store, sync: createSyncService(data, store) };
+  return { submit, recordGuestPlay, store, clock, sync: createSyncService(data, store, { now: () => clock.t }) };
 }
 
 describe('sync service', () => {
@@ -35,17 +35,18 @@ describe('sync service', () => {
     expect(t.submit).not.toHaveBeenCalled();
   });
 
-  it("submits account runs with the list version and stores the server's copy", async () => {
+  it("submits account runs for their owner with the list version and stores the server's copy", async () => {
     const t = setup((r) => ({ ok: true, result: { ...r, score: 77 }, profile: { streak: 1, maxStreak: 1, gamesPlayed: 1, bestScore: 77, lastDailyNumber: 1 } }));
     const stats = vi.fn();
     t.sync.onStats(stats);
     t.store.recordResult(result(1), 'u');
     const out = await t.sync.submitFinished(result(1), 'u', { listVersion: 4 });
-    expect(t.submit.mock.calls[0]![1]).toEqual({ listVersion: 4 });
+    expect(t.submit.mock.calls[0]![1]).toBe('u');
+    expect(t.submit.mock.calls[0]![2]).toEqual({ listVersion: 4 });
     expect(out?.ok).toBe(true);
     expect(t.store.getResult('p1', 'u')?.score).toBe(77);
     expect(t.store.read().pending).toEqual([]);
-    expect(stats).toHaveBeenCalledWith(expect.objectContaining({ bestScore: 77 }));
+    expect(stats).toHaveBeenCalledWith(expect.objectContaining({ bestScore: 77 }), 'u');
   });
 
   it('never submits previews', async () => {
@@ -54,44 +55,82 @@ describe('sync service', () => {
     expect(t.submit).not.toHaveBeenCalled();
   });
 
-  it('keeps offline submissions queued and retries them; gives up after MAX_TRIES', async () => {
-    let online = false;
-    const t = setup((r) => (online ? { ok: true, result: r } : { ok: false, reason: 'offline' }));
+  it('C1: keeps a run queued for its owner when another account is signed in', async () => {
+    // The repo answers 'unauthenticated' when the session isn't the run's owner.
+    let signedIn = 'B';
+    const t = setup((r, userId) => (userId === signedIn ? { ok: true, result: r } : { ok: false, reason: 'unauthenticated' }));
+    t.store.recordResult(result(1), 'A');
+    t.sync.queue('A', 'p1', 2);
+    await t.sync.flushPending('A');
+    expect(t.submit.mock.calls.every((c) => c[1] === 'A')).toBe(true);
+    expect(t.store.read().pending).toEqual([{ owner: 'A', puzzleId: 'p1', listVersion: 2, tries: 0, createdAt: t.clock.t }]);
+    signedIn = 'A';
+    await t.sync.flushPending('A');
+    expect(t.store.read().pending).toEqual([]);
+  });
+
+  it('I5: network failures never use up tries; server errors do, up to MAX_TRIES', async () => {
+    let mode: 'offline' | 'server' | 'ok' = 'offline';
+    const t = setup((r) => (mode === 'ok' ? { ok: true, result: r } : { ok: false, reason: mode }));
     t.store.recordResult(result(1), 'u');
     await t.sync.submitFinished(result(1), 'u');
-    expect(t.store.read().pending).toEqual([{ owner: 'u', puzzleId: 'p1', tries: 1 }]);
-    online = true;
+    for (let i = 0; i < MAX_TRIES * 2; i++) await t.sync.flushPending('u');
+    expect(t.store.read().pending).toHaveLength(1);
+    expect(t.store.read().pending[0]!.tries).toBe(0);
+    mode = 'ok';
     await t.sync.flushPending('u');
     expect(t.store.read().pending).toEqual([]);
 
-    online = false;
+    mode = 'server';
     t.store.recordResult(result(2), 'u');
     await t.sync.submitFinished(result(2), 'u');
     for (let i = 0; i < MAX_TRIES; i++) await t.sync.flushPending('u');
     expect(t.store.read().pending).toEqual([]);
   });
 
-  it('drops final rejections from the queue but keeps the local result', async () => {
-    const t = setup(() => ({ ok: false, reason: 'rejected', message: 'invalid_run' }));
+  it('I5: drops queued entries by age, and on final errors', async () => {
+    const clock = { t: 1_000_000 };
+    const t = setup(() => ({ ok: false, reason: 'offline' }), clock);
     t.store.recordResult(result(1), 'u');
     await t.sync.submitFinished(result(1), 'u');
+    expect(t.store.read().pending).toHaveLength(1);
+    clock.t += PENDING_MAX_AGE_MS + 1;
+    await t.sync.flushPending('u');
     expect(t.store.read().pending).toEqual([]);
-    expect(t.store.getResult('p1', 'u')).not.toBeNull();
+
+    const r = setup(() => ({ ok: false, reason: 'not-live', message: 'puzzle_not_live' }));
+    r.store.recordResult(result(1), 'u');
+    await r.sync.submitFinished(result(1), 'u');
+    expect(r.store.read().pending).toEqual([]);
+    expect(r.store.getResult('p1', 'u')).not.toBeNull();
   });
 
-  it('claims guest results once with claim + guestStreak, marking expired ones', async () => {
+  it('claims guest results once with claim + guestStreak + list version, marking expired ones', async () => {
     const t = setup((r) => (r.puzzleNumber === 5 ? { ok: true, result: r, claimed: true } : { ok: false, reason: 'not-live' }));
     t.store.recordResult(result(4));
     t.store.recordResult(result(5));
+    t.store.update((s) => setGuestListVersion(s, 'p5', 7));
     const { claimed } = await t.sync.claimGuestResults('u', 4);
     expect(claimed).toBe(1);
-    const opts = t.submit.mock.calls.map((c) => c[1]);
-    expect(opts[0]).toEqual({ claim: true, guestStreak: { streak: 2, maxStreak: 2 } });
+    expect(t.submit.mock.calls[0]![1]).toBe('u');
+    expect(t.submit.mock.calls[0]![2]).toEqual({ claim: true, guestStreak: { streak: 2, maxStreak: 2 }, listVersion: 7 });
     expect(t.store.read().claims).toEqual({ p5: 'u', p4: 'expired' });
     expect(t.store.getResult('p5', 'u')).not.toBeNull();
     t.submit.mockClear();
     await t.sync.claimGuestResults('u', 4);
     expect(t.submit).not.toHaveBeenCalled();
+  });
+
+  it('C1: stops claiming as soon as the session is no longer current', async () => {
+    let current = true;
+    const t = setup((r) => {
+      current = false; // the user switches accounts while the first claim is in flight
+      return { ok: true, result: r };
+    });
+    t.store.recordResult(result(4));
+    t.store.recordResult(result(5));
+    await t.sync.claimGuestResults('u', 4, () => current);
+    expect(t.submit).toHaveBeenCalledTimes(1);
   });
 
   it('stops claiming while offline and tries again later', async () => {

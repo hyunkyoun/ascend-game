@@ -35,11 +35,12 @@ export function applyResultToStats(stats: GuestStats, result: Pick<RunResult, 'm
 }
 
 /**
- * The streak to show today: still alive if the last daily was today's or yesterday's puzzle,
- * otherwise broken (0).
+ * The streak to show today (API.md): still alive if the last daily is yesterday's puzzle or
+ * later (`last_daily_number >= todayNumber - 1`), otherwise broken (0). "Later" covers a device
+ * a timezone ahead of the calendar used here.
  */
 export function currentStreak(stats: GuestStats, todayNumber: number): number {
   const last = stats.lastDailyNumber;
   if (last === null) return 0;
-  return last === todayNumber || last === todayNumber - 1 ? stats.streak : 0;
+  return last >= todayNumber - 1 ? stats.streak : 0;
 }

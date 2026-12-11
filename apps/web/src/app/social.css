@@ -121,7 +121,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.auth__tab[aria-selected='true'] {
+.auth__tab[aria-pressed='true'] {
   background: var(--paper);
   color: var(--ink);
 }

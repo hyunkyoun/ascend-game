@@ -74,11 +74,11 @@ export function AuthForms({ initialTab = 'sign-up' }: { initialTab?: Tab }) {
   return (
     <div className="auth" data-testid="auth-forms">
       {tab !== 'reset' && (
-        <div className="auth__tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={tab === 'sign-up'} className="auth__tab" onClick={() => switchTab('sign-up')} data-testid="tab-sign-up">
+        <div className="auth__tabs" role="group" aria-label="Account">
+          <button type="button" aria-pressed={tab === 'sign-up'} className="auth__tab" onClick={() => switchTab('sign-up')} data-testid="tab-sign-up">
             Create account
           </button>
-          <button type="button" role="tab" aria-selected={tab === 'sign-in'} className="auth__tab" onClick={() => switchTab('sign-in')} data-testid="tab-sign-in">
+          <button type="button" aria-pressed={tab === 'sign-in'} className="auth__tab" onClick={() => switchTab('sign-in')} data-testid="tab-sign-in">
             Sign in
           </button>
         </div>
@@ -87,13 +87,13 @@ export function AuthForms({ initialTab = 'sign-up' }: { initialTab?: Tab }) {
         {tab === 'reset' && <p className="page__text">Enter your email and we’ll send a link to choose a new password.</p>}
         <label>
           Email
-          <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} data-testid="auth-email" />
+          <input type="email" autoComplete="username" inputMode="email" required value={email} onChange={(e) => setEmail(e.target.value)} data-testid="auth-email" />
         </label>
         {tab === 'sign-up' && (
           <label>
             Username
             <input
-              autoComplete="username"
+              autoComplete="nickname"
               autoCapitalize="none"
               spellCheck={false}
               maxLength={20}
@@ -185,18 +185,20 @@ export function UsernameForm({ onDone }: { onDone?: () => void }) {
       <label>
         Pick a username
         <input
+          autoComplete="nickname"
           autoCapitalize="none"
           spellCheck={false}
           maxLength={20}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          aria-describedby="onboard-hint"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? 'onboard-hint onboard-error' : 'onboard-hint'}
           data-testid="onboard-username"
         />
         <small id="onboard-hint">{USERNAME_HINT}. Friends find you by it.</small>
       </label>
       {error && (
-        <p className="auth__error" role="alert" data-testid="onboard-error">
+        <p id="onboard-error" className="auth__error" role="alert" data-testid="onboard-error">
           {error}
         </p>
       )}

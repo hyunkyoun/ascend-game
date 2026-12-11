@@ -19,6 +19,14 @@ export function FriendsToday({ puzzleId, refreshKey }: Props) {
   const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
 
+  // Another puzzle: never show the previous puzzle's rows while the new ones load.
+  const [rowsFor, setRowsFor] = useState(puzzleId);
+  if (rowsFor !== puzzleId) {
+    setRowsFor(puzzleId);
+    setRows(null);
+    setOpen(null);
+  }
+
   useEffect(() => {
     let alive = true;
     setFailed(false);

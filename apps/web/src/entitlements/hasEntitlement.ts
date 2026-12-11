@@ -7,27 +7,36 @@ import type { AuthUser, ProfileRepo } from '../data/types.ts';
 
 export type Entitlement = 'archive' | (string & {});
 
-const cache = new Map<string, Promise<string[]>>();
+/** Cached answers expire after this long (a purchase elsewhere shows up within it). */
+export const ENTITLEMENT_TTL_MS = 5 * 60 * 1000;
 
-/** Forget cached entitlements (e.g. after a purchase or sign-out). */
+const cache = new Map<string, { at: number; list: Promise<string[]> }>();
+
+/** Forget cached entitlements (any auth change, or after a purchase). */
 export function clearEntitlementCache(userId?: string): void {
   if (userId) cache.delete(userId);
   else cache.clear();
 }
 
 /** True if `user` currently holds `entitlement` (my_entitlements). Guests hold none. */
-export async function hasEntitlement(user: AuthUser | null, entitlement: Entitlement, profiles: ProfileRepo): Promise<boolean> {
+export async function hasEntitlement(
+  user: AuthUser | null,
+  entitlement: Entitlement,
+  profiles: ProfileRepo,
+  now: () => number = Date.now,
+): Promise<boolean> {
   if (!user) return false;
-  let pending = cache.get(user.id);
-  if (!pending) {
-    pending = profiles.myEntitlements().catch((err) => {
-      cache.delete(user.id);
+  let entry = cache.get(user.id);
+  if (!entry || now() - entry.at > ENTITLEMENT_TTL_MS) {
+    const list = profiles.myEntitlements().catch((err) => {
+      if (cache.get(user.id)?.list === list) cache.delete(user.id);
       throw err;
     });
-    cache.set(user.id, pending);
+    entry = { at: now(), list };
+    cache.set(user.id, entry);
   }
   try {
-    return (await pending).includes(entitlement);
+    return (await entry.list).includes(entitlement);
   } catch {
     return false;
   }

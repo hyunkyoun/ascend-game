@@ -12,6 +12,10 @@ import { putServerResult, resultsFor } from '../storage/localStore.ts';
 import { ArchiveComingSoon } from './ArchiveComingSoon.tsx';
 import { NotFound } from './NotFoundRoute.tsx';
 import { decidePuzzleRoute } from './routeParams.ts';
+import { settleWithin } from '../lib/async.ts';
+
+/** Longest wait for the post-sign-in guest claim before showing the puzzle anyway. */
+const CLAIM_WAIT_MS = 8000;
 
 interface Props {
   selector: PuzzleSelector;
@@ -42,6 +46,9 @@ export function PuzzleGate({ selector, onBusyChange }: Props) {
       const load = await data.puzzles.loadPuzzle(selector.kind === 'today' ? { kind: 'today' } : { kind: 'number', number: selector.number });
       let entitled = false;
       if (load.ok && load.mode === 'archive' && !load.preview) entitled = await hasEntitlement(auth.user, 'archive', data.profiles);
+      // Just signed in after a guest run: let the guest claim land first, so the screen shows
+      // the claimed result instead of offering a fresh start (bounded, so offline never blocks).
+      if (load.ok && userId && !load.preview) await settleWithin(auth.whenClaimed(), CLAIM_WAIT_MS);
       if (load.ok && userId && !load.preview && !resultsFor(store.read(), userId)[load.puzzle.id]) {
         // One run per day across devices: the server copy wins. Offline: play on, the submit decides.
         const server = await data.profiles.getMyDailyResult(load.puzzle).catch(() => null);

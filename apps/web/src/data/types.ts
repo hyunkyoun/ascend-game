@@ -100,7 +100,11 @@ export interface AuthRepo {
   requestPasswordReset(email: string, redirectTo: string): Promise<AuthOutcome>;
   updatePassword(password: string): Promise<AuthOutcome>;
   /** On /auth/callback: finishes the OAuth / email-link redirect in the current URL. */
-  completeRedirect(): Promise<{ ok: true; user: AuthUser; recovery: boolean } | { ok: false; message: string }>;
+  completeRedirect(): Promise<
+    | { ok: true; user: AuthUser; recovery: boolean }
+    /** `message` is always fixed app text (never copied from the URL). */
+    | { ok: false; message: string; flow?: 'recovery' | 'signup' | 'oauth' }
+  >;
   /** delete-account Edge Function, then local sign-out. */
   deleteAccount(): Promise<AuthOutcome>;
 }
@@ -141,11 +145,13 @@ export type SubmitOutcome =
 
 /**
  * Where finished runs go. The local copy (storage/localStore.ts) is always written first.
- * - submit(): signed-in players, `submit-result` (the server replays the attempts).
+ * - submit(): signed-in players, `submit-result` (the server replays the attempts). `userId` is
+ *   the account the run belongs to: if the current session is anyone else (or nobody), nothing is
+ *   sent and the outcome is 'unauthenticated', so a run can never land on the wrong account.
  * - recordGuestPlay(): guests, `record_guest_play` (puzzle stats only). Fire-and-forget.
  */
 export interface ResultsRepo {
-  submit(result: RunResult, opts?: SubmitOptions): Promise<SubmitOutcome>;
+  submit(result: RunResult, userId: string, opts?: SubmitOptions): Promise<SubmitOutcome>;
   recordGuestPlay(result: RunResult): Promise<void>;
 }
 

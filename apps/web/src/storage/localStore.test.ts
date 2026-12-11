@@ -4,6 +4,11 @@ import { memoryStorage } from '../lib/browserStorage.ts';
 import {
   addPending,
   claimCandidates,
+  expirePending,
+  forgetAccount,
+  PENDING_MAX_AGE_MS,
+  PENDING_MAX_PER_OWNER,
+  setGuestListVersion,
   createLocalStore,
   emptyStore,
   GUEST,
@@ -188,9 +193,9 @@ describe('account ownership', () => {
   });
 
   it('queues pending submissions once and removes them', () => {
-    let s = addPending(emptyStore(), { owner: 'u', puzzleId: 'p5', listVersion: 3 });
-    s = addPending(s, { owner: 'u', puzzleId: 'p5' });
-    expect(s.pending).toEqual([{ owner: 'u', puzzleId: 'p5', listVersion: 3, tries: 0 }]);
+    let s = addPending(emptyStore(), { owner: 'u', puzzleId: 'p5', listVersion: 3 }, 5);
+    s = addPending(s, { owner: 'u', puzzleId: 'p5' }, 6);
+    expect(s.pending).toEqual([{ owner: 'u', puzzleId: 'p5', listVersion: 3, tries: 0, createdAt: 5 }]);
     expect(removePending(s, 'u', 'p5').pending).toEqual([]);
   });
 
@@ -233,5 +238,67 @@ describe('prune (storage size)', () => {
     expect(pruned.p1!.chain).toHaveLength(1);
     expect(pruned.p8!.attempts).toHaveLength(1);
     expect(pruned.p10!.attempts).toHaveLength(1);
+  });
+});
+
+describe('fix2: queue, cleanup and change notifications', () => {
+  it('caps the queue per owner and expires old entries', () => {
+    let s = emptyStore();
+    for (let i = 0; i < PENDING_MAX_PER_OWNER + 3; i++) s = addPending(s, { owner: 'a', puzzleId: `p${i}` }, i);
+    s = addPending(s, { owner: 'b', puzzleId: 'x' }, 0);
+    expect(s.pending.filter((p) => p.owner === 'a')).toHaveLength(PENDING_MAX_PER_OWNER);
+    expect(s.pending.some((p) => p.puzzleId === 'p0')).toBe(false);
+    expect(expirePending(s, PENDING_MAX_AGE_MS + 1).pending.map((p) => p.puzzleId)).not.toContain('x');
+    expect(expirePending(s, PENDING_MAX_AGE_MS).pending).toHaveLength(PENDING_MAX_PER_OWNER + 1);
+  });
+
+  it('never compacts or drops results that are still queued', () => {
+    const withAttempts = (n: number) => result(n, { attempts: [{ input: 'x', atMs: 1 }] });
+    const pruned = prune({ p1: withAttempts(1), p10: withAttempts(10) }, new Set(['p1']));
+    expect(pruned.p1!.attempts).toHaveLength(1);
+    let s = emptyStore();
+    s = recordResult(s, withAttempts(1), 'u');
+    s = addPending(s, { owner: 'u', puzzleId: 'p1' });
+    s = recordResult(s, withAttempts(10), 'u');
+    expect(s.accountResults.u!.p1!.attempts).toHaveLength(1);
+  });
+
+  it('sign-out keeps only queued results of that account; delete removes all of its entries', () => {
+    let s = recordResult(emptyStore(), result(1), 'u');
+    s = recordResult(s, result(2), 'u');
+    s = recordResult(s, result(2), 'other');
+    s = recordResult(s, result(3));
+    s = addPending(s, { owner: 'u', puzzleId: 'p2' });
+    s = markClaimed(s, 'p3', 'u');
+    const out = forgetAccount(s, 'u', { keepPending: true });
+    expect(Object.keys(out.accountResults.u!)).toEqual(['p2']);
+    expect(out.pending).toHaveLength(1);
+    expect(out.accountResults.other).toBeDefined();
+    expect(out.results.p3).toBeDefined();
+    const del = forgetAccount(s, 'u', { keepPending: false });
+    expect(del.accountResults.u).toBeUndefined();
+    expect(del.pending).toEqual([]);
+    expect(del.claims).toEqual({});
+    expect(del.accountResults.other).toBeDefined();
+    expect(del.results.p3).toBeDefined();
+  });
+
+  it('remembers guest list versions and round-trips them', () => {
+    let s = recordResult(emptyStore(), result(1));
+    s = setGuestListVersion(s, 'p1', 4);
+    expect(parseStore(JSON.stringify(s)).listVersions).toEqual({ p1: 4 });
+    expect(setGuestListVersion(s, 'p1', undefined)).toBe(s);
+  });
+
+  it('I2: notifies same-tab subscribers on every write, not only other tabs', () => {
+    const store = createLocalStore(memoryStorage());
+    const seen: number[] = [];
+    const off = store.subscribe(() => seen.push(1));
+    store.recordResult(result(1), 'u');
+    store.setReferralCode('abc');
+    store.setReferralCode('abc'); // no change, no notification
+    off();
+    store.setReferralCode('xyz');
+    expect(seen).toHaveLength(2);
   });
 });

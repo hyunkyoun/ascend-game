@@ -175,6 +175,12 @@ npm run sync-shared -- --check # CI: fails if stale
 - Handlers (pure cores with injected I/O): `npx vitest run --config supabase/functions/vitest.config.ts`
   and `npx tsc -p supabase/functions`.
 - Scheduler: `npx vitest run --project scheduler`.
+- Security attack suite (`tests/security`) against the local stack: needs `npx supabase start`,
+  `npx supabase functions serve --env-file supabase/functions/.env`, and a root `.env` with
+  `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (from
+  `npx supabase status`). `npm run test:security` fails if the stack isn't reachable; a plain
+  `npx vitest run` skips the suite with one "local Supabase/functions not reachable — skipped"
+  message instead.
 - SQL without Docker: start any throwaway Postgres 15+ (`initdb -U postgres -A trust` +
   `pg_ctl -o "-p 55432" start`), then `bash supabase/harness/reset.sh` and
   `psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -q -X -t -f supabase/harness/smoke.sql`

@@ -7,35 +7,22 @@
  *   - Every test creates its own throwaway users (`sec-<random>@ascend.test`), deleted in teardown.
  *   - Aggregates touched by legitimate plays (puzzle_stats) are snapshotted and restored.
  */
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { LOCAL_URL_RE, securityConfig } from './stack.ts';
 
 // ------------------------------------------------------------------ env
+// vitest.config.ts probes the stack first: when it isn't reachable, plain `npx vitest run` skips
+// this suite and `npm run test:security` fails before any test file loads.
 
-function loadEnv(): Record<string, string> {
-  const out: Record<string, string> = {};
-  try {
-    const text = readFileSync(resolve(process.cwd(), '.env'), 'utf8');
-    for (const line of text.split(/\r?\n/)) {
-      const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
-      if (m) out[m[1]!] = m[2]!.replace(/^["']|["']$/g, '');
-    }
-  } catch {
-    // fall through to process.env
-  }
-  return { ...out, ...(process.env as Record<string, string>) };
-}
-
-const env = loadEnv();
-export const SUPABASE_URL = (env.SUPABASE_URL || env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321').replace(/\/+$/, '');
-export const ANON_KEY = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || '';
-const SERVICE_KEY = env.SUPABASE_SERVICE_ROLE_KEY || '';
+const config = securityConfig();
+export const SUPABASE_URL = config.url;
+export const ANON_KEY = config.anonKey;
+const SERVICE_KEY = config.serviceKey;
 if (!ANON_KEY || !SERVICE_KEY) {
   throw new Error('tests/security needs VITE_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY in .env (local stack only)');
 }
-if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(SUPABASE_URL)) {
+if (!LOCAL_URL_RE.test(SUPABASE_URL)) {
   throw new Error(`Refusing to run the security suite against a non-local Supabase: ${SUPABASE_URL}`);
 }
 export const FUNCTIONS_URL = `${SUPABASE_URL}/functions/v1`;

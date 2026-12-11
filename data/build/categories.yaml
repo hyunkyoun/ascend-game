@@ -28,6 +28,7 @@
 #   plurals: auto|always|never   auto = pluralize common-noun (lowercase) labels only
 #   keep_taxon_names: true  keep items whose label is the scientific name (dinosaur genera)
 #   require: [field]        drop items missing these fields
+#   min_items: N            keep the category with fewer than the default 40 items (closed sets)
 #
 # Optional verified candidate lists live in data/candidates/<id>.txt.
 
@@ -483,8 +484,14 @@ categories:
     name: Museums
     tags: [places, buildings, art]
     wikidata:
+      # Museums proper: not castles, palaces, archaeological sites, churches, mosques, camps,
+      # monuments, amphitheatres, fortifications, people, towers or ships that also house one.
       class: Q33506
-      min_sitelinks: 50
+      exclude_class: [Q23413, Q16560, Q839954, Q16970, Q32815, Q152081, Q4989906, Q54831, Q2977, Q57821,
+        Q5, Q1248784, Q3918, Q7075]
+      exclude: [Q2909160, Q42049, Q463179, Q91274, Q215897, Q201428, Q212867, Q208181, Q131631, Q154996,
+        Q272560, Q263655, Q11993457, Q157886, Q456800, Q192988]
+      min_sitelinks: 45
     fields:
       year: [P571, P1619]
 
@@ -1604,8 +1611,9 @@ categories:
       path: wdt:P31
       min_sitelinks: 15
     wordnet:
-      synset: chromatic_color.n.01
-      min_sitelinks: 5
+      synset: [chromatic_color.n.01, achromatic_color.n.01]
+      keep_first_lemma: true  # colour names are mostly other things first (orange, violet, olive)
+      min_sitelinks: 15
 
   - id: emotions
     name: Emotions
@@ -2301,6 +2309,9 @@ categories:
     plurals: never
     wikidata:
       where: "{ ?item wdt:P31/wdt:P279* wd:Q8261 } UNION { ?item wdt:P7937/wdt:P279* wd:Q8261 }"
+      # no epic poems (Odyssey, Gilgamesh) or other verse works
+      extra: "FILTER NOT EXISTS { ?item wdt:P31|wdt:P7937 ?form . VALUES ?verse { wd:Q37484 wd:Q5185279 } ?form wdt:P279* ?verse . }"
+      exclude: [Q35160, Q8272, Q199774]
       min_sitelinks: 40
     fields:
       year: [P577, P571]
@@ -2320,10 +2331,19 @@ categories:
     tags: [literature, theatre]
     plurals: never
     wikidata:
-      where: "?item wdt:P50 wd:Q692 . { ?item wdt:P31/wdt:P279* wd:Q25379 } UNION { ?item wdt:P7937 wd:Q25379 }"
-      min_sitelinks: 5
+      # The canon (First Folio + Pericles, The Two Noble Kinsmen, Edward III), no apocrypha or
+      # lost plays. Year = inception (composition); publication dates are mostly the 1623 Folio,
+      # so if composition years are missing the category simply has no Newer axis.
+      where: |
+        VALUES ?item { wd:Q41567 wd:Q83186 wd:Q130283 wd:Q181598 wd:Q26833 wd:Q104871 wd:Q215750 wd:Q86440
+          wd:Q206400 wd:Q221211 wd:Q237572 wd:Q606830 wd:Q232042 wd:Q332387 wd:Q506505 wd:Q130851 wd:Q652011
+          wd:Q272169 wd:Q463126 wd:Q183304 wd:Q284641 wd:Q665446 wd:Q743194 wd:Q495954 wd:Q506865 wd:Q844836
+          wd:Q128610 wd:Q631855 wd:Q649562 wd:Q661222 wd:Q730212 wd:Q584729 wd:Q672059 wd:Q1232349 wd:Q643236
+          wd:Q1236216 wd:Q53590 wd:Q1241754 wd:Q1232635 }
+      min_sitelinks: 1
+    min_items: 35
     fields:
-      year: [P577, P571, P1191]
+      year: [P571]
 
   - id: musicals
     name: Musicals
@@ -2502,9 +2522,12 @@ categories:
       class: [Q349, Q31629]
       path: wdt:P31
       min_sitelinks: 40
+      # exercises, styles, history articles and umbrella terms
+      exclude: [Q1755746, Q471257, Q41103, Q242791, Q7128792, Q309162, Q61065, Q877517, Q204368,
+        Q194326, Q164761, Q327742, Q11417, Q1081491]
     wordnet:
       synset: sport.n.01
-      min_sitelinks: 20
+      min_sitelinks: 30
 
   - id: martial-arts
     name: Martial arts
@@ -2682,8 +2705,17 @@ categories:
     tags: [cars, brands, transport]
     plurals: never
     wikidata:
-      class: Q786820
-      min_sitelinks: 25
+      # Car brands (Q10429667) plus companies that are directly automobile manufacturers; not
+      # subclasses (truck/bus/motorcycle makers) and not groups (VW Group, Stellantis, GM is a brand).
+      # Company-style names ("Audi AG", "Škoda Auto") are renamed in overrides.yaml.
+      where: |
+        { ?item wdt:P31/wdt:P279* wd:Q10429667 . }
+        UNION { ?item wdt:P31 wd:Q786820 . }
+        UNION { VALUES ?item { wd:Q6742 wd:Q478214 } }
+      exclude: [Q156578, Q27530, Q181114, Q275623, Q97439162, Q15678788, Q15330, Q1275062, Q27489,
+        Q638156, Q28616, Q2309, Q215657, Q938615, Q1251215, Q22956043, Q110856516, Q796784, Q867667,
+        Q59243, Q756669, Q154470, Q679888]
+      min_sitelinks: 35
     fields:
       year: [P571]
 

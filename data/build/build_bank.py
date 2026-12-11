@@ -287,9 +287,14 @@ class CategoryBuild:
         """The synset's lemmas, minus secondary lemmas that head another synset (a different
         concept: "hedgehog" in the porcupine synset, "gold" in the amber colour synset)."""
         out = []
+        keep_first = bool((self.cat.get("wordnet") or {}).get("keep_first_lemma"))
         for i, name in enumerate(member.names):
             # Even the first lemma goes when its everyday sense is something else: kettle.n.04 is
-            # "kettle, kettledrum, timpani", but a "kettle" is a pot, so the item is "Kettledrum".
+            # "kettle, kettledrum, timpani", but a "kettle" is a pot, so the item is "Kettledrum"
+            # (unless the category says its headwords are the point: orange, violet as colours).
+            if i == 0 and keep_first:
+                out.append(name)
+                continue
             if wnet.names_other_concept(name, member.synset) and (
                     i > 0 or not wnet.is_primary_sense(name, member.synset)):
                 self.drops["wordnet lemma naming another concept"] += 1
@@ -790,7 +795,7 @@ def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str,
         f"- Categories with `year` (Newer axis): **{sum('year' in m['available_fields'] for m in metas)}**",
         f"- Well-known items (popularity >= 0.5, about {_sitelinks_at(0.5)}+ sitelinks): "
         f"**{sum(r.get('common', 0) for r in rows if r['id'] in {m['id'] for m in metas})}**",
-        f"- Dropped (< {MIN_ITEMS} items after filtering): {len(dropped)}",
+        f"- Dropped (< {MIN_ITEMS} items after filtering, or the category's `min_items`): {len(dropped)}",
         f"- Failed to build this run: {len(failed)}",
         f"- SPARQL endpoints used this run: {', '.join(sorted(client_stats.get('endpoints_used', []))) or 'cache only'}",
         "",
@@ -962,7 +967,7 @@ def main(argv: list[str] | None = None) -> int:
             "collisions": [list(c) for c in build.collisions[:100]],
         }
         rows.append(row)
-        if len(items) >= MIN_ITEMS:
+        if len(items) >= int(cat.get("min_items", MIN_ITEMS)):
             write_list(list_path, items)
         elif list_path.exists():
             list_path.unlink()
@@ -987,7 +992,7 @@ def main(argv: list[str] | None = None) -> int:
     for cat in sorted(categories, key=lambda c: c["id"]):
         list_path = LISTS_DIR / f"{cat['id']}.json"
         row = row_by_id.get(cat["id"])
-        if row and row["count"] < MIN_ITEMS:
+        if row and row["count"] < int(cat.get("min_items", MIN_ITEMS)):
             dropped.append(row)
             continue
         if not list_path.exists():

@@ -1,18 +1,18 @@
 import { useParams } from 'react-router-dom';
-import { useServices } from '../app/services.tsx';
-import { useLocalDay } from '../lib/hooks.ts';
-import { ArchiveComingSoon } from './ArchiveComingSoon.tsx';
+import { useDayHold } from '../lib/hooks.ts';
 import { NotFound } from './NotFoundRoute.tsx';
 import { PuzzleGate } from './PuzzleGate.tsx';
-import { resolvePuzzleRoute } from './routeParams.ts';
+import { parsePuzzleNumber } from './routeParams.ts';
 
-/** /puzzle/:number: today's number plays, a past one is the (coming) archive, the rest is not found. */
+/**
+ * /puzzle/:number: today's number plays, a past one goes through the archive entitlement, a
+ * future one is an admin preview (or not found). The decision is made in PuzzleGate from the
+ * server's answer. A day change re-checks the number, but never mid-run or over fresh results.
+ */
 export function PuzzleNumberRoute() {
   const { number } = useParams();
-  const { data } = useServices();
-  useLocalDay(); // re-render when the day changes on return to the tab
-  const route = resolvePuzzleRoute(number, data.puzzles.calendar.todayNumber());
-  if (route.kind === 'not-found') return <NotFound />;
-  if (route.kind === 'archive') return <ArchiveComingSoon number={route.number} />;
-  return <PuzzleGate selector={{ kind: 'number', number: Number(number) }} />;
+  const { activeDay, setBusy } = useDayHold();
+  const n = parsePuzzleNumber(number);
+  if (n === null) return <NotFound />;
+  return <PuzzleGate key={`${activeDay}:${n}`} selector={{ kind: 'number', number: n }} onBusyChange={setBusy} />;
 }

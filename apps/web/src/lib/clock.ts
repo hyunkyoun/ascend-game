@@ -1,13 +1,11 @@
 import { localDateKey } from './dates.ts';
 
 /**
- * Monotonic epoch-ms clock for run timing. Unlike Date.now() it never jumps when the
- * device clock is adjusted mid-run, but it still lines up with epoch time across reloads.
+ * Epoch-ms clock for run timing. Date.now(), not performance.timeOrigin + performance.now():
+ * the latter can stop while the device sleeps, so a resumed run would end at once or the
+ * server would see an impossible timeline. The engine already tolerates a clock that jumps back.
  */
-export function monotonicNow(): number {
-  if (typeof performance !== 'undefined' && typeof performance.now === 'function' && performance.timeOrigin) {
-    return performance.timeOrigin + performance.now();
-  }
+export function wallNow(): number {
   return Date.now();
 }
 

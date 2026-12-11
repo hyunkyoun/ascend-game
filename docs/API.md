@@ -142,7 +142,9 @@ Also: `live_window_start()`, `live_window_end()` → date. (Mostly for debugging
 Both are fire-and-forget: they never raise for bad input; invalid calls are silently ignored.
 
 #### `log_rejection(p_puzzle_id uuid, p_input text, p_normalized text, p_reason text, p_prev_form text default null)` → void — anon, user
-Call on every rejected answer. `p_reason` ∈ `'unknown' | 'rule' | 'duplicate'`; `p_normalized` =
+Call on rejected answers. The web client logs each distinct `(normalized input, reason)` once per
+run (repeats of the same input in one run are skipped) and stops logging once a run reaches the
+400-attempt cap, so the counter counts runs that tried an input rather than keystrokes. `p_reason` ∈ `'unknown' | 'rule' | 'duplicate'`; `p_normalized` =
 engine `normalize(input)`; `p_prev_form` = the previous accepted answer's form (or null). Only live
 puzzles; strings are cut to 100 chars; upserts a counter per `(puzzle, normalized, reason)`.
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { todayKey } from './clock.ts';
 
 export interface ViewportBox {
@@ -6,12 +6,20 @@ export interface ViewportBox {
   height: number;
   /** Distance from the layout viewport top to the visible area top. */
   offsetTop: number;
+  /** True when the visible area is much shorter than the window (on-screen keyboard open). */
+  keyboard: boolean;
 }
+
+/** A visual viewport this much shorter than the window means the on-screen keyboard is up. */
+const KEYBOARD_THRESHOLD_PX = 120;
 
 function readViewport(): ViewportBox {
   const vv = typeof window !== 'undefined' ? window.visualViewport : null;
-  if (vv) return { height: Math.round(vv.height), offsetTop: Math.round(vv.offsetTop) };
-  return { height: typeof window !== 'undefined' ? window.innerHeight : 800, offsetTop: 0 };
+  if (vv) {
+    const height = Math.round(vv.height);
+    return { height, offsetTop: Math.round(vv.offsetTop), keyboard: window.innerHeight - height > KEYBOARD_THRESHOLD_PX };
+  }
+  return { height: typeof window !== 'undefined' ? window.innerHeight : 800, offsetTop: 0, keyboard: false };
 }
 
 /**
@@ -27,7 +35,7 @@ export function useVisualViewport(): ViewportBox {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const next = readViewport();
-        setBox((b) => (b.height === next.height && b.offsetTop === next.offsetTop ? b : next));
+        setBox((b) => (b.height === next.height && b.offsetTop === next.offsetTop && b.keyboard === next.keyboard ? b : next));
       });
     };
     vv?.addEventListener('resize', update);
@@ -66,4 +74,26 @@ export function useLocalDay(): string {
     };
   }, []);
   return day;
+}
+
+/** The day a puzzle screen should show: it follows `today` only while the screen isn't busy. */
+export function nextActiveDay(activeDay: string, today: string, busy: boolean): string {
+  return busy ? activeDay : today;
+}
+
+/**
+ * The local day for a puzzle route, held back while the screen reports busy (a run in
+ * progress, or the results of a run just finished) so midnight never yanks the game away.
+ */
+export function useDayHold(): { activeDay: string; setBusy: (busy: boolean) => void } {
+  const today = useLocalDay();
+  const [activeDay, setActiveDay] = useState(today);
+  const [busy, setBusyState] = useState(false);
+  const busyRef = useRef(busy);
+  busyRef.current = busy;
+  useEffect(() => {
+    setActiveDay((d) => nextActiveDay(d, today, busyRef.current));
+  }, [today, busy]);
+  const setBusy = useCallback((b: boolean) => setBusyState(b), []);
+  return { activeDay, setBusy };
 }

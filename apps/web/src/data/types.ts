@@ -1,13 +1,26 @@
 /**
  * Every server touchpoint of the web app goes through these interfaces.
- * Phase 1 ships fixture/local implementations (data/fixture/); phase 2 adds Supabase ones
- * (data/supabase/) and data/index.ts picks one from VITE_DATA_SOURCE.
+ * Fixture/local implementations live in data/fixture/, Supabase ones in data/supabase/
+ * (built from docs/API.md); data/index.ts picks one from VITE_DATA_SOURCE.
  *
- * Rules for implementations:
- * - Never throw for expected failures (offline, not found): return a typed failure instead.
+ * Conventions:
+ * - Expected outcomes of game-critical calls (puzzles, results) are returned as typed values,
+ *   never thrown, so the game keeps working offline.
+ * - Account/social calls (profile, friends, referrals) throw `RepoError` with a stable `code`
+ *   and a friendly `message` that the UI may show as-is.
  * - The UI only ever sees a Puzzle plus a mode (PLAN §3).
  */
-import type { Puzzle, PuzzleMode, RejectKind, RunResult } from '@ascend/engine';
+import type { ChainEntry, Puzzle, PuzzleMode, RejectKind, RunResult } from '@ascend/engine';
+
+/** A failed account/social call. `code` is the API's SQLSTATE / Edge Function error, or 'offline'. */
+export class RepoError extends Error {
+  readonly code: string;
+  constructor(code: string, message: string) {
+    super(message);
+    this.name = 'RepoError';
+    this.code = code;
+  }
+}
 
 // ---------------------------------------------------------------- puzzles
 
@@ -16,7 +29,15 @@ export type PuzzleSelector = { kind: 'today' } | { kind: 'number'; number: numbe
 export type PuzzleLoadFailure = 'archive-locked' | 'not-found' | 'offline';
 
 export type PuzzleLoadResult =
-  | { ok: true; puzzle: Puzzle; mode: PuzzleMode }
+  | {
+      ok: true;
+      puzzle: Puzzle;
+      mode: PuzzleMode;
+      /** get_answer_list().version: sent back with the result so the server replays the same list. */
+      listVersion?: number;
+      /** Admin preview of a future puzzle: playable, but never submitted. */
+      preview?: boolean;
+    }
   | { ok: false; reason: PuzzleLoadFailure };
 
 /** Maps puzzle numbers to local calendar dates. Puzzle #1 is the launch date. */
@@ -42,28 +63,51 @@ export interface PuzzleSource {
   loadPuzzle(selector: PuzzleSelector): Promise<PuzzleLoadResult>;
 }
 
-// ---------------------------------------------------------------- results
+// ---------------------------------------------------------------- auth
 
-export type SubmitOutcome =
-  | { ok: true }
-  | { ok: false; reason: 'offline' | 'rejected' | 'not-live' | 'unauthenticated'; message?: string };
-
-/**
- * Where finished runs go. The local copy (storage/localStore.ts) is always written first;
- * submit() is fire-and-forget from the UI's point of view.
- * Phase 2: signed-in -> submit-result Edge Function (server re-validates the attempts);
- * guest -> record_guest_play RPC (puzzle stats only).
- */
-export interface ResultsRepo {
-  submit(result: RunResult): Promise<SubmitOutcome>;
+export interface AuthUser {
+  id: string;
+  email: string | null;
+  /** ISO */
+  createdAt: string;
+  /** 'email', 'google', ... */
+  provider: string;
 }
 
-// ---------------------------------------------------------------- profiles / auth
+export type AuthEvent = 'signed-in' | 'signed-out' | 'password-recovery' | 'user-updated';
 
-export interface Profile {
-  id: string;
+export type AuthOutcome = { ok: true } | { ok: false; message: string; code?: string };
+
+export interface SignUpInput {
+  email: string;
+  password: string;
   username: string;
-  referralCode: string;
+  /** Stored invite code, applied by the sign-up trigger. */
+  referralCode: string | null;
+}
+
+export interface AuthRepo {
+  /** False when there is no backend (fixture mode): the UI hides sign-in. */
+  readonly available: boolean;
+  /** The signed-in user from the persisted session, or null. */
+  getUser(): Promise<AuthUser | null>;
+  onAuthChange(listener: (event: AuthEvent, user: AuthUser | null) => void): () => void;
+  signUp(input: SignUpInput): Promise<{ ok: true; needsConfirmation: boolean } | { ok: false; message: string; code?: string }>;
+  signIn(email: string, password: string): Promise<AuthOutcome>;
+  /** Redirects away to Google; resolves only if starting the redirect failed. */
+  signInWithGoogle(redirectTo: string): Promise<AuthOutcome>;
+  signOut(): Promise<void>;
+  requestPasswordReset(email: string, redirectTo: string): Promise<AuthOutcome>;
+  updatePassword(password: string): Promise<AuthOutcome>;
+  /** On /auth/callback: finishes the OAuth / email-link redirect in the current URL. */
+  completeRedirect(): Promise<{ ok: true; user: AuthUser; recovery: boolean } | { ok: false; message: string }>;
+  /** delete-account Edge Function, then local sign-out. */
+  deleteAccount(): Promise<AuthOutcome>;
+}
+
+// ---------------------------------------------------------------- results
+
+export interface ProfileStats {
   streak: number;
   maxStreak: number;
   gamesPlayed: number;
@@ -71,14 +115,142 @@ export interface Profile {
   lastDailyNumber: number | null;
 }
 
+export interface SubmitOptions {
+  listVersion?: number;
+  /** Guest -> account claim (API.md "Guest -> account"). */
+  claim?: boolean;
+  guestStreak?: { streak: number; maxStreak: number };
+}
+
+export type SubmitOutcome =
+  | {
+      ok: true;
+      /** The server's copy (the truth); absent for fixture/no-op submits. */
+      result?: RunResult;
+      /** Profile stats after the server's triggers ran. */
+      profile?: ProfileStats | null;
+      alreadyPlayed?: boolean;
+      claimed?: boolean;
+    }
+  | {
+      ok: false;
+      /** offline/server: retry later; the rest are final. */
+      reason: 'offline' | 'server' | 'rejected' | 'not-live' | 'not-found' | 'unauthenticated';
+      message?: string;
+    };
+
 /**
- * The signed-in player, if any. Guests get null. Phase 2 backs this with Supabase Auth
- * plus the `profiles` row; the fixture is always a guest.
+ * Where finished runs go. The local copy (storage/localStore.ts) is always written first.
+ * - submit(): signed-in players, `submit-result` (the server replays the attempts).
+ * - recordGuestPlay(): guests, `record_guest_play` (puzzle stats only). Fire-and-forget.
+ */
+export interface ResultsRepo {
+  submit(result: RunResult, opts?: SubmitOptions): Promise<SubmitOutcome>;
+  recordGuestPlay(result: RunResult): Promise<void>;
+}
+
+// ---------------------------------------------------------------- profiles
+
+export interface Profile extends ProfileStats {
+  id: string;
+  /** Null until chosen (OAuth sign-ups, or a taken name at sign-up). */
+  username: string | null;
+  referralCode: string;
+  referredBy: string | null;
+  isAdmin: boolean;
+}
+
+export interface ResultSummary {
+  puzzleId: string;
+  /** Null when the puzzle isn't readable any more (past puzzles need the archive entitlement). */
+  puzzleNumber: number | null;
+  puzzleDate: string | null;
+  mode: PuzzleMode;
+  score: number;
+  altitude: number;
+  bestCombo: number;
+  startedAt: string;
+}
+
+export interface InviteRow {
+  id: string;
+  email: string | null;
+  status: 'sent' | 'joined';
+  createdAt: string;
+}
+
+/**
+ * The signed-in player's own data. Guests get null / empty values; methods that need an account
+ * throw RepoError('ASA01') for guests.
  */
 export interface ProfileRepo {
   getCurrentProfile(): Promise<Profile | null>;
   /** Called with the new profile whenever sign-in state changes. Returns an unsubscribe. */
   onProfileChange(listener: (profile: Profile | null) => void): () => void;
+  /** set_username: returns the stored name. Errors ASU01/02/03. */
+  setUsername(name: string): Promise<string>;
+  /** claim_referral: the referrer's username. Errors ASR01-05. */
+  claimReferral(code: string): Promise<string | null>;
+  referralCount(): Promise<number>;
+  listInvites(): Promise<InviteRow[]>;
+  myResults(limit: number): Promise<ResultSummary[]>;
+  /** The server's daily result for this puzzle, if any (the one-run lock across devices). */
+  getMyDailyResult(puzzle: Puzzle): Promise<RunResult | null>;
+  myEntitlements(): Promise<string[]>;
+}
+
+// ---------------------------------------------------------------- friends
+
+export interface Friend {
+  userId: string;
+  username: string | null;
+  since: string;
+  source: 'request' | 'referral';
+}
+
+export interface FriendRequest {
+  id: string;
+  direction: 'incoming' | 'outgoing';
+  userId: string;
+  username: string | null;
+  createdAt: string;
+  origin: 'direct' | 'invite';
+}
+
+export type FriendRequestStatus = 'sent' | 'pending' | 'accepted' | 'already_friends';
+
+export interface FriendToday {
+  userId: string;
+  username: string | null;
+  finished: boolean;
+  /** null until you have finished the puzzle yourself (spoiler protection). */
+  score: number | null;
+  altitude: number | null;
+  bestCombo: number | null;
+  chain: ChainEntry[] | null;
+}
+
+export interface FriendHistoryRow {
+  puzzleId: string;
+  puzzleNumber: number;
+  puzzleDate: string;
+  myScore: number;
+  myAltitude: number;
+  myBestCombo: number;
+  friendScore: number;
+  friendAltitude: number;
+  friendBestCombo: number;
+}
+
+export interface FriendsRepo {
+  list(): Promise<Friend[]>;
+  requests(): Promise<FriendRequest[]>;
+  send(username: string): Promise<FriendRequestStatus>;
+  respond(requestId: string, accept: boolean): Promise<'accepted' | 'declined'>;
+  cancel(requestId: string): Promise<boolean>;
+  remove(userId: string): Promise<boolean>;
+  today(puzzleId: string): Promise<FriendToday[]>;
+  history(friendId: string, limit?: number): Promise<FriendHistoryRow[]>;
 }
 
 // ---------------------------------------------------------------- referrals / invites
@@ -87,12 +259,14 @@ export interface Referrer {
   username: string;
 }
 
-export type SendInviteOutcome = { ok: true } | { ok: false; reason: 'unauthenticated' | 'rate-limited' | 'offline' };
+export type SendInviteOutcome =
+  | { ok: true }
+  | { ok: false; reason: 'invalid-email' | 'username-required' | 'unauthenticated' | 'rate-limited' | 'offline' | 'server'; message: string };
 
 export interface ReferralRepo {
   /** `lookup_referrer(code)`: the inviter's username, or null for an unknown code. */
   lookupReferrer(code: string): Promise<Referrer | null>;
-  /** `send-invite` Edge Function. Always answers the same way whether or not the email exists. */
+  /** `send-invite`: always "Invite sent" for an accepted request, whether or not the email exists. */
   sendInvite(email: string): Promise<SendInviteOutcome>;
 }
 
@@ -118,9 +292,13 @@ export interface RejectionLog {
 
 export interface DataLayer {
   kind: 'fixture' | 'supabase';
+  /** Resolves once the layer is usable (e.g. the launch date is known). Rejects if offline. */
+  ready(): Promise<void>;
   puzzles: PuzzleSource;
+  auth: AuthRepo;
   results: ResultsRepo;
   profiles: ProfileRepo;
+  friends: FriendsRepo;
   referrals: ReferralRepo;
   rejections: RejectionLog;
 }

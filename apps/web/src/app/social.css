@@ -1,0 +1,371 @@
+/* Accounts, friends, invites (phase 2). Builds on the tokens and .btn/.card/.page in app.css. */
+
+.btn--link {
+  min-height: 40px;
+  padding: 6px 4px;
+  background: none;
+  color: var(--amber);
+  font-weight: 650;
+  font-size: 0.98rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn--link:active {
+  transform: none;
+}
+.btn--small {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+}
+.btn--coral {
+  background: var(--coral);
+  color: var(--ink);
+  box-shadow: 0 4px 0 #b4413a;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.page__card a:not(.btn) {
+  color: var(--amber);
+}
+
+/* ------------------------------------------------------------------ top bar */
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+.topbar__link {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(31, 27, 77, 0.72);
+  color: var(--paper);
+  font-weight: 650;
+  font-size: 0.95rem;
+  text-decoration: none;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar__link:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ game additions */
+
+/* Keyboard open (visual viewport much shorter than the window): the home-indicator inset sits
+   under the keyboard, so drop it. */
+.game__overlay.is-keyboard {
+  padding-bottom: 8px;
+}
+.play__tap {
+  margin-top: 10px;
+  width: 100%;
+}
+.prerun__preview {
+  margin: 0;
+  color: var(--mustard);
+  font-weight: 600;
+}
+.results__manual {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--slate);
+  background: var(--ink-2);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.95rem;
+  resize: none;
+}
+.results__friends {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------------ auth forms */
+
+.auth {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.auth__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--ink-2);
+}
+.auth__tab {
+  flex: 1;
+  min-height: 42px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--slate);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.auth__tab[aria-selected='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.auth__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.auth__form label,
+.invite__form label,
+.friends__add label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.auth__form small {
+  color: var(--slate);
+  font-weight: 500;
+}
+.auth__form input,
+.invite input,
+.friends__add input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--slate);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  min-width: 0;
+}
+.auth__form input:focus-visible,
+.invite input:focus-visible,
+.friends__add input:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 1px;
+}
+.auth__error {
+  margin: 0;
+  color: #ffb1a9;
+  font-weight: 600;
+}
+.auth__info {
+  margin: 0;
+  color: var(--teal);
+  font-weight: 600;
+}
+.auth__or {
+  margin: 0;
+  text-align: center;
+  color: var(--slate);
+}
+
+/* ------------------------------------------------------------------ account */
+
+.account__stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 4px 0;
+}
+.account__stats div {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--ink-2);
+  text-align: center;
+}
+.account__stats dt {
+  font-size: 0.78rem;
+  color: var(--slate);
+}
+.account__stats dd {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.account__section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(174, 177, 220, 0.25);
+}
+.account__h {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.account__history,
+.account__invites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.account__history li,
+.account__invites li {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.account__section code {
+  word-break: break-all;
+  color: var(--amber);
+}
+.account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.account__danger {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.account__delete {
+  color: #ffb1a9;
+}
+
+/* ------------------------------------------------------------------ invites */
+
+.invite {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.invite__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.invite__row input {
+  flex: 1;
+}
+.invite__form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.invite__note {
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--teal);
+  font-weight: 600;
+}
+.invite__note.is-error {
+  color: #ffb1a9;
+}
+.invite__manual {
+  width: 100%;
+}
+.invite--guest p {
+  margin: 0;
+  color: var(--slate);
+}
+
+/* ------------------------------------------------------------------ friends */
+
+.friends {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.friends__h {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.friends__list,
+.friends-today,
+.friends-today__chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.friends__row,
+.friends-today__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.friends__name,
+.friends-today__name {
+  flex: 1;
+  min-width: 8ch;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.friends__muted,
+.friends__empty,
+.friends-today__status {
+  margin: 0;
+  color: var(--slate);
+}
+.friends-today__score {
+  font-weight: 800;
+  color: var(--amber);
+}
+.friends-today__alt {
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+.friends-today__chain {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 6px 0 2px;
+  color: #e4e2f6;
+  font-size: 0.92rem;
+}
+.friends__history table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.friends__history th,
+.friends__history td {
+  padding: 4px 6px;
+  text-align: left;
+}
+.friends__history td.is-win {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+@media (max-width: 360px) {
+  .account__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

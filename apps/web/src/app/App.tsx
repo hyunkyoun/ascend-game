@@ -1,34 +1,47 @@
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { createBrowserRouter, RouterProvider, useRouteError } from 'react-router-dom';
-import { createDataLayer } from '../data/index.ts';
+import { createDataLayer, supabaseClientFor } from '../data/index.ts';
 import { browserStorage } from '../lib/browserStorage.ts';
-import { monotonicNow, todayKey } from '../lib/clock.ts';
+import { todayKey, wallNow } from '../lib/clock.ts';
 import { appEnv } from '../lib/env.ts';
 import { createLocalStore } from '../storage/localStore.ts';
+import { createSyncService } from '../features/sync/syncService.ts';
+import { AuthProvider } from '../features/auth/AuthProvider.tsx';
 import { TodayRoute } from '../routes/TodayRoute.tsx';
 import { PuzzleNumberRoute } from '../routes/PuzzleNumberRoute.tsx';
 import { InviteRoute } from '../routes/InviteRoute.tsx';
-import { AccountRoute } from '../routes/AccountRoute.tsx';
-import { AuthCallbackRoute } from '../routes/AuthCallbackRoute.tsx';
 import { NotFound } from '../routes/NotFoundRoute.tsx';
+import { AscentScene } from '../scene/index.ts';
 import { PageShell } from './PageShell.tsx';
-import { ServicesProvider, type Services } from './services.tsx';
+import { ServicesProvider, useServices, type Services } from './services.tsx';
 import './app.css';
+import './social.css';
 
 function createServices(): Services {
   const env = appEnv();
   const storage = browserStorage();
+  const data = createDataLayer(env, { storage, today: todayKey });
+  const store = createLocalStore(storage);
   return {
     env,
-    data: createDataLayer(env, { storage, today: todayKey }),
-    store: createLocalStore(storage),
-    now: monotonicNow,
+    data,
+    store,
+    sync: createSyncService(data, store),
+    supabase: supabaseClientFor(env),
+    now: wallNow,
   };
 }
 
-const services = createServices();
+let services: Services | null = null;
+let configError: string | null = null;
+try {
+  services = createServices();
+} catch (err) {
+  configError = err instanceof Error ? err.message : String(err);
+}
 
 // Dev-only handle for debugging and e2e checks (e.g. window.__ascend.data.results.submitted).
-if (import.meta.env.DEV && typeof window !== 'undefined') {
+if (import.meta.env.DEV && typeof window !== 'undefined' && services) {
   (window as unknown as { __ascend: Services }).__ascend = services;
 }
 
@@ -46,6 +59,20 @@ function RouteError() {
   );
 }
 
+const AdminRoute = lazy(() => import('../routes/AdminRoute.tsx'));
+
+/** /admin with the app's shared client, so it sees the same session as the rest of the app. */
+function AdminWithClient() {
+  const { supabase } = useServices();
+  return (
+    <Suspense fallback={null}>
+      <AdminRoute {...(supabase ? { client: supabase } : {})} />
+    </Suspense>
+  );
+}
+
+const lazyRoute = (load: () => Promise<{ Component: React.ComponentType }>) => ({ lazy: load });
+
 const router = createBrowserRouter([
   {
     errorElement: <RouteError />,
@@ -53,19 +80,71 @@ const router = createBrowserRouter([
       { path: '/', element: <TodayRoute /> },
       { path: '/puzzle/:number', element: <PuzzleNumberRoute /> },
       { path: '/i/:code', element: <InviteRoute /> },
-      { path: '/account', element: <AccountRoute /> },
-      { path: '/auth/callback', element: <AuthCallbackRoute /> },
-      { path: '/admin', lazy: () => import('../routes/AdminRoute.tsx').then((m) => ({ Component: m.default })) },
-      { path: '/scene-demo', lazy: () => import('../routes/SceneDemoRoute.tsx').then((m) => ({ Component: m.SceneDemoRoute })) },
+      { path: '/account', ...lazyRoute(() => import('../routes/AccountRoute.tsx').then((m) => ({ Component: m.AccountRoute }))) },
+      { path: '/friends', ...lazyRoute(() => import('../routes/FriendsRoute.tsx').then((m) => ({ Component: m.FriendsRoute }))) },
+      { path: '/auth/callback', ...lazyRoute(() => import('../routes/AuthCallbackRoute.tsx').then((m) => ({ Component: m.AuthCallbackRoute }))) },
+      {
+        path: '/auth/update-password',
+        ...lazyRoute(() => import('../routes/UpdatePasswordRoute.tsx').then((m) => ({ Component: m.UpdatePasswordRoute }))),
+      },
+      { path: '/admin', element: <AdminWithClient /> },
+      { path: '/scene-demo', ...lazyRoute(() => import('../routes/SceneDemoRoute.tsx').then((m) => ({ Component: m.SceneDemoRoute }))) },
       { path: '*', element: <NotFound /> },
     ],
   },
 ]);
 
+/** Waits for the data layer (e.g. the launch date) before showing any route. */
+function Bootstrap({ svc }: { svc: Services }) {
+  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const load = useCallback(() => {
+    setState('loading');
+    svc.data.ready().then(
+      () => setState('ready'),
+      () => setState('failed'),
+    );
+  }, [svc]);
+  useEffect(load, [load]);
+
+  if (state === 'failed') {
+    return (
+      <PageShell testId="bootstrap-offline">
+        <h1 className="page__title">Couldn’t reach Ascend</h1>
+        <p className="page__text">Check your connection, then try again.</p>
+        <button type="button" className="btn btn--amber" onClick={load}>
+          Try again
+        </button>
+      </PageShell>
+    );
+  }
+  if (state === 'loading') {
+    return (
+      <div className="game is-loading">
+        <AscentScene altitude={0} status="ready" lastEvent={null} eventSeq={0} />
+      </div>
+    );
+  }
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
+}
+
 export function App() {
+  if (!services) {
+    return (
+      <main className="page__body" data-testid="config-error">
+        <div className="card page__card">
+          <h1 className="page__title">Ascend isn’t configured</h1>
+          <p className="page__text">{configError}</p>
+        </div>
+      </main>
+    );
+  }
   return (
     <ServicesProvider value={services}>
-      <RouterProvider router={router} />
+      <Bootstrap svc={services} />
     </ServicesProvider>
   );
 }

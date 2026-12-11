@@ -1,6 +1,5 @@
 import { memo, useMemo, useRef } from 'react';
-import { visible } from '../geometry.ts';
-import { Layer, useCamEffect, useScene } from '../Layer.tsx';
+import { Layer, useCamEffect, useCamSelect, useScene, useVisible } from '../Layer.tsx';
 import { Rng, clamp, progress } from '../rng.ts';
 import { skyAt } from '../sky.ts';
 
@@ -46,11 +45,11 @@ const StarTile = memo(function StarTile({ w, h, seed, density, warm }: { w: numb
  * between `a0` and `a1` (camera altitude).
  */
 function StarField({ p, seed, density, a0, a1, max = 1, warm = false, z }: { p: number; seed: number; density: number; a0: number; a1: number; max?: number; warm?: boolean; z: number }) {
-  const { geo, camQ } = useScene();
+  const { geo } = useScene();
   const ref = useRef<HTMLDivElement>(null);
   const tile = geo.h;
   const k = geo.U * p;
-  const on = camQ > a0 - 1;
+  const on = useCamSelect((q) => q > a0 - 1);
   useCamEffect(
     ref,
     (el, v) => {
@@ -71,9 +70,9 @@ function StarField({ p, seed, density, a0, a1, max = 1, warm = false, z }: { p: 
 
 /** A few bright stars that twinkle, fixed in screen space (infinitely far). */
 function Twinkles() {
-  const { geo, camQ } = useScene();
+  const { geo } = useScene();
   const ref = useRef<HTMLDivElement>(null);
-  const on = camQ > 15;
+  const on = useCamSelect((q) => q > 15);
   useCamEffect(
     ref,
     (el, v) => {
@@ -101,7 +100,7 @@ function Twinkles() {
         <div
           key={t.i}
           className="as-amb as-twinkle"
-          style={{ position: 'absolute', left: t.x, top: t.y, width: t.s, height: t.s, animationDuration: `${t.d}s`, animationDelay: `${t.dl}s` }}
+          style={{ position: 'absolute', left: t.x, top: t.y, width: t.s, height: t.s, animationDuration: `${(t.d * 4).toFixed(2)}s`, animationDelay: `${t.dl}s` }}
         >
           <svg width={t.s} height={t.s} viewBox="0 0 10 10" aria-hidden>
             <path d="M5 0 L5.9 4.1 L10 5 L5.9 5.9 L5 10 L4.1 5.9 L0 5 L4.1 4.1 Z" fill="#fff7e0" />
@@ -114,9 +113,9 @@ function Twinkles() {
 
 /** A faint diagonal band of the galaxy for deep space (static pre-blurred gradient). */
 function MilkyBand() {
-  const { geo, camQ } = useScene();
+  const { geo } = useScene();
   const ref = useRef<HTMLDivElement>(null);
-  const on = camQ > 26;
+  const on = useCamSelect((q) => q > 26);
   useCamEffect(
     ref,
     (el, v) => {
@@ -146,13 +145,13 @@ function MilkyBand() {
 
 /** Sun: high in the morning sky, sinks and warms through the upper atmosphere. */
 function Sun() {
-  const { geo, camQ } = useScene();
+  const { geo } = useScene();
   const warmRef = useRef<HTMLDivElement>(null);
   const p = 0.088;
   const r = clamp(geo.span * 0.075, 26, 52);
   // place it so it sits ~14% down at street level
   const y0 = geo.baseY - geo.h * 0.14 - r; // layer px of disc bottom
-  const vis = visible(geo, camQ, p, y0 - r * 3, y0 + r * 5);
+  const vis = useVisible(p, y0 - r * 3, y0 + r * 5);
   useCamEffect(
     warmRef,
     (el, v) => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRunEngine, type Puzzle, type RunState } from '@ascend/engine';
 import { animals } from '../data/fixtures/categories.ts';
 import { emptyStore, recordResult, type InProgressRun, type StoreV1 } from '../storage/localStore.ts';
-import { endedAtFor, finishRun, inProgressFrom, recoverableAttempts, restoreRun, staleRunResult } from './runSession.ts';
+import { endedAtFor, finishRun, FUTURE_SLACK_MS, inProgressFrom, recoverableAttempts, restoreRun, staleRunResult } from './runSession.ts';
 
 const puzzle: Puzzle = { id: 'p31', number: 31, date: '2026-12-10', axisId: 'alphabetical', category: animals };
 const T0 = 1_765_000_000_000;
@@ -105,5 +105,40 @@ describe('endedAtFor', () => {
     const s = play(['Aardvark']);
     expect(endedAtFor(s, s.deadline! + 10_000)).toBe(s.deadline);
     expect(endedAtFor(s, T0 + 2000)).toBe(T0 + 2000);
+  });
+});
+
+describe('restoreRun edge cases (review #1, #4)', () => {
+  it('treats a start time in the future as corrupt and closes the run', () => {
+    const saved = inProgressFrom(puzzle, 'daily', play(['Lion']))!;
+    const future = { ...saved, startedAtEpochMs: T0 + 60 * 60_000 };
+    expect(restoreRun(puzzle, 'daily', storeWith(future), T0 + 2000).kind).toBe('finished');
+    // A start just inside the slack is still trusted.
+    const near = { ...saved, startedAtEpochMs: T0 + 2000 + FUTURE_SLACK_MS - 1 };
+    expect(restoreRun(puzzle, 'daily', storeWith(near), T0 + 2000).kind).not.toBe('finished');
+  });
+
+  it("locks a second tab to the first tab's result and resumes another tab's run (start re-reads)", () => {
+    const state = play(['Lion']);
+    const saved = inProgressFrom(puzzle, 'daily', state)!;
+    expect(restoreRun(puzzle, 'daily', storeWith(saved), T0 + 2000).kind).toBe('resumed');
+    const done = recordResult(emptyStore(), finishRun(puzzle, state, 'daily', T0 + 3000));
+    expect(restoreRun(puzzle, 'daily', done, T0 + 4000).kind).toBe('locked');
+  });
+
+  it('keeps owners apart: a guest run is not resumed or locked for an account', () => {
+    const state = play(['Lion']);
+    const saved = inProgressFrom(puzzle, 'daily', state)!;
+    expect(restoreRun(puzzle, 'daily', storeWith(saved), T0 + 2000, 'user-a').kind).toBe('fresh');
+    const done = recordResult(emptyStore(), finishRun(puzzle, state, 'daily', T0 + 3000));
+    expect(restoreRun(puzzle, 'daily', done, T0 + 4000, 'user-a').kind).toBe('fresh');
+    const mine = recordResult(emptyStore(), finishRun(puzzle, state, 'daily', T0 + 3000), 'user-a');
+    expect(restoreRun(puzzle, 'daily', mine, T0 + 4000, 'user-a').kind).toBe('locked');
+  });
+
+  it('saves the owner and list version with the run', () => {
+    const saved = inProgressFrom(puzzle, 'daily', play(['Lion']), 'user-a', 4)!;
+    expect(saved.owner).toBe('user-a');
+    expect(saved.listVersion).toBe(4);
   });
 });

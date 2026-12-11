@@ -1,5 +1,7 @@
 /**
- * Versioned guest state in localStorage under `ascend:v1` (PLAN §5 "Guest -> account").
+ * Versioned local state in localStorage under `ascend:v1` (PLAN §5 "Guest -> account").
+ * Guest runs live in `results` (with the guest stats); runs played while signed in live in
+ * `accountResults[userId]`, so switching accounts on one device never mixes locks or stats.
  * Everything read back is treated as untrusted: bad or missing fields fall back to defaults,
  * so a corrupted entry can never crash the app.
  */
@@ -10,6 +12,10 @@ import { applyResultToStats, EMPTY_STATS, type GuestStats } from '../features/st
 export const STORE_KEY = 'ascend:v1';
 /** Oldest results are dropped beyond this many, to stay well inside localStorage quotas. */
 export const MAX_STORED_RESULTS = 120;
+/** The run in progress lives under its own key: it is rewritten after every answer. */
+export const RUN_KEY = 'ascend:v1:run';
+/** Results more than this many puzzles older than the newest keep their chain but drop attempts. */
+export const KEEP_ATTEMPTS_FOR = 2;
 
 /** Last known progress, so a run can be closed out even if it can't be replayed. */
 export interface RunSnapshot {
@@ -20,6 +26,10 @@ export interface RunSnapshot {
   deadlineEpochMs: number;
 }
 
+/** Who played a run: 'guest', or the signed-in user's id. */
+export type Owner = string;
+export const GUEST: Owner = 'guest';
+
 export interface InProgressRun {
   puzzleId: string;
   puzzleNumber: number;
@@ -27,18 +37,34 @@ export interface InProgressRun {
   startedAtEpochMs: number;
   attempts: Attempt[];
   snapshot?: RunSnapshot;
+  /** Defaults to GUEST (phase-1 saves). */
+  owner?: Owner;
+  listVersion?: number;
+}
+
+/** A signed-in run that still has to reach submit-result. */
+export interface PendingSubmit {
+  owner: Owner;
+  puzzleId: string;
+  listVersion?: number;
+  tries: number;
 }
 
 export interface StoreV1 extends GuestStats {
   v: 1;
-  /** Finished runs by puzzleId. */
+  /** Guest runs by puzzleId. */
   results: Record<string, RunResult>;
+  /** Signed-in runs: userId -> puzzleId -> result (the server's copy once synced). */
+  accountResults: Record<string, Record<string, RunResult>>;
+  pending: PendingSubmit[];
+  /** Guest results already claimed by an account (puzzleId -> userId, or 'expired'). */
+  claims: Record<string, string>;
   inProgress: InProgressRun | null;
   referralCode: string | null;
 }
 
 export function emptyStore(): StoreV1 {
-  return { v: 1, ...EMPTY_STATS, results: {}, inProgress: null, referralCode: null };
+  return { v: 1, ...EMPTY_STATS, results: {}, accountResults: {}, pending: [], claims: {}, inProgress: null, referralCode: null };
 }
 
 // ------------------------------------------------------------------ parsing
@@ -48,6 +74,35 @@ const num = (v: unknown, d: number): number => (typeof v === 'number' && Number.
 const nonNeg = (v: unknown): number => Math.max(0, Math.floor(num(v, 0)));
 const str = (v: unknown): string | null => (typeof v === 'string' && v.length > 0 ? v : null);
 const isMode = (v: unknown): v is PuzzleMode => v === 'daily' || v === 'archive';
+
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/** One chain entry, or null if any field is missing or the wrong type. */
+export function parseChainEntry(v: unknown): ChainEntry | null {
+  if (!isObj(v)) return null;
+  const p = v.points;
+  if (typeof v.itemId !== 'string' || typeof v.form !== 'string' || typeof v.typed !== 'string' || !finite(v.atMs)) return null;
+  if (!isObj(p) || !finite(p.base) || !finite(p.tight) || !finite(p.comboMultiplier) || !finite(p.speed) || !finite(p.total)) return null;
+  return {
+    itemId: v.itemId,
+    form: v.form,
+    typed: v.typed,
+    atMs: v.atMs,
+    tight: v.tight === true,
+    points: { base: p.base, tight: p.tight, comboMultiplier: p.comboMultiplier, speed: p.speed, total: p.total },
+  };
+}
+
+/** Valid chain entries only: a corrupted entry is dropped rather than crashing the screen. */
+export function parseChain(v: unknown): ChainEntry[] {
+  if (!Array.isArray(v)) return [];
+  const out: ChainEntry[] = [];
+  for (const e of v) {
+    const parsed = parseChainEntry(e);
+    if (parsed) out.push(parsed);
+  }
+  return out;
+}
 
 function parseResult(v: unknown): RunResult | null {
   if (!isObj(v)) return null;
@@ -60,7 +115,7 @@ function parseResult(v: unknown): RunResult | null {
     score: v.score,
     altitude: nonNeg(v.altitude),
     bestComboStreak: nonNeg(v.bestComboStreak),
-    chain: v.chain as ChainEntry[],
+    chain: parseChain(v.chain),
     attempts: Array.isArray(v.attempts) ? (v.attempts as Attempt[]) : [],
     startedAt: str(v.startedAt) ?? new Date(0).toISOString(),
     endedAt: str(v.endedAt) ?? new Date(0).toISOString(),
@@ -72,12 +127,12 @@ function parseSnapshot(v: unknown): RunSnapshot | undefined {
   return {
     score: num(v.score, 0),
     bestComboStreak: nonNeg(v.bestComboStreak),
-    chain: v.chain as ChainEntry[],
+    chain: parseChain(v.chain),
     deadlineEpochMs: num(v.deadlineEpochMs, 0),
   };
 }
 
-function parseInProgress(v: unknown): InProgressRun | null {
+export function parseInProgress(v: unknown): InProgressRun | null {
   if (!isObj(v)) return null;
   const puzzleId = str(v.puzzleId);
   if (!puzzleId || typeof v.puzzleNumber !== 'number' || typeof v.startedAtEpochMs !== 'number') return null;
@@ -92,7 +147,31 @@ function parseInProgress(v: unknown): InProgressRun | null {
   };
   const snapshot = parseSnapshot(v.snapshot);
   if (snapshot) run.snapshot = snapshot;
+  if (str(v.owner)) run.owner = v.owner as string;
+  if (typeof v.listVersion === 'number' && Number.isFinite(v.listVersion)) run.listVersion = v.listVersion;
   return run;
+}
+
+function parseResultMap(v: unknown): Record<string, RunResult> {
+  const out: Record<string, RunResult> = {};
+  if (!isObj(v)) return out;
+  for (const [id, r] of Object.entries(v)) {
+    const parsed = parseResult(r);
+    if (parsed && parsed.puzzleId === id) out[id] = parsed;
+  }
+  return out;
+}
+
+function parsePending(v: unknown): PendingSubmit[] {
+  if (!Array.isArray(v)) return [];
+  const out: PendingSubmit[] = [];
+  for (const p of v) {
+    if (!isObj(p) || !str(p.owner) || !str(p.puzzleId)) continue;
+    const item: PendingSubmit = { owner: p.owner as string, puzzleId: p.puzzleId as string, tries: nonNeg(p.tries) };
+    if (typeof p.listVersion === 'number') item.listVersion = p.listVersion;
+    out.push(item);
+  }
+  return out.slice(-50);
 }
 
 export function parseStore(raw: string | null): StoreV1 {
@@ -104,13 +183,13 @@ export function parseStore(raw: string | null): StoreV1 {
     return emptyStore();
   }
   if (!isObj(data) || data.v !== 1) return emptyStore();
-  const results: Record<string, RunResult> = {};
-  if (isObj(data.results)) {
-    for (const [id, r] of Object.entries(data.results)) {
-      const parsed = parseResult(r);
-      if (parsed && parsed.puzzleId === id) results[id] = parsed;
-    }
+  const results = parseResultMap(data.results);
+  const accountResults: Record<string, Record<string, RunResult>> = {};
+  if (isObj(data.accountResults)) {
+    for (const [uid, m] of Object.entries(data.accountResults)) accountResults[uid] = parseResultMap(m);
   }
+  const claims: Record<string, string> = {};
+  if (isObj(data.claims)) for (const [k, v] of Object.entries(data.claims)) if (str(v)) claims[k] = v as string;
   const last = data.lastDailyNumber;
   return {
     v: 1,
@@ -120,6 +199,9 @@ export function parseStore(raw: string | null): StoreV1 {
     gamesPlayed: nonNeg(data.gamesPlayed),
     bestScore: nonNeg(data.bestScore),
     results,
+    accountResults,
+    pending: parsePending(data.pending),
+    claims,
     inProgress: parseInProgress(data.inProgress),
     referralCode: str(data.referralCode),
   };
@@ -128,22 +210,76 @@ export function parseStore(raw: string | null): StoreV1 {
 // ------------------------------------------------------------------ pure updates
 
 /**
- * Records a finished run: saves the result, updates daily stats once per puzzle and clears the
- * in-progress run for that puzzle. Recording the same puzzle again is a no-op.
+ * Caps the number of stored results and drops the attempt logs of old ones (only needed to
+ * submit or claim a result, which the server allows for today and yesterday only).
  */
-export function recordResult(store: StoreV1, result: RunResult): StoreV1 {
-  const inProgress = store.inProgress?.puzzleId === result.puzzleId ? null : store.inProgress;
-  if (store.results[result.puzzleId]) return inProgress === store.inProgress ? store : { ...store, inProgress };
-  const stats = applyResultToStats(store, result);
-  let results = { ...store.results, [result.puzzleId]: result };
-  const ids = Object.keys(results);
-  if (ids.length > MAX_STORED_RESULTS) {
-    const keep = Object.values(results)
-      .sort((a, b) => b.puzzleNumber - a.puzzleNumber)
-      .slice(0, MAX_STORED_RESULTS);
-    results = Object.fromEntries(keep.map((r) => [r.puzzleId, r]));
+export function prune(results: Record<string, RunResult>): Record<string, RunResult> {
+  let list = Object.values(results);
+  if (list.length === 0) return results;
+  list.sort((a, b) => b.puzzleNumber - a.puzzleNumber);
+  const keepFrom = list[0]!.puzzleNumber - KEEP_ATTEMPTS_FOR;
+  const needsCompaction = list.some((r) => r.puzzleNumber < keepFrom && r.attempts.length > 0);
+  if (list.length <= MAX_STORED_RESULTS && !needsCompaction) return results;
+  list = list.slice(0, MAX_STORED_RESULTS).map((r) => (r.puzzleNumber < keepFrom && r.attempts.length > 0 ? { ...r, attempts: [] } : r));
+  return Object.fromEntries(list.map((r) => [r.puzzleId, r]));
+}
+
+/** The finished runs of one owner. */
+export function resultsFor(store: StoreV1, owner: Owner): Record<string, RunResult> {
+  return owner === GUEST ? store.results : (store.accountResults[owner] ?? {});
+}
+
+const inProgressOwner = (run: InProgressRun | null): Owner => run?.owner ?? GUEST;
+
+/**
+ * Records a finished run: saves the result, updates the guest stats once per puzzle (guest daily
+ * runs only; account stats come from the server) and clears the matching in-progress run.
+ * Recording the same puzzle again for the same owner is a no-op.
+ */
+export function recordResult(store: StoreV1, result: RunResult, owner: Owner = GUEST): StoreV1 {
+  const ip = store.inProgress;
+  const inProgress = ip?.puzzleId === result.puzzleId && inProgressOwner(ip) === owner ? null : ip;
+  if (resultsFor(store, owner)[result.puzzleId]) return inProgress === ip ? store : { ...store, inProgress };
+  if (owner === GUEST) {
+    const stats = applyResultToStats(store, result);
+    return { ...store, ...stats, results: prune({ ...store.results, [result.puzzleId]: result }), inProgress };
   }
-  return { ...store, ...stats, results, inProgress };
+  const mine = prune({ ...resultsFor(store, owner), [result.puzzleId]: result });
+  return { ...store, accountResults: { ...store.accountResults, [owner]: mine }, inProgress };
+}
+
+/** Replaces an account's local copy with the server's (the server is the truth). */
+export function putServerResult(store: StoreV1, owner: Owner, result: RunResult): StoreV1 {
+  if (owner === GUEST) return store;
+  const ip = store.inProgress;
+  const inProgress = ip?.puzzleId === result.puzzleId && inProgressOwner(ip) === owner ? null : ip;
+  const mine = prune({ ...resultsFor(store, owner), [result.puzzleId]: result });
+  return { ...store, accountResults: { ...store.accountResults, [owner]: mine }, inProgress };
+}
+
+export function addPending(store: StoreV1, p: Omit<PendingSubmit, 'tries'>): StoreV1 {
+  if (store.pending.some((x) => x.owner === p.owner && x.puzzleId === p.puzzleId)) return store;
+  return { ...store, pending: [...store.pending, { ...p, tries: 0 }] };
+}
+
+export function removePending(store: StoreV1, owner: Owner, puzzleId: string): StoreV1 {
+  const pending = store.pending.filter((x) => !(x.owner === owner && x.puzzleId === puzzleId));
+  return pending.length === store.pending.length ? store : { ...store, pending };
+}
+
+export function bumpPending(store: StoreV1, owner: Owner, puzzleId: string): StoreV1 {
+  return { ...store, pending: store.pending.map((x) => (x.owner === owner && x.puzzleId === puzzleId ? { ...x, tries: x.tries + 1 } : x)) };
+}
+
+export function markClaimed(store: StoreV1, puzzleId: string, by: string): StoreV1 {
+  return store.claims[puzzleId] === by ? store : { ...store, claims: { ...store.claims, [puzzleId]: by } };
+}
+
+/** Guest daily results not yet claimed by any account, newest first, from `minNumber` on. */
+export function claimCandidates(store: StoreV1, minNumber: number): RunResult[] {
+  return Object.values(store.results)
+    .filter((r) => r.mode === 'daily' && r.puzzleNumber >= minNumber && !store.claims[r.puzzleId])
+    .sort((a, b) => b.puzzleNumber - a.puzzleNumber);
 }
 
 // ------------------------------------------------------------------ store object
@@ -151,42 +287,80 @@ export function recordResult(store: StoreV1, result: RunResult): StoreV1 {
 export interface LocalStore {
   read(): StoreV1;
   update(fn: (s: StoreV1) => StoreV1): StoreV1;
-  getResult(puzzleId: string): RunResult | null;
+  getResult(puzzleId: string, owner?: Owner): RunResult | null;
   saveInProgress(run: InProgressRun): void;
   clearInProgress(puzzleId?: string): void;
-  recordResult(result: RunResult): StoreV1;
+  recordResult(result: RunResult, owner?: Owner): StoreV1;
   setReferralCode(code: string): void;
+  clearReferralCode(): void;
 }
 
 export function createLocalStore(storage: StorageLike): LocalStore {
-  const read = () => {
+  // Parsed copies, keyed by the raw strings they came from: reads stay cheap until storage
+  // changes (including changes made by another tab).
+  let mainCache: { raw: string | null; value: StoreV1 } | null = null;
+  let runCache: { raw: string; value: InProgressRun | null } | null = null;
+
+  const get = (key: string): string | null => {
     try {
-      return parseStore(storage.getItem(STORE_KEY));
+      return storage.getItem(key);
     } catch {
-      return emptyStore();
+      return null;
     }
   };
-  const write = (s: StoreV1) => {
+  const set = (key: string, value: string) => {
     try {
-      storage.setItem(STORE_KEY, JSON.stringify(s));
+      storage.setItem(key, value);
     } catch {
       // Quota or blocked storage: the game keeps working, it just won't persist.
     }
   };
+
+  const read = (): StoreV1 => {
+    const mainRaw = get(STORE_KEY);
+    if (!mainCache || mainCache.raw !== mainRaw) mainCache = { raw: mainRaw, value: parseStore(mainRaw) };
+    const runRaw = get(RUN_KEY);
+    if (runRaw === null) return mainCache.value; // phase-1 data keeps its run in the main key
+    if (!runCache || runCache.raw !== runRaw) {
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(runRaw);
+      } catch {
+        parsed = null;
+      }
+      runCache = { raw: runRaw, value: parseInProgress(parsed) };
+    }
+    return { ...mainCache.value, inProgress: runCache.value };
+  };
+
+  const write = (before: StoreV1, after: StoreV1) => {
+    const runMissing = get(RUN_KEY) === null;
+    if (after.inProgress !== before.inProgress || runMissing) {
+      set(RUN_KEY, JSON.stringify(after.inProgress));
+    }
+    const mainChanged = (Object.keys(after) as (keyof StoreV1)[]).some((k) => k !== 'inProgress' && after[k] !== before[k]);
+    // Also rewrite once to move a phase-1 in-progress run out of the main key.
+    if (mainChanged || runMissing || get(STORE_KEY) === null) {
+      set(STORE_KEY, JSON.stringify({ ...after, inProgress: null }));
+    }
+  };
+
   const update = (fn: (s: StoreV1) => StoreV1) => {
     const before = read();
     const after = fn(before);
-    if (after !== before) write(after);
+    if (after !== before) write(before, after);
     return after;
   };
+
   return {
     read,
     update,
-    getResult: (id) => read().results[id] ?? null,
+    getResult: (id, owner = GUEST) => resultsFor(read(), owner)[id] ?? null,
     saveInProgress: (run) => void update((s) => ({ ...s, inProgress: run })),
     clearInProgress: (puzzleId) =>
       void update((s) => (s.inProgress && (!puzzleId || s.inProgress.puzzleId === puzzleId) ? { ...s, inProgress: null } : s)),
-    recordResult: (result) => update((s) => recordResult(s, result)),
+    recordResult: (result, owner = GUEST) => update((s) => recordResult(s, result, owner)),
     setReferralCode: (code) => void update((s) => (s.referralCode === code ? s : { ...s, referralCode: code })),
+    clearReferralCode: () => void update((s) => (s.referralCode === null ? s : { ...s, referralCode: null })),
   };
 }

@@ -2,17 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { buildShareText, comboMultiplier, getAxis, zoneForAltitude, type Puzzle, type RunResult } from '@ascend/engine';
 import { copyText } from '../lib/clipboard.ts';
-import type { Profile } from '../data/types.ts';
+import { FriendsToday } from '../features/friends/FriendsToday.tsx';
+import { InvitePanel } from '../features/invites/InvitePanel.tsx';
 import { formatMultiplier, formatScore } from './format.ts';
 
 interface Props {
   puzzle: Puzzle;
   result: RunResult;
   streak: number;
-  profile: Profile | null;
+  /** 'loading' hides the account prompt so signed-in players never see it flash. */
+  authStatus: 'loading' | 'guest' | 'signed-in';
+  /** False in fixture mode: no account prompt at all. */
+  authAvailable: boolean;
   publicUrl: string;
   /** True when the puzzle was finished on an earlier visit. */
   revisit: boolean;
+  /** Changes when the server confirms the result: re-fetch friends' scores then. */
+  syncSeq?: number;
 }
 
 type Feedback = { text: string; ok: boolean } | null;
@@ -31,36 +37,24 @@ function useFeedback(): [Feedback, (f: Feedback) => void] {
   ];
 }
 
-export function ResultsScreen({ puzzle, result, streak, profile, publicUrl, revisit }: Props) {
+export function ResultsScreen({ puzzle, result, streak, authStatus, authAvailable, publicUrl, revisit, syncSeq = 0 }: Props) {
   const zone = zoneForAltitude(result.altitude);
   const axis = getAxis(puzzle.axisId);
   const [copyFb, setCopyFb] = useFeedback();
-  const [inviteFb, setInviteFb] = useFeedback();
+  const [manualText, setManualText] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const signedIn = authStatus === 'signed-in';
+  const isGuest = authStatus === 'guest';
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, []);
 
   const copy = async () => {
-    const ok = await copyText(buildShareText(result, { url: publicUrl }));
-    setCopyFb(ok ? { text: 'Copied', ok: true } : { text: 'Copy failed. Select and copy manually.', ok: false });
-  };
-
-  const invite = async () => {
-    if (!profile) return;
-    const url = `${publicUrl}/i/${encodeURIComponent(profile.referralCode)}`;
-    const text = `Play Ascend with me. Today's puzzle is #${result.puzzleNumber}.`;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title: 'Ascend', text, url });
-        return;
-      } catch (err) {
-        if ((err as DOMException)?.name === 'AbortError') return;
-      }
-    }
-    const ok = await copyText(url);
-    setInviteFb(ok ? { text: 'Invite link copied', ok: true } : { text: url, ok: false });
+    const text = buildShareText(result, { url: publicUrl });
+    const ok = await copyText(text);
+    setCopyFb(ok ? { text: 'Copied', ok: true } : { text: 'Copy failed. Select the text below and copy it.', ok: false });
+    setManualText(ok ? null : text);
   };
 
   const best = result.bestComboStreak;
@@ -103,17 +97,28 @@ export function ResultsScreen({ puzzle, result, streak, profile, publicUrl, revi
           <button type="button" className="btn btn--amber" onClick={copy} data-testid="copy-result">
             {copyFb?.ok ? 'Copied' : 'Copy result'}
           </button>
-          {profile ? (
-            <button type="button" className="btn btn--ghost" onClick={invite} data-testid="invite-friends">
-              Invite friends
-            </button>
-          ) : null}
+          {signedIn && (
+            <Link to="/friends" className="btn btn--ghost" data-testid="results-friends">
+              Friends
+            </Link>
+          )}
         </div>
         <p className="results__feedback" role="status" aria-live="polite">
           {copyFb && !copyFb.ok ? copyFb.text : ''}
-          {inviteFb ? inviteFb.text : ''}
         </p>
-        {!profile && (
+        {manualText && (
+          <textarea
+            className="results__manual"
+            readOnly
+            rows={5}
+            value={manualText}
+            onFocus={(e) => e.currentTarget.select()}
+            aria-label="Your result to share"
+            data-testid="share-text-fallback"
+          />
+        )}
+        {signedIn && <InvitePanel compact />}
+        {isGuest && !authAvailable && (
           <p className="results__guest-invite" data-testid="invite-guest-note">
             Create an account to invite friends
           </p>
@@ -123,12 +128,24 @@ export function ResultsScreen({ puzzle, result, streak, profile, publicUrl, revi
         </p>
       </header>
 
-      {!profile && (
+      {isGuest && authAvailable && (
         <section className="card card--paper results__account" data-testid="account-prompt">
-          <p>Create an account to keep your streak, add friends, and more.</p>
-          <Link to="/account" className="btn btn--ink">
+          <p>Create an account to keep your streak, invite friends, and compare climbs.</p>
+          <Link to="/account" className="btn btn--ink" data-testid="results-create-account">
             Create account
           </Link>
+          <p className="results__guest-invite" data-testid="invite-guest-note">
+            Create an account to invite friends
+          </p>
+        </section>
+      )}
+
+      {signedIn && result.mode === 'daily' && (
+        <section className="card results__friends" aria-labelledby="friends-today-h">
+          <h2 id="friends-today-h" className="results__chain-title">
+            Friends today
+          </h2>
+          <FriendsToday puzzleId={result.puzzleId} refreshKey={syncSeq} />
         </section>
       )}
 

@@ -12,20 +12,24 @@ import {
   readScore,
   readStore,
   readTimer,
+  runOutClock,
   startRun,
   STORE_KEY,
   test,
 } from './helpers.ts';
 import type { Page } from '@playwright/test';
 
-/** Lets a running-mode run time out and waits for the results. */
+/**
+ * Lets the run time out and waits for the results. Only the fake clock moves the run along
+ * (runOutClock keeps jumping it until the results are up), so a slow machine can't make it miss.
+ */
 async function finishByTimeout(page: Page) {
-  await page.clock.fastForward(60_000);
-  await expect(page.getByTestId('results-screen')).toBeVisible();
+  await runOutClock(page, 60_000);
 }
 
 test.describe('one scored run per day', () => {
   test('after finishing, reloading "/" shows the results and no Start button', async ({ page }) => {
+    test.slow(); // a full run plus a reload and a second route
     await openToday(page, { day: 7, clock: 'running' });
     await startRun(page);
     await play(page, 'Cat');
@@ -148,6 +152,7 @@ test.describe('streaks (guest, localStorage)', () => {
   });
 
   test('consecutive days played in the browser build the streak (day 7 then day 8)', async ({ page }) => {
+    test.slow(); // two full runs
     await openToday(page, { day: 7, time: '23:58:00', clock: 'running' });
     await startRun(page);
     await play(page, 'Cat');
@@ -169,6 +174,7 @@ test.describe('streaks (guest, localStorage)', () => {
 
 test.describe('daily reset at local midnight', () => {
   test('the next visit after midnight shows the next puzzle, playable again', async ({ page }) => {
+    test.slow(); // a full run plus three navigations
     await openToday(page, { day: 7, time: '23:59:00', clock: 'running' });
     await expect(page.getByTestId('pre-run')).toContainText('Puzzle #7');
     await startRun(page);
@@ -208,12 +214,7 @@ test.describe('daily reset at local midnight', () => {
   });
 
   test('a run that crosses midnight still shows its own results when it ends', async ({ page }) => {
-    // KNOWN BUG (App/UI, apps/web/src/routes/TodayRoute.tsx): once useLocalDay() has seen the new
-    // day during the run (focus/visibility event), the effect that waits for `running` to turn
-    // false swaps in the next day's PuzzleGate the instant the run ends. The result is recorded,
-    // but the player never sees the results of the run they just finished: the screen jumps
-    // straight to Puzzle #8's Start card. Remove test.fail() once fixed.
-    test.fail();
+    // Regression test for the midnight-hold bug (fixed in TodayRoute via useDayHold).
     await openToday(page, { day: 7, time: '23:59:50', clock: 'running' });
     await startRun(page);
     await play(page, 'Cat');
@@ -223,8 +224,7 @@ test.describe('daily reset at local midnight', () => {
     await expect(gameScreen(page)).toHaveAttribute('data-status', 'running');
 
     // Let the clock run out: the player should see the results of the run they just played.
-    await page.clock.fastForward(30_000);
-    await expect(page.getByTestId('results-screen')).toBeVisible();
+    await finishByTimeout(page);
     await expect(page.getByTestId('results-screen')).toContainText('Ascend #7');
     await expect(page.getByTestId('results-altitude')).toHaveText('1');
   });

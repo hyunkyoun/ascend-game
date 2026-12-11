@@ -2,7 +2,7 @@
  * Results screen (guest): score, altitude, best combo, full chain, spoiler-free copy text,
  * guest account prompts. Puzzle #7 (Alphabetical · Animals), clock paused.
  */
-import { expect, expectedPoints, openToday, play, runOutClock, startRun, test } from './helpers.ts';
+import { advance, expect, expectedPoints, openToday, play, runOutClock, startRun, test } from './helpers.ts';
 
 const CHAIN = ['Aardvark', 'Alligator', 'Bear', 'Beaver', 'Dolphin'];
 
@@ -10,7 +10,7 @@ test('results show score, altitude, best combo and the whole chain', async ({ pa
   await openToday(page, { day: 7 });
   await startRun(page);
   for (const a of CHAIN) {
-    await page.clock.runFor(4_000); // never fast, to keep the arithmetic simple
+    await advance(page, 4_000); // never fast, to keep the arithmetic simple
     await play(page, a);
   }
   await runOutClock(page);
@@ -40,14 +40,17 @@ test('a run with no answers reports Street Level and an empty climb', async ({ p
   await expect(page.getByTestId('chain-item')).toHaveCount(0);
 });
 
-test('guest results show the account prompts and no invite button', async ({ page }) => {
+test('guest results show the invite note and no invite controls', async ({ page }) => {
   await openToday(page, { day: 7 });
   await startRun(page);
   await play(page, 'Lion');
   await runOutClock(page);
-  await expect(page.getByTestId('account-prompt')).toContainText('Create an account to keep your streak, add friends, and more.');
   await expect(page.getByTestId('invite-guest-note')).toHaveText('Create an account to invite friends');
   await expect(page.getByTestId('invite-friends')).toHaveCount(0);
+  await expect(page.getByTestId('invite-email')).toHaveCount(0);
+  // Fixture mode has no accounts (data.auth.available = false), so the "Create an account to
+  // keep your streak…" card is not offered here; tests/e2e/supabase/ checks it with a backend.
+  await expect(page.getByTestId('account-prompt')).toHaveCount(0);
 });
 
 test('"Copy result" copies a spoiler-free summary', async ({ page, context, baseURL }) => {
@@ -55,7 +58,7 @@ test('"Copy result" copies a spoiler-free summary', async ({ page, context, base
   await openToday(page, { day: 7 });
   await startRun(page);
   for (const a of CHAIN) {
-    await page.clock.runFor(4_000);
+    await advance(page, 4_000);
     await play(page, a);
   }
   await runOutClock(page);

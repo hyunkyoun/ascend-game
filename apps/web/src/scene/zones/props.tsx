@@ -26,8 +26,9 @@ export function Helicopter({ w }: { w: number }) {
         <rect x={60} y={33} width={2} height={8} fill="#2b2f5a" />
         <rect x={36} y={26} width={30} height={2} fill="#f3e7d2" />
       </svg>
-      <div className="as-amb as-rotor" style={{ position: 'absolute', left: w * 0.12, top: w * 0.05, width: w * 0.78, height: 3, background: '#2b2f5a', borderRadius: 2 }} />
-      <div className="as-amb as-rotor as-rotor-fast" style={{ position: 'absolute', left: w * 0.02, top: w * 0.08, width: 3, height: w * 0.14, background: '#2b2f5a', borderRadius: 2 }} />
+      {/* spinning rotors drawn as static motion-blur discs: no per-frame animation */}
+      <div style={{ position: 'absolute', left: w * 0.1, top: w * 0.035, width: w * 0.82, height: 6, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(43,47,90,0.55), rgba(43,47,90,0.18) 70%, rgba(43,47,90,0))' }} />
+      <div style={{ position: 'absolute', left: w * 0.005, top: w * 0.08, width: w * 0.12, height: w * 0.12, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(43,47,90,0.5), rgba(43,47,90,0.15) 70%, rgba(43,47,90,0))' }} />
     </div>
   );
 }

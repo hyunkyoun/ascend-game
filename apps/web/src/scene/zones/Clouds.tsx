@@ -1,6 +1,6 @@
-import { useMemo, useRef, type CSSProperties, type ReactElement } from 'react';
-import { box, visible, type SceneGeo } from '../geometry.ts';
-import { Layer, useCamEffect, useScene } from '../Layer.tsx';
+import { memo, useMemo, useRef, type CSSProperties, type ReactElement } from 'react';
+import { box, type SceneGeo } from '../geometry.ts';
+import { Layer, useCamEffect, useScene, useVisible, useVisibleIds, type VisItem } from '../Layer.tsx';
 import { Rng, clamp, progress } from '../rng.ts';
 import { Balloon, Bird, Cloud, Plane, WeatherBalloon } from './props.tsx';
 
@@ -56,50 +56,99 @@ function genClouds(geo: SceneGeo): CloudSpec[] {
   return out;
 }
 
-function CloudBelt({ geo, p, alt, thick, tint, seed, fill, fade }: { geo: SceneGeo; p: number; alt: number; thick: number; tint: 0 | 1 | 2; seed: number; fill: boolean; fade?: [number, number, number, number] }) {
+const CloudBelt = memo(function CloudBelt({
+  geo,
+  p,
+  alt,
+  thick,
+  tint,
+  seed,
+  fill,
+  fade,
+}: {
+  geo: SceneGeo;
+  p: number;
+  alt: number;
+  thick: number;
+  tint: 0 | 1 | 2;
+  seed: number;
+  fill: boolean;
+  fade?: readonly [number, number, number, number];
+}) {
   const fadeRef = useRef<HTMLDivElement>(null);
   useCamEffect(
     fadeRef,
     (el, v) => {
       if (fade) el.style.opacity = (progress(v, fade[0], fade[1]) * (1 - progress(v, fade[2], fade[3]))).toFixed(3);
     },
-    [fade?.[0], fade?.[1], fade?.[2], fade?.[3]],
+    [fade],
   );
   const { w, span } = geo;
-  const rng = new Rng(seed);
-  const items: ReactElement[] = [];
   const base = alt * geo.U * p;
-  const cw = span * 0.5;
-  let x = -cw * 0.4;
-  let i = 0;
-  while (x < w) {
-    const ww = cw * rng.range(0.8, 1.25);
-    items.push(
-      <div key={i} style={box(geo, x, base - thick * rng.range(0.2, 0.55), ww, ww * 0.5)}>
-        <Cloud seed={seed + i * 31} w={ww} {...TINTS[tint]!} />
-      </div>,
-    );
-    x += ww * 0.55;
-    i++;
-  }
+  const items = useMemo(() => {
+    const rng = new Rng(seed);
+    const out: ReactElement[] = [];
+    const cw = span * 0.5;
+    let x = -cw * 0.4;
+    let i = 0;
+    while (x < w) {
+      const ww = cw * rng.range(0.8, 1.25);
+      out.push(
+        <div key={i} style={box(geo, x, base - thick * rng.range(0.2, 0.55), ww, ww * 0.5)}>
+          <Cloud seed={seed + i * 31} w={ww} {...TINTS[tint]!} />
+        </div>,
+      );
+      x += ww * 0.55;
+      i++;
+    }
+    return out;
+  }, [geo, w, span, base, thick, seed, tint]);
   const t = TINTS[tint]!;
   return (
     <Layer p={p}>
       <div ref={fadeRef} style={{ position: 'absolute', inset: 0 }}>
-      {fill && <div style={box(geo, -20, base - thick, w + 40, thick * 0.62, { background: `linear-gradient(to bottom, ${t.main}, ${t.shade} 70%, rgba(255,255,255,0))`, borderRadius: '40% 40% 0 0 / 30% 30% 0 0' })} />}
-      {items}
+        {fill && (
+          <div
+            style={box(geo, -20, base - thick, w + 40, thick * 0.62, {
+              background: `linear-gradient(to bottom, ${t.main}, ${t.shade} 70%, rgba(255,255,255,0))`,
+              borderRadius: '40% 40% 0 0 / 30% 30% 0 0',
+            })}
+          />
+        )}
+        {items}
       </div>
     </Layer>
   );
-}
+});
+
+const BELT2_FADE = [13.6, 15.4, 19.2, 20.8] as const;
 
 export function CloudsZone() {
-  const { geo, camQ } = useScene();
+  const { geo } = useScene();
   const clouds = useMemo(() => genClouds(geo), [geo]);
-  const { w, U, span } = geo;
+  const { w, U, span, h } = geo;
+  const planeP = 0.6;
+  const planeY = 10.2 * U * planeP;
+  const balP = 0.9;
+  const balY = 11.8 * U * balP;
+  const vP = 0.7;
+  const vY = 9.1 * U * vP;
+  const vItems = useMemo<VisItem[]>(
+    () => [
+      ...clouds.map((c) => ({ id: c.id, p: c.p, bottom: c.y - c.w * 0.1, top: c.y + c.w * 0.5 })),
+      { id: 'belt1', p: 0.3, bottom: 13 * U * 0.3 - h * 0.4, top: 13 * U * 0.3 + span * 0.3 },
+      { id: 'belt2', p: 0.15, bottom: 16.2 * U * 0.15 - h * 0.4, top: 16.2 * U * 0.15 + span * 0.3 },
+      { id: 'plane', p: planeP, bottom: planeY - 20, top: planeY + 60, margin: h * 0.2 },
+      { id: 'balloon', p: balP, bottom: balY - 20, top: balY + U * 1.3 + 200, margin: h * 0.2 },
+      { id: 'vee', p: vP, bottom: vY - 40, top: vY + 80, margin: h * 0.2 },
+    ],
+    [clouds, U, h, span, planeY, balY, vY],
+  );
+  const vis = useVisibleIds(vItems);
+
   const byP = new Map<number, ReactElement[]>();
   for (const c of clouds) {
-    if (!visible(geo, camQ, c.p, c.y - c.w * 0.1, c.y + c.w * 0.5)) continue;
+    if (!vis.has(c.id)) continue;
     const t = TINTS[c.tint]!;
     const el = (
       <div
@@ -118,12 +167,8 @@ export function CloudsZone() {
   const layers: ReactElement[] = [];
 
   // belts: a cloud deck you rise through (13–14), and the sea of cloud far below (atmosphere)
-  if (visible(geo, camQ, 0.3, 13 * U * 0.3 - geo.h * 0.4, 13 * U * 0.3 + span * 0.3)) {
-    layers.push(<CloudBelt key="belt1" geo={geo} p={0.3} alt={13.2} thick={geo.h * 0.22} tint={1} seed={777} fill={false} />);
-  }
-  if (visible(geo, camQ, 0.15, 16.2 * U * 0.15 - geo.h * 0.4, 16.2 * U * 0.15 + span * 0.3)) {
-    layers.push(<CloudBelt key="belt2" geo={geo} p={0.15} alt={16.2} thick={geo.h * 0.26} tint={2} seed={919} fill fade={[13.6, 15.4, 19.2, 20.8]} />);
-  }
+  if (vis.has('belt1')) layers.push(<CloudBelt key="belt1" geo={geo} p={0.3} alt={13.2} thick={h * 0.22} tint={1} seed={777} fill={false} />);
+  if (vis.has('belt2')) layers.push(<CloudBelt key="belt2" geo={geo} p={0.15} alt={16.2} thick={h * 0.26} tint={2} seed={919} fill fade={BELT2_FADE} />);
 
   for (const [p, els] of byP) {
     if (p === 1.2) continue;
@@ -134,10 +179,7 @@ export function CloudsZone() {
     );
   }
 
-  // plane, balloon, formation
-  const planeP = 0.6;
-  const planeY = 10.2 * U * planeP;
-  if (visible(geo, camQ, planeP, planeY - 20, planeY + 60, geo.h * 0.2)) {
+  if (vis.has('plane')) {
     const pw = clamp(span * 0.26, 90, 170);
     const x = w * 0.55;
     layers.push(
@@ -148,9 +190,7 @@ export function CloudsZone() {
       </Layer>,
     );
   }
-  const balP = 0.9;
-  const balY = 11.8 * U * balP;
-  if (visible(geo, camQ, balP, balY - 20, balY + 200, geo.h * 0.2)) {
+  if (vis.has('balloon')) {
     const bw = clamp(span * 0.16, 54, 96);
     layers.push(
       <Layer key="balloon" p={balP}>
@@ -163,9 +203,7 @@ export function CloudsZone() {
       </Layer>,
     );
   }
-  const vP = 0.7;
-  const vY = 9.1 * U * vP;
-  if (visible(geo, camQ, vP, vY - 40, vY + 80, geo.h * 0.2)) {
+  if (vis.has('vee')) {
     const s = clamp(span * 0.035, 11, 18);
     const x = w * 0.3;
     const birds = [0, 1, 2, 3, 4, 5, 6].map((i) => {
@@ -193,16 +231,111 @@ export function CloudsZone() {
   return <>{layers}</>;
 }
 
-/** Upper atmosphere: cirrus, a weather balloon, aurora ribbons, a meteor. */
-export function AtmosphereZone() {
-  const { geo, camQ } = useScene();
-  const { w, U, span } = geo;
-  const layers: ReactElement[] = [];
+/* ---------------------------------------------------------------- Aurora */
 
+const AU_P = 0.25;
+
+/**
+ * One aurora curtain: a smooth wavy band with a vertical glow gradient and a fine,
+ * static vertical-streak mask (no stair steps). Drawn in real px, never stretched.
+ */
+const AuroraRibbon = memo(function AuroraRibbon({ uid, aw, ah, c1, c2, phase }: { uid: string; aw: number; ah: number; c1: string; c2: string; phase: number }) {
+  const foot = ah * 0.86;
+  const A = ah * 0.05;
+  const d = useMemo(() => {
+    const pts: [number, number, number][] = [];
+    for (let x = 0; x <= aw + 12; x += 12) {
+      const yb = foot + A * Math.sin((x / aw) * Math.PI * 4.4 + phase) + A * 0.45 * Math.sin((x / aw) * Math.PI * 11 + phase * 2);
+      const len = ah * (0.5 + 0.22 * Math.sin((x / aw) * Math.PI * 6 + phase * 3) + 0.08 * Math.sin((x / aw) * Math.PI * 17 + phase));
+      pts.push([x, yb, yb - len]);
+    }
+    let s = `M${pts[0]![0]} ${pts[0]![1].toFixed(1)}`;
+    for (const [x, yb] of pts) s += ` L${x} ${yb.toFixed(1)}`;
+    for (let i = pts.length - 1; i >= 0; i--) s += ` L${pts[i]![0]} ${pts[i]![2].toFixed(1)}`;
+    return `${s} Z`;
+  }, [aw, ah, foot, A, phase]);
+  const k = String(phase).replace('.', '_');
+  const g = `${uid}-aug${k}`;
+  const st = `${uid}-aus${k}`;
+  const m = `${uid}-aum${k}`;
+  return (
+    <svg width={aw} height={ah} viewBox={`0 0 ${aw} ${ah}`} style={{ display: 'block' }} aria-hidden>
+      <defs>
+        <linearGradient id={g} gradientUnits="userSpaceOnUse" x1="0" y1={foot + A} x2="0" y2={foot - ah * 0.78}>
+          <stop offset="0" stopColor={c1} stopOpacity="0" />
+          <stop offset="0.07" stopColor={c1} stopOpacity="0.55" />
+          <stop offset="0.35" stopColor={c2} stopOpacity="0.2" />
+          <stop offset="1" stopColor={c2} stopOpacity="0" />
+        </linearGradient>
+        <pattern id={st} patternUnits="userSpaceOnUse" width={5} height={20}>
+          <rect x={0} width={2} height={20} fill="#fff" opacity={0.95} />
+          <rect x={2} width={1.5} height={20} fill="#fff" opacity={0.6} />
+          <rect x={3.5} width={1.5} height={20} fill="#fff" opacity={0.8} />
+        </pattern>
+        <mask id={m} maskUnits="userSpaceOnUse" x={0} y={0} width={aw} height={ah}>
+          <rect width={aw} height={ah} fill={`url(#${st})`} />
+        </mask>
+      </defs>
+      <path d={d} fill={`url(#${g})`} mask={`url(#${m})`} />
+    </svg>
+  );
+});
+
+function Aurora() {
+  const { geo, uid } = useScene();
+  const ref = useRef<HTMLDivElement>(null);
+  const { w, h, U, baseY } = geo;
+  const aw = Math.round(w * 1.3);
+  const ah = Math.round(h * 0.24);
+  // the bright foot sits at ~72% down when the camera is at 21
+  const footPx = baseY - h * 0.72 + 21 * U * AU_P;
+  const boxBottom = footPx - ah * 0.14;
+  const vis = useVisible(AU_P, boxBottom - 20, boxBottom + ah + 20);
+  useCamEffect(
+    ref,
+    (el, v) => {
+      // only show it once it has sunk below the card/input band
+      const footY = baseY - footPx + v * U * AU_P;
+      el.style.opacity = progress(footY, h * 0.6, h * 0.7).toFixed(3);
+    },
+    [vis, footPx, U, h, baseY],
+  );
+  if (!vis) return null;
+  return (
+    <Layer p={AU_P} z={20}>
+      <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
+        <div className="as-amb as-aurora" style={box(geo, -w * 0.15, boxBottom, aw, ah)}>
+          <AuroraRibbon uid={uid} aw={aw} ah={ah} c1="#6dffc8" c2="#52d6e8" phase={0.6} />
+        </div>
+        <div className="as-amb as-aurora" style={box(geo, -w * 0.15, boxBottom + ah * 0.12, aw, ah, { animationDelay: '-4s' })}>
+          <AuroraRibbon uid={uid} aw={aw} ah={ah} c1="#b69bff" c2="#7f8cff" phase={2.4} />
+        </div>
+      </div>
+    </Layer>
+  );
+}
+
+/** Upper atmosphere: cirrus, a weather balloon, aurora curtains, a meteor. */
+export function AtmosphereZone() {
+  const { geo } = useScene();
+  const { w, U, span, h } = geo;
   const cirP = 0.5;
-  if (visible(geo, camQ, cirP, 14.5 * U * cirP, 19.5 * U * cirP)) {
+  const wbP = 0.85;
+  const wbY = 16.45 * U * wbP;
+  const meP = 0.3;
+  const meY = 20 * U * meP;
+  const vItems = useMemo<VisItem[]>(
+    () => [
+      { id: 'cirrus', p: cirP, bottom: 14.5 * U * cirP, top: 19.5 * U * cirP },
+      { id: 'wb', p: wbP, bottom: wbY, top: wbY + 120, margin: h * 0.2 },
+      { id: 'meteor', p: meP, bottom: meY - 50, top: meY + 80 },
+    ],
+    [U, h, wbY, meY],
+  );
+  const vis = useVisibleIds(vItems);
+  const streaks = useMemo(() => {
     const rng = new Rng(31337);
-    const streaks = Array.from({ length: 7 }, (_, i) => {
+    return Array.from({ length: 7 }, (_, i) => {
       const alt = 14.8 + i * 0.68 + rng.range(-0.2, 0.2);
       const sw = span * rng.range(0.5, 0.9);
       const x = rng.range(-sw * 0.3, w - sw * 0.6);
@@ -216,16 +349,17 @@ export function AtmosphereZone() {
         />
       );
     });
+  }, [geo, span, w, U]);
+
+  const layers: ReactElement[] = [];
+  if (vis.has('cirrus')) {
     layers.push(
       <Layer key="cirrus" p={cirP}>
         {streaks}
       </Layer>,
     );
   }
-
-  const wbP = 0.85;
-  const wbY = 16.7 * U * wbP;
-  if (visible(geo, camQ, wbP, wbY, wbY + 120, geo.h * 0.2)) {
+  if (vis.has('wb')) {
     const bw = clamp(span * 0.07, 24, 40);
     layers.push(
       <Layer key="wb" p={wbP}>
@@ -235,55 +369,17 @@ export function AtmosphereZone() {
       </Layer>,
     );
   }
-
-  const auP = 0.25;
-  const auY = 21.6 * U * auP;
-  if (visible(geo, camQ, auP, auY - geo.h * 0.3, auY + geo.h * 0.4)) {
-    const aw = w * 1.6;
-    const ah = geo.h * 0.3;
-    const ribbon = (id: string, c1: string, c2: string, y: number, delay: string, phase: number) => {
-      // a curtain of soft vertical rays whose feet follow a slow wave
-      const rays: ReactElement[] = [];
-      const n = Math.round(aw / 7);
-      for (let i = 0; i < n; i++) {
-        const x = i * 2.5;
-        const foot = 32 + Math.sin(i * 0.19 + phase) * 4 + Math.sin(i * 0.53 + phase * 2) * 1.5;
-        const len = 14 + (Math.sin(i * 0.37 + phase * 3) + 1) * 7;
-        rays.push(<rect key={i} x={x} y={foot - len} width={2.5} height={len} fill={`url(#as-au-${id})`} />);
-      }
-      return (
-        <div key={id} className="as-amb as-aurora" style={box(geo, -w * 0.3, y, aw, ah, { animationDelay: delay })}>
-          <svg width={aw} height={ah} viewBox={`0 0 ${n * 2.5} 40`} preserveAspectRatio="none" aria-hidden>
-            <defs>
-              <linearGradient id={`as-au-${id}`} x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stopColor={c1} stopOpacity="0.05" />
-                <stop offset="0.12" stopColor={c1} stopOpacity="0.45" />
-                <stop offset="0.45" stopColor={c2} stopOpacity="0.16" />
-                <stop offset="1" stopColor={c2} stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            {rays}
-          </svg>
-        </div>
-      );
-    };
-    layers.push(
-      <Layer key="aurora" p={auP} z={20}>
-        {ribbon('a', '#6dffc8', '#52d6e8', auY - ah * 0.5, '0s', 0.6)}
-        {ribbon('b', '#b69bff', '#7f8cff', auY - ah * 0.15, '-4s', 2.4)}
-      </Layer>,
-    );
-  }
-
-  const meP = 0.3;
-  const meY = 20 * U * meP;
-  if (visible(geo, camQ, meP, meY - 50, meY + 80)) {
+  if (vis.has('meteor')) {
     layers.push(
       <Layer key="meteor" p={meP} z={21}>
         <div className="as-amb as-meteor" style={box(geo, w * 0.62, meY, span * 0.3, 2, { background: 'linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0))', borderRadius: 2 })} />
       </Layer>,
     );
   }
-
-  return <>{layers}</>;
+  return (
+    <>
+      {layers}
+      <Aurora />
+    </>
+  );
 }

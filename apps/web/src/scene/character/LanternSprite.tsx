@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { animate } from 'framer-motion';
+import { tween } from '../anim.ts';
 import type { RunEvent } from '@ascend/engine';
 import { useCamEffect, useScene } from '../Layer.tsx';
 import { progress } from '../rng.ts';
@@ -70,7 +70,7 @@ function Arm({ side }: { side: 'l' | 'r' }) {
  * Screen-fixed in the lower-middle third; the world moves past it.
  */
 export function LanternSprite({ altitude, status, lastEvent, eventSeq }: Props) {
-  const { geo, reduced } = useScene();
+  const { geo, reduced, uid } = useScene();
   const { S, cx, baseY } = geo;
   const W = S;
   const H = S * 1.2;
@@ -107,6 +107,30 @@ export function LanternSprite({ altitude, status, lastEvent, eventSeq }: Props) 
     [],
   );
 
+  // Warm up the reaction path (keyframe building, WAAPI, JIT) once the
+  // scene is idle, with no-op animations, so the first real reaction isn't a long task.
+  useEffect(() => {
+    let cancelled = false;
+    const run = () => {
+      if (cancelled) return;
+      const noop = { duration: 0.001 };
+      if (flareRef.current) tween(flareRef.current, { opacity: [0, 0], scale: [1, 1] }, noop);
+      if (flickRef.current) tween(flickRef.current, { opacity: [1, 1] }, noop);
+      if (reactRef.current) tween(reactRef.current, { x: [0, 0], y: [0, 0], scaleX: [1, 1], scaleY: [1, 1], rotate: [0, 0] }, noop);
+      if (armL.current) tween(armL.current, { rotate: [-30, -30] }, noop);
+      if (armR.current) tween(armR.current, { rotate: [30, 30] }, noop);
+      for (const el of [...embers.current, ...sparks.current]) {
+        tween(el, { opacity: [0, 0], x: [0, 0], y: [0, 0], scale: [1, 1], rotate: [0, 0] }, noop);
+      }
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const t = w.requestIdleCallback ? w.requestIdleCallback(run, { timeout: 800 }) : window.setTimeout(run, 200);
+    return () => {
+      cancelled = true;
+      if (!w.requestIdleCallback) window.clearTimeout(t);
+    };
+  }, []);
+
   useEffect(() => {
     if (status === 'ended') setExpr('rest');
     else if (status === 'ready') setExpr('idle');
@@ -134,11 +158,11 @@ export function LanternSprite({ altitude, status, lastEvent, eventSeq }: Props) 
       const k = combo ? Math.min(1 + (ev.comboStreak - 2) * 0.12, 1.5) : 1;
       setFor('happy', combo ? 900 : 650);
       if (reduced) {
-        animate(flare, { opacity: [0, combo ? 0.9 : 0.6, 0] }, { duration: 0.7, ease: 'easeOut' });
+        tween(flare, { opacity: [0, combo ? 0.9 : 0.6, 0] }, { duration: 0.7, ease: 'easeOut' });
         return;
       }
-      animate(flare, { opacity: [0, 1, 0], scale: [0.8, combo ? 1.9 * k : 1.35, combo ? 2.2 : 1.5] }, { duration: combo ? 0.9 : 0.6, ease: 'easeOut' });
-      animate(
+      tween(flare, { opacity: [0, 1, 0], scale: [0.8, combo ? 1.9 * k : 1.35, combo ? 2.2 : 1.5] }, { duration: combo ? 0.9 : 0.6, ease: 'easeOut' });
+      tween(
         body,
         combo
           ? { y: [0, -S * 0.5 * k, -S * 0.08, 0], scaleY: [1, 1.14, 0.94, 1], scaleX: [1, 0.9, 1.05, 1], rotate: [0, -10, 8, 0] }
@@ -146,19 +170,19 @@ export function LanternSprite({ altitude, status, lastEvent, eventSeq }: Props) 
         { duration: combo ? 0.85 : 0.55, ease: 'easeOut' },
       );
       const up = combo ? 70 : 55;
-      if (armL.current) animate(armL.current, { rotate: [-30, up, up, -30] }, { duration: combo ? 0.9 : 0.6, times: [0, 0.25, 0.7, 1] });
-      if (armR.current) animate(armR.current, { rotate: [30, -up, -up, 30] }, { duration: combo ? 0.9 : 0.6, times: [0, 0.25, 0.7, 1] });
+      if (armL.current) tween(armL.current, { rotate: [-30, up, up, -30] }, { duration: combo ? 0.9 : 0.6, times: [0, 0.25, 0.7, 1] });
+      if (armR.current) tween(armR.current, { rotate: [30, -up, -up, 30] }, { duration: combo ? 0.9 : 0.6, times: [0, 0.25, 0.7, 1] });
       embers.current.forEach((el, i) => {
         if (!el) return;
         const dx = (i - 2) * S * 0.09;
-        animate(el, { opacity: [0, 1, 0], y: [0, S * (0.55 + (i % 3) * 0.18)], x: [0, dx] }, { duration: 0.9 + (i % 2) * 0.2, delay: i * 0.04, ease: 'easeOut' });
+        tween(el, { opacity: [0, 1, 0], y: [0, S * (0.55 + (i % 3) * 0.18)], x: [0, dx] }, { duration: 0.9 + (i % 2) * 0.2, delay: i * 0.04, ease: 'easeOut' });
       });
       if (combo) {
         sparks.current.forEach((el, i) => {
           if (!el) return;
           const a = (i / sparks.current.length) * Math.PI * 2 - Math.PI / 2;
           const r = S * 0.95 * k;
-          animate(
+          tween(
             el,
             { opacity: [0, 1, 0], x: [0, Math.cos(a) * r], y: [0, Math.sin(a) * r], scale: [0.4, 1.2, 0.6], rotate: [0, 90] },
             { duration: 0.75, delay: 0.05, ease: 'easeOut' },
@@ -168,18 +192,18 @@ export function LanternSprite({ altitude, status, lastEvent, eventSeq }: Props) 
     } else if (ev.kind === 'rejected') {
       setFor('oops', 700, status === 'ended' ? 'rest' : 'idle');
       if (reduced) {
-        animate(flick, { opacity: [1, 0.45, 1] }, { duration: 0.6 });
+        tween(flick, { opacity: [1, 0.45, 1] }, { duration: 0.6 });
         return;
       }
-      animate(body, { rotate: [0, -14, 11, -7, 4, 0], x: [0, -S * 0.05, S * 0.05, -S * 0.03, 0] }, { duration: 0.6, ease: 'easeInOut' });
-      animate(flick, { opacity: [1, 0.2, 0.95, 0.3, 0.85, 1] }, { duration: 0.65, ease: 'linear' });
-      if (armL.current) animate(armL.current, { rotate: [-30, -60, -30] }, { duration: 0.5 });
-      if (armR.current) animate(armR.current, { rotate: [30, 60, 30] }, { duration: 0.5 });
+      tween(body, { rotate: [0, -14, 11, -7, 4, 0], x: [0, -S * 0.05, S * 0.05, -S * 0.03, 0] }, { duration: 0.6, ease: 'easeInOut' });
+      tween(flick, { opacity: [1, 0.2, 0.95, 0.3, 0.85, 1] }, { duration: 0.65, ease: 'linear' });
+      if (armL.current) tween(armL.current, { rotate: [-30, -60, -30] }, { duration: 0.5 });
+      if (armR.current) tween(armR.current, { rotate: [30, 60, 30] }, { duration: 0.5 });
     } else if (ev.kind === 'ended') {
       setExpr('rest');
       if (reduced) return;
-      animate(body, { y: [-S * 0.12, 0], scaleY: [1.04, 0.97, 1] }, { duration: 1.1, ease: 'easeOut' });
-      animate(flick, { opacity: [1, 0.8, 1] }, { duration: 1.2 });
+      tween(body, { y: [-S * 0.12, 0], scaleY: [1.04, 0.97, 1] }, { duration: 1.1, ease: 'easeOut' });
+      tween(flick, { opacity: [1, 0.8, 1] }, { duration: 1.2 });
     }
   }, [eventSeq, lastEvent, reduced, S, status]);
 
@@ -205,7 +229,7 @@ export function LanternSprite({ altitude, status, lastEvent, eventSeq }: Props) 
           </div>
           <svg width={W} height={H} viewBox="0 0 100 120" style={{ position: 'absolute', inset: 0 }} aria-hidden>
             <defs>
-              <radialGradient id="as-lantern-body" cx="50" cy="54" r="46" gradientUnits="userSpaceOnUse">
+              <radialGradient id={`${uid}-lantern-body`} cx="50" cy="54" r="46" gradientUnits="userSpaceOnUse">
                 <stop offset="0" stopColor="#fff4cc" />
                 <stop offset="0.45" stopColor="#ffd27a" />
                 <stop offset="0.82" stopColor="#ff9d4c" />
@@ -220,7 +244,7 @@ export function LanternSprite({ altitude, status, lastEvent, eventSeq }: Props) 
             <rect x={34} y={15} width={32} height={8} rx={3.5} fill={CAP} />
             <rect x={38} y={16.4} width={24} height={1.6} rx={0.8} fill="#6d4270" />
             {/* body */}
-            <path d="M50 21 C81 21 92 39 92 57 C92 76 80 93 50 93 C20 93 8 76 8 57 C8 39 19 21 50 21 Z" fill="url(#as-lantern-body)" />
+            <path d="M50 21 C81 21 92 39 92 57 C92 76 80 93 50 93 C20 93 8 76 8 57 C8 39 19 21 50 21 Z" fill={`url(#${uid}-lantern-body)`} />
             <ellipse ref={coreRef} cx={50} cy={58} rx={27} ry={23} fill="#fffbe6" opacity={0.4} />
             {/* paper ribs */}
             <path d="M13 37 Q50 45 87 37" stroke="#e5803f" strokeWidth={1.5} fill="none" opacity={0.5} />

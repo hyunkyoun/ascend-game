@@ -96,20 +96,27 @@ function Twinkles() {
   if (!on) return null;
   return (
     <div ref={ref} className="as-layer as-fixed" style={{ zIndex: 6 }}>
-      {pts.map((t) => (
-        <div
-          key={t.i}
-          className="as-amb as-twinkle"
-          style={{ position: 'absolute', left: t.x, top: t.y, width: t.s, height: t.s, animationDuration: `${(t.d * 4).toFixed(2)}s`, animationDelay: `${t.dl}s` }}
-        >
-          <svg width={t.s} height={t.s} viewBox="0 0 10 10" aria-hidden>
-            <path d="M5 0 L5.9 4.1 L10 5 L5.9 5.9 L5 10 L4.1 5.9 L0 5 L4.1 4.1 Z" fill="#fff7e0" />
-          </svg>
+      {/* three groups twinkling out of phase (one animation each, not one per star) */}
+      {TWINKLE_GROUPS.map((g, gi) => (
+        <div key={gi} className="as-amb as-twinkle-g" style={{ position: 'absolute', inset: 0, animationDuration: `${g.dur}s`, animationDelay: `${g.delay}s` }}>
+          {pts
+            .filter((t) => t.i % TWINKLE_GROUPS.length === gi)
+            .map((t) => (
+              <svg key={t.i} width={t.s} height={t.s} viewBox="0 0 10 10" style={{ position: 'absolute', left: t.x, top: t.y }} aria-hidden>
+                <path d="M5 0 L5.9 4.1 L10 5 L5.9 5.9 L5 10 L4.1 5.9 L0 5 L4.1 4.1 Z" fill="#fff7e0" />
+              </svg>
+            ))}
         </div>
       ))}
     </div>
   );
 }
+
+const TWINKLE_GROUPS = [
+  { dur: 12, delay: 0 },
+  { dur: 15.6, delay: -4.2 },
+  { dur: 19.2, delay: -9.5 },
+];
 
 /** A faint diagonal band of the galaxy for deep space (static pre-blurred gradient). */
 function MilkyBand() {

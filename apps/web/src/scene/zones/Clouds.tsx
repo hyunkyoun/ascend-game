@@ -44,6 +44,8 @@ function genClouds(geo: SceneGeo): CloudSpec[] {
         w: cw,
         seed: rng.int(1, 1e9),
         tint: alt > 13.2 ? 2 : alt > 11.5 ? 1 : 0,
+        // drift/dur are no longer used per cloud (groups drift instead), but stay drawn so the
+        // seeded layout is unchanged
         drift: rng.range(14, 34) * (rng.chance(0.5) ? 1 : -1),
         dur: rng.range(18, 34),
       });
@@ -123,6 +125,9 @@ const CloudBelt = memo(function CloudBelt({
 
 const BELT2_FADE = [13.6, 15.4, 19.2, 20.8] as const;
 
+/** Group drift per parallax layer: [px, seconds]. */
+const DRIFT: Record<string, [number, number]> = { '0.45': [18, 26], '0.8': [24, 22], '1.2': [30, 30] };
+
 export function CloudsZone() {
   const { geo } = useScene();
   const clouds = useMemo(() => genClouds(geo), [geo]);
@@ -146,23 +151,39 @@ export function CloudsZone() {
   );
   const vis = useVisibleIds(vItems);
 
-  const byP = new Map<number, ReactElement[]>();
-  for (const c of clouds) {
-    if (!vis.has(c.id)) continue;
+  // Clouds drift in two groups per parallax layer (alternate clouds, opposite directions)
+  // rather than one animation each: while a run is live the app paints every frame and
+  // Chrome services every running animation on each one, so fewer animated elements matter.
+  const byP = new Map<number, [ReactElement[], ReactElement[]]>();
+  clouds.forEach((c, i) => {
+    if (!vis.has(c.id)) return;
     const t = TINTS[c.tint]!;
     const el = (
-      <div
-        key={c.id}
-        className="as-amb as-drift"
-        style={box(geo, c.x, c.y, c.w, c.w * 0.5, { ['--dx' as string]: `${c.drift}px`, animationDuration: `${c.dur}s` } as CSSProperties)}
-      >
+      <div key={c.id} style={box(geo, c.x, c.y, c.w, c.w * 0.5)}>
         <Cloud seed={c.seed} w={c.w} main={t.main} shade={t.shade} lift={t.lift} />
       </div>
     );
-    const list = byP.get(c.p) ?? [];
-    list.push(el);
-    byP.set(c.p, list);
-  }
+    const g = byP.get(c.p) ?? [[], []];
+    g[i % 2]!.push(el);
+    byP.set(c.p, g);
+  });
+  const drifting = (p: number, [a, b]: [ReactElement[], ReactElement[]]) => {
+    const [dx, dur] = DRIFT[String(p)] ?? [20, 26];
+    return (
+      <>
+        {a.length > 0 && (
+          <div className="as-amb as-drift" style={{ position: 'absolute', inset: 0, ['--dx' as string]: `${dx}px`, animationDuration: `${dur}s` } as CSSProperties}>
+            {a}
+          </div>
+        )}
+        {b.length > 0 && (
+          <div className="as-amb as-drift" style={{ position: 'absolute', inset: 0, ['--dx' as string]: `${-dx * 0.8}px`, animationDuration: `${(dur * 1.27).toFixed(1)}s`, animationDelay: `${-dur * 0.4}s` } as CSSProperties}>
+            {b}
+          </div>
+        )}
+      </>
+    );
+  };
 
   const layers: ReactElement[] = [];
 
@@ -170,11 +191,11 @@ export function CloudsZone() {
   if (vis.has('belt1')) layers.push(<CloudBelt key="belt1" geo={geo} p={0.3} alt={13.2} thick={h * 0.22} tint={1} seed={777} fill={false} />);
   if (vis.has('belt2')) layers.push(<CloudBelt key="belt2" geo={geo} p={0.15} alt={16.2} thick={h * 0.26} tint={2} seed={919} fill fade={BELT2_FADE} />);
 
-  for (const [p, els] of byP) {
+  for (const [p, groups] of byP) {
     if (p === 1.2) continue;
     layers.push(
       <Layer key={`cl${p}`} p={p}>
-        {els}
+        {drifting(p, groups)}
       </Layer>,
     );
   }
@@ -223,7 +244,7 @@ export function CloudsZone() {
   if (near) {
     layers.push(
       <Layer key="cl1.2" p={1.2} z={115}>
-        {near}
+        {drifting(1.2, near)}
       </Layer>,
     );
   }
@@ -296,7 +317,10 @@ function Aurora() {
     (el, v) => {
       // only show it once it has sunk below the card/input band
       const footY = baseY - footPx + v * U * AU_P;
-      el.style.opacity = progress(footY, h * 0.6, h * 0.7).toFixed(3);
+      const o = progress(footY, h * 0.6, h * 0.7);
+      el.style.opacity = o.toFixed(3);
+      // hidden curtains don't need their sway serviced every frame
+      el.classList.toggle('as-paused', o === 0);
     },
     [vis, footPx, U, h, baseY],
   );
@@ -328,7 +352,7 @@ export function AtmosphereZone() {
     () => [
       { id: 'cirrus', p: cirP, bottom: 14.5 * U * cirP, top: 19.5 * U * cirP },
       { id: 'wb', p: wbP, bottom: wbY, top: wbY + 120, margin: h * 0.2 },
-      { id: 'meteor', p: meP, bottom: meY - 50, top: meY + 80 },
+      { id: 'meteor', p: meP, bottom: meY - 50, top: meY + 80, margin: h * 0.1 },
     ],
     [U, h, wbY, meY],
   );

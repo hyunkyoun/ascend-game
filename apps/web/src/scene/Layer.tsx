@@ -1,14 +1,24 @@
-import { createContext, useContext, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
+import {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import type { MotionValue } from 'framer-motion';
-import type { SceneGeo } from './geometry.ts';
+import { visible, type SceneGeo } from './geometry.ts';
 
+/** Things that change rarely: geometry, motion preference, the camera value itself. */
 export interface SceneCtx {
   /** Spring-driven camera altitude. Read in effects only, never during render. */
   cam: MotionValue<number>;
   geo: SceneGeo;
-  /** Camera altitude quantised to 1/4 unit; drives which zones are mounted. */
-  camQ: number;
   reduced: boolean;
+  /** per-scene prefix for SVG ids, so two scenes can coexist on one page */
+  uid: string;
 }
 
 export const SceneContext = createContext<SceneCtx | null>(null);
@@ -19,8 +29,76 @@ export function useScene(): SceneCtx {
   return ctx;
 }
 
+/** Unique SVG id within this scene. */
+export function useSvgId(name: string): string {
+  return `${useScene().uid}-${name}`;
+}
+
 /**
- * Run `apply(cam)` now and on every camera frame, writing straight to the DOM
+ * Camera altitude quantised to 1/4 unit, as an external store. Components select
+ * a primitive from it (a flag or a key) and only re-render when that value flips.
+ */
+export interface CamQStore {
+  get(): number;
+  set(q: number): void;
+  subscribe(fn: () => void): () => void;
+}
+
+export function createCamQStore(initial: number): CamQStore {
+  let value = initial;
+  const fns = new Set<() => void>();
+  return {
+    get: () => value,
+    set(q) {
+      if (q === value) return;
+      value = q;
+      fns.forEach((fn) => fn());
+    },
+    subscribe(fn) {
+      fns.add(fn);
+      return () => fns.delete(fn);
+    },
+  };
+}
+
+export const CamQContext = createContext<CamQStore | null>(null);
+
+/** Select a primitive from the quantised camera; re-renders only when it changes. */
+export function useCamSelect<T extends string | number | boolean>(select: (q: number) => T): T {
+  const store = useContext(CamQContext);
+  if (!store) throw new Error('useCamSelect outside AscentScene');
+  const snap = () => select(store.get());
+  return useSyncExternalStore(store.subscribe, snap, snap);
+}
+
+export interface VisItem {
+  id: string;
+  p: number;
+  /** layer px above origin */
+  bottom: number;
+  top: number;
+  margin?: number;
+}
+
+/** Is this one box near the viewport? */
+export function useVisible(p: number, bottom: number, top: number, margin?: number): boolean {
+  const { geo } = useScene();
+  return useCamSelect((q) => visible(geo, q, p, bottom, top, margin));
+}
+
+/** Ids of the items near the viewport; a new Set only when membership changes. */
+export function useVisibleIds(items: readonly VisItem[]): ReadonlySet<string> {
+  const { geo } = useScene();
+  const key = useCamSelect((q) => {
+    let k = '';
+    for (const it of items) if (visible(geo, q, it.p, it.bottom, it.top, it.margin)) k += `${it.id}|`;
+    return k;
+  });
+  return useMemo(() => new Set(key ? key.slice(0, -1).split('|') : []), [key]);
+}
+
+/**
+ * Run `apply(el, cam)` now and on every camera frame, writing straight to the DOM
  * (no React render per frame).
  */
 export function useCamEffect<T extends HTMLElement | SVGElement>(

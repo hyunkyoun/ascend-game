@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { box, visible, type SceneGeo } from '../geometry.ts';
-import { Layer, useScene } from '../Layer.tsx';
+import { box, type SceneGeo } from '../geometry.ts';
+import { Layer, useScene, useVisible } from '../Layer.tsx';
 import { clamp } from '../rng.ts';
 
 function crossVars(from: number, to: number, dur: number, delay = 0): CSSProperties {
@@ -124,8 +124,9 @@ function Pigeon({ x, s, delay, flip }: { x: number; s: number; delay: number; fl
 }
 
 export function GroundZone() {
-  const { geo, camQ } = useScene();
-  if (!visible(geo, camQ, 1, -(geo.h - geo.baseY) - 20, geo.U * 0.8)) return null;
+  const { geo } = useScene();
+  const on = useVisible(1, -(geo.h - geo.baseY) - 20, geo.U * 0.8);
+  if (!on) return null;
   const { w, h, baseY, S, cx } = geo;
   const below = h - baseY + 30;
   const walk = 22; // back sidewalk depth

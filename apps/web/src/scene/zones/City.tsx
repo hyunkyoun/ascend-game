@@ -1,6 +1,6 @@
-import { memo, type CSSProperties, type ReactElement } from 'react';
-import { box, visible, type SceneGeo } from '../geometry.ts';
-import { Layer, useScene } from '../Layer.tsx';
+import { memo, useMemo, type CSSProperties, type ReactElement } from 'react';
+import { box, type SceneGeo } from '../geometry.ts';
+import { Layer, useScene, useVisible, useVisibleIds, type VisItem } from '../Layer.tsx';
 import { Rng } from '../rng.ts';
 import { getCity, type Bld, type CityLayer, type Life } from './cityGen.ts';
 import { Bird, Helicopter } from './props.tsx';
@@ -48,7 +48,7 @@ const BuildingSvg = memo(function BuildingSvg({ b, tone, ext, geo, near }: { b: 
   const yBase = R + b.h;
   const g = b.grid;
   const rng = new Rng(b.seed);
-  const pid = `as-w-${b.id}`;
+  const pid = `${useScene().uid}-w-${b.id}`;
   const flip = b.seed % 2 === 0;
   const slantDrop = W * 0.2;
 
@@ -251,7 +251,7 @@ function LifeItem({ l, geo, tone }: { l: Life; geo: SceneGeo; tone: Tone }) {
           className="as-amb as-flicker"
           style={box(geo, l.x, l.y, l.w, l.h, {
             background: l.warm ? tone.lit : '#bfe0ff',
-            animationDuration: `${l.dur}s`,
+            animationDuration: `${(l.dur * 3).toFixed(2)}s`, // keyframes hold 3 cycles
             animationDelay: `${l.delay}s`,
           })}
         />
@@ -388,13 +388,21 @@ function lifeBounds(l: Life): [number, number] {
 }
 
 function CityRow({ layer, tones, near }: { layer: CityLayer; tones: Tone[]; near: boolean }) {
-  const { geo, camQ } = useScene();
-  const blds = layer.buildings.filter((b) => visible(geo, camQ, layer.p, -layer.ext, b.h + b.roofH));
+  const { geo } = useScene();
+  const items = useMemo<VisItem[]>(
+    () => [
+      ...layer.buildings.map((b) => ({ id: b.id, p: layer.p, bottom: -layer.ext, top: b.h + b.roofH })),
+      ...layer.life.map((l) => {
+        const [lo, hi] = lifeBounds(l);
+        return { id: l.id, p: layer.p, bottom: lo, top: hi, margin: geo.h * 0.25 };
+      }),
+    ],
+    [layer, geo.h],
+  );
+  const vis = useVisibleIds(items);
+  const blds = layer.buildings.filter((b) => vis.has(b.id));
   if (blds.length === 0) return null;
-  const life = layer.life.filter((l) => {
-    const [lo, hi] = lifeBounds(l);
-    return visible(geo, camQ, layer.p, lo, hi, geo.h * 0.25);
-  });
+  const life = layer.life.filter((l) => vis.has(l.id));
   return (
     <Layer p={layer.p}>
       {blds.map((b) => (
@@ -408,10 +416,11 @@ function CityRow({ layer, tones, near }: { layer: CityLayer; tones: Tone[]; near
 }
 
 function Horizon() {
-  const { geo, camQ } = useScene();
+  const { geo } = useScene();
   const city = getCity(geo);
   const p = 0.15;
-  if (!visible(geo, camQ, p, -geo.h * 3, city.horizon.top)) return null;
+  const on = useVisible(p, -geo.h * 3, city.horizon.top);
+  if (!on) return null;
   const top = city.horizon.top + 4;
   return (
     <Layer p={p}>
@@ -423,14 +432,41 @@ function Horizon() {
   );
 }
 
+interface Flock {
+  id: string;
+  p: number;
+  alt: number;
+  n: number;
+  x: number;
+  dur: number;
+  size: number;
+  dir: 1 | -1;
+}
+
 /** Skyscraper-zone sky traffic: a helicopter and some birds. */
 function CitySky() {
-  const { geo, camQ } = useScene();
+  const { geo } = useScene();
   const { w, U } = geo;
-  const items: ReactElement[] = [];
   const heliP = 0.8;
   const heliY = 5.4 * U * heliP;
-  if (visible(geo, camQ, heliP, heliY - 40, heliY + 40, geo.h * 0.2)) {
+  const flocks = useMemo<Flock[]>(
+    () => [
+      { id: 'f0', p: 1.15, alt: 2.7, n: 3, x: w * 0.3, dur: 19, size: 18, dir: 1 },
+      { id: 'f1', p: 0.7, alt: 6.4, n: 4, x: w * 0.55, dur: 30, size: 12, dir: -1 },
+      { id: 'f2', p: 0.45, alt: 1.6, n: 3, x: w * 0.7, dur: 38, size: 8, dir: 1 },
+    ],
+    [w],
+  );
+  const vItems = useMemo<VisItem[]>(
+    () => [
+      { id: 'heli', p: heliP, bottom: heliY - 40, top: heliY + 40, margin: geo.h * 0.2 },
+      ...flocks.map((f) => ({ id: f.id, p: f.p, bottom: f.alt * U * f.p - 30, top: f.alt * U * f.p + 60, margin: geo.h * 0.2 })),
+    ],
+    [flocks, heliY, U, geo.h],
+  );
+  const vis = useVisibleIds(vItems);
+  const items: ReactElement[] = [];
+  if (vis.has('heli')) {
     const hw = Math.min(geo.span * 0.2, 110);
     const x = w * 0.6;
     items.push(
@@ -441,18 +477,13 @@ function CitySky() {
       </Layer>,
     );
   }
-  const flocks: { p: number; alt: number; n: number; x: number; dur: number; size: number; dir: 1 | -1 }[] = [
-    { p: 1.15, alt: 2.7, n: 3, x: w * 0.3, dur: 19, size: 18, dir: 1 },
-    { p: 0.7, alt: 6.4, n: 4, x: w * 0.55, dur: 30, size: 12, dir: -1 },
-    { p: 0.45, alt: 1.6, n: 3, x: w * 0.7, dur: 38, size: 8, dir: 1 },
-  ];
   flocks.forEach((f, fi) => {
+    if (!vis.has(f.id)) return;
     const y = f.alt * U * f.p;
-    if (!visible(geo, camQ, f.p, y - 30, y + 60, geo.h * 0.2)) return;
     const from = f.dir === 1 ? -f.x - 120 : w - f.x + 120;
     const to = f.dir === 1 ? w - f.x + 120 : -f.x - 120;
     items.push(
-      <Layer key={`flock${fi}`} p={f.p}>
+      <Layer key={f.id} p={f.p}>
         <div className="as-amb as-cross" style={box(geo, f.x, y, f.size * 5, f.size * 3, { ['--from' as string]: `${from}px`, ['--to' as string]: `${to}px`, animationDuration: `${f.dur}s`, animationDelay: `${-fi * 7}s` } as CSSProperties)}>
           {Array.from({ length: f.n }, (_, i) => (
             <Bird key={i} size={f.size * (1 - i * 0.08)} x={i * f.size * 1.3} y={(i % 2) * f.size * 0.9 + i * 2} delay={-i * 0.21} flip={f.dir === -1} />

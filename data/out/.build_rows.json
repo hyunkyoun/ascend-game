@@ -1,45 +1,151 @@
 [
  {
   "id": "actors",
-  "count": 150,
+  "count": 159,
+  "common": 159,
   "counts": {
-   "wikidata_raw": 150
+   "wikidata_raw": 159
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Hepburn",
+    "Katharine Hepburn",
+    "Audrey Hepburn"
+   ],
+   [
+    "Bergman",
+    "Ingrid Bergman",
+    "Ingmar Bergman"
+   ],
+   [
+    "Lee",
+    "Christopher Lee",
+    "Bruce Lee"
+   ]
+  ]
  },
  {
   "id": "aircraft",
-  "count": 405,
+  "count": 409,
+  "common": 115,
   "counts": {
-   "wikidata_raw": 406
+   "wikidata_raw": 411
   },
   "drops": {
-   "name too long": 1
+   "name too long": 1,
+   "future year": 1
   },
   "coverage": {
-   "year": 0.9925925925925926
+   "year": 0.9902200488997555
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Typhoon",
+    "Eurofighter Typhoon",
+    "Typhoon"
+   ],
+   [
+    "Flying Tank",
+    "Ilyushin Il-2 Shturmovik",
+    "Mil Mi-24"
+   ],
+   [
+    "Phantom II",
+    "Vought F4U Corsair",
+    "McDonnell Douglas F-4 Phantom II"
+   ],
+   [
+    "Fitter",
+    "Sukhoi Su-7",
+    "Sukhoi Su-17"
+   ],
+   [
+    "Hip",
+    "Mil Mi-17",
+    "Mil Mi-8"
+   ],
+   [
+    "Mil Hip",
+    "Mil Mi-17",
+    "Mil Mi-8"
+   ],
+   [
+    "Viper",
+    "Bell AH-1 Cobra",
+    "General Dynamics F-16 Fighting Falcon"
+   ],
+   [
+    "Gooney Bird",
+    "Douglas C-47",
+    "Douglas DC-3"
+   ],
+   [
+    "Douglas DC-3",
+    "Douglas C-47",
+    "Douglas DC-3"
+   ],
+   [
+    "Skyhawk",
+    "Douglas A-4 Skyhawk",
+    "Cessna 172 Skyhawk"
+   ],
+   [
+    "Typhoon aircraft",
+    "Typhoon",
+    "Eurofighter Typhoon"
+   ],
+   [
+    "Lightning",
+    "English Electric Lightning",
+    "Lockheed P-38 Lightning"
+   ],
+   [
+    "Fishbed",
+    "Chengdu J-7",
+    "Mikoyan-Gurevich MiG-21"
+   ],
+   [
+    "Frank",
+    "Nakajima Ki-84 Hayate",
+    "Yakovlev Yak-9"
+   ],
+   [
+    "Cub",
+    "Piper J-3 Cub",
+    "Antonov An-12"
+   ]
+  ]
  },
  {
   "id": "airlines",
-  "count": 148,
+  "count": 153,
+  "common": 80,
   "counts": {
-   "wikidata_raw": 148
+   "wikidata_raw": 153
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Swiss Air",
+    "Swiss International Air Lines",
+    "Swissair"
+   ]
+  ]
  },
  {
   "id": "airports",
   "count": 318,
+  "common": 126,
   "counts": {
    "wikidata_raw": 345
   },
@@ -50,11 +156,34 @@
   "coverage": {
    "year": 0.9150943396226415
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Moscow Airport",
+    "Sheremetyevo International Airport",
+    "Domodedovo International Airport"
+   ],
+   [
+    "Moscow International Airport",
+    "Sheremetyevo International Airport",
+    "Domodedovo International Airport"
+   ],
+   [
+    "HKIA",
+    "Kabul International Airport",
+    "Hong Kong International Airport"
+   ],
+   [
+    "Kyiv International Airport",
+    "Kyiv Zhuliany International Airport",
+    "Boryspil International Airport"
+   ]
+  ]
  },
  {
   "id": "albums",
   "count": 393,
+  "common": 56,
   "counts": {
    "wikidata_raw": 412
   },
@@ -65,99 +194,449 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "alcoholic-drinks",
-  "count": 95,
+  "count": 87,
+  "common": 29,
   "counts": {
    "wordnet_raw": 149,
-   "wordnet_added": 149
+   "wordnet_added": 146,
+   "wordnet_popularity_p8814": 97,
+   "wordnet_popularity_label": 14
   },
   "drops": {
-   "wordnet below min_sitelinks": 54
+   "wordnet lemma naming another concept": 9,
+   "wordnet below min_sitelinks": 59
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "amphibians",
-  "count": 267,
+  "count": 418,
+  "common": 22,
   "counts": {
-   "wikidata_raw": 715,
+   "wikidata_raw": 717,
+   "taxon renamed to common name": 155,
    "wordnet_raw": 93,
-   "wordnet_added": 62,
-   "wordnet_merged": 31
+   "wordnet_merged_label": 17,
+   "wordnet_merged": 40,
+   "wordnet_added": 53,
+   "wordnet_merged_p8814": 23,
+   "wordnet_popularity_p8814": 12,
+   "wordnet_popularity_label": 8
   },
   "drops": {
-   "scientific name only": 461,
-   "wordnet below min_sitelinks": 49
+   "taxon rank class or above": 2,
+   "wordnet lemma naming another concept": 8,
+   "wordnet below min_sitelinks": 37,
+   "scientific name only": 300,
+   "duplicate name": 13
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Mud-puppy",
+    "Axolotl",
+    "Mudpuppy"
+   ],
+   [
+    "Spotted salamander",
+    "Fire salamander",
+    "Spotted salamander"
+   ],
+   [
+    "Green frog",
+    "Edible frog",
+    "Green frog"
+   ],
+   [
+    "Fire-bellied toad",
+    "European fire-bellied toad",
+    "Fire-bellied toad"
+   ],
+   [
+    "Mud-puppy",
+    "Hellbender",
+    "Mudpuppy"
+   ],
+   [
+    "Giant Tree Frog",
+    "White-lipped tree frog",
+    "Giant tree frog"
+   ]
+  ]
  },
  {
   "id": "ancient-cities",
   "count": 58,
+  "common": 27,
   "counts": {
    "wikidata_raw": 58
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Constantinople",
+    "Byzantium",
+    "Constantinople"
+   ]
+  ]
  },
  {
   "id": "animals",
-  "count": 532,
+  "count": 734,
+  "common": 719,
   "counts": {
-   "wikidata_raw": 738,
+   "wikidata_raw": 785,
+   "taxon renamed to common name": 220,
    "wordnet_raw": 3954,
-   "wordnet_merged": 421,
+   "wordnet_merged_p8814": 473,
+   "wordnet_merged": 531,
+   "wordnet_merged_label": 58,
    "candidates": 172,
-   "candidates_present": 85,
-   "candidate_raw": 48,
-   "candidates_verified_wikidata": 48,
-   "candidates_verified_wordnet": 31
+   "candidates_present": 125,
+   "candidate_raw": 23,
+   "candidates_verified_wikidata": 23,
+   "candidates_verified_wordnet": 24,
+   "wordnet_popularity_p8814": 20,
+   "wordnet_popularity_label": 3
   },
   "drops": {
-   "scientific name only": 285
+   "taxon rank class or above": 49,
+   "wordnet lemma naming another concept": 486,
+   "dropped by overrides.yaml": 1,
+   "scientific name only": 41,
+   "duplicate name": 6
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Asiatic lion",
+    "Lion",
+    "Asiatic lion"
+   ],
+   [
+    "Swine",
+    "Pig",
+    "Swine"
+   ],
+   [
+    "Panther",
+    "Leopard",
+    "Panther"
+   ],
+   [
+    "Pig",
+    "Wild boar",
+    "Pig"
+   ],
+   [
+    "Fox",
+    "Red fox",
+    "Fox"
+   ],
+   [
+    "Giraffe",
+    "Northern giraffe",
+    "Giraffe"
+   ],
+   [
+    "Grizzly bear",
+    "Brown bear",
+    "Grizzly bear"
+   ],
+   [
+    "Elk",
+    "Moose",
+    "Elk"
+   ],
+   [
+    "Blackbird",
+    "Common Blackbird",
+    "Blackbird"
+   ],
+   [
+    "Otter",
+    "Eurasian otter",
+    "Otter"
+   ],
+   [
+    "Mouse",
+    "House mouse",
+    "Mouse"
+   ],
+   [
+    "Water fowl",
+    "Duck",
+    "Waterfowl"
+   ],
+   [
+    "Catamount",
+    "Eurasian lynx",
+    "Cougar"
+   ],
+   [
+    "Panda",
+    "Red Panda",
+    "Giant panda"
+   ],
+   [
+    "Squirrel",
+    "Eurasian Red Squirrel",
+    "Squirrel"
+   ],
+   [
+    "Swallow",
+    "Barn Swallow",
+    "Martin"
+   ],
+   [
+    "Cormorant",
+    "Great Cormorant",
+    "Cormorant"
+   ],
+   [
+    "Seahorse",
+    "Hippocampus",
+    "Walrus"
+   ],
+   [
+    "Sea horse",
+    "Hippocampus",
+    "Walrus"
+   ],
+   [
+    "Hare",
+    "Rabbits and hares",
+    "Hare"
+   ],
+   [
+    "Kingfisher",
+    "Common Kingfisher",
+    "Kingfisher"
+   ],
+   [
+    "Rabbit",
+    "Poponejo",
+    "Rabbits and hares"
+   ],
+   [
+    "Chimp",
+    "Chimpanzee",
+    "Pan"
+   ],
+   [
+    "Grebe",
+    "Great Crested Grebe",
+    "Grebe"
+   ],
+   [
+    "Wolf",
+    "Pike",
+    "Grey wolf"
+   ],
+   [
+    "Pigeon",
+    "Dove",
+    "Pigeon"
+   ],
+   [
+    "Wildcat",
+    "Jungle cat",
+    "European wildcat"
+   ],
+   [
+    "Black bear",
+    "Asian Black Bear",
+    "American black bear"
+   ],
+   [
+    "Crow",
+    "Carrion crow",
+    "Crow"
+   ],
+   [
+    "African elephant",
+    "African bush elephant",
+    "African elephant"
+   ],
+   [
+    "Bee-eater",
+    "European Bee-eater",
+    "Bee-eater"
+   ],
+   [
+    "Bee eater",
+    "European Bee-eater",
+    "Bee-eater"
+   ],
+   [
+    "Viper",
+    "Adder",
+    "Viper"
+   ],
+   [
+    "Manatee",
+    "Sirenian",
+    "Manatee"
+   ],
+   [
+    "Pewit",
+    "Black-headed Gull",
+    "Northern Lapwing"
+   ],
+   [
+    "Carrion crow",
+    "Cinereous Vulture",
+    "Carrion crow"
+   ],
+   [
+    "True sparrows",
+    "Passer",
+    "True sparrows"
+   ],
+   [
+    "Spoonbill",
+    "Eurasian Spoonbill",
+    "Spoonbill"
+   ],
+   [
+    "Felid",
+    "Feline",
+    "Cat"
+   ],
+   [
+    "Eel",
+    "European eel",
+    "Eel"
+   ],
+   [
+    "Cony",
+    "Procaviidae",
+    "Poponejo"
+   ],
+   [
+    "American elk",
+    "Elk",
+    "Red deer"
+   ],
+   [
+    "Human",
+    "Man",
+    "Homo"
+   ],
+   [
+    "Human being",
+    "Man",
+    "Homo"
+   ],
+   [
+    "Parrot",
+    "Holotropical parrots",
+    "Parrot"
+   ],
+   [
+    "Turkey",
+    "Wild Turkey",
+    "Turkey"
+   ],
+   [
+    "Salmon trout",
+    "Rainbow trout",
+    "Brown trout"
+   ],
+   [
+    "Snowbird",
+    "Snow Bunting",
+    "Fieldfare"
+   ],
+   [
+    "Nightjar",
+    "Goatsucker",
+    "European Nightjar"
+   ],
+   [
+    "Ibis",
+    "Ibises and Spoonbills",
+    "Ibis"
+   ],
+   [
+    "Condor",
+    "New World vulture",
+    "Andean Condor"
+   ]
+  ]
  },
  {
   "id": "animated-films",
-  "count": 151,
+  "count": 260,
+  "common": 210,
   "counts": {
-   "wikidata_raw": 156
+   "wikidata_raw": 268
   },
   "drops": {
-   "name too long": 4,
-   "untypeable name": 1
+   "name too long": 6,
+   "untypeable name": 1,
+   "duplicate name": 1
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Winnie the Pooh",
+    "The Many Adventures of Winnie the Pooh",
+    "Winnie the Pooh"
+   ],
+   [
+    "Pinocchio",
+    "Guillermo del Toro's Pinocchio",
+    "Pinocchio"
+   ]
+  ]
  },
  {
   "id": "animated-tv-series",
-  "count": 235,
+  "count": 238,
+  "common": 49,
   "counts": {
-   "wikidata_raw": 241
+   "wikidata_raw": 244
   },
   "drops": {
    "name too long": 1,
    "duplicate name": 5
   },
   "coverage": {
-   "year": 1.0
+   "year": 0.9957983193277311
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Batman",
+    "Batman: The Animated Series",
+    "The Batman"
+   ],
+   [
+    "Clone Wars",
+    "Star Wars: Clone Wars",
+    "Star Wars: The Clone Wars"
+   ]
+  ]
  },
  {
   "id": "anime",
   "count": 192,
+  "common": 4,
   "counts": {
    "wikidata_raw": 196
   },
@@ -169,23 +648,44 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pokémon",
+    "Pokémon Horizons: The Series",
+    "Pokémon"
+   ]
+  ]
  },
  {
   "id": "architects",
-  "count": 174,
+  "count": 178,
+  "common": 126,
   "counts": {
-   "wikidata_raw": 174
+   "wikidata_raw": 178
   },
   "drops": {},
   "coverage": {
-   "year": 0.9942528735632183
+   "year": 0.9943820224719101
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Apollodorus",
+    "Apollodorus of Damascus",
+    "Apollodorus of Athens"
+   ],
+   [
+    "Saarinen",
+    "Eliel Saarinen",
+    "Eero Saarinen"
+   ]
+  ]
  },
  {
   "id": "art-movements",
   "count": 134,
+  "common": 62,
   "counts": {
    "wikidata_raw": 134
   },
@@ -193,49 +693,101 @@
   "coverage": {
    "year": 0.5671641791044776
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Eclecticism",
+    "Academic art",
+    "Eclecticism"
+   ],
+   [
+    "Environmental art",
+    "Land art",
+    "Environmental art"
+   ],
+   [
+    "Neo-Dada",
+    "Fluxus",
+    "Neo-Dada"
+   ]
+  ]
  },
  {
   "id": "astronauts",
-  "count": 85,
+  "count": 88,
+  "common": 51,
   "counts": {
-   "wikidata_raw": 85
+   "wikidata_raw": 88
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Collins",
+    "Eileen Collins",
+    "Michael Collins"
+   ]
+  ]
  },
  {
   "id": "astronomers",
-  "count": 199,
+  "count": 204,
+  "common": 204,
   "counts": {
-   "wikidata_raw": 199
+   "wikidata_raw": 204
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Herschel",
+    "John Frederick William Herschel",
+    "William Herschel"
+   ],
+   [
+    "Herschel",
+    "Caroline Herschel",
+    "William Herschel"
+   ]
+  ]
  },
  {
   "id": "australian-cities",
-  "count": 296,
+  "count": 297,
+  "common": 38,
   "counts": {
-   "wikidata_raw": 300
+   "wikidata_raw": 301
   },
   "drops": {
    "duplicate name": 4
   },
   "coverage": {
-   "population": 0.9797297297297297
+   "population": 0.9797979797979798
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Torquay",
+    "Devonport",
+    "Torquay"
+   ],
+   [
+    "Geraldton",
+    "Innisfail",
+    "Geraldton"
+   ]
+  ]
  },
  {
   "id": "ballets",
   "count": 62,
+  "common": 2,
   "counts": {
    "wikidata_raw": 62
   },
@@ -243,13 +795,15 @@
   "coverage": {
    "year": 0.8064516129032258
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "bands",
-  "count": 204,
+  "count": 209,
+  "common": 209,
   "counts": {
-   "wikidata_raw": 205
+   "wikidata_raw": 210
   },
   "drops": {
    "untypeable name": 1
@@ -257,23 +811,193 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "basketball-players",
-  "count": 288,
+  "count": 357,
+  "common": 81,
   "counts": {
-   "wikidata_raw": 288
+   "wikidata_raw": 357
   },
   "drops": {},
   "coverage": {
-   "year": 0.9965277777777778
+   "year": 0.9971988795518207
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Duncan",
+    "Tim Duncan",
+    "Michael Clarke Duncan"
+   ],
+   [
+    "Malone",
+    "Moses Malone",
+    "Karl Malone"
+   ],
+   [
+    "Gasol",
+    "Marc Gasol",
+    "Pau Gasol"
+   ],
+   [
+    "Johnson",
+    "Rafer Johnson",
+    "Magic Johnson"
+   ],
+   [
+    "Wallace",
+    "Ben Wallace",
+    "Rasheed Wallace"
+   ],
+   [
+    "Bird",
+    "Sue Bird",
+    "Larry Bird"
+   ],
+   [
+    "Nash",
+    "Kevin Nash",
+    "Steve Nash"
+   ],
+   [
+    "Sabonis",
+    "Domantas Sabonis",
+    "Arvydas Sabonis"
+   ],
+   [
+    "Brown",
+    "Jaylen Brown",
+    "Jim Brown"
+   ],
+   [
+    "Johnson",
+    "Joe Johnson",
+    "Magic Johnson"
+   ],
+   [
+    "Robinson",
+    "Nate Robinson",
+    "David Robinson"
+   ],
+   [
+    "Jordan",
+    "DeAndre Jordan",
+    "Michael Jordan"
+   ],
+   [
+    "Bogdanović",
+    "Bogdan Bogdanović",
+    "Bojan Bogdanović"
+   ],
+   [
+    "Jackson",
+    "Lauren Jackson",
+    "Phil Jackson"
+   ],
+   [
+    "O'Neal",
+    "Jermaine O'Neal",
+    "Shaquille O'Neal"
+   ],
+   [
+    "Wallace",
+    "Gerald Wallace",
+    "Rasheed Wallace"
+   ],
+   [
+    "Parker",
+    "Candace Parker",
+    "Tony Parker"
+   ],
+   [
+    "Davis",
+    "Baron Davis",
+    "Anthony Davis"
+   ],
+   [
+    "Thomas",
+    "Isaiah Thomas",
+    "Isiah Thomas"
+   ],
+   [
+    "Bradley",
+    "Shawn Bradley",
+    "Bill Bradley"
+   ],
+   [
+    "Duncan",
+    "Arne Duncan",
+    "Michael Clarke Duncan"
+   ],
+   [
+    "Gordon",
+    "Eric Gordon",
+    "Aaron Gordon"
+   ],
+   [
+    "Ball",
+    "LaMelo Ball",
+    "Lonzo Ball"
+   ],
+   [
+    "Johnson",
+    "Dennis Johnson",
+    "Magic Johnson"
+   ],
+   [
+    "Hardaway",
+    "Tim Hardaway",
+    "Penny Hardaway"
+   ],
+   [
+    "Green",
+    "Jeff Green",
+    "Draymond Green"
+   ],
+   [
+    "Green",
+    "Danny Green",
+    "Draymond Green"
+   ],
+   [
+    "Russell",
+    "D'Angelo Russell",
+    "Bill Russell"
+   ],
+   [
+    "Lewis",
+    "Rashard Lewis",
+    "Carl Lewis"
+   ],
+   [
+    "Gordon",
+    "Ben Gordon",
+    "Aaron Gordon"
+   ],
+   [
+    "Smith",
+    "Josh Smith",
+    "Bubba Smith"
+   ],
+   [
+    "White",
+    "Jo Jo White",
+    "Derrick White"
+   ],
+   [
+    "Chairman of the Boards",
+    "Nate Thurmond",
+    "Moses Malone"
+   ]
+  ]
  },
  {
   "id": "battles",
   "count": 76,
+  "common": 76,
   "counts": {
    "wikidata_raw": 76
   },
@@ -281,146 +1005,431 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Battle of Poitiers",
+    "Battle of Tours",
+    "Battle of Poitiers"
+   ]
+  ]
  },
  {
   "id": "berries",
-  "count": 17,
+  "count": 21,
+  "common": 9,
   "counts": {
    "wordnet_raw": 21,
-   "wordnet_added": 21
+   "wordnet_added": 21,
+   "wordnet_popularity_p8814": 19,
+   "wordnet_popularity_label": 3
   },
   "drops": {
-   "wordnet below min_sitelinks": 4
+   "wordnet below min_sitelinks": 0
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "beverages",
-  "count": 35,
+  "count": 44,
+  "common": 31,
   "counts": {
    "wordnet_raw": 106,
    "wordnet_added": 104,
-   "wordnet_merged": 2
+   "wordnet_popularity_p8814": 68,
+   "wordnet_popularity_label": 15
   },
   "drops": {
-   "wordnet below min_sitelinks": 69
+   "wordnet lemma naming another concept": 9,
+   "wordnet below min_sitelinks": 60
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Soda water",
+    "Pop",
+    "Soda water"
+   ],
+   [
+    "Seltzer",
+    "Soda water",
+    "Seltzer"
+   ]
+  ]
  },
  {
   "id": "birds",
-  "count": 303,
+  "count": 549,
+  "common": 383,
   "counts": {
-   "wikidata_raw": 117,
+   "wikidata_raw": 120,
+   "taxon renamed to common name": 20,
    "wordnet_raw": 854,
-   "wordnet_added": 706,
-   "wordnet_merged": 147
+   "wordnet_added": 748,
+   "wordnet_merged_p8814": 75,
+   "wordnet_merged": 86,
+   "wordnet_merged_label": 11,
+   "wordnet_popularity_p8814": 483,
+   "wordnet_popularity_label": 93
   },
   "drops": {
-   "scientific name only": 27,
-   "wordnet ambiguous merge": 1,
-   "wordnet below min_sitelinks": 493
+   "wordnet lemma naming another concept": 101,
+   "wordnet below min_sitelinks": 301,
+   "scientific name only": 5,
+   "duplicate name": 13
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Magpie",
+    "Eurasian Magpie",
+    "Magpie"
+   ],
+   [
+    "Hoopoe",
+    "Eurasian Hoopoe",
+    "Hoopoe"
+   ],
+   [
+    "Quail",
+    "Common Quail",
+    "Quail"
+   ],
+   [
+    "Robin",
+    "European robin",
+    "Robin"
+   ],
+   [
+    "Water fowl",
+    "Duck",
+    "Waterfowl"
+   ],
+   [
+    "Starling",
+    "Common Starling",
+    "Starling"
+   ],
+   [
+    "Swallow",
+    "Barn Swallow",
+    "Martin"
+   ],
+   [
+    "Sparrowhawk",
+    "Eurasian Sparrowhawk",
+    "Sparrow hawk"
+   ],
+   [
+    "Sparrow hawk",
+    "Eurasian Sparrowhawk",
+    "Sparrow hawk"
+   ],
+   [
+    "Pheasant",
+    "Common Pheasant",
+    "Pheasant"
+   ],
+   [
+    "Grebe",
+    "Great Crested Grebe",
+    "Grebe"
+   ],
+   [
+    "Pigeon",
+    "Dove",
+    "Pigeon"
+   ],
+   [
+    "Bittern",
+    "Eurasian Bittern",
+    "Bittern"
+   ],
+   [
+    "Crow",
+    "Carrion crow",
+    "Crow"
+   ],
+   [
+    "Flycatcher",
+    "Old World flycatcher",
+    "New World flycatcher"
+   ],
+   [
+    "Carrion crow",
+    "Black vulture",
+    "Carrion crow"
+   ],
+   [
+    "Pewit",
+    "Laughing gull",
+    "Northern Lapwing"
+   ],
+   [
+    "Snowbird",
+    "Snow bunting",
+    "Fieldfare"
+   ],
+   [
+    "Oriole",
+    "New World oriole",
+    "Eurasian Golden Oriole"
+   ],
+   [
+    "Water hen",
+    "American coot",
+    "Common Moorhen"
+   ],
+   [
+    "Reedbird",
+    "Bobolink",
+    "Sedge warbler"
+   ],
+   [
+    "Ricebird",
+    "Bobolink",
+    "Java sparrow"
+   ],
+   [
+    "Seriema",
+    "Crested cariama",
+    "Chunga"
+   ],
+   [
+    "Little grebe",
+    "Dabchick",
+    "Little Grebe"
+   ],
+   [
+    "Laughing jackass",
+    "Laughing owl",
+    "Kookaburra"
+   ],
+   [
+    "Grayback",
+    "Greyback",
+    "Grayback"
+   ],
+   [
+    "Redbird",
+    "Scarlet tanager",
+    "Cardinal"
+   ],
+   [
+    "Firebird",
+    "Scarlet tanager",
+    "Baltimore oriole"
+   ],
+   [
+    "Snowbird",
+    "Junco",
+    "Fieldfare"
+   ]
+  ]
  },
  {
   "id": "birds-of-prey",
-  "count": 126,
+  "count": 127,
+  "common": 107,
   "counts": {
    "wikidata_raw": 109,
    "wordnet_raw": 80,
-   "wordnet_added": 35,
-   "wordnet_merged": 45
+   "wordnet_added": 34,
+   "wordnet_merged_p8814": 44,
+   "wordnet_merged": 45,
+   "wordnet_merged_label": 1,
+   "wordnet_popularity_p8814": 14,
+   "wordnet_popularity_label": 10
   },
   "drops": {
-   "wordnet below min_sitelinks": 18
+   "wordnet lemma naming another concept": 7,
+   "wordnet below min_sitelinks": 13,
+   "duplicate name": 3
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Sea eagle",
+    "White-tailed Eagle",
+    "Sea eagle"
+   ],
+   [
+    "Black vulture",
+    "Cinereous Vulture",
+    "Black Vulture"
+   ],
+   [
+    "Condor",
+    "New World vulture",
+    "Andean Condor"
+   ],
+   [
+    "Ern",
+    "Haliaeetus",
+    "White-tailed Eagle"
+   ],
+   [
+    "Erne",
+    "Haliaeetus",
+    "White-tailed Eagle"
+   ],
+   [
+    "Buzzard",
+    "Turkey Vulture",
+    "Buteo"
+   ],
+   [
+    "Scops owl",
+    "Otus",
+    "Eurasian Scops Owl"
+   ],
+   [
+    "Sparrow hawk",
+    "American kestrel",
+    "Eurasian Sparrowhawk"
+   ]
+  ]
  },
  {
   "id": "board-games",
-  "count": 186,
+  "count": 191,
+  "common": 12,
   "counts": {
-   "wikidata_raw": 183,
+   "wikidata_raw": 188,
    "wordnet_raw": 18,
-   "wordnet_merged": 12,
-   "wordnet_added": 6
+   "wordnet_merged_p8814": 9,
+   "wordnet_merged": 13,
+   "wordnet_merged_label": 4,
+   "wordnet_added": 5,
+   "wordnet_popularity_p8814": 4,
+   "wordnet_popularity_label": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 1,
+   "wordnet below min_sitelinks": 0,
    "name too long": 1,
+   "year before -3500 (year removed)": 1,
    "duplicate name": 1
   },
   "coverage": {
-   "year": 0.510752688172043
+   "year": 0.5078534031413613
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pachisi",
+    "Mensch ärgere dich nicht",
+    "Pachisi"
+   ],
+   [
+    "Chess",
+    "GNU Chess",
+    "Chess"
+   ],
+   [
+    "Backgammon",
+    "Tric Trac",
+    "Backgammon"
+   ]
+  ]
  },
  {
   "id": "boats",
-  "count": 79,
+  "count": 95,
+  "common": 31,
   "counts": {
    "wordnet_raw": 145,
-   "wordnet_added": 138,
-   "wordnet_merged": 7
+   "wordnet_added": 142,
+   "wordnet_popularity_p8814": 109,
+   "wordnet_popularity_label": 16
   },
   "drops": {
-   "wordnet below min_sitelinks": 59
+   "wordnet lemma naming another concept": 27,
+   "wordnet below min_sitelinks": 46,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "bodies-of-water",
-  "count": 328,
+  "count": 364,
+  "common": 208,
   "counts": {
    "wordnet_raw": 437,
-   "wordnet_added": 421,
-   "wordnet_merged": 16
+   "wordnet_added": 430,
+   "wordnet_popularity_p8814": 373,
+   "wordnet_popularity_label": 17
   },
   "drops": {
-   "wordnet below min_sitelinks": 93
+   "wordnet lemma naming another concept": 52,
+   "wordnet below min_sitelinks": 60,
+   "duplicate name": 6
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Colorado River",
+    "Colorado",
+    "Colorado River"
+   ],
+   [
+    "Victoria Falls",
+    "Iguazu",
+    "Victoria Falls"
+   ]
+  ]
  },
  {
   "id": "body-parts",
-  "count": 153,
+  "count": 211,
+  "common": 103,
   "counts": {
-   "wordnet_raw": 383,
-   "wordnet_added": 369,
-   "wordnet_merged": 14
+   "wordnet_raw": 410,
+   "wordnet_added": 396,
+   "wordnet_popularity_p8814": 189,
+   "wordnet_popularity_label": 72
   },
   "drops": {
-   "wordnet below min_sitelinks": 216
+   "wordnet lemma naming another concept": 95,
+   "wordnet below min_sitelinks": 182,
+   "duplicate name": 3
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "bones",
-  "count": 72,
+  "count": 91,
+  "common": 52,
   "counts": {
    "wikidata_raw": 9,
    "wordnet_raw": 117,
-   "wordnet_added": 107,
-   "wordnet_merged": 10
+   "wordnet_added": 106,
+   "wordnet_merged_p8814": 9,
+   "wordnet_merged": 9,
+   "wordnet_popularity_p8814": 75,
+   "wordnet_popularity_label": 13
   },
   "drops": {
-   "wordnet below min_sitelinks": 44
+   "wordnet lemma naming another concept": 17,
+   "wordnet below min_sitelinks": 24
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "boxers",
   "count": 147,
+  "common": 27,
   "counts": {
    "wikidata_raw": 147
   },
@@ -428,48 +1437,117 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Paul",
+    "Jake Paul",
+    "Logan Paul"
+   ],
+   [
+    "Ali",
+    "Laila Ali",
+    "Muhammad Ali"
+   ],
+   [
+    "Jackson",
+    "Quinton Jackson",
+    "Joe Jackson"
+   ]
+  ]
  },
  {
   "id": "branches-of-science",
   "count": 248,
+  "common": 248,
   "counts": {
    "wikidata_raw": 248
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Spirituality",
+    "Religion",
+    "Spirituality"
+   ],
+   [
+    "Science",
+    "Natural science",
+    "Science"
+   ],
+   [
+    "Public relations",
+    "Marketing",
+    "Public relations"
+   ],
+   [
+    "Fine art",
+    "Visual arts",
+    "Fine art"
+   ],
+   [
+    "Islamic Law",
+    "Fiqh",
+    "Sharia"
+   ],
+   [
+    "PR",
+    "Public relations",
+    "Marketing"
+   ],
+   [
+    "History",
+    "history of Spain",
+    "Historiography"
+   ],
+   [
+    "Philosophy",
+    "Indian philosophy",
+    "Philosophy"
+   ]
+  ]
  },
  {
   "id": "brazilian-cities",
-  "count": 182,
+  "count": 183,
+  "common": 117,
   "counts": {
-   "wikidata_raw": 182
+   "wikidata_raw": 183
   },
   "drops": {},
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "breads",
-  "count": 80,
+  "count": 94,
+  "common": 16,
   "counts": {
    "wikidata_raw": 25,
    "wordnet_raw": 112,
-   "wordnet_added": 110,
-   "wordnet_merged": 2
+   "wordnet_added": 109,
+   "wordnet_merged_p8814": 1,
+   "wordnet_merged": 1,
+   "wordnet_popularity_p8814": 64,
+   "wordnet_popularity_label": 7
   },
   "drops": {
-   "wordnet below min_sitelinks": 55
+   "wordnet lemma naming another concept": 6,
+   "wordnet below min_sitelinks": 40
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "bridges",
   "count": 142,
+  "common": 31,
   "counts": {
    "wikidata_raw": 143
   },
@@ -480,163 +1558,492 @@
    "length_km": 0.9507042253521126,
    "year": 0.9225352112676056
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Friendship Bridge",
+    "Danube Bridge",
+    "Friendship Bridge"
+   ]
+  ]
  },
  {
   "id": "british-monarchs",
   "count": 55,
+  "common": 55,
   "counts": {
    "wikidata_raw": 55
   },
   "drops": {},
   "coverage": {
-   "year": 0.9818181818181818
+   "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "England",
+    "Henry VIII of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Richard I of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Charles I of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "George Windsor",
+    "George V",
+    "George VI"
+   ],
+   [
+    "England",
+    "Charles II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Edward VI of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "Britain",
+    "Anne of Great Britain",
+    "George III of Great Britain"
+   ],
+   [
+    "England",
+    "John, King of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "William III of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "James II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "Britain",
+    "George II of Great Britain",
+    "George III of Great Britain"
+   ],
+   [
+    "George Hanover",
+    "George II of Great Britain",
+    "George III of Great Britain"
+   ],
+   [
+    "England",
+    "Edward I of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Richard III of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Henry V of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Henry II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "Britain",
+    "George I of Great Britain",
+    "George III of Great Britain"
+   ],
+   [
+    "George Hanover",
+    "George I of Great Britain",
+    "George III of Great Britain"
+   ],
+   [
+    "England",
+    "Henry VII of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "Henry Tudor",
+    "Henry VII of England",
+    "Henry VIII of England"
+   ],
+   [
+    "England",
+    "Edward III of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Henry I of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Mary II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Edward II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Edward IV of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Henry III of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Henry VI of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Richard II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Henry IV of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "William II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Edward V of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Stephen, King of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Edmund II of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Edgar of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "England",
+    "Edred of England",
+    "Elizabeth I of England"
+   ],
+   [
+    "Edward II",
+    "Edward the Martyr",
+    "Edward II of England"
+   ]
+  ]
  },
  {
   "id": "building-types",
-  "count": 129,
+  "count": 159,
+  "common": 76,
   "counts": {
    "wordnet_raw": 296,
-   "wordnet_added": 267,
-   "wordnet_merged": 28
+   "wordnet_added": 280,
+   "wordnet_popularity_p8814": 199,
+   "wordnet_popularity_label": 43
   },
   "drops": {
-   "wordnet ambiguous merge": 1,
-   "wordnet below min_sitelinks": 138
+   "wordnet lemma naming another concept": 48,
+   "wordnet below min_sitelinks": 117,
+   "duplicate name": 4
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "butterflies-and-moths",
-  "count": 72,
+  "count": 309,
+  "common": 31,
   "counts": {
-   "wikidata_raw": 470,
+   "wikidata_raw": 482,
+   "taxon renamed to common name": 232,
    "wordnet_raw": 93,
-   "wordnet_added": 85,
-   "wordnet_merged": 8
+   "wordnet_added": 53,
+   "wordnet_merged_p8814": 34,
+   "wordnet_merged": 39,
+   "wordnet_merged_label": 5,
+   "wordnet_popularity_p8814": 23,
+   "wordnet_popularity_label": 3
   },
   "drops": {
-   "scientific name only": 415,
-   "wordnet below min_sitelinks": 68
+   "wordnet lemma naming another concept": 8,
+   "wordnet below min_sitelinks": 31,
+   "scientific name only": 188,
+   "duplicate name": 7
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Clothes moth",
+    "Moth",
+    "Clothes moth"
+   ],
+   [
+    "Common tiger",
+    "Monarch",
+    "Common Tiger"
+   ],
+   [
+    "Apollo",
+    "Parnassius apollo",
+    "Apollo"
+   ],
+   [
+    "Tortoiseshell",
+    "Small Tortoiseshell",
+    "Tortoiseshell"
+   ],
+   [
+    "Cabbage white",
+    "Small white",
+    "Large white"
+   ],
+   [
+    "Cabbage butterfly",
+    "Small white",
+    "Large white"
+   ],
+   [
+    "Cabbage white butterfly",
+    "White",
+    "Small white"
+   ],
+   [
+    "Mealmoth",
+    "Mediterranean flour moth",
+    "Meal moth"
+   ],
+   [
+    "Meal moth",
+    "Mediterranean flour moth",
+    "Meal moth"
+   ],
+   [
+    "Flour moth",
+    "Meal moth",
+    "Mediterranean flour moth"
+   ]
+  ]
  },
  {
   "id": "cacti-and-succulents",
-  "count": 11,
+  "count": 19,
+  "common": 6,
   "counts": {
    "wordnet_raw": 39,
-   "wordnet_added": 34,
-   "wordnet_merged": 5
+   "wordnet_added": 39,
+   "wordnet_popularity_p8814": 22,
+   "wordnet_popularity_label": 3
   },
   "drops": {
-   "wordnet below min_sitelinks": 23
+   "wordnet below min_sitelinks": 19,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "cakes",
-  "count": 68,
+  "count": 79,
+  "common": 11,
   "counts": {
    "wikidata_raw": 3,
    "wordnet_raw": 101,
    "wordnet_added": 99,
-   "wordnet_merged": 2
+   "wordnet_merged_label": 1,
+   "wordnet_merged": 1,
+   "wordnet_popularity_p8814": 69,
+   "wordnet_popularity_label": 10
   },
   "drops": {
-   "wordnet below min_sitelinks": 34
+   "wordnet lemma naming another concept": 4,
+   "wordnet below min_sitelinks": 22,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "canadian-cities",
-  "count": 220,
+  "count": 221,
+  "common": 63,
   "counts": {
-   "wikidata_raw": 220
+   "wikidata_raw": 221
   },
   "drops": {},
   "coverage": {
-   "population": 0.8590909090909091
+   "population": 0.8597285067873304
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "candy",
-  "count": 65,
+  "count": 71,
+  "common": 14,
   "counts": {
    "wikidata_raw": 27,
    "wordnet_raw": 62,
-   "wordnet_added": 59,
-   "wordnet_merged": 3
+   "wordnet_added": 61,
+   "wordnet_merged_p8814": 1,
+   "wordnet_merged": 1,
+   "wordnet_popularity_p8814": 37,
+   "wordnet_popularity_label": 11
   },
   "drops": {
-   "wordnet below min_sitelinks": 21
+   "wordnet lemma naming another concept": 3,
+   "wordnet below min_sitelinks": 15,
+   "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "capital-cities",
-  "count": 202,
+  "count": 203,
+  "common": 203,
   "counts": {
-   "wikidata_raw": 202
+   "wikidata_raw": 203
   },
   "drops": {},
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "The Garden City",
+    "Belmopan",
+    "Singapore"
+   ]
+  ]
  },
  {
   "id": "car-brands",
-  "count": 186,
+  "count": 82,
+  "common": 57,
   "counts": {
-   "wikidata_raw": 187
-  },
-  "drops": {
-   "name too long": 1
-  },
-  "coverage": {
-   "year": 0.989247311827957
-  },
-  "rejected": []
- },
- {
-  "id": "car-models",
-  "count": 76,
-  "counts": {
-   "wikidata_raw": 76
+   "wikidata_raw": 82
   },
   "drops": {},
   "coverage": {
-   "year": 0.19736842105263158
+   "year": 0.9878048780487805
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
+ },
+ {
+  "id": "car-models",
+  "count": 84,
+  "common": 9,
+  "counts": {
+   "wikidata_raw": 84
+  },
+  "drops": {},
+  "coverage": {
+   "year": 0.2261904761904762
+  },
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "card-games",
-  "count": 131,
+  "count": 128,
+  "common": 7,
   "counts": {
-   "wikidata_raw": 111,
+   "wikidata_raw": 112,
    "wordnet_raw": 48,
-   "wordnet_added": 26,
-   "wordnet_merged": 22
+   "wordnet_added": 27,
+   "wordnet_merged_p8814": 14,
+   "wordnet_merged": 19,
+   "wordnet_merged_label": 5,
+   "wordnet_popularity_p8814": 5,
+   "wordnet_popularity_label": 13
   },
   "drops": {
-   "wordnet below min_sitelinks": 6
+   "wordnet lemma naming another concept": 20,
+   "wordnet below min_sitelinks": 10,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Contract bridge",
+    "Contract",
+    "Contract bridge"
+   ],
+   [
+    "Twenty-one",
+    "Blackjack",
+    "Twenty-one"
+   ],
+   [
+    "Sevens",
+    "Fantan",
+    "Sevens"
+   ],
+   [
+    "Black Maria",
+    "Hearts",
+    "Black Lady"
+   ],
+   [
+    "Pinochle",
+    "Bezique",
+    "Pinochle"
+   ],
+   [
+    "Blackjack",
+    "Twenty-one",
+    "Blackjack"
+   ],
+   [
+    "President",
+    "Daifugō",
+    "Scum"
+   ]
+  ]
  },
  {
   "id": "castles",
   "count": 161,
+  "common": 30,
   "counts": {
    "wikidata_raw": 163
   },
@@ -646,23 +2053,48 @@
   "coverage": {
    "year": 0.7080745341614907
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "St. George's Castle",
+    "Castle of Saint George",
+    "Elmina Castle"
+   ]
+  ]
  },
  {
   "id": "cat-breeds",
   "count": 94,
+  "common": 11,
   "counts": {
    "wikidata_raw": 94,
    "wordnet_raw": 18,
-   "wordnet_merged": 6
+   "wordnet_merged_p8814": 5,
+   "wordnet_merged": 6,
+   "wordnet_merged_label": 1
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 5
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Javanese",
+    "Oriental Longhair",
+    "Javanese"
+   ],
+   [
+    "Javanese cat",
+    "Oriental Longhair",
+    "Javanese"
+   ]
+  ]
  },
  {
   "id": "cathedrals",
   "count": 188,
+  "common": 41,
   "counts": {
    "wikidata_raw": 205
   },
@@ -673,71 +2105,198 @@
   "coverage": {
    "year": 0.9627659574468085
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "St. Mary's Cathedral",
+    "Lincoln Cathedral",
+    "St. Mary's Cathedral"
+   ],
+   [
+    "National Cathedral",
+    "Washington National Cathedral",
+    "National Cathedral"
+   ],
+   [
+    "Cathedral of the Dormition",
+    "Dormition Cathedral",
+    "Bagrati Cathedral"
+   ],
+   [
+    "St. Mary's Cathedral",
+    "Hildesheim Cathedral",
+    "St. Mary's Cathedral"
+   ],
+   [
+    "London Cathedral",
+    "Southwark Cathedral",
+    "St Paul's Cathedral"
+   ],
+   [
+    "Cathedral of London",
+    "Southwark Cathedral",
+    "St Paul's Cathedral"
+   ],
+   [
+    "St Mary's Cathedral",
+    "Black Church",
+    "St. Mary's Cathedral"
+   ],
+   [
+    "Saint Nicholas Cathedral",
+    "Cathedral of Our Lady Immaculate",
+    "Lala Mustafa Pasha Mosque"
+   ],
+   [
+    "Cathedral of the Assumption of Mary",
+    "Dubrovnik Cathedral",
+    "Hildesheim Cathedral"
+   ],
+   [
+    "St Paul's Cathedral",
+    "St. Paul's Cathedral, Mdina",
+    "St Paul's Cathedral"
+   ]
+  ]
  },
  {
   "id": "cattle-breeds",
   "count": 73,
+  "common": 4,
   "counts": {
    "wikidata_raw": 73
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "cheeses",
-  "count": 99,
+  "count": 100,
+  "common": 13,
   "counts": {
    "wikidata_raw": 76,
    "wordnet_raw": 37,
-   "wordnet_added": 33,
-   "wordnet_merged": 4
+   "wordnet_added": 32,
+   "wordnet_merged_p8814": 4,
+   "wordnet_merged": 5,
+   "wordnet_merged_label": 1,
+   "wordnet_popularity_p8814": 23,
+   "wordnet_popularity_label": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 10
+   "wordnet lemma naming another concept": 1,
+   "wordnet below min_sitelinks": 8
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "chemical-elements",
   "count": 118,
+  "common": 118,
   "counts": {
    "wikidata_raw": 118
   },
-  "drops": {},
+  "drops": {
+   "year before -3500 (year removed)": 4
+  },
   "coverage": {
    "atomic_number": 1.0,
-   "year": 0.9491525423728814
+   "year": 0.9152542372881356
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "chemists",
-  "count": 229,
+  "count": 233,
+  "common": 233,
   "counts": {
-   "wikidata_raw": 229
+   "wikidata_raw": 233
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Curie",
+    "Pierre Curie",
+    "Marie Curie"
+   ],
+   [
+    "Bragg",
+    "William Lawrence Bragg",
+    "William Henry Bragg"
+   ],
+   [
+    "Joliot-Curie",
+    "Frédéric Joliot-Curie",
+    "Irène Joliot-Curie"
+   ],
+   [
+    "Fischer",
+    "Hans Fischer",
+    "Emil Fischer"
+   ],
+   [
+    "Kornberg",
+    "Arthur Kornberg",
+    "Roger D. Kornberg"
+   ],
+   [
+    "Fischer",
+    "Ernst Otto Fischer",
+    "Emil Fischer"
+   ],
+   [
+    "Cori",
+    "Carl Ferdinand Cori",
+    "Gerty Cori"
+   ],
+   [
+    "Black",
+    "James Black",
+    "Joseph Black"
+   ]
+  ]
  },
  {
   "id": "chess-openings",
   "count": 141,
+  "common": 6,
   "counts": {
    "wikidata_raw": 141
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Lopez Opening",
+    "Ruy Lopez",
+    "Lopez Opening"
+   ],
+   [
+    "Italian game",
+    "Giuoco Piano",
+    "Italian Game"
+   ],
+   [
+    "Réti Opening",
+    "Zukertort Opening",
+    "Réti Opening"
+   ]
+  ]
  },
  {
   "id": "chess-players",
   "count": 157,
+  "common": 65,
   "counts": {
    "wikidata_raw": 157
   },
@@ -745,21 +2304,47 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Polgar",
+    "Susan Polgar",
+    "Judit Polgár"
+   ],
+   [
+    "Muzychuk",
+    "Mariya Muzychuk",
+    "Anna Muzychuk"
+   ],
+   [
+    "Polgar",
+    "Sofia Polgar",
+    "Judit Polgár"
+   ]
+  ]
  },
  {
   "id": "chicken-breeds",
   "count": 119,
+  "common": 1,
   "counts": {
    "wikidata_raw": 119
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Kraienköppe",
+    "Breda",
+    "Kraienköppe"
+   ]
+  ]
  },
  {
   "id": "childrens-books",
   "count": 50,
+  "common": 1,
   "counts": {
    "wikidata_raw": 52
   },
@@ -770,11 +2355,13 @@
   "coverage": {
    "year": 0.92
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "chinese-cities",
   "count": 206,
+  "common": 187,
   "counts": {
    "wikidata_raw": 208
   },
@@ -784,120 +2371,267 @@
   "coverage": {
    "population": 0.9902912621359223
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Luzhou",
+    "Hefei",
+    "Luzhou"
+   ],
+   [
+    "Luoyi",
+    "Luoyang",
+    "Jinan"
+   ],
+   [
+    "Süchow",
+    "Xuzhou",
+    "Suzhou"
+   ],
+   [
+    "Chi",
+    "Chizhou",
+    "Beijing"
+   ]
+  ]
  },
  {
   "id": "chinese-dishes",
-  "count": 58,
+  "count": 59,
+  "common": 3,
   "counts": {
-   "wikidata_raw": 59
+   "wikidata_raw": 60
   },
   "drops": {
    "untypeable name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "classic-films",
-  "count": 244,
+  "count": 288,
+  "common": 199,
   "counts": {
-   "wikidata_raw": 245
+   "wikidata_raw": 290
   },
   "drops": {
-   "untypeable name": 1
+   "untypeable name": 1,
+   "name too long": 1
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "clothing",
-  "count": 107,
+  "count": 134,
+  "common": 44,
   "counts": {
    "wordnet_raw": 271,
-   "wordnet_added": 258,
-   "wordnet_merged": 13
+   "wordnet_added": 261,
+   "wordnet_popularity_p8814": 185,
+   "wordnet_popularity_label": 32
   },
   "drops": {
-   "wordnet below min_sitelinks": 151
+   "wordnet lemma naming another concept": 50,
+   "wordnet below min_sitelinks": 125,
+   "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "cocktails",
-  "count": 86,
+  "count": 85,
+  "common": 6,
   "counts": {
    "wikidata_raw": 79,
    "wordnet_raw": 25,
+   "wordnet_merged_p8814": 15,
    "wordnet_merged": 15,
-   "wordnet_added": 10
+   "wordnet_added": 10,
+   "wordnet_popularity_p8814": 5,
+   "wordnet_popularity_label": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 3
+   "wordnet below min_sitelinks": 4
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "coffee-drinks",
-  "count": 14,
+  "count": 16,
+  "common": 6,
   "counts": {
    "wikidata_raw": 3,
    "wordnet_raw": 16,
-   "wordnet_added": 16
+   "wordnet_added": 16,
+   "wordnet_popularity_p8814": 12,
+   "wordnet_popularity_label": 1
   },
   "drops": {
-   "wordnet below min_sitelinks": 5
+   "wordnet lemma naming another concept": 2,
+   "wordnet below min_sitelinks": 3
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "colors",
-  "count": 96,
+  "count": 85,
+  "common": 24,
   "counts": {
    "wikidata_raw": 63,
-   "wordnet_raw": 91,
-   "wordnet_merged": 31,
-   "wordnet_added": 58
+   "wordnet_raw": 106,
+   "wordnet_added": 80,
+   "wordnet_merged_label": 8,
+   "wordnet_merged": 26,
+   "wordnet_merged_p8814": 18,
+   "wordnet_popularity_p8814": 16,
+   "wordnet_popularity_label": 23
   },
   "drops": {
-   "wordnet ambiguous merge": 2,
-   "wordnet below min_sitelinks": 25
+   "wordnet lemma naming another concept": 38,
+   "wordnet below min_sitelinks": 56,
+   "dropped by overrides.yaml": 1,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Cerulean",
+    "Azure",
+    "Cerulean"
+   ],
+   [
+    "Ecru",
+    "Beige",
+    "Ecru"
+   ],
+   [
+    "Bordeaux",
+    "Wine",
+    "Bordeaux"
+   ],
+   [
+    "Burgundy",
+    "Wine",
+    "Burgundy"
+   ],
+   [
+    "Wine red",
+    "Wine",
+    "Burgundy"
+   ],
+   [
+    "Claret",
+    "Bordeaux",
+    "Wine"
+   ],
+   [
+    "Cardinal",
+    "Carmine",
+    "Cardinal"
+   ],
+   [
+    "Lemon yellow",
+    "Lemon",
+    "Gamboge"
+   ]
+  ]
  },
  {
   "id": "comets",
-  "count": 86,
+  "count": 89,
+  "common": 7,
   "counts": {
-   "wikidata_raw": 86
+   "wikidata_raw": 89
   },
   "drops": {},
   "coverage": {
-   "year": 0.9767441860465116
+   "year": 0.9775280898876404
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "comic-characters",
-  "count": 164,
+  "count": 165,
+  "common": 56,
   "counts": {
-   "wikidata_raw": 165
+   "wikidata_raw": 166
   },
   "drops": {
    "untypeable name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Anakin Skywalker",
+    "Darth Vader",
+    "Anakin Skywalker"
+   ],
+   [
+    "Mouse",
+    "Minnie Mouse",
+    "Mickey Mouse"
+   ],
+   [
+    "Uchiha",
+    "Itachi Uchiha",
+    "Sasuke Uchiha"
+   ],
+   [
+    "Uchiha",
+    "Madara Uchiha",
+    "Sasuke Uchiha"
+   ],
+   [
+    "Fett",
+    "Jango Fett",
+    "Boba Fett"
+   ],
+   [
+    "Skywalker",
+    "Anakin Skywalker",
+    "Luke Skywalker"
+   ],
+   [
+    "Darth Vader",
+    "Anakin Skywalker",
+    "Darth Vader"
+   ],
+   [
+    "Iron Man",
+    "War Machine",
+    "Iron Man"
+   ],
+   [
+    "Gordon",
+    "Flash Gordon",
+    "Jim Gordon"
+   ],
+   [
+    "Cat",
+    "Black Cat",
+    "Catwoman"
+   ]
+  ]
  },
  {
   "id": "comic-strips",
   "count": 59,
+  "common": 1,
   "counts": {
    "wikidata_raw": 59
   },
@@ -905,11 +2639,13 @@
   "coverage": {
    "year": 0.7966101694915254
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "composers",
   "count": 178,
+  "common": 178,
   "counts": {
    "wikidata_raw": 178
   },
@@ -917,74 +2653,156 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Strauss",
+    "Johann Strauss II",
+    "Richard Strauss"
+   ],
+   [
+    "Schumann",
+    "Clara Schumann",
+    "Robert Schumann"
+   ],
+   [
+    "Bach",
+    "Carl Philipp Emanuel Bach",
+    "Johann Sebastian Bach"
+   ],
+   [
+    "Williams",
+    "Hank Williams",
+    "John Williams"
+   ],
+   [
+    "Bach",
+    "Johann Christian Bach",
+    "Johann Sebastian Bach"
+   ],
+   [
+    "Scarlatti",
+    "Alessandro Scarlatti",
+    "Domenico Scarlatti"
+   ],
+   [
+    "Williams",
+    "Ralph Vaughan Williams",
+    "John Williams"
+   ]
+  ]
  },
  {
   "id": "constellations",
   "count": 86,
+  "common": 86,
   "counts": {
    "wikidata_raw": 86
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "containers",
-  "count": 184,
+  "count": 196,
+  "common": 119,
   "counts": {
    "wordnet_raw": 748,
-   "wordnet_added": 692,
-   "wordnet_merged": 54
+   "wordnet_added": 713,
+   "wordnet_popularity_p8814": 350,
+   "wordnet_popularity_label": 159
   },
   "drops": {
-   "wordnet ambiguous merge": 2,
-   "wordnet below min_sitelinks": 508
+   "wordnet lemma naming another concept": 137,
+   "wordnet below min_sitelinks": 512,
+   "duplicate name": 5
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Bike",
+    "Motorcycle",
+    "Bicycle"
+   ],
+   [
+    "Waggon",
+    "Wagon",
+    "Beach wagon"
+   ]
+  ]
  },
  {
   "id": "cookies-and-biscuits",
   "count": 58,
+  "common": 2,
   "counts": {
-   "wikidata_raw": 28,
+   "wikidata_raw": 29,
    "wordnet_raw": 30,
-   "wordnet_added": 30
+   "wordnet_added": 29,
+   "wordnet_popularity_p8814": 18,
+   "wordnet_popularity_label": 2
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 2
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "countries",
-  "count": 196,
+  "count": 197,
+  "common": 197,
   "counts": {
-   "wikidata_raw": 196
+   "wikidata_raw": 197
   },
   "drops": {},
   "coverage": {
    "area_km2": 1.0,
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "SA",
+    "Saudi Arabia",
+    "South Africa"
+   ],
+   [
+    "Congo",
+    "Republic of the Congo",
+    "Democratic Republic of the Congo"
+   ]
+  ]
  },
  {
   "id": "countries-of-africa",
-  "count": 53,
+  "count": 54,
+  "common": 54,
   "counts": {
-   "wikidata_raw": 53
+   "wikidata_raw": 54
   },
   "drops": {},
   "coverage": {
    "area_km2": 1.0,
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Congo",
+    "Republic of the Congo",
+    "Democratic Republic of the Congo"
+   ]
+  ]
  },
  {
   "id": "countries-of-asia",
   "count": 48,
+  "common": 48,
   "counts": {
    "wikidata_raw": 48
   },
@@ -993,11 +2811,13 @@
    "area_km2": 1.0,
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "countries-of-europe",
   "count": 49,
+  "common": 49,
   "counts": {
    "wikidata_raw": 49
   },
@@ -1006,37 +2826,185 @@
    "area_km2": 1.0,
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "currencies",
   "count": 194,
+  "common": 160,
   "counts": {
    "wikidata_raw": 194
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Ruble",
+    "Russian ruble",
+    "Ruble"
+   ],
+   [
+    "Dollar",
+    "Australian dollar",
+    "United States dollar"
+   ],
+   [
+    "Dollar",
+    "New Zealand dollar",
+    "United States dollar"
+   ],
+   [
+    "Dollar",
+    "Singapore dollar",
+    "United States dollar"
+   ],
+   [
+    "German mark",
+    "Deutsche Mark",
+    "German mark"
+   ],
+   [
+    "Dinar",
+    "Serbian dinar",
+    "Dinar"
+   ],
+   [
+    "Denar",
+    "Macedonian denar",
+    "Dinar"
+   ],
+   [
+    "Rupee",
+    "Nepalese rupee",
+    "Indian rupee"
+   ],
+   [
+    "Dollar",
+    "Hong Kong dollar",
+    "United States dollar"
+   ],
+   [
+    "Dirham",
+    "United Arab Emirates dirham",
+    "Dirham"
+   ],
+   [
+    "Dinar",
+    "Algerian dinar",
+    "Dinar"
+   ],
+   [
+    "Denar",
+    "Dirham",
+    "Dinar"
+   ],
+   [
+    "Dinar",
+    "Dirham",
+    "Dinar"
+   ],
+   [
+    "Peso",
+    "Philippine peso",
+    "Peso"
+   ],
+   [
+    "Soʻm",
+    "Uzbek som",
+    "Kyrgyz som"
+   ],
+   [
+    "Dinar",
+    "Jordanian dinar",
+    "Dinar"
+   ],
+   [
+    "Peso",
+    "Colombian peso",
+    "Peso"
+   ],
+   [
+    "Rupee",
+    "Seychellois rupee",
+    "Indian rupee"
+   ],
+   [
+    "Dinar",
+    "Libyan dinar",
+    "Dinar"
+   ],
+   [
+    "Rupee",
+    "Mauritian rupee",
+    "Indian rupee"
+   ],
+   [
+    "Franc",
+    "CFP Franc",
+    "Swiss franc"
+   ],
+   [
+    "Dollar",
+    "Cayman Islands dollar",
+    "United States dollar"
+   ],
+   [
+    "Penny",
+    "Pfennig",
+    "Pound sterling"
+   ]
+  ]
  },
  {
   "id": "dances",
-  "count": 259,
+  "count": 255,
+  "common": 22,
   "counts": {
    "wikidata_raw": 247,
    "wordnet_raw": 56,
-   "wordnet_merged": 38,
-   "wordnet_added": 18
+   "wordnet_added": 24,
+   "wordnet_merged_label": 8,
+   "wordnet_merged": 31,
+   "wordnet_merged_p8814": 23,
+   "wordnet_popularity_p8814": 2,
+   "wordnet_popularity_label": 10
   },
   "drops": {
-   "wordnet below min_sitelinks": 4,
-   "duplicate name": 2
+   "wordnet lemma naming another concept": 6,
+   "wordnet below min_sitelinks": 12,
+   "duplicate name": 4
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Rumba",
+    "Rhumba",
+    "Rumba"
+   ],
+   [
+    "Tap dance",
+    "Gigue",
+    "Tap dance"
+   ],
+   [
+    "Rumba",
+    "Cuban rumba",
+    "Rumba"
+   ],
+   [
+    "Rhumba",
+    "Rumba",
+    "Rhumba"
+   ]
+  ]
  },
  {
   "id": "dc-characters",
   "count": 179,
+  "common": 10,
   "counts": {
    "wikidata_raw": 181
   },
@@ -1044,25 +3012,336 @@
    "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Clark Kent",
+    "Superman",
+    "Clark Kent"
+   ],
+   [
+    "Kara Zor-El",
+    "Supergirl",
+    "Kara Zor-El"
+   ],
+   [
+    "Shazam",
+    "Captain Marvel",
+    "Shazam"
+   ],
+   [
+    "Shazam!",
+    "Captain Marvel",
+    "Shazam"
+   ],
+   [
+    "Flash",
+    "Barry Allen",
+    "Flash"
+   ],
+   [
+    "The Flash",
+    "Barry Allen",
+    "Flash"
+   ],
+   [
+    "Nightwing",
+    "Dick Grayson",
+    "Nightwing"
+   ],
+   [
+    "Gordon",
+    "Barbara Gordon",
+    "Jim Gordon"
+   ],
+   [
+    "Batgirl",
+    "Barbara Gordon",
+    "Batgirl"
+   ],
+   [
+    "Spectre",
+    "Hal Jordan",
+    "Spectre"
+   ],
+   [
+    "Parallax",
+    "Hal Jordan",
+    "Parallax"
+   ],
+   [
+    "Green Lantern",
+    "Hal Jordan",
+    "Green Lantern"
+   ],
+   [
+    "Robin",
+    "Tim Drake",
+    "Robin"
+   ],
+   [
+    "Batman",
+    "Tim Drake",
+    "Batman"
+   ],
+   [
+    "Robin",
+    "Jason Todd",
+    "Robin"
+   ],
+   [
+    "Red Hood",
+    "Jason Todd",
+    "Red Hood"
+   ],
+   [
+    "Robin",
+    "Damian Wayne",
+    "Robin"
+   ],
+   [
+    "Batman",
+    "Damian Wayne",
+    "Batman"
+   ],
+   [
+    "Nightwing",
+    "Damian Wayne",
+    "Nightwing"
+   ],
+   [
+    "Flash",
+    "Wally West",
+    "Flash"
+   ],
+   [
+    "Kid Flash",
+    "Wally West",
+    "Kid Flash"
+   ],
+   [
+    "The Flash",
+    "Wally West",
+    "Flash"
+   ],
+   [
+    "Ghul",
+    "Talia al Ghul",
+    "Ra's al Ghul"
+   ],
+   [
+    "Supergirl",
+    "Kara Zor-El",
+    "Supergirl"
+   ],
+   [
+    "Nightwing",
+    "Power Girl",
+    "Nightwing"
+   ],
+   [
+    "Supergirl",
+    "Power Girl",
+    "Supergirl"
+   ],
+   [
+    "Kara Zor-El",
+    "Power Girl",
+    "Kara Zor-El"
+   ],
+   [
+    "Flamebird",
+    "Jimmy Olsen",
+    "Kara Zor-El"
+   ],
+   [
+    "Robin",
+    "Stephanie Brown",
+    "Robin"
+   ],
+   [
+    "Batgirl",
+    "Stephanie Brown",
+    "Batgirl"
+   ],
+   [
+    "Clark Joseph Kent",
+    "Clark Kent",
+    "Superman"
+   ],
+   [
+    "Allen",
+    "Bart Allen",
+    "Barry Allen"
+   ],
+   [
+    "Flash",
+    "Bart Allen",
+    "Flash"
+   ],
+   [
+    "Kid Flash",
+    "Bart Allen",
+    "Kid Flash"
+   ],
+   [
+    "The Flash",
+    "Bart Allen",
+    "Flash"
+   ],
+   [
+    "Green Lantern",
+    "John Stewart",
+    "Green Lantern"
+   ],
+   [
+    "Reverse-Flash",
+    "Eobard Thawne",
+    "Reverse-Flash"
+   ],
+   [
+    "Green Lantern",
+    "Guy Gardner",
+    "Green Lantern"
+   ],
+   [
+    "Batgirl",
+    "Cassandra Cain",
+    "Batgirl"
+   ],
+   [
+    "Flash",
+    "Jay Garrick",
+    "Flash"
+   ],
+   [
+    "The Flash",
+    "Jay Garrick",
+    "Flash"
+   ],
+   [
+    "Green Lantern",
+    "Alan Scott",
+    "Green Lantern"
+   ],
+   [
+    "Strange",
+    "Adam Strange",
+    "Hugo Strange"
+   ],
+   [
+    "Batgirl",
+    "Huntress",
+    "Batgirl"
+   ],
+   [
+    "Reverse-Flash",
+    "Zoom",
+    "Reverse-Flash"
+   ],
+   [
+    "Green Lantern",
+    "Kyle Rayner",
+    "Green Lantern"
+   ],
+   [
+    "The Demon",
+    "Etrigan the Demon",
+    "Ra's al Ghul"
+   ],
+   [
+    "Wonder Girl",
+    "Donna Troy",
+    "Wonder Girl"
+   ],
+   [
+    "Captain Marvel",
+    "Mary Marvel",
+    "Captain Marvel"
+   ],
+   [
+    "Wayne",
+    "Martha Wayne",
+    "Damian Wayne"
+   ],
+   [
+    "Shazam",
+    "Captain Marvel Jr.",
+    "Shazam"
+   ],
+   [
+    "Wayne",
+    "Thomas Wayne",
+    "Damian Wayne"
+   ],
+   [
+    "Kent",
+    "Conner Kent",
+    "Clark Kent"
+   ],
+   [
+    "Superboy",
+    "Conner Kent",
+    "Superboy"
+   ],
+   [
+    "Superman",
+    "Conner Kent",
+    "Superman"
+   ],
+   [
+    "Speedy",
+    "Roy Harper",
+    "Speedy"
+   ],
+   [
+    "Roy Harper",
+    "Speedy",
+    "Roy Harper"
+   ],
+   [
+    "Bart Allen",
+    "Kid Flash",
+    "Bart Allen"
+   ],
+   [
+    "Wally West",
+    "Kid Flash",
+    "Wally West"
+   ],
+   [
+    "Green Lantern",
+    "Jessica Cruz",
+    "Green Lantern"
+   ]
+  ]
  },
  {
   "id": "department-stores-and-retailers",
-  "count": 112,
+  "count": 113,
+  "common": 7,
   "counts": {
-   "wikidata_raw": 113
+   "wikidata_raw": 114
   },
   "drops": {
    "duplicate name": 1
   },
   "coverage": {
-   "year": 0.9821428571428571
+   "year": 0.9823008849557522
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Co-op",
+    "The Co-operative Group",
+    "Coop Cooperative"
+   ]
+  ]
  },
  {
   "id": "deserts",
   "count": 134,
+  "common": 30,
   "counts": {
    "wikidata_raw": 137
   },
@@ -1073,36 +3352,69 @@
   "coverage": {
    "area_km2": 0.5223880597014925
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Amargosa Desert",
+    "Death Valley",
+    "Amargosa Desert"
+   ],
+   [
+    "Arabian Desert",
+    "Eastern Desert",
+    "Arabian Desert"
+   ],
+   [
+    "Thar Desert",
+    "Cholistan Desert",
+    "Thar Desert"
+   ],
+   [
+    "Black Desert",
+    "Harrat al-Sham",
+    "Black Desert"
+   ]
+  ]
  },
  {
   "id": "desserts",
-  "count": 80,
+  "count": 86,
+  "common": 8,
   "counts": {
    "wikidata_raw": 37,
    "wordnet_raw": 62,
    "wordnet_added": 58,
-   "wordnet_merged": 4
+   "wordnet_merged_label": 1,
+   "wordnet_merged": 2,
+   "wordnet_merged_p8814": 1,
+   "wordnet_popularity_p8814": 50,
+   "wordnet_popularity_label": 5
   },
   "drops": {
-   "wordnet below min_sitelinks": 15
+   "wordnet lemma naming another concept": 4,
+   "wordnet below min_sitelinks": 7,
+   "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "dinosaurs",
-  "count": 126,
+  "count": 127,
+  "common": 35,
   "counts": {
-   "wikidata_raw": 126
+   "wikidata_raw": 127
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "diseases",
   "count": 169,
+  "common": 100,
   "counts": {
    "wikidata_raw": 173
   },
@@ -1110,45 +3422,177 @@
    "name too long": 4
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "AS",
+    "Angelman syndrome",
+    "Ankylosing spondylitis"
+   ],
+   [
+    "AS",
+    "Aortic valve stenosis",
+    "Ankylosing spondylitis"
+   ],
+   [
+    "SJS",
+    "Stevens-Johnson syndrome",
+    "Sjögren's syndrome"
+   ]
+  ]
  },
  {
   "id": "dishes",
   "count": 141,
+  "common": 53,
   "counts": {
    "wikidata_raw": 141
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Ceebu jen",
+    "Thieboudienne",
+    "Jollof rice"
+   ],
+   [
+    "Ceebu jën",
+    "Thieboudienne",
+    "Jollof rice"
+   ]
+  ]
  },
  {
   "id": "disney-animated-films",
-  "count": 77,
+  "count": 86,
+  "common": 37,
   "counts": {
-   "wikidata_raw": 77
+   "wikidata_raw": 87
   },
-  "drops": {},
+  "drops": {
+   "future year": 1
+  },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "dog-breeds",
   "count": 421,
+  "common": 37,
   "counts": {
    "wikidata_raw": 421,
    "wordnet_raw": 189,
-   "wordnet_merged": 132
+   "wordnet_merged_p8814": 74,
+   "wordnet_merged": 119,
+   "wordnet_merged_label": 45
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 16
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "American Akita",
+    "Akita",
+    "American Akita"
+   ],
+   [
+    "American pit bull terrier",
+    "American Staffordshire Terrier",
+    "American Pit Bull Terrier"
+   ],
+   [
+    "Cocker Spaniel",
+    "English Cocker Spaniel",
+    "Cocker spaniel"
+   ],
+   [
+    "Cocker spaniel",
+    "English Cocker Spaniel",
+    "Cocker spaniel"
+   ],
+   [
+    "Belgian Malinois",
+    "Belgian Shepherd",
+    "Belgian Malinois"
+   ],
+   [
+    "Cocker Spaniel",
+    "American Cocker Spaniel",
+    "Cocker spaniel"
+   ],
+   [
+    "Italian Mastiff",
+    "Neapolitan Mastiff",
+    "Cane Corso"
+   ],
+   [
+    "Petit Brabançon",
+    "Griffon Bruxellois",
+    "Petit brabançon"
+   ],
+   [
+    "Black-and-tan terrier",
+    "Manchester Terrier",
+    "Black and Tan Terrier"
+   ],
+   [
+    "Belgian Shepherd Dog",
+    "Groenendael",
+    "Belgian Shepherd"
+   ],
+   [
+    "King Charles Spaniel",
+    "English Toy Terrier",
+    "King Charles Spaniel"
+   ],
+   [
+    "Portuguese Watch Dog",
+    "Portuguese Cattle Dog",
+    "Rafeiro do Alentejo"
+   ],
+   [
+    "Setter",
+    "Irish Red and White Setter",
+    "Irish Setter"
+   ],
+   [
+    "Irish Setter",
+    "Irish Red and White Setter",
+    "Irish Setter"
+   ],
+   [
+    "Vizsla",
+    "Wirehaired Vizsla",
+    "Vizsla"
+   ],
+   [
+    "Polish Hound",
+    "Polish Hunting Dog",
+    "Polish Hound"
+   ],
+   [
+    "Bull-terrier",
+    "Bull and Terrier",
+    "Bull Terrier"
+   ],
+   [
+    "Bull & Terrier",
+    "Bull and Terrier",
+    "Bull Terrier"
+   ]
+  ]
  },
  {
   "id": "dynasties",
   "count": 195,
+  "common": 85,
   "counts": {
    "wikidata_raw": 196
   },
@@ -1158,48 +3602,141 @@
   "coverage": {
    "year": 0.7076923076923077
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Chou Empire",
+    "Western Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Zhou Empire",
+    "Western Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Chou Kingdom",
+    "Western Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Zhou Kingdom",
+    "Western Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Chou Empire",
+    "Eastern Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Zhou Empire",
+    "Eastern Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Chou Dynasty",
+    "Eastern Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Chou Kingdom",
+    "Eastern Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Zhou Dynasty",
+    "Eastern Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Zhou Kingdom",
+    "Eastern Zhou",
+    "Zhou dynasty"
+   ],
+   [
+    "Kingdom of Zhou",
+    "Eastern Zhou",
+    "Western Zhou"
+   ]
+  ]
  },
  {
   "id": "egyptian-deities",
   "count": 123,
+  "common": 37,
   "counts": {
    "wikidata_raw": 123
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Amon-Ra",
+    "Amun-Ra",
+    "Amun"
+   ]
+  ]
  },
  {
   "id": "emotions",
-  "count": 146,
+  "count": 176,
+  "common": 111,
   "counts": {
    "wordnet_raw": 444,
-   "wordnet_added": 401,
-   "wordnet_merged": 42
+   "wordnet_added": 437,
+   "wordnet_popularity_p8814": 102,
+   "wordnet_popularity_label": 202
   },
   "drops": {
-   "wordnet ambiguous merge": 1,
-   "wordnet below min_sitelinks": 255
+   "wordnet lemma naming another concept": 156,
+   "wordnet below min_sitelinks": 247,
+   "duplicate name": 14
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Torment",
+    "Anguish",
+    "Harassment"
+   ],
+   [
+    "Torment",
+    "Agony",
+    "Harassment"
+   ],
+   [
+    "Choler",
+    "Irritability",
+    "Anger"
+   ],
+   [
+    "Uneasiness",
+    "Self-consciousness",
+    "Edginess"
+   ]
+  ]
  },
  {
   "id": "english-counties",
   "count": 51,
+  "common": 47,
   "counts": {
    "wikidata_raw": 51
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "explorers",
-  "count": 108,
+  "count": 109,
+  "common": 109,
   "counts": {
-   "wikidata_raw": 110
+   "wikidata_raw": 111
   },
   "drops": {
    "name too long": 2
@@ -1207,50 +3744,106 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "f1-drivers",
-  "count": 72,
+  "count": 78,
+  "common": 73,
   "counts": {
-   "wikidata_raw": 72
+   "wikidata_raw": 78
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Hill",
+    "Graham Hill",
+    "Damon Hill"
+   ],
+   [
+    "Rosberg",
+    "Keke Rosberg",
+    "Nico Rosberg"
+   ],
+   [
+    "Schumacher",
+    "Mick Schumacher",
+    "Michael Schumacher"
+   ],
+   [
+    "Hill",
+    "Phil Hill",
+    "Damon Hill"
+   ],
+   [
+    "Piquet",
+    "Nelson Piquet Jr.",
+    "Nelson Piquet"
+   ],
+   [
+    "Nelson Piquet",
+    "Nelson Piquet Jr.",
+    "Nelson Piquet"
+   ],
+   [
+    "Villeneuve",
+    "Gilles Villeneuve",
+    "Jacques Villeneuve"
+   ]
+  ]
  },
  {
   "id": "fabrics",
-  "count": 168,
+  "count": 136,
+  "common": 22,
   "counts": {
    "wordnet_raw": 283,
-   "wordnet_added": 279,
-   "wordnet_merged": 4
+   "wordnet_added": 264,
+   "wordnet_popularity_p8814": 110,
+   "wordnet_popularity_label": 64
   },
   "drops": {
-   "wordnet below min_sitelinks": 111
+   "wordnet lemma naming another concept": 43,
+   "wordnet below min_sitelinks": 127,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Canvass",
+    "Canvas",
+    "Sail"
+   ]
+  ]
  },
  {
   "id": "farm-animals",
-  "count": 11,
+  "count": 7,
+  "common": 5,
   "counts": {
    "wordnet_raw": 19,
-   "wordnet_added": 19
+   "wordnet_added": 15,
+   "wordnet_popularity_p8814": 4,
+   "wordnet_popularity_label": 8
   },
   "drops": {
+   "wordnet lemma naming another concept": 6,
    "wordnet below min_sitelinks": 8
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "fashion-brands",
   "count": 58,
+  "common": 16,
   "counts": {
    "wikidata_raw": 58
   },
@@ -1258,13 +3851,15 @@
   "coverage": {
    "year": 0.9827586206896551
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "fashion-designers",
-  "count": 110,
+  "count": 118,
+  "common": 68,
   "counts": {
-   "wikidata_raw": 111
+   "wikidata_raw": 119
   },
   "drops": {
    "untypeable name": 1
@@ -1272,11 +3867,54 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Kardashian",
+    "Khloé Kardashian",
+    "Kim Kardashian"
+   ],
+   [
+    "Versace",
+    "Gianni Versace",
+    "Donatella Versace"
+   ],
+   [
+    "Williams",
+    "Vanessa Williams",
+    "Pharrell Williams"
+   ],
+   [
+    "Kardashian",
+    "Kourtney Kardashian",
+    "Kim Kardashian"
+   ],
+   [
+    "Wang",
+    "Jackson Wang",
+    "Vera Wang"
+   ],
+   [
+    "Jackson",
+    "Jackson Wang",
+    "Janet Jackson"
+   ],
+   [
+    "Olsen",
+    "Ashley Olsen",
+    "Mary-Kate Olsen"
+   ],
+   [
+    "Hilton",
+    "Nicky Hilton",
+    "Paris Hilton"
+   ]
+  ]
  },
  {
   "id": "fast-food-chains",
   "count": 97,
+  "common": 13,
   "counts": {
    "wikidata_raw": 97
   },
@@ -1284,138 +3922,279 @@
   "coverage": {
    "year": 0.979381443298969
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Burger King",
+    "Hungry Jack's",
+    "Burger King"
+   ]
+  ]
  },
  {
   "id": "film-directors",
-  "count": 168,
+  "count": 171,
+  "common": 171,
   "counts": {
-   "wikidata_raw": 168
+   "wikidata_raw": 171
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Stewart",
+    "James Stewart",
+    "Kristen Stewart"
+   ],
+   [
+    "Stewart",
+    "Patrick Stewart",
+    "Kristen Stewart"
+   ],
+   [
+    "Burton",
+    "Richard Burton",
+    "Tim Burton"
+   ]
+  ]
  },
  {
   "id": "film-genres",
   "count": 115,
+  "common": 24,
   "counts": {
    "wikidata_raw": 115
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Erotic film",
+    "Pornographic film",
+    "Erotic film"
+   ]
+  ]
  },
  {
   "id": "films-1970s",
-  "count": 203,
+  "count": 247,
+  "common": 70,
   "counts": {
-   "wikidata_raw": 208
+   "wikidata_raw": 253
   },
   "drops": {
-   "name too long": 2,
+   "name too long": 3,
    "untypeable name": 3
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "films-1980s",
-  "count": 250,
+  "count": 359,
+  "common": 109,
   "counts": {
-   "wikidata_raw": 258
+   "wikidata_raw": 369
   },
   "drops": {
-   "name too long": 7,
+   "name too long": 9,
    "untypeable name": 1
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "films-1990s",
-  "count": 144,
+  "count": 295,
+  "common": 195,
   "counts": {
-   "wikidata_raw": 146
+   "wikidata_raw": 298
   },
   "drops": {
-   "name too long": 2
+   "name too long": 3
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "The Postman",
+    "Il Postino: The Postman",
+    "The Postman"
+   ]
+  ]
  },
  {
   "id": "films-2000s",
-  "count": 207,
+  "count": 387,
+  "common": 362,
   "counts": {
-   "wikidata_raw": 214
+   "wikidata_raw": 407
   },
   "drops": {
-   "name too long": 6,
-   "untypeable name": 1
+   "name too long": 17,
+   "untypeable name": 3
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Fast & Furious",
+    "The Fast and the Furious",
+    "Fast & Furious"
+   ]
+  ]
  },
  {
   "id": "films-2010s",
-  "count": 202,
+  "count": 395,
+  "common": 368,
   "counts": {
-   "wikidata_raw": 207
+   "wikidata_raw": 409
   },
   "drops": {
-   "name too long": 4,
+   "name too long": 13,
    "untypeable name": 1
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Everest",
+    "Abominable",
+    "Everest"
+   ],
+   [
+    "Kingsman",
+    "Kingsman: The Golden Circle",
+    "Kingsman: The Secret Service"
+   ]
+  ]
  },
  {
   "id": "fish",
-  "count": 110,
+  "count": 255,
+  "common": 94,
   "counts": {
    "wikidata_raw": 29,
+   "taxon renamed to common name": 11,
    "wordnet_raw": 615,
-   "wordnet_added": 528,
-   "wordnet_merged": 87
+   "wordnet_added": 556,
+   "wordnet_merged_p8814": 24,
+   "wordnet_merged": 29,
+   "wordnet_merged_label": 5,
+   "wordnet_popularity_p8814": 360,
+   "wordnet_popularity_label": 68
   },
   "drops": {
-   "scientific name only": 15,
-   "wordnet below min_sitelinks": 432
+   "wordnet lemma naming another concept": 121,
+   "wordnet below min_sitelinks": 328,
+   "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pickerel",
+    "Pike",
+    "Pickerel"
+   ],
+   [
+    "Bullhead",
+    "Wels catfish",
+    "Bullhead"
+   ],
+   [
+    "Eel",
+    "European eel",
+    "Eel"
+   ],
+   [
+    "Mackerel",
+    "Atlantic mackerel",
+    "Mackerel"
+   ],
+   [
+    "Salmon trout",
+    "Rainbow trout",
+    "Brown trout"
+   ],
+   [
+    "White sturgeon",
+    "Pacific sturgeon",
+    "Beluga"
+   ]
+  ]
  },
  {
   "id": "flowers",
-  "count": 69,
+  "count": 168,
+  "common": 58,
   "counts": {
    "wordnet_raw": 460,
-   "wordnet_added": 421,
-   "wordnet_merged": 38
+   "wordnet_added": 460,
+   "wordnet_popularity_p8814": 268,
+   "wordnet_popularity_label": 26
   },
   "drops": {
-   "wordnet ambiguous merge": 1,
-   "wordnet below min_sitelinks": 352
+   "wordnet lemma naming another concept": 6,
+   "wordnet below min_sitelinks": 284,
+   "duplicate name": 8
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Cornflower",
+    "Strawflower",
+    "Cornflower"
+   ],
+   [
+    "Gillyflower",
+    "Carnation",
+    "Gillyflower"
+   ],
+   [
+    "Catchfly",
+    "Silene",
+    "Lychnis"
+   ],
+   [
+    "Bachelor's button",
+    "Globe amaranth",
+    "Cornflower"
+   ],
+   [
+    "Bladder campion",
+    "White campion",
+    "Bladder campion"
+   ],
+   [
+    "Helleborine",
+    "Rattlesnake plantain",
+    "Helleborine"
+   ]
+  ]
  },
  {
   "id": "football-clubs",
   "count": 132,
+  "common": 132,
   "counts": {
    "wikidata_raw": 132
   },
@@ -1423,40 +4202,157 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "The Blues",
+    "Everton F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "City",
+    "Leicester City F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "United",
+    "Leeds United F.C.",
+    "West Ham United F.C."
+   ],
+   [
+    "SFC",
+    "Southampton F.C.",
+    "Sevilla FC"
+   ],
+   [
+    "S.F.C.",
+    "Southampton F.C.",
+    "Sevilla FC"
+   ],
+   [
+    "The Eagles",
+    "Crystal Palace F.C.",
+    "Eintracht Frankfurt"
+   ],
+   [
+    "VCF",
+    "Villarreal CF",
+    "Valencia CF"
+   ],
+   [
+    "The Wolves",
+    "VfL Wolfsburg",
+    "Wolverhampton Wanderers F.C."
+   ],
+   [
+    "City",
+    "Swansea City A.F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "The Reds",
+    "Nottingham Forest F.C.",
+    "Liverpool F.C."
+   ],
+   [
+    "City",
+    "Birmingham City F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "Blues",
+    "Birmingham City F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "Albion",
+    "Brighton & Hove Albion F.C.",
+    "West Bromwich Albion F.C."
+   ],
+   [
+    "City",
+    "Stoke City F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "City",
+    "Cardiff City F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "City",
+    "Norwich City F.C.",
+    "Manchester City F.C."
+   ],
+   [
+    "Wanderers",
+    "Bolton Wanderers F.C.",
+    "Wolverhampton Wanderers F.C."
+   ],
+   [
+    "The Hoops",
+    "Queens Park Rangers F.C.",
+    "Celtic F.C."
+   ],
+   [
+    "City",
+    "Hull City A.F.C.",
+    "Manchester City F.C."
+   ]
+  ]
  },
  {
   "id": "footballers",
-  "count": 163,
+  "count": 165,
+  "common": 165,
   "counts": {
-   "wikidata_raw": 163
+   "wikidata_raw": 165
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Ronaldo",
+    "Cristiano Ronaldo",
+    "Ronaldo"
+   ],
+   [
+    "Müller",
+    "Gerd Müller",
+    "Thomas Müller"
+   ]
+  ]
  },
  {
   "id": "footwear",
-  "count": 51,
+  "count": 52,
+  "common": 7,
   "counts": {
    "wikidata_raw": 11,
    "wordnet_raw": 54,
-   "wordnet_added": 52,
-   "wordnet_merged": 2
+   "wordnet_added": 50,
+   "wordnet_merged_p8814": 1,
+   "wordnet_merged": 1,
+   "wordnet_popularity_p8814": 25,
+   "wordnet_popularity_label": 15
   },
   "drops": {
-   "wordnet below min_sitelinks": 12
+   "wordnet lemma naming another concept": 14,
+   "wordnet below min_sitelinks": 9
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "french-cities",
-  "count": 220,
+  "count": 221,
+  "common": 221,
   "counts": {
-   "wikidata_raw": 221
+   "wikidata_raw": 222
   },
   "drops": {
    "duplicate name": 1
@@ -1464,75 +4360,128 @@
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Commune-Affranchie",
+    "Bourg-en-Bresse",
+    "Lyon"
+   ],
+   [
+    "Boulogne",
+    "Boulogne-Billancourt",
+    "Boulogne-sur-Mer"
+   ],
+   [
+    "Libreville",
+    "Charleville-Mézières",
+    "Saint-Étienne"
+   ],
+   [
+    "Port-la-Montagne",
+    "Chalon-sur-Saône",
+    "Toulon"
+   ]
+  ]
  },
  {
   "id": "french-dishes",
   "count": 72,
+  "common": 4,
   "counts": {
    "wikidata_raw": 72
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "fruits",
-  "count": 90,
+  "count": 126,
+  "common": 68,
   "counts": {
-   "wordnet_raw": 196,
-   "wordnet_added": 190,
-   "wordnet_merged": 6
+   "wordnet_raw": 199,
+   "wordnet_added": 196,
+   "wordnet_popularity_p8814": 140,
+   "wordnet_popularity_label": 18
   },
   "drops": {
-   "wordnet below min_sitelinks": 100
+   "wordnet lemma naming another concept": 5,
+   "wordnet below min_sitelinks": 67,
+   "duplicate name": 3
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Mammee",
+    "Sapote",
+    "Mamey"
+   ]
+  ]
  },
  {
   "id": "furniture",
-  "count": 86,
+  "count": 102,
+  "common": 22,
   "counts": {
    "wordnet_raw": 198,
-   "wordnet_added": 179,
-   "wordnet_merged": 19
+   "wordnet_added": 187,
+   "wordnet_popularity_p8814": 103,
+   "wordnet_popularity_label": 33
   },
   "drops": {
-   "wordnet below min_sitelinks": 93
+   "wordnet lemma naming another concept": 46,
+   "wordnet below min_sitelinks": 85
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "galaxies",
   "count": 16,
+  "common": 16,
   "counts": {
    "wikidata_raw": 16
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "gemstones",
-  "count": 87,
+  "count": 88,
+  "common": 21,
   "counts": {
    "wikidata_raw": 43,
    "wordnet_raw": 54,
-   "wordnet_added": 54
+   "wordnet_added": 54,
+   "wordnet_popularity_p8814": 34,
+   "wordnet_popularity_label": 14
   },
   "drops": {
-   "wordnet below min_sitelinks": 10
+   "wordnet lemma naming another concept": 3,
+   "wordnet below min_sitelinks": 9
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Hope Diamond",
+    "Tavernier Blue",
+    "Hope Diamond"
+   ]
+  ]
  },
  {
   "id": "german-cities",
-  "count": 150,
+  "count": 151,
+  "common": 151,
   "counts": {
-   "wikidata_raw": 152
+   "wikidata_raw": 153
   },
   "drops": {
    "duplicate name": 2
@@ -1540,11 +4489,13 @@
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "golfers",
   "count": 146,
+  "common": 7,
   "counts": {
    "wikidata_raw": 146
   },
@@ -1552,25 +4503,59 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Johnson",
+    "Dustin Johnson",
+    "Zach Johnson"
+   ],
+   [
+    "Watson",
+    "Tom Watson",
+    "Bubba Watson"
+   ],
+   [
+    "Morris",
+    "Young Tom Morris",
+    "Old Tom Morris"
+   ],
+   [
+    "Singh",
+    "Jeev Milkha Singh",
+    "Vijay Singh"
+   ]
+  ]
  },
  {
   "id": "grains-and-cereals",
-  "count": 22,
+  "count": 37,
+  "common": 20,
   "counts": {
    "wordnet_raw": 79,
-   "wordnet_added": 67,
-   "wordnet_merged": 12
+   "wordnet_added": 77,
+   "wordnet_popularity_p8814": 44,
+   "wordnet_popularity_label": 6
   },
   "drops": {
-   "wordnet below min_sitelinks": 45
+   "wordnet lemma naming another concept": 3,
+   "wordnet below min_sitelinks": 31,
+   "duplicate name": 9
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Indian millet",
+    "Mountain rice",
+    "Durra"
+   ]
+  ]
  },
  {
   "id": "grape-varieties",
   "count": 183,
+  "common": 5,
   "counts": {
    "wikidata_raw": 184
   },
@@ -1578,124 +4563,705 @@
    "untypeable name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Aleatico",
+    "Black Muscat",
+    "Aleatico"
+   ]
+  ]
  },
  {
   "id": "greek-deities",
-  "count": 222,
+  "count": 259,
+  "common": 90,
   "counts": {
-   "wikidata_raw": 222
+   "wikidata_raw": 259
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Yahweh",
+    "Jehovah",
+    "Yahweh"
+   ],
+   [
+    "Jehovah",
+    "Yahweh",
+    "Jehovah"
+   ],
+   [
+    "God",
+    "God in Islam",
+    "God"
+   ],
+   [
+    "Allah",
+    "God in Islam",
+    "God"
+   ],
+   [
+    "God",
+    "God in Judaism",
+    "God"
+   ],
+   [
+    "Shen",
+    "Tu'er Shen",
+    "Cai Shen"
+   ]
+  ]
  },
  {
   "id": "hairstyles",
-  "count": 95,
+  "count": 94,
+  "common": 4,
   "counts": {
    "wikidata_raw": 88,
    "wordnet_raw": 23,
+   "wordnet_merged_p8814": 13,
    "wordnet_merged": 16,
-   "wordnet_added": 7
+   "wordnet_merged_label": 3,
+   "wordnet_added": 6,
+   "wordnet_popularity_p8814": 2,
+   "wordnet_popularity_label": 4
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 4
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Flattop",
+    "Crew cut",
+    "Flattop"
+   ]
+  ]
  },
  {
   "id": "harry-potter-characters",
-  "count": 291,
+  "count": 293,
+  "common": 16,
   "counts": {
-   "wikidata_raw": 293
+   "wikidata_raw": 295
   },
   "drops": {
    "name too long": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Tom Riddle",
+    "Lord Voldemort",
+    "Tom Riddle"
+   ],
+   [
+    "Weasley",
+    "Ginny Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Potter",
+    "Lily Potter",
+    "Harry Potter"
+   ],
+   [
+    "Potter",
+    "James Potter",
+    "Harry Potter"
+   ],
+   [
+    "Malfoy",
+    "Lucius Malfoy",
+    "Draco Malfoy"
+   ],
+   [
+    "Weasley",
+    "Molly Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Weasley",
+    "Fred and George Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Weasley",
+    "Bill Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Slytherin",
+    "Salazar Slytherin",
+    "Slytherin"
+   ],
+   [
+    "Malfoy",
+    "Narcissa Malfoy",
+    "Draco Malfoy"
+   ],
+   [
+    "Weasley",
+    "Percy Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Weasley",
+    "Charlie Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Weasley",
+    "Arthur Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Dumbledore",
+    "Aberforth Dumbledore",
+    "Albus Dumbledore"
+   ],
+   [
+    "Gryffindor",
+    "Godric Gryffindor",
+    "Gryffindor"
+   ],
+   [
+    "Black",
+    "Regulus Black",
+    "Sirius Black"
+   ],
+   [
+    "Ravenclaw",
+    "Rowena Ravenclaw",
+    "Ravenclaw"
+   ],
+   [
+    "Dursley",
+    "Petunia Dursley",
+    "Dudley Dursley"
+   ],
+   [
+    "Hufflepuff",
+    "Helga Hufflepuff",
+    "Hufflepuff"
+   ],
+   [
+    "Dursley",
+    "Vernon Dursley",
+    "Dudley Dursley"
+   ],
+   [
+    "Weasley",
+    "Fred Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Weasley",
+    "George Weasley",
+    "Ron Weasley"
+   ],
+   [
+    "Lovegood",
+    "Xenophilius Lovegood",
+    "Luna Lovegood"
+   ],
+   [
+    "Potter",
+    "Albus Severus Potter",
+    "Harry Potter"
+   ],
+   [
+    "Delacour",
+    "Gabrielle Delacour",
+    "Fleur Delacour"
+   ],
+   [
+    "Hogwarts",
+    "founders of Hogwarts",
+    "Hogwarts"
+   ],
+   [
+    "Patil",
+    "Padma Patil",
+    "Parvati Patil"
+   ],
+   [
+    "Longbottom",
+    "Alice Longbottom",
+    "Neville Longbottom"
+   ],
+   [
+    "Longbottom",
+    "Frank Longbottom",
+    "Neville Longbottom"
+   ],
+   [
+    "Dumbledore",
+    "Ariana Dumbledore",
+    "Albus Dumbledore"
+   ],
+   [
+    "Tonks",
+    "Andromeda Tonks",
+    "Nymphadora Tonks"
+   ],
+   [
+    "Black",
+    "Phineas Nigellus Black",
+    "Sirius Black"
+   ],
+   [
+    "Hogwarts",
+    "schools subject at Hogwarts",
+    "Hogwarts"
+   ],
+   [
+    "Carrow",
+    "Amycus Carrow",
+    "Alecto Carrow"
+   ],
+   [
+    "Malfoy",
+    "Scorpius Malfoy",
+    "Draco Malfoy"
+   ],
+   [
+    "Granger",
+    "Rose Granger-Weasley",
+    "Hermione Granger"
+   ],
+   [
+    "Potter",
+    "Lily Luna Potter",
+    "Harry Potter"
+   ],
+   [
+    "Lily Potter",
+    "Lily Luna Potter",
+    "Lily Potter"
+   ],
+   [
+    "Ravenclaw",
+    "Helena Ravenclaw",
+    "Ravenclaw"
+   ],
+   [
+    "Tonks",
+    "Ted Tonks",
+    "Nymphadora Tonks"
+   ],
+   [
+    "Granger",
+    "Hugo Granger-Weasley",
+    "Hermione Granger"
+   ],
+   [
+    "Creevey",
+    "Dennis Creevey",
+    "Colin Creevey"
+   ],
+   [
+    "Dursley",
+    "Marge Dursley",
+    "Dudley Dursley"
+   ],
+   [
+    "Potter",
+    "James Sirius Potter",
+    "Harry Potter"
+   ],
+   [
+    "James Potter",
+    "James Sirius Potter",
+    "James Potter"
+   ],
+   [
+    "Diggory",
+    "Amos Diggory",
+    "Cedric Diggory"
+   ],
+   [
+    "Lupin",
+    "Ted Lupin",
+    "Remus Lupin"
+   ],
+   [
+    "Gaunt",
+    "Merope Gaunt",
+    "Morfin Gaunt"
+   ],
+   [
+    "Gaunt",
+    "Marvolo Gaunt",
+    "Morfin Gaunt"
+   ],
+   [
+    "Longbottom",
+    "Augusta Longbottom",
+    "Neville Longbottom"
+   ],
+   [
+    "Lestrange",
+    "Rodolphus Lestrange",
+    "Bellatrix Lestrange"
+   ],
+   [
+    "Bones",
+    "Edgar Bones",
+    "Susan Bones"
+   ],
+   [
+    "Creevey",
+    "Colin and Dennis Creevey",
+    "Colin Creevey"
+   ],
+   [
+    "Colin Creevey",
+    "Colin and Dennis Creevey",
+    "Colin Creevey"
+   ],
+   [
+    "Smith",
+    "Hepzibah Smith",
+    "Zacharias Smith"
+   ],
+   [
+    "Bones",
+    "Amelia Bones",
+    "Susan Bones"
+   ],
+   [
+    "Gryffindor",
+    "Sword of Gryffindor",
+    "Gryffindor"
+   ],
+   [
+    "Black",
+    "Walburga Black",
+    "Sirius Black"
+   ],
+   [
+    "Hogwarts",
+    "ghosts in Hogwarts",
+    "Hogwarts"
+   ],
+   [
+    "Longbottom",
+    "Frank and Alice Longbottom",
+    "Neville Longbottom"
+   ],
+   [
+    "Dumbledore",
+    "Kendra Dumbledore",
+    "Albus Dumbledore"
+   ],
+   [
+    "Lestrange",
+    "Rabastan Lestrange",
+    "Bellatrix Lestrange"
+   ],
+   [
+    "Weasley",
+    "Victoire Weasley",
+    "Ron Weasley"
+   ]
+  ]
  },
  {
   "id": "hats",
-  "count": 69,
+  "count": 70,
+  "common": 1,
   "counts": {
-   "wikidata_raw": 41,
+   "wikidata_raw": 42,
    "wordnet_raw": 32,
    "wordnet_added": 29,
-   "wordnet_merged": 3
+   "wordnet_merged_p8814": 2,
+   "wordnet_merged": 2,
+   "wordnet_popularity_p8814": 20,
+   "wordnet_popularity_label": 4
   },
   "drops": {
+   "wordnet lemma naming another concept": 12,
    "untypeable name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "herbs",
-  "count": 130,
+  "count": 432,
+  "common": 255,
   "counts": {
    "wordnet_raw": 1074,
-   "wordnet_added": 968,
-   "wordnet_merged": 103
+   "wordnet_added": 1072,
+   "wordnet_popularity_p8814": 706,
+   "wordnet_popularity_label": 56
   },
   "drops": {
-   "wordnet ambiguous merge": 3,
-   "wordnet below min_sitelinks": 838
+   "wordnet lemma naming another concept": 28,
+   "wordnet below min_sitelinks": 606,
+   "duplicate name": 34
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Oregano",
+    "Marjoram",
+    "Oregano"
+   ],
+   [
+    "Marjoram",
+    "Oregano",
+    "Marjoram"
+   ],
+   [
+    "Chickweed",
+    "Mouse-ear chickweed",
+    "Chickweed"
+   ],
+   [
+    "Mouse ear",
+    "Mouse-ear chickweed",
+    "Forget-me-not"
+   ],
+   [
+    "Boneset",
+    "Common comfrey",
+    "Boneset"
+   ],
+   [
+    "Shamrock",
+    "Common wood sorrel",
+    "White clover"
+   ],
+   [
+    "Pigweed",
+    "Lamb's-quarters",
+    "Pigweed"
+   ],
+   [
+    "Bugleweed",
+    "Bugle",
+    "Bugleweed"
+   ],
+   [
+    "Heartsease",
+    "Field pansy",
+    "Wild pansy"
+   ],
+   [
+    "Radish",
+    "Radish plant",
+    "Radish"
+   ],
+   [
+    "Goose grass",
+    "Yardgrass",
+    "Cleavers"
+   ],
+   [
+    "Purple ground cherry",
+    "Tomatillo",
+    "Cape gooseberry"
+   ],
+   [
+    "Paigle",
+    "Oxlip",
+    "Cowslip"
+   ],
+   [
+    "Pimpernel",
+    "Salad burnet",
+    "Pimpernel"
+   ],
+   [
+    "Shamrock",
+    "Hop clover",
+    "White clover"
+   ],
+   [
+    "Pellitory",
+    "Pellitory-of-the-wall",
+    "Pellitory"
+   ]
+  ]
  },
  {
   "id": "hindu-deities",
-  "count": 70,
+  "count": 72,
+  "common": 21,
   "counts": {
-   "wikidata_raw": 70
+   "wikidata_raw": 72
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Hari",
+    "Krishna",
+    "Vishnu"
+   ],
+   [
+    "Ijya",
+    "Surya",
+    "Vishnu"
+   ],
+   [
+    "Mitra",
+    "Surya",
+    "Mitra"
+   ],
+   [
+    "Pushan",
+    "Surya",
+    "Pushan"
+   ],
+   [
+    "Savitr",
+    "Surya",
+    "Savitr"
+   ],
+   [
+    "Ayyan",
+    "Aiyanar",
+    "Ayyappan"
+   ],
+   [
+    "Sastha",
+    "Aiyanar",
+    "Ayyappan"
+   ],
+   [
+    "Ayyanar",
+    "Aiyanar",
+    "Ayyappan"
+   ],
+   [
+    "Krishna",
+    "Bala Krishna",
+    "Krishna"
+   ]
+  ]
  },
  {
   "id": "holidays",
-  "count": 171,
+  "count": 172,
+  "common": 92,
   "counts": {
-   "wikidata_raw": 173
+   "wikidata_raw": 174
   },
   "drops": {
    "name too long": 1,
    "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Festival of Lights",
+    "Hanukkah",
+    "Diwali"
+   ],
+   [
+    "Day of the Dead",
+    "All Souls' Day",
+    "Day of the Dead"
+   ],
+   [
+    "Holy Thursday",
+    "Feast of the Ascension",
+    "Maundy Thursday"
+   ],
+   [
+    "Pentecost",
+    "Shavuot",
+    "Pentecost"
+   ],
+   [
+    "Independence Day",
+    "Independence Day of Ukraine",
+    "Independence Day"
+   ],
+   [
+    "Pongal",
+    "Makar Sankranti",
+    "Pongal"
+   ],
+   [
+    "Tanabata",
+    "Qixi Festival",
+    "Tanabata"
+   ],
+   [
+    "Night of Sevens",
+    "Qixi Festival",
+    "Tanabata"
+   ],
+   [
+    "Double Seventh Festival",
+    "Qixi Festival",
+    "Tanabata"
+   ],
+   [
+    "Chuseok",
+    "Ch'usŏk",
+    "Mid-Autumn Festival"
+   ],
+   [
+    "Mid-autumn Festival",
+    "Ch'usŏk",
+    "Mid-Autumn Festival"
+   ]
+  ]
  },
  {
   "id": "home-appliances",
   "count": 27,
+  "common": 13,
   "counts": {
    "wordnet_raw": 50,
-   "wordnet_added": 50
+   "wordnet_added": 49,
+   "wordnet_popularity_p8814": 20,
+   "wordnet_popularity_label": 12
   },
   "drops": {
-   "wordnet below min_sitelinks": 23
+   "wordnet lemma naming another concept": 6,
+   "wordnet below min_sitelinks": 22
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "horse-breeds",
   "count": 164,
+  "common": 7,
   "counts": {
    "wikidata_raw": 164,
    "wordnet_raw": 98,
-   "wordnet_merged": 12
+   "wordnet_merged_label": 8,
+   "wordnet_merged": 11,
+   "wordnet_merged_p8814": 3
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 25
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "indian-cities",
   "count": 243,
+  "common": 190,
   "counts": {
    "wikidata_raw": 243
   },
@@ -1703,61 +5269,123 @@
   "coverage": {
    "population": 0.8271604938271605
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Patan",
+    "Patna",
+    "Patan"
+   ],
+   [
+    "Pataliputra",
+    "Patna",
+    "Pataliputra"
+   ],
+   [
+    "Pātaliputra",
+    "Patna",
+    "Pataliputra"
+   ],
+   [
+    "Manchester of the East",
+    "Kanpur",
+    "Ahmedabad"
+   ],
+   [
+    "Kol",
+    "Aligarh",
+    "Kolkata"
+   ]
+  ]
  },
  {
   "id": "indian-dishes",
   "count": 55,
+  "common": 3,
   "counts": {
    "wikidata_raw": 55
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "insects",
-  "count": 70,
+  "count": 165,
+  "common": 103,
   "counts": {
-   "wikidata_raw": 58,
+   "wikidata_raw": 74,
+   "taxon renamed to common name": 49,
    "wordnet_raw": 434,
-   "wordnet_added": 397,
-   "wordnet_merged": 37
+   "wordnet_added": 383,
+   "wordnet_merged_p8814": 44,
+   "wordnet_merged": 48,
+   "wordnet_merged_label": 4,
+   "wordnet_popularity_p8814": 166,
+   "wordnet_popularity_label": 44
   },
   "drops": {
-   "scientific name only": 41,
-   "wordnet below min_sitelinks": 344
+   "taxon rank class or above": 1,
+   "wordnet lemma naming another concept": 28,
+   "wordnet below min_sitelinks": 276,
+   "scientific name only": 4,
+   "duplicate name": 11
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Mantis",
+    "European mantis",
+    "Mantis"
+   ]
+  ]
  },
  {
   "id": "inventors",
-  "count": 166,
+  "count": 168,
+  "common": 168,
   "counts": {
-   "wikidata_raw": 166
+   "wikidata_raw": 168
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Braun",
+    "Karl Ferdinand Braun",
+    "Wernher von Braun"
+   ]
+  ]
  },
  {
   "id": "islands",
-  "count": 171,
+  "count": 172,
+  "common": 172,
   "counts": {
-   "wikidata_raw": 171
+   "wikidata_raw": 172
   },
   "drops": {},
   "coverage": {
    "area_km2": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Christmas Island",
+    "Kiritimati",
+    "Christmas Island"
+   ]
+  ]
  },
  {
   "id": "italian-cities",
   "count": 48,
+  "common": 48,
   "counts": {
    "wikidata_raw": 48
   },
@@ -1765,21 +5393,31 @@
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "italian-dishes",
-  "count": 98,
+  "count": 99,
+  "common": 4,
   "counts": {
-   "wikidata_raw": 98
+   "wikidata_raw": 99
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pissalandrea",
+    "Sardenaira",
+    "Pissaladière"
+   ]
+  ]
  },
  {
   "id": "japanese-cities",
   "count": 42,
+  "common": 42,
   "counts": {
    "wikidata_raw": 42
   },
@@ -1787,21 +5425,25 @@
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "japanese-dishes",
   "count": 61,
+  "common": 1,
   "counts": {
    "wikidata_raw": 61
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "japanese-prefectures",
   "count": 123,
+  "common": 46,
   "counts": {
    "wikidata_raw": 124
   },
@@ -1812,51 +5454,92 @@
    "area_km2": 0.3902439024390244,
    "population": 0.3902439024390244
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Tokyo Prefecture",
+    "Tokyo",
+    "Tokyo Prefecture"
+   ],
+   [
+    "Niigata Prefecture",
+    "Echigo Prefecture",
+    "Niigata Prefecture"
+   ]
+  ]
  },
  {
   "id": "jewelry",
-  "count": 33,
+  "count": 23,
+  "common": 12,
   "counts": {
    "wordnet_raw": 39,
-   "wordnet_added": 38,
-   "wordnet_merged": 1
+   "wordnet_added": 30,
+   "wordnet_popularity_p8814": 19,
+   "wordnet_popularity_label": 6
   },
   "drops": {
-   "wordnet below min_sitelinks": 5
+   "wordnet lemma naming another concept": 19,
+   "wordnet below min_sitelinks": 7
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "kitchen-utensils",
-  "count": 56,
+  "count": 47,
+  "common": 14,
   "counts": {
    "wordnet_raw": 87,
-   "wordnet_added": 87
+   "wordnet_added": 82,
+   "wordnet_popularity_p8814": 32,
+   "wordnet_popularity_label": 15
   },
   "drops": {
-   "wordnet below min_sitelinks": 31
+   "wordnet lemma naming another concept": 9,
+   "wordnet below min_sitelinks": 35
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "knots",
-  "count": 57,
+  "count": 58,
+  "common": 1,
   "counts": {
    "wikidata_raw": 29,
    "wordnet_raw": 32,
-   "wordnet_added": 28,
-   "wordnet_merged": 4
+   "wordnet_added": 29,
+   "wordnet_merged_p8814": 1,
+   "wordnet_merged": 3,
+   "wordnet_merged_label": 2,
+   "wordnet_popularity_p8814": 6,
+   "wordnet_popularity_label": 12
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 1
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "True lover's knot",
+    "Love knot",
+    "Fisherman's knot"
+   ],
+   [
+    "True lovers' knot",
+    "Love knot",
+    "Fisherman's knot"
+   ]
+  ]
  },
  {
   "id": "lakes",
   "count": 164,
+  "common": 115,
   "counts": {
    "wikidata_raw": 164
   },
@@ -1864,87 +5547,378 @@
   "coverage": {
    "area_km2": 0.975609756097561
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "landforms",
-  "count": 194,
+  "count": 212,
+  "common": 115,
   "counts": {
    "wordnet_raw": 319,
-   "wordnet_added": 309,
-   "wordnet_merged": 10
+   "wordnet_added": 305,
+   "wordnet_popularity_p8814": 211,
+   "wordnet_popularity_label": 41
   },
   "drops": {
-   "wordnet below min_sitelinks": 115
+   "wordnet lemma naming another concept": 59,
+   "wordnet below min_sitelinks": 92,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "The Hill",
+    "Capitol Hill",
+    "Hill"
+   ]
+  ]
  },
  {
   "id": "languages",
   "count": 288,
+  "common": 288,
   "counts": {
    "wikidata_raw": 288
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Hindustani",
+    "Urdu",
+    "Hindustani"
+   ],
+   [
+    "Gaelic",
+    "Scottish Gaelic",
+    "Irish"
+   ],
+   [
+    "Gaelic",
+    "Manx",
+    "Irish"
+   ],
+   [
+    "Chinese",
+    "Standard Chinese",
+    "Chinese"
+   ],
+   [
+    "Yue",
+    "Yue Chinese",
+    "Cantonese"
+   ],
+   [
+    "Yueh",
+    "Yue Chinese",
+    "Cantonese"
+   ],
+   [
+    "Zh-yue",
+    "Yue Chinese",
+    "Cantonese"
+   ],
+   [
+    "Cantonese",
+    "Yue Chinese",
+    "Cantonese"
+   ]
+  ]
  },
  {
   "id": "legendary-creatures",
-  "count": 334,
+  "count": 336,
+  "common": 125,
   "counts": {
-   "wikidata_raw": 335
+   "wikidata_raw": 337
   },
   "drops": {
    "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Lucifer",
+    "Satan",
+    "Lucifer"
+   ],
+   [
+    "Poseidon",
+    "Neptune",
+    "Poseidon"
+   ],
+   [
+    "Dragon",
+    "Loong",
+    "Dragon"
+   ],
+   [
+    "Argos",
+    "Argus Panoptes",
+    "Argos"
+   ],
+   [
+    "Monkey",
+    "Sun Wukong",
+    "Monkey"
+   ],
+   [
+    "Leucothea",
+    "Ino",
+    "Leucothea"
+   ],
+   [
+    "Lucifer",
+    "Samael",
+    "Lucifer"
+   ],
+   [
+    "Argus",
+    "Argos",
+    "Argus Panoptes"
+   ],
+   [
+    "Iblis",
+    "Shayatin",
+    "Iblīs"
+   ],
+   [
+    "Shaitan",
+    "Shayatin",
+    "Iblīs"
+   ],
+   [
+    "Shaytan",
+    "Shayatin",
+    "Satan"
+   ],
+   [
+    "Shayṭān",
+    "Shayatin",
+    "Satan"
+   ],
+   [
+    "S̲h̲aiṭān",
+    "Shayatin",
+    "Iblīs"
+   ],
+   [
+    "Ino",
+    "Leucothea",
+    "Ino"
+   ],
+   [
+    "Leucothoe",
+    "Leucothea",
+    "Ino"
+   ]
+  ]
  },
  {
   "id": "literary-genres",
   "count": 75,
+  "common": 59,
   "counts": {
    "wikidata_raw": 75
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Epistle",
+    "Letter",
+    "Epistle"
+   ],
+   [
+    "Juvenile literature",
+    "Young adult literature",
+    "Children's literature"
+   ]
+  ]
  },
  {
   "id": "magazines",
-  "count": 82,
+  "count": 84,
+  "common": 26,
   "counts": {
-   "wikidata_raw": 85
+   "wikidata_raw": 87
   },
   "drops": {
    "name too long": 3
   },
   "coverage": {
-   "year": 0.9878048780487805
+   "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "WSJ",
+    "Weekly Shōnen Jump",
+    "The Wall Street Journal"
+   ]
+  ]
  },
  {
   "id": "mammals",
-  "count": 209,
+  "count": 299,
+  "common": 299,
   "counts": {
-   "wikidata_raw": 130,
+   "wikidata_raw": 196,
+   "taxon renamed to common name": 67,
    "wordnet_raw": 1161,
-   "wordnet_merged": 164,
-   "wordnet_added": 997
+   "wordnet_merged_p8814": 147,
+   "wordnet_merged": 159,
+   "wordnet_added": 974,
+   "wordnet_merged_label": 12,
+   "wordnet_popularity_p8814": 501,
+   "wordnet_popularity_label": 164
   },
   "drops": {
-   "scientific name only": 45,
-   "wordnet below min_sitelinks": 873
+   "wordnet lemma naming another concept": 144,
+   "wordnet below min_sitelinks": 850,
+   "dropped by overrides.yaml": 1,
+   "scientific name only": 10,
+   "duplicate name": 10
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Asiatic lion",
+    "Lion",
+    "Asiatic lion"
+   ],
+   [
+    "Swine",
+    "Pig",
+    "Swine"
+   ],
+   [
+    "Panther",
+    "Leopard",
+    "Panther"
+   ],
+   [
+    "Pig",
+    "Wild boar",
+    "Pig"
+   ],
+   [
+    "Fox",
+    "Red fox",
+    "Fox"
+   ],
+   [
+    "Giraffe",
+    "Northern giraffe",
+    "Giraffe"
+   ],
+   [
+    "Elk",
+    "Moose",
+    "Elk"
+   ],
+   [
+    "Otter",
+    "Eurasian otter",
+    "Otter"
+   ],
+   [
+    "Mouse",
+    "House mouse",
+    "Mouse"
+   ],
+   [
+    "Catamount",
+    "Eurasian lynx",
+    "Cougar"
+   ],
+   [
+    "Panda",
+    "Red Panda",
+    "Giant panda"
+   ],
+   [
+    "Squirrel",
+    "Eurasian Red Squirrel",
+    "Squirrel"
+   ],
+   [
+    "Hare",
+    "Rabbits and hares",
+    "Hare"
+   ],
+   [
+    "Rabbit",
+    "Poponejo",
+    "Rabbits and hares"
+   ],
+   [
+    "Chimp",
+    "Chimpanzee",
+    "Pan"
+   ],
+   [
+    "Wildcat",
+    "Jungle cat",
+    "European wildcat"
+   ],
+   [
+    "Black bear",
+    "Asian Black Bear",
+    "American black bear"
+   ],
+   [
+    "Manatee",
+    "Sirenian",
+    "Manatee"
+   ],
+   [
+    "Cony",
+    "Procaviidae",
+    "Poponejo"
+   ],
+   [
+    "American elk",
+    "Elk",
+    "Red deer"
+   ],
+   [
+    "Human",
+    "Man",
+    "Homo"
+   ],
+   [
+    "Human being",
+    "Man",
+    "Homo"
+   ],
+   [
+    "Grizzly bear",
+    "Grizzly",
+    "Brown bear"
+   ],
+   [
+    "Bearcat",
+    "Binturong",
+    "Red Panda"
+   ],
+   [
+    "Cony",
+    "Pika",
+    "Poponejo"
+   ]
+  ]
  },
  {
   "id": "manga",
   "count": 125,
+  "common": 17,
   "counts": {
    "wikidata_raw": 128
   },
@@ -1954,37 +5928,65 @@
   "coverage": {
    "year": 0.92
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "martial-arts",
-  "count": 38,
+  "count": 40,
+  "common": 6,
   "counts": {
-   "wikidata_raw": 31,
+   "wikidata_raw": 33,
    "wordnet_raw": 8,
-   "wordnet_added": 8
+   "wordnet_added": 8,
+   "wordnet_popularity_p8814": 7
   },
   "drops": {
    "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "mathematicians",
-  "count": 163,
+  "count": 171,
+  "common": 171,
   "counts": {
-   "wikidata_raw": 163
+   "wikidata_raw": 171
   },
   "drops": {},
   "coverage": {
-   "year": 0.9938650306748467
+   "year": 0.9941520467836257
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Thomson",
+    "William Thomson, 1st Baron Kelvin",
+    "Joseph John Thomson"
+   ],
+   [
+    "Bragg",
+    "William Lawrence Bragg",
+    "William Henry Bragg"
+   ],
+   [
+    "Bernoulli",
+    "Jacob Bernoulli",
+    "Daniel Bernoulli"
+   ],
+   [
+    "Alexandria",
+    "Hero of Alexandria",
+    "Diophantus of Alexandria"
+   ]
+  ]
  },
  {
   "id": "medications",
   "count": 105,
+  "common": 27,
   "counts": {
    "wikidata_raw": 105
   },
@@ -1992,25 +5994,31 @@
   "coverage": {
    "year": 0.047619047619047616
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "metals-and-alloys",
-  "count": 121,
+  "count": 115,
+  "common": 87,
   "counts": {
    "wordnet_raw": 219,
-   "wordnet_added": 215,
-   "wordnet_merged": 4
+   "wordnet_added": 219,
+   "wordnet_popularity_p8814": 100,
+   "wordnet_popularity_label": 39
   },
   "drops": {
-   "wordnet below min_sitelinks": 94
+   "wordnet lemma naming another concept": 16,
+   "wordnet below min_sitelinks": 104
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "mexican-cities",
   "count": 91,
+  "common": 47,
   "counts": {
    "wikidata_raw": 91
   },
@@ -2018,21 +6026,37 @@
   "coverage": {
    "population": 0.9340659340659341
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Guadalupe",
+    "Guadalupe, Baja California",
+    "Guadalupe"
+   ]
+  ]
  },
  {
   "id": "mexican-dishes",
-  "count": 51,
+  "count": 53,
+  "common": 2,
   "counts": {
-   "wikidata_raw": 51
+   "wikidata_raw": 53
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Flauta",
+    "Taquito",
+    "Flauta"
+   ]
+  ]
  },
  {
   "id": "military-ranks",
   "count": 118,
+  "common": 30,
   "counts": {
    "wikidata_raw": 123
   },
@@ -2041,49 +6065,72 @@
    "duplicate name": 4
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Grand admiral",
+    "Admiral of the fleet",
+    "Grand admiral"
+   ],
+   [
+    "Captain",
+    "Hauptmann",
+    "Captain"
+   ]
+  ]
  },
  {
   "id": "minerals",
   "count": 274,
+  "common": 57,
   "counts": {
    "wikidata_raw": 274,
    "wordnet_raw": 246,
-   "wordnet_merged": 115
+   "wordnet_merged_p8814": 108,
+   "wordnet_merged": 113,
+   "wordnet_merged_label": 5
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 6
+  },
   "coverage": {
    "year": 0.010948905109489052
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "moons",
-  "count": 251,
+  "count": 255,
+  "common": 145,
   "counts": {
-   "wikidata_raw": 251
+   "wikidata_raw": 255
   },
   "drops": {},
   "coverage": {
-   "year": 0.9482071713147411
+   "year": 0.9490196078431372
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "motorcycle-brands",
-  "count": 83,
+  "count": 84,
+  "common": 8,
   "counts": {
-   "wikidata_raw": 83
+   "wikidata_raw": 84
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "mountain-ranges",
   "count": 193,
+  "common": 100,
   "counts": {
    "wikidata_raw": 194
   },
@@ -2093,78 +6140,215 @@
   "coverage": {
    "elevation_m": 0.9326424870466321
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Snowy Mountains",
+    "Sierra Nevada",
+    "Himalayas"
+   ],
+   [
+    "Tatry",
+    "High Tatras",
+    "Tatra Mountains"
+   ]
+  ]
  },
  {
   "id": "mountains",
-  "count": 193,
+  "count": 194,
+  "common": 137,
   "counts": {
-   "wikidata_raw": 194
+   "wikidata_raw": 195
   },
   "drops": {
    "duplicate name": 1
   },
   "coverage": {
-   "elevation_m": 0.9948186528497409
+   "elevation_m": 0.9896907216494846
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Volcan de Fuego",
+    "Colima",
+    "Volcán de Fuego"
+   ],
+   [
+    "Jabal at Tur",
+    "Mount Gerizim",
+    "Mount Tabor"
+   ]
+  ]
  },
  {
   "id": "museums",
-  "count": 87,
+  "count": 53,
+  "common": 52,
   "counts": {
-   "wikidata_raw": 89
+   "wikidata_raw": 55
   },
   "drops": {
    "name too long": 2
   },
   "coverage": {
-   "year": 0.9425287356321839
+   "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Guggenheim Museum",
+    "Solomon R. Guggenheim Museum",
+    "Guggenheim Museum Bilbao"
+   ],
+   [
+    "National Gallery",
+    "National Gallery of Art",
+    "National Gallery"
+   ],
+   [
+    "BM",
+    "Natural History Museum",
+    "British Museum"
+   ],
+   [
+    "B.M.",
+    "Natural History Museum",
+    "British Museum"
+   ],
+   [
+    "British Museum",
+    "Natural History Museum",
+    "British Museum"
+   ]
+  ]
  },
  {
   "id": "mushrooms",
-  "count": 30,
+  "count": 52,
+  "common": 18,
   "counts": {
    "wordnet_raw": 208,
-   "wordnet_added": 199,
-   "wordnet_merged": 9
+   "wordnet_added": 208,
+   "wordnet_popularity_p8814": 107,
+   "wordnet_popularity_label": 19
   },
   "drops": {
-   "wordnet below min_sitelinks": 169
+   "wordnet lemma naming another concept": 3,
+   "wordnet below min_sitelinks": 153,
+   "duplicate name": 3
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Earth-ball",
+    "Truffle",
+    "Earthball"
+   ]
+  ]
  },
  {
   "id": "music-genres",
-  "count": 173,
+  "count": 174,
+  "common": 128,
   "counts": {
-   "wikidata_raw": 173
+   "wikidata_raw": 174
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Rap",
+    "Rapping",
+    "Hip-hop"
+   ],
+   [
+    "Rap music",
+    "Rapping",
+    "Hip-hop"
+   ],
+   [
+    "Lyric drama",
+    "Musical play",
+    "Opera"
+   ],
+   [
+    "Dance music",
+    "Electronic dance music",
+    "Dance music"
+   ],
+   [
+    "RnB",
+    "contemporary R&B",
+    "Rhythm and blues"
+   ],
+   [
+    "R'n'B",
+    "contemporary R&B",
+    "Rhythm and blues"
+   ],
+   [
+    "Classical music",
+    "Classical period",
+    "Classical music"
+   ]
+  ]
  },
  {
   "id": "musical-instruments",
-  "count": 126,
+  "count": 99,
+  "common": 75,
   "counts": {
-   "wikidata_raw": 30,
+   "wikidata_raw": 99,
    "wordnet_raw": 163,
-   "wordnet_added": 145,
-   "wordnet_merged": 18
+   "wordnet_merged_p8814": 62,
+   "wordnet_merged": 69,
+   "wordnet_merged_label": 7
   },
   "drops": {
-   "wordnet below min_sitelinks": 49
+   "wordnet lemma naming another concept": 29
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Harp",
+    "Harmonica",
+    "Harp"
+   ],
+   [
+    "Bass",
+    "Double bass",
+    "Bass guitar"
+   ],
+   [
+    "Marimba",
+    "Xylophone",
+    "Marimba"
+   ],
+   [
+    "Trumpet",
+    "Cornet",
+    "Trumpet"
+   ],
+   [
+    "Hurdy-gurdy",
+    "Barrel organ",
+    "Hurdy-gurdy"
+   ],
+   [
+    "Hurdy gurdy",
+    "Barrel organ",
+    "Hurdy-gurdy"
+   ]
+  ]
  },
  {
   "id": "musicals",
   "count": 120,
+  "common": 1,
   "counts": {
    "wikidata_raw": 124
   },
@@ -2174,75 +6358,212 @@
   "coverage": {
    "year": 0.8333333333333334
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "national-parks",
-  "count": 275,
+  "count": 276,
+  "common": 88,
   "counts": {
-   "wikidata_raw": 284
+   "wikidata_raw": 285
   },
   "drops": {
    "name too long": 7,
    "duplicate name": 2
   },
   "coverage": {
-   "area_km2": 0.9818181818181818,
-   "year": 0.9745454545454545
+   "area_km2": 0.9782608695652174,
+   "year": 0.9710144927536232
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Volcanoes National Park",
+    "Hawaiʻi Volcanoes National Park",
+    "Volcanoes National Park"
+   ]
+  ]
  },
  {
   "id": "newspapers",
-  "count": 75,
+  "count": 76,
+  "common": 36,
   "counts": {
-   "wikidata_raw": 75
+   "wikidata_raw": 76
   },
   "drops": {},
   "coverage": {
-   "year": 0.9866666666666667
+   "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Times",
+    "The New York Times",
+    "The Times"
+   ],
+   [
+    "The Times",
+    "The New York Times",
+    "The Times"
+   ],
+   [
+    "The Sunday Times",
+    "The New York Times",
+    "The Sunday Times"
+   ]
+  ]
  },
  {
   "id": "nobel-literature-laureates",
-  "count": 121,
+  "count": 122,
+  "common": 122,
   "counts": {
-   "wikidata_raw": 121
+   "wikidata_raw": 122
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Mistral",
+    "Frédéric Mistral",
+    "Gabriela Mistral"
+   ]
+  ]
  },
  {
   "id": "nobel-physics-laureates",
-  "count": 226,
+  "count": 231,
+  "common": 230,
   "counts": {
-   "wikidata_raw": 226
+   "wikidata_raw": 231
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Curie",
+    "Pierre Curie",
+    "Marie Curie"
+   ],
+   [
+    "Bragg",
+    "William Lawrence Bragg",
+    "William Henry Bragg"
+   ],
+   [
+    "Wilson",
+    "Robert Wilson",
+    "Charles Thomson Rees Wilson"
+   ],
+   [
+    "Bohr",
+    "Aage Bohr",
+    "Niels Bohr"
+   ],
+   [
+    "Thomson",
+    "George Paget Thomson",
+    "Joseph John Thomson"
+   ],
+   [
+    "Anderson",
+    "Philip W. Anderson",
+    "Carl David Anderson"
+   ],
+   [
+    "Wilson",
+    "Kenneth G. Wilson",
+    "Charles Thomson Rees Wilson"
+   ],
+   [
+    "Siegbahn",
+    "Kai Siegbahn",
+    "Manne Siegbahn"
+   ],
+   [
+    "Richardson",
+    "Robert Coleman Richardson",
+    "Owen Willans Richardson"
+   ],
+   [
+    "Taylor",
+    "Richard E. Taylor",
+    "Joseph Hooton Taylor"
+   ],
+   [
+    "Cooper",
+    "Sheldon Cooper",
+    "Leon Cooper"
+   ]
+  ]
  },
  {
   "id": "noble-titles",
-  "count": 161,
+  "count": 162,
+  "common": 130,
   "counts": {
-   "wikidata_raw": 162
+   "wikidata_raw": 163
   },
   "drops": {
    "name too long": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "King",
+    "Khan",
+    "King"
+   ],
+   [
+    "Kaiser",
+    "Holy Roman Emperor",
+    "Kaiser"
+   ],
+   [
+    "Prince",
+    "Knyaz",
+    "Prince"
+   ],
+   [
+    "Count",
+    "Graf",
+    "Count"
+   ],
+   [
+    "Bishop",
+    "Metropolitan",
+    "Bishop"
+   ],
+   [
+    "Archbishop",
+    "Metropolitan",
+    "Archbishop"
+   ],
+   [
+    "BA degree",
+    "Bachelor of Arts",
+    "Bachelor's degree"
+   ],
+   [
+    "Lecturer",
+    "Docent",
+    "Lecturer"
+   ]
+  ]
  },
  {
   "id": "norse-mythology",
   "count": 241,
+  "common": 29,
   "counts": {
    "wikidata_raw": 243
   },
@@ -2250,63 +6571,118 @@
    "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Logi",
+    "Loki",
+    "Logi"
+   ],
+   [
+    "Muspell",
+    "Muspelheim",
+    "Muspell"
+   ]
+  ]
  },
  {
   "id": "novelists",
-  "count": 188,
+  "count": 195,
+  "common": 195,
   "counts": {
-   "wikidata_raw": 188
+   "wikidata_raw": 195
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Shelley",
+    "Mary Shelley",
+    "Percy Bysshe Shelley"
+   ],
+   [
+    "Mary Godwin",
+    "Mary Wollstonecraft",
+    "Mary Shelley"
+   ],
+   [
+    "Mary Wollstonecraft Godwin",
+    "Mary Wollstonecraft",
+    "Mary Shelley"
+   ],
+   [
+    "Brontë",
+    "Emily Brontë",
+    "Charlotte Brontë"
+   ],
+   [
+    "Brontë",
+    "Anne Brontë",
+    "Charlotte Brontë"
+   ]
+  ]
  },
  {
   "id": "novels",
   "count": 215,
+  "common": 157,
   "counts": {
-   "wikidata_raw": 217
+   "wikidata_raw": 216
   },
   "drops": {
-   "name too long": 1,
-   "untypeable name": 1
+   "name too long": 1
   },
   "coverage": {
    "year": 0.9906976744186047
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "nuts-and-seeds",
-  "count": 15,
+  "count": 19,
+  "common": 12,
   "counts": {
    "wordnet_raw": 29,
-   "wordnet_added": 29
+   "wordnet_added": 29,
+   "wordnet_popularity_p8814": 16,
+   "wordnet_popularity_label": 4
   },
   "drops": {
-   "wordnet below min_sitelinks": 14
+   "wordnet lemma naming another concept": 2,
+   "wordnet below min_sitelinks": 10
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "occupations",
   "count": 84,
+  "common": 84,
   "counts": {
    "wikidata_raw": 84
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Author",
+    "Writer",
+    "Author"
+   ]
+  ]
  },
  {
   "id": "operas",
-  "count": 128,
+  "count": 129,
+  "common": 21,
   "counts": {
-   "wikidata_raw": 129
+   "wikidata_raw": 130
   },
   "drops": {
    "duplicate name": 1
@@ -2314,52 +6690,89 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "operating-systems",
-  "count": 163,
+  "count": 224,
+  "common": 54,
   "counts": {
-   "wikidata_raw": 164
+   "wikidata_raw": 226
   },
   "drops": {
+   "untypeable name": 1,
    "duplicate name": 1
   },
   "coverage": {
-   "year": 0.9202453987730062
+   "year": 0.9241071428571429
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Windows NT",
+    "Windows NT 4.0",
+    "Windows NT"
+   ]
+  ]
  },
  {
   "id": "painters",
-  "count": 237,
+  "count": 245,
+  "common": 245,
   "counts": {
-   "wikidata_raw": 237
+   "wikidata_raw": 245
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Brun",
+    "Charles Le Brun",
+    "Élisabeth Louise Vigée Le Brun"
+   ],
+   [
+    "Le Brun",
+    "Charles Le Brun",
+    "Élisabeth Louise Vigée Le Brun"
+   ],
+   [
+    "Le Brün",
+    "Charles Le Brun",
+    "Élisabeth Louise Vigée Le Brun"
+   ]
+  ]
  },
  {
   "id": "paintings",
-  "count": 168,
+  "count": 169,
+  "common": 19,
   "counts": {
-   "wikidata_raw": 178
+   "wikidata_raw": 179
   },
   "drops": {
    "name too long": 7,
    "duplicate name": 3
   },
   "coverage": {
-   "year": 1.0
+   "year": 0.9940828402366864
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Judith Beheading Holofernes",
+    "Judith Slaying Holofernes",
+    "Judith Beheading Holofernes"
+   ]
+  ]
  },
  {
   "id": "palaces",
   "count": 180,
+  "common": 50,
   "counts": {
    "wikidata_raw": 181
   },
@@ -2369,39 +6782,77 @@
   "coverage": {
    "year": 0.7722222222222223
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Sanssouci Palace",
+    "Sanssouci",
+    "Sans-Souci Palace"
+   ],
+   [
+    "Mariinsky Palace",
+    "Mariinskyi Palace",
+    "Mariinsky Palace"
+   ],
+   [
+    "Papal Palace",
+    "Palais des Papes",
+    "Apostolic Palace"
+   ],
+   [
+    "The Imperial Palace",
+    "Tokyo Imperial Palace",
+    "Forbidden City"
+   ],
+   [
+    "Royal Palace",
+    "Royal Palace of Amsterdam",
+    "Stockholm Palace"
+   ]
+  ]
  },
  {
   "id": "pasta-shapes",
   "count": 47,
+  "common": 8,
   "counts": {
    "wikidata_raw": 22,
    "wordnet_raw": 26,
    "wordnet_added": 25,
-   "wordnet_merged": 1
+   "wordnet_merged_p8814": 1,
+   "wordnet_merged": 1,
+   "wordnet_popularity_p8814": 21,
+   "wordnet_popularity_label": 1
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "pastries",
-  "count": 88,
+  "count": 92,
+  "common": 10,
   "counts": {
    "wikidata_raw": 55,
    "wordnet_raw": 47,
-   "wordnet_added": 45,
-   "wordnet_merged": 2
+   "wordnet_added": 47,
+   "wordnet_popularity_p8814": 35,
+   "wordnet_popularity_label": 4
   },
   "drops": {
-   "wordnet below min_sitelinks": 12
+   "wordnet lemma naming another concept": 1,
+   "wordnet below min_sitelinks": 8,
+   "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "peninsulas",
   "count": 169,
+  "common": 52,
   "counts": {
    "wikidata_raw": 169
   },
@@ -2409,69 +6860,252 @@
   "coverage": {
    "area_km2": 0.33136094674556216
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Cape York",
+    "Cape York Peninsula",
+    "Cape York"
+   ]
+  ]
  },
  {
   "id": "philosophers",
-  "count": 284,
+  "count": 294,
+  "common": 294,
   "counts": {
-   "wikidata_raw": 284
+   "wikidata_raw": 294
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Sun",
+    "Sun Yat-sen",
+    "Sun Tzu"
+   ],
+   [
+    "Lee",
+    "Kuan Yew Lee",
+    "Bruce Lee"
+   ],
+   [
+    "Huxley",
+    "Thomas Henry Huxley",
+    "Aldous Huxley"
+   ],
+   [
+    "Bacon",
+    "Roger Bacon",
+    "Francis Bacon"
+   ],
+   [
+    "Zeno",
+    "Zeno of Citium",
+    "Zeno of Elea"
+   ]
+  ]
  },
  {
   "id": "phobias",
   "count": 132,
+  "common": 4,
   "counts": {
    "wikidata_raw": 132
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Fear of the dark",
+    "Nyctophobia",
+    "Fear of the dark"
+   ],
+   [
+    "Cabin fever",
+    "Chronophobia",
+    "Cabin fever"
+   ]
+  ]
  },
  {
   "id": "physicists",
-  "count": 317,
+  "count": 322,
+  "common": 322,
   "counts": {
-   "wikidata_raw": 317
+   "wikidata_raw": 322
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Curie",
+    "Pierre Curie",
+    "Marie Curie"
+   ],
+   [
+    "Thomson",
+    "William Thomson, 1st Baron Kelvin",
+    "Joseph John Thomson"
+   ],
+   [
+    "Braun",
+    "Karl Ferdinand Braun",
+    "Wernher von Braun"
+   ],
+   [
+    "Bragg",
+    "William Lawrence Bragg",
+    "William Henry Bragg"
+   ],
+   [
+    "Hertz",
+    "Gustav Ludwig Hertz",
+    "Heinrich Hertz"
+   ],
+   [
+    "Herschel",
+    "John Frederick William Herschel",
+    "William Herschel"
+   ],
+   [
+    "Wilson",
+    "Robert Wilson",
+    "Charles Thomson Rees Wilson"
+   ],
+   [
+    "Bohr",
+    "Aage Bohr",
+    "Niels Bohr"
+   ],
+   [
+    "Thomson",
+    "George Paget Thomson",
+    "Joseph John Thomson"
+   ],
+   [
+    "Joliot-Curie",
+    "Frédéric Joliot-Curie",
+    "Irène Joliot-Curie"
+   ],
+   [
+    "Bernoulli",
+    "Jacob Bernoulli",
+    "Daniel Bernoulli"
+   ],
+   [
+    "Bernoulli",
+    "Johann Bernoulli",
+    "Daniel Bernoulli"
+   ],
+   [
+    "Anderson",
+    "Philip W. Anderson",
+    "Carl David Anderson"
+   ]
+  ]
  },
  {
   "id": "playwrights",
-  "count": 169,
+  "count": 175,
+  "common": 175,
   "counts": {
-   "wikidata_raw": 169
+   "wikidata_raw": 175
   },
   "drops": {},
   "coverage": {
-   "year": 0.9940828402366864
+   "year": 0.9942857142857143
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "García",
+    "Federico García Lorca",
+    "Gabriel García Márquez"
+   ],
+   [
+    "Shelley",
+    "Mary Shelley",
+    "Percy Bysshe Shelley"
+   ],
+   [
+    "Lessing",
+    "Gotthold Ephraim Lessing",
+    "Doris Lessing"
+   ],
+   [
+    "Dumas",
+    "Alexandre Dumas fils",
+    "Alexandre Dumas"
+   ],
+   [
+    "Alexandre Dumas",
+    "Alexandre Dumas fils",
+    "Alexandre Dumas"
+   ]
+  ]
  },
  {
   "id": "poets",
-  "count": 291,
+  "count": 297,
+  "common": 297,
   "counts": {
-   "wikidata_raw": 291
+   "wikidata_raw": 297
   },
   "drops": {},
   "coverage": {
-   "year": 0.993127147766323
+   "year": 0.9932659932659933
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Eliot",
+    "George Eliot",
+    "T. S. Eliot"
+   ],
+   [
+    "Shelley",
+    "Mary Shelley",
+    "Percy Bysshe Shelley"
+   ],
+   [
+    "Morrison",
+    "Toni Morrison",
+    "Jim Morrison"
+   ],
+   [
+    "Brontë",
+    "Emily Brontë",
+    "Charlotte Brontë"
+   ],
+   [
+    "Mistral",
+    "Frédéric Mistral",
+    "Gabriela Mistral"
+   ],
+   [
+    "Lessing",
+    "Gotthold Ephraim Lessing",
+    "Doris Lessing"
+   ],
+   [
+    "Brontë",
+    "Anne Brontë",
+    "Charlotte Brontë"
+   ]
+  ]
  },
  {
   "id": "pokemon",
   "count": 273,
+  "common": 2,
   "counts": {
    "wikidata_raw": 275
   },
@@ -2479,41 +7113,137 @@
    "untypeable name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "popes",
   "count": 267,
+  "common": 266,
   "counts": {
    "wikidata_raw": 267
   },
   "drops": {},
   "coverage": {
-   "year": 0.8651685393258427
+   "year": 0.9962546816479401
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pope Stephen VI",
+    "Stephen V",
+    "Stephen VI"
+   ],
+   [
+    "Pope Benedict XII",
+    "Benedict XII",
+    "Clement XII"
+   ],
+   [
+    "John",
+    "John XV",
+    "John I"
+   ],
+   [
+    "Stephen VIII",
+    "Stephen VII",
+    "Stephen VIII"
+   ],
+   [
+    "Pope Stephen VII",
+    "Stephen VII",
+    "Stephen VI"
+   ],
+   [
+    "Romanus",
+    "John XIX",
+    "Romanus"
+   ],
+   [
+    "John XIX",
+    "John XVIII",
+    "John XIX"
+   ],
+   [
+    "Pope Stephen IX",
+    "Stephen VIII",
+    "Stephen IX"
+   ],
+   [
+    "Pope Stephen VIII",
+    "Stephen VIII",
+    "Stephen VII"
+   ],
+   [
+    "Stephen",
+    "Pope-elect Stephen",
+    "Stephen I"
+   ],
+   [
+    "Pope Stephen II",
+    "Pope-elect Stephen",
+    "Stephen II"
+   ]
+  ]
  },
  {
   "id": "primates",
-  "count": 84,
+  "count": 134,
+  "common": 71,
   "counts": {
-   "wikidata_raw": 126,
+   "wikidata_raw": 134,
+   "taxon renamed to common name": 53,
    "wordnet_raw": 84,
-   "wordnet_added": 64,
-   "wordnet_merged": 20
+   "wordnet_added": 41,
+   "wordnet_merged_p8814": 35,
+   "wordnet_merged": 42,
+   "wordnet_merged_label": 7,
+   "wordnet_popularity_p8814": 21,
+   "wordnet_popularity_label": 11
   },
   "drops": {
-   "scientific name only": 68,
-   "wordnet below min_sitelinks": 38
+   "wordnet lemma naming another concept": 6,
+   "wordnet below min_sitelinks": 22,
+   "dropped by overrides.yaml": 1,
+   "scientific name only": 17,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Chimp",
+    "Chimpanzee",
+    "Pan"
+   ],
+   [
+    "Old World monkeys",
+    "Cercopithecoidea",
+    "Old World monkeys"
+   ],
+   [
+    "Gibbon",
+    "Lar Gibbon",
+    "Gibbon"
+   ],
+   [
+    "Spider monkey",
+    "Geoffroy's spider monkey",
+    "Spider monkey"
+   ],
+   [
+    "Guereza",
+    "Colobus",
+    "Mantled guereza"
+   ]
+  ]
  },
  {
   "id": "programming-languages",
-  "count": 156,
+  "count": 163,
+  "common": 47,
   "counts": {
-   "wikidata_raw": 162
+   "wikidata_raw": 169
   },
   "drops": {
    "untypeable name": 3,
@@ -2521,15 +7251,23 @@
    "duplicate name": 2
   },
   "coverage": {
-   "year": 0.9358974358974359
+   "year": 0.9386503067484663
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Visual Basic",
+    "Visual Basic .NET",
+    "Classic Visual Basic"
+   ]
+  ]
  },
  {
   "id": "rappers",
-  "count": 129,
+  "count": 163,
+  "common": 112,
   "counts": {
-   "wikidata_raw": 130
+   "wikidata_raw": 164
   },
   "drops": {
    "untypeable name": 1
@@ -2537,13 +7275,26 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Smith",
+    "Jaden Smith",
+    "Will Smith"
+   ],
+   [
+    "Epps",
+    "Omar Epps",
+    "Mike Epps"
+   ]
+  ]
  },
  {
   "id": "record-labels",
-  "count": 149,
+  "count": 151,
+  "common": 17,
   "counts": {
-   "wikidata_raw": 150
+   "wikidata_raw": 152
   },
   "drops": {
    "name too long": 1
@@ -2551,66 +7302,185 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "religions",
   "count": 145,
+  "common": 122,
   "counts": {
    "wikidata_raw": 149
   },
   "drops": {
-   "name too long": 4
+   "name too long": 4,
+   "year before -3500 (year removed)": 1
   },
   "coverage": {
-   "year": 0.4413793103448276
+   "year": 0.43448275862068964
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "South Asian Buddhism",
+    "Tibetan Buddhism",
+    "Theravāda"
+   ],
+   [
+    "Greek Church",
+    "Church of Greece",
+    "Eastern Orthodox Church"
+   ],
+   [
+    "Roman Catholic Church",
+    "Latin Church",
+    "Catholic Church"
+   ],
+   [
+    "Armenian Church",
+    "Armenian Catholic Church",
+    "Armenian Apostolic Church"
+   ]
+  ]
  },
  {
   "id": "reptiles",
-  "count": 202,
+  "count": 291,
+  "common": 268,
   "counts": {
-   "wikidata_raw": 211,
+   "wikidata_raw": 216,
+   "taxon renamed to common name": 35,
    "wordnet_raw": 292,
-   "wordnet_merged": 23,
-   "wordnet_added": 269
+   "wordnet_added": 275,
+   "wordnet_merged_p8814": 13,
+   "wordnet_merged": 14,
+   "wordnet_merged_label": 1,
+   "wordnet_popularity_p8814": 169,
+   "wordnet_popularity_label": 38
   },
   "drops": {
-   "scientific name only": 55,
-   "wordnet below min_sitelinks": 223
+   "taxon rank class or above": 1,
+   "wordnet lemma naming another concept": 21,
+   "wordnet below min_sitelinks": 182,
+   "scientific name only": 16,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Water fowl",
+    "Duck",
+    "Waterfowl"
+   ],
+   [
+    "Swallow",
+    "Barn Swallow",
+    "Martin"
+   ],
+   [
+    "Crow",
+    "Carrion crow",
+    "Crow"
+   ],
+   [
+    "Bee-eater",
+    "European Bee-eater",
+    "Bee-eater"
+   ],
+   [
+    "Bee eater",
+    "European Bee-eater",
+    "Bee-eater"
+   ],
+   [
+    "Viper",
+    "Adder",
+    "Viper"
+   ],
+   [
+    "Common viper",
+    "Adder",
+    "Common viper"
+   ],
+   [
+    "True sparrows",
+    "Passer",
+    "True sparrows"
+   ]
+  ]
  },
  {
   "id": "revolutions",
-  "count": 75,
+  "count": 76,
+  "common": 33,
   "counts": {
-   "wikidata_raw": 77
+   "wikidata_raw": 78
   },
   "drops": {
+   "year before -3500 (year removed)": 1,
    "name too long": 1,
    "duplicate name": 1
   },
   "coverage": {
-   "year": 0.96
+   "year": 0.9342105263157895
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "February Revolution",
+    "French Revolution of 1848",
+    "February Revolution"
+   ],
+   [
+    "April Revolution",
+    "Saur Revolution",
+    "April Revolution"
+   ],
+   [
+    "February Revolution",
+    "People Power Revolution",
+    "February Revolution"
+   ],
+   [
+    "April Revolution",
+    "Kyrgyz Revolution of 2010",
+    "April Revolution"
+   ],
+   [
+    "Chinese Revolution",
+    "Chinese Communist Revolution",
+    "Cultural Revolution"
+   ]
+  ]
  },
  {
   "id": "rice-dishes",
   "count": 74,
+  "common": 5,
   "counts": {
    "wikidata_raw": 74
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Ceebu jen",
+    "Thieboudienne",
+    "Jollof rice"
+   ],
+   [
+    "Ceebu jën",
+    "Thieboudienne",
+    "Jollof rice"
+   ]
+  ]
  },
  {
   "id": "rivers",
   "count": 278,
+  "common": 278,
   "counts": {
    "wikidata_raw": 278
   },
@@ -2618,11 +7488,19 @@
   "coverage": {
    "length_km": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Morava",
+    "Great Morava",
+    "Morava"
+   ]
+  ]
  },
  {
   "id": "rockets",
   "count": 53,
+  "common": 6,
   "counts": {
    "wikidata_raw": 53
   },
@@ -2630,176 +7508,411 @@
   "coverage": {
    "year": 0.2830188679245283
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "rocks",
   "count": 104,
+  "common": 34,
   "counts": {
    "wikidata_raw": 44,
    "wordnet_raw": 77,
    "wordnet_added": 76,
-   "wordnet_merged": 1
+   "wordnet_popularity_p8814": 49,
+   "wordnet_popularity_label": 14
   },
   "drops": {
+   "wordnet lemma naming another concept": 4,
    "wordnet below min_sitelinks": 16
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "rodents",
-  "count": 111,
+  "count": 163,
+  "common": 53,
   "counts": {
-   "wikidata_raw": 135,
+   "wikidata_raw": 137,
+   "taxon renamed to common name": 41,
    "wordnet_raw": 137,
-   "wordnet_added": 99,
-   "wordnet_merged": 38
+   "wordnet_added": 92,
+   "wordnet_merged_p8814": 39,
+   "wordnet_merged": 45,
+   "wordnet_merged_label": 6,
+   "wordnet_popularity_p8814": 36,
+   "wordnet_popularity_label": 20
   },
   "drops": {
-   "scientific name only": 57,
-   "wordnet below min_sitelinks": 65,
-   "duplicate name": 1
+   "wordnet lemma naming another concept": 11,
+   "wordnet below min_sitelinks": 40,
+   "scientific name only": 17,
+   "duplicate name": 9
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Mouse",
+    "House mouse",
+    "Mouse"
+   ],
+   [
+    "Squirrel",
+    "Eurasian Red Squirrel",
+    "Squirrel"
+   ],
+   [
+    "Rat",
+    "Brown rat",
+    "Rat"
+   ],
+   [
+    "Water rat",
+    "Brown rat",
+    "Water rat"
+   ],
+   [
+    "Beaver",
+    "Canadian beaver",
+    "Beaver"
+   ],
+   [
+    "Water vole",
+    "European water vole",
+    "Water vole"
+   ],
+   [
+    "Groundhog",
+    "Gopher",
+    "Groundhog"
+   ],
+   [
+    "Groundhog",
+    "Yellow-bellied marmot",
+    "Groundhog"
+   ],
+   [
+    "Dwarf hamster",
+    "Campbell's dwarf hamster",
+    "Dwarf hamster"
+   ]
+  ]
  },
  {
   "id": "roman-emperors",
-  "count": 100,
+  "count": 99,
+  "common": 74,
   "counts": {
-   "wikidata_raw": 102
+   "wikidata_raw": 101
   },
   "drops": {
    "duplicate name": 2
   },
   "coverage": {
-   "year": 0.98
+   "year": 0.8080808080808081
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Gaius Caesar",
+    "Caligula",
+    "Augustus"
+   ],
+   [
+    "Tiberius Claudius Nero",
+    "Claudius",
+    "Tiberius"
+   ],
+   [
+    "Titus Flavius Vespasianus",
+    "Titus",
+    "Vespasian"
+   ],
+   [
+    "Antoninus",
+    "Antoninus Pius",
+    "Marcus Aurelius"
+   ],
+   [
+    "Severus",
+    "Septimius Severus",
+    "Severus"
+   ],
+   [
+    "Marcus Aurelius Antoninus",
+    "Caracalla",
+    "Marcus Aurelius"
+   ],
+   [
+    "Constantine",
+    "Constantine II",
+    "Constantine the Great"
+   ],
+   [
+    "Lucius Septimius Bassianus",
+    "Geta",
+    "Caracalla"
+   ],
+   [
+    "Herculius",
+    "Maximian",
+    "Constantius Chlorus"
+   ],
+   [
+    "Jovius",
+    "Galerius",
+    "Diocletian"
+   ],
+   [
+    "Maximianus",
+    "Galerius",
+    "Maximian"
+   ],
+   [
+    "Maximianus",
+    "Magnus Maximus",
+    "Maximian"
+   ],
+   [
+    "Valens",
+    "Valerius Valens",
+    "Valens"
+   ],
+   [
+    "Constans",
+    "Constans II",
+    "Constans"
+   ],
+   [
+    "Valerianus",
+    "Valerian II",
+    "Valerian"
+   ],
+   [
+    "Maximus",
+    "Maximus of Hispania",
+    "Magnus Maximus"
+   ],
+   [
+    "Maximus",
+    "Gaius Julius Verus Maximus",
+    "Magnus Maximus"
+   ],
+   [
+    "Julian II",
+    "Sabinus Iulianus",
+    "Julian"
+   ]
+  ]
  },
  {
   "id": "rooms",
-  "count": 94,
+  "count": 103,
+  "common": 21,
   "counts": {
    "wordnet_raw": 194,
-   "wordnet_added": 171,
-   "wordnet_merged": 23
+   "wordnet_added": 174,
+   "wordnet_popularity_p8814": 93,
+   "wordnet_popularity_label": 31
   },
   "drops": {
-   "wordnet below min_sitelinks": 77
+   "wordnet lemma naming another concept": 57,
+   "wordnet below min_sitelinks": 69,
+   "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Cubicle",
+    "Booth",
+    "Cubicle"
+   ],
+   [
+    "Parlour",
+    "Parlor",
+    "Living room"
+   ]
+  ]
  },
  {
   "id": "russian-federal-subjects",
   "count": 88,
+  "common": 88,
   "counts": {
    "wikidata_raw": 88
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Leningrad",
+    "Leningrad Oblast",
+    "Saint Petersburg"
+   ]
+  ]
  },
  {
   "id": "salads",
-  "count": 41,
+  "count": 42,
+  "common": 4,
   "counts": {
-   "wikidata_raw": 25,
+   "wikidata_raw": 26,
    "wordnet_raw": 19,
    "wordnet_added": 16,
-   "wordnet_merged": 3
+   "wordnet_merged_p8814": 3,
+   "wordnet_merged": 3,
+   "wordnet_popularity_p8814": 9,
+   "wordnet_popularity_label": 2
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "sandwiches",
   "count": 47,
+  "common": 4,
   "counts": {
    "wikidata_raw": 31,
    "wordnet_raw": 17,
    "wordnet_added": 16,
-   "wordnet_merged": 1
+   "wordnet_merged_label": 1,
+   "wordnet_merged": 1,
+   "wordnet_popularity_p8814": 11,
+   "wordnet_popularity_label": 4
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 8
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "sauces",
-  "count": 92,
+  "count": 105,
+  "common": 31,
   "counts": {
    "wikidata_raw": 29,
    "wordnet_raw": 133,
-   "wordnet_added": 121,
-   "wordnet_merged": 12
+   "wordnet_added": 123,
+   "wordnet_merged_label": 3,
+   "wordnet_merged": 8,
+   "wordnet_merged_p8814": 5,
+   "wordnet_popularity_p8814": 72,
+   "wordnet_popularity_label": 12
   },
   "drops": {
-   "wordnet below min_sitelinks": 57,
-   "duplicate name": 1
+   "wordnet lemma naming another concept": 6,
+   "wordnet below min_sitelinks": 47
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Sauce",
+    "Salsa",
+    "Sauce"
+   ],
+   [
+    "Brown sauce",
+    "Chinese brown sauce",
+    "Brown sauce"
+   ]
+  ]
  },
  {
   "id": "sausages",
   "count": 55,
+  "common": 5,
   "counts": {
    "wikidata_raw": 40,
    "wordnet_raw": 18,
    "wordnet_added": 15,
-   "wordnet_merged": 3
+   "wordnet_merged_p8814": 2,
+   "wordnet_merged": 3,
+   "wordnet_merged_label": 1,
+   "wordnet_popularity_p8814": 11,
+   "wordnet_popularity_label": 2
   },
-  "drops": {},
+  "drops": {
+   "wordnet lemma naming another concept": 3
+  },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "sculptors",
-  "count": 138,
+  "count": 141,
+  "common": 69,
   "counts": {
-   "wikidata_raw": 138
+   "wikidata_raw": 141
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pisano",
+    "Giovanni Pisano",
+    "Andrea Pisano"
+   ]
+  ]
  },
  {
   "id": "sculptures",
-  "count": 175,
+  "count": 176,
+  "common": 7,
   "counts": {
-   "wikidata_raw": 178
+   "wikidata_raw": 179
   },
   "drops": {
-   "name too long": 3
+   "name too long": 3,
+   "year before -3500 (year removed)": 14
   },
   "coverage": {
-   "year": 0.9257142857142857
+   "year": 0.8465909090909091
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "sea-creatures",
-  "count": 33,
+  "count": 69,
+  "common": 38,
   "counts": {
    "wordnet_raw": 187,
-   "wordnet_added": 181,
-   "wordnet_merged": 6
+   "wordnet_added": 183,
+   "wordnet_popularity_p8814": 96,
+   "wordnet_popularity_label": 19
   },
   "drops": {
-   "wordnet below min_sitelinks": 148
+   "wordnet lemma naming another concept": 21,
+   "wordnet below min_sitelinks": 114
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Water flea",
+    "Cyclops",
+    "Daphnia"
+   ]
+  ]
  },
  {
   "id": "seas",
   "count": 127,
+  "common": 95,
   "counts": {
    "wikidata_raw": 127
   },
@@ -2807,78 +7920,371 @@
   "coverage": {
    "area_km2": 0.6062992125984252
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Southern Ocean",
+    "Pacific Ocean",
+    "Southern Ocean"
+   ],
+   [
+    "the Southern Ocean",
+    "Pacific Ocean",
+    "Southern Ocean"
+   ],
+   [
+    "Great Southern Ocean",
+    "Southern Ocean",
+    "Pacific Ocean"
+   ],
+   [
+    "Erythraean Sea",
+    "Red Sea",
+    "Erythraean Sea"
+   ],
+   [
+    "Arabian Gulf",
+    "Persian Gulf",
+    "Red Sea"
+   ],
+   [
+    "East Sea",
+    "South China Sea",
+    "Baltic Sea"
+   ],
+   [
+    "West Philippine Sea",
+    "South China Sea",
+    "West Philippine Sea"
+   ],
+   [
+    "Indian Sea",
+    "Arabian Sea",
+    "Indian Ocean"
+   ],
+   [
+    "Erythraean Sea",
+    "Arabian Sea",
+    "Erythraean Sea"
+   ],
+   [
+    "The Gulf",
+    "Gulf of Mexico",
+    "Persian Gulf"
+   ],
+   [
+    "British Ocean",
+    "English Channel",
+    "North Sea"
+   ],
+   [
+    "East Sea",
+    "Sea of Japan",
+    "Baltic Sea"
+   ],
+   [
+    "East Sea",
+    "East China Sea",
+    "Baltic Sea"
+   ],
+   [
+    "Eastern Sea",
+    "East China Sea",
+    "Indian Ocean"
+   ],
+   [
+    "Northern Ocean",
+    "Norwegian Sea",
+    "Arctic Ocean"
+   ],
+   [
+    "Icy Sea",
+    "Kara Sea",
+    "Arctic Ocean"
+   ],
+   [
+    "Glacial Sea",
+    "Kara Sea",
+    "Arctic Ocean"
+   ],
+   [
+    "the Icy Sea",
+    "Kara Sea",
+    "Arctic Ocean"
+   ],
+   [
+    "the Glacial Sea",
+    "Kara Sea",
+    "Arctic Ocean"
+   ],
+   [
+    "Southern Sea",
+    "Zuiderzee",
+    "Pacific Ocean"
+   ]
+  ]
  },
  {
   "id": "shakespeare-plays",
-  "count": 51,
+  "count": 39,
+  "common": 23,
   "counts": {
-   "wikidata_raw": 51
+   "wikidata_raw": 39
   },
   "drops": {},
   "coverage": {
-   "year": 0.8627450980392157
+   "year": 0.9230769230769231
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "shapes",
-  "count": 124,
+  "count": 110,
+  "common": 50,
   "counts": {
    "wordnet_raw": 184,
-   "wordnet_added": 178,
-   "wordnet_merged": 6
+   "wordnet_added": 167,
+   "wordnet_popularity_p8814": 62,
+   "wordnet_popularity_label": 71
   },
   "drops": {
-   "wordnet below min_sitelinks": 54
+   "wordnet lemma naming another concept": 67,
+   "wordnet below min_sitelinks": 56,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "sharks",
-  "count": 140,
+  "count": 187,
+  "common": 21,
   "counts": {
-   "wikidata_raw": 221,
+   "wikidata_raw": 233,
+   "taxon renamed to common name": 46,
    "wordnet_raw": 39,
-   "wordnet_added": 17,
-   "wordnet_merged": 22
+   "wordnet_merged_p8814": 25,
+   "wordnet_merged": 28,
+   "wordnet_added": 11,
+   "wordnet_merged_label": 3,
+   "wordnet_popularity_p8814": 1,
+   "wordnet_popularity_label": 1
   },
   "drops": {
-   "scientific name only": 81,
-   "wordnet below min_sitelinks": 17
+   "wordnet lemma naming another concept": 5,
+   "wordnet below min_sitelinks": 9,
+   "scientific name only": 47,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Leopard shark",
+    "Zebra shark",
+    "Leopard shark"
+   ],
+   [
+    "Thresher shark",
+    "Common thresher",
+    "Thresher shark"
+   ],
+   [
+    "Mako shark",
+    "Shortfin mako shark",
+    "Mako shark"
+   ],
+   [
+    "Mackerel sharks",
+    "Lamnid",
+    "Mackerel sharks"
+   ],
+   [
+    "Hammerhead shark",
+    "Smooth hammerhead",
+    "Hammerhead sharks"
+   ],
+   [
+    "Sand shark",
+    "Sand tiger shark",
+    "Sand shark"
+   ],
+   [
+    "Dogfish",
+    "Rig",
+    "Gato"
+   ],
+   [
+    "Oceanic whitetip shark",
+    "Whitetip reef shark",
+    "Oceanic whitetip shark"
+   ],
+   [
+    "Mako",
+    "Mako shark",
+    "Shortfin mako shark"
+   ],
+   [
+    "Dogfish",
+    "Dogfish shark",
+    "Gato"
+   ],
+   [
+    "Dogfish",
+    "Nursehound",
+    "Gato"
+   ]
+  ]
  },
  {
   "id": "shops",
-  "count": 31,
+  "count": 35,
+  "common": 5,
   "counts": {
    "wordnet_raw": 50,
-   "wordnet_added": 50
+   "wordnet_added": 49,
+   "wordnet_popularity_p8814": 27,
+   "wordnet_popularity_label": 7
   },
   "drops": {
-   "wordnet below min_sitelinks": 19
+   "wordnet lemma naming another concept": 9,
+   "wordnet below min_sitelinks": 14
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "simpsons-characters",
-  "count": 86,
+  "count": 87,
+  "common": 5,
   "counts": {
-   "wikidata_raw": 86
+   "wikidata_raw": 87
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Simpson",
+    "Bart Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Simpson",
+    "Marge Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Simpson",
+    "Lisa Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Simpson",
+    "Maggie Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Simpson",
+    "Grampa Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Wiggum",
+    "Ralph Wiggum",
+    "Chief Wiggum"
+   ],
+   [
+    "Simpson",
+    "Mona Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Flanders",
+    "Maude Flanders",
+    "Ned Flanders"
+   ],
+   [
+    "Houten",
+    "Kirk Van Houten",
+    "Milhouse Van Houten"
+   ],
+   [
+    "Van Houten",
+    "Kirk Van Houten",
+    "Milhouse Van Houten"
+   ],
+   [
+    "Bouvier",
+    "Selma Bouvier",
+    "Jacqueline Bouvier"
+   ],
+   [
+    "Bouvier",
+    "Patty Bouvier",
+    "Jacqueline Bouvier"
+   ],
+   [
+    "Lovejoy",
+    "Helen Lovejoy",
+    "Reverend Lovejoy"
+   ],
+   [
+    "Houten",
+    "Luann Van Houten",
+    "Milhouse Van Houten"
+   ],
+   [
+    "Van Houten",
+    "Luann Van Houten",
+    "Milhouse Van Houten"
+   ],
+   [
+    "Spuckler",
+    "Brandine Spuckler",
+    "Cletus Spuckler"
+   ],
+   [
+    "Bouvier",
+    "Clancy Bouvier",
+    "Jacqueline Bouvier"
+   ],
+   [
+    "Simpson",
+    "Hugo Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Bouvier",
+    "Ling Bouvier",
+    "Jacqueline Bouvier"
+   ],
+   [
+    "Simpson",
+    "Abbie Simpson",
+    "Homer Simpson"
+   ],
+   [
+    "Lovejoy",
+    "Jessica Lovejoy",
+    "Reverend Lovejoy"
+   ],
+   [
+    "Nahasapeemapetilon",
+    "Manjula Nahasapeemapetilon",
+    "Apu Nahasapeemapetilon"
+   ]
+  ]
  },
  {
   "id": "sitcoms",
-  "count": 122,
+  "count": 123,
+  "common": 18,
   "counts": {
-   "wikidata_raw": 123
+   "wikidata_raw": 124
   },
   "drops": {
    "duplicate name": 1
@@ -2886,240 +8292,465 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "skyscrapers",
-  "count": 156,
+  "count": 157,
+  "common": 27,
   "counts": {
-   "wikidata_raw": 158
+   "wikidata_raw": 159
   },
   "drops": {
    "name too long": 2
   },
   "coverage": {
-   "height_m": 0.9166666666666666,
-   "year": 0.9487179487179487
+   "height_m": 0.9171974522292994,
+   "year": 0.9426751592356688
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Trump Tower",
+    "Trump International Hotel and Tower",
+    "Trump Tower"
+   ],
+   [
+    "Bank of America Tower",
+    "Columbia Center",
+    "Bank of America Tower"
+   ]
+  ]
  },
  {
   "id": "smartphones",
-  "count": 146,
+  "count": 163,
+  "common": 6,
   "counts": {
-   "wikidata_raw": 146
+   "wikidata_raw": 163
   },
   "drops": {},
   "coverage": {
-   "year": 0.5547945205479452
+   "year": 0.5214723926380368
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "snakes",
-  "count": 103,
+  "count": 193,
+  "common": 31,
   "counts": {
-   "wikidata_raw": 243,
+   "wikidata_raw": 244,
+   "taxon renamed to common name": 78,
    "wordnet_raw": 114,
-   "wordnet_merged": 34,
-   "wordnet_added": 79
+   "wordnet_merged_p8814": 44,
+   "wordnet_merged": 53,
+   "wordnet_added": 61,
+   "wordnet_merged_label": 9,
+   "wordnet_popularity_p8814": 23,
+   "wordnet_popularity_label": 17
   },
   "drops": {
-   "scientific name only": 161,
-   "wordnet ambiguous merge": 1,
-   "wordnet below min_sitelinks": 58
+   "wordnet lemma naming another concept": 8,
+   "wordnet below min_sitelinks": 30,
+   "scientific name only": 78,
+   "duplicate name": 4
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Viper",
+    "Adder",
+    "Viper"
+   ],
+   [
+    "Anaconda",
+    "Green anaconda",
+    "Anaconda"
+   ],
+   [
+    "Common viper",
+    "Vipers",
+    "Adder"
+   ],
+   [
+    "Black mamba",
+    "Eastern green mamba",
+    "Black mamba"
+   ],
+   [
+    "Ribbon snake",
+    "Garter snake",
+    "Ribbon snake"
+   ],
+   [
+    "Asp",
+    "Aspic viper",
+    "Egyptian cobra"
+   ],
+   [
+    "Pilot blacksnake",
+    "Eastern racer",
+    "Black snake"
+   ],
+   [
+    "Black rat snake",
+    "Eastern racer",
+    "Black snake"
+   ]
+  ]
  },
  {
   "id": "soft-drinks",
-  "count": 47,
+  "count": 48,
+  "common": 0,
   "counts": {
-   "wikidata_raw": 47
+   "wikidata_raw": 48
   },
   "drops": {},
   "coverage": {
-   "year": 0.5106382978723404
+   "year": 0.5
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "songs",
-  "count": 255,
+  "count": 258,
+  "common": 3,
   "counts": {
-   "wikidata_raw": 258
+   "wikidata_raw": 261
   },
   "drops": {
    "untypeable name": 2,
    "duplicate name": 1
   },
   "coverage": {
-   "year": 0.9921568627450981
+   "year": 0.9883720930232558
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "soups",
-  "count": 67,
+  "count": 71,
+  "common": 6,
   "counts": {
    "wikidata_raw": 40,
    "wordnet_raw": 41,
    "wordnet_added": 40,
-   "wordnet_merged": 1
+   "wordnet_popularity_p8814": 31,
+   "wordnet_popularity_label": 2
   },
   "drops": {
-   "wordnet below min_sitelinks": 13
+   "wordnet lemma naming another concept": 2,
+   "wordnet below min_sitelinks": 8,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "space-probes",
   "count": 155,
+  "common": 25,
   "counts": {
-   "wikidata_raw": 156
+   "wikidata_raw": 157
   },
   "drops": {
-   "name too long": 1
+   "name too long": 1,
+   "future year": 1
   },
   "coverage": {
    "year": 0.9870967741935484
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "spanish-cities",
-  "count": 43,
+  "count": 44,
+  "common": 44,
   "counts": {
-   "wikidata_raw": 43
+   "wikidata_raw": 44
   },
   "drops": {},
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "spanish-provinces",
   "count": 44,
+  "common": 43,
   "counts": {
    "wikidata_raw": 44
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "spices",
-  "count": 45,
+  "count": 46,
+  "common": 7,
   "counts": {
    "wikidata_raw": 40,
    "wordnet_raw": 10,
    "wordnet_added": 8,
-   "wordnet_merged": 2
+   "wordnet_merged_p8814": 1,
+   "wordnet_merged": 1,
+   "wordnet_popularity_p8814": 6
   },
   "drops": {
-   "wordnet below min_sitelinks": 3
+   "wordnet lemma naming another concept": 1,
+   "wordnet below min_sitelinks": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "spiders",
-  "count": 34,
+  "count": 123,
+  "common": 14,
   "counts": {
-   "wikidata_raw": 222,
+   "wikidata_raw": 235,
+   "taxon renamed to common name": 84,
    "wordnet_raw": 37,
-   "wordnet_added": 30,
-   "wordnet_merged": 7
+   "wordnet_added": 26,
+   "wordnet_merged_p8814": 6,
+   "wordnet_merged": 11,
+   "wordnet_merged_label": 5,
+   "wordnet_popularity_p8814": 9
   },
   "drops": {
-   "scientific name only": 191,
-   "wordnet below min_sitelinks": 27
+   "taxon rank class or above": 4,
+   "wordnet lemma naming another concept": 1,
+   "wordnet below min_sitelinks": 18,
+   "scientific name only": 115,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Black widow spider",
+    "Black widow",
+    "Black widow spider"
+   ],
+   [
+    "Black widow",
+    "Black widow spider",
+    "Black widow"
+   ]
+  ]
  },
  {
   "id": "sports",
-  "count": 164,
+  "count": 150,
+  "common": 126,
   "counts": {
-   "wikidata_raw": 135,
+   "wikidata_raw": 121,
    "wordnet_raw": 176,
-   "wordnet_merged": 54,
-   "wordnet_added": 122
+   "wordnet_merged_p8814": 44,
+   "wordnet_merged": 47,
+   "wordnet_added": 125,
+   "wordnet_merged_label": 3,
+   "wordnet_popularity_p8814": 56,
+   "wordnet_popularity_label": 35
   },
   "drops": {
-   "wordnet below min_sitelinks": 93
+   "wordnet lemma naming another concept": 20,
+   "wordnet below min_sitelinks": 95,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Football",
+    "Association football",
+    "Football"
+   ],
+   [
+    "Foot ball",
+    "Association football",
+    "Football"
+   ],
+   [
+    "Track and field",
+    "Athletics",
+    "Track and field"
+   ],
+   [
+    "Hockey",
+    "Ice hockey",
+    "Hockey"
+   ],
+   [
+    "Hockey",
+    "Field hockey",
+    "Hockey"
+   ],
+   [
+    "Footy",
+    "Australian rules football",
+    "Association football"
+   ],
+   [
+    "Football",
+    "Australian rules football",
+    "Football"
+   ],
+   [
+    "Bowling",
+    "Ten-pin bowling",
+    "Bowling"
+   ],
+   [
+    "Motor racing",
+    "Motorsport",
+    "Auto racing"
+   ],
+   [
+    "Snorkel diving",
+    "Snorkeling",
+    "Freediving"
+   ]
+  ]
  },
  {
   "id": "sports-equipment",
-  "count": 65,
+  "count": 59,
+  "common": 4,
   "counts": {
    "wordnet_raw": 99,
-   "wordnet_added": 97,
-   "wordnet_merged": 2
+   "wordnet_added": 90,
+   "wordnet_popularity_p8814": 44,
+   "wordnet_popularity_label": 18
   },
   "drops": {
-   "wordnet below min_sitelinks": 32
+   "wordnet lemma naming another concept": 36,
+   "wordnet below min_sitelinks": 31
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "stadiums",
-  "count": 229,
+  "count": 230,
+  "common": 106,
   "counts": {
-   "wikidata_raw": 232
+   "wikidata_raw": 233
   },
   "drops": {
    "untypeable name": 1,
    "duplicate name": 2
   },
   "coverage": {
-   "year": 0.9956331877729258
+   "year": 0.9956521739130435
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Arsenal Stadium",
+    "Emirates Stadium",
+    "Arsenal Stadium"
+   ],
+   [
+    "Olympic Stadium",
+    "Atatürk Olympic Stadium",
+    "Olympic Stadium"
+   ]
+  ]
  },
  {
   "id": "star-wars-characters",
   "count": 95,
+  "common": 13,
   "counts": {
    "wikidata_raw": 95
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Anakin Skywalker",
+    "Darth Vader",
+    "Anakin Skywalker"
+   ],
+   [
+    "Fett",
+    "Jango Fett",
+    "Boba Fett"
+   ],
+   [
+    "Skywalker",
+    "Anakin Skywalker",
+    "Luke Skywalker"
+   ],
+   [
+    "Darth Vader",
+    "Anakin Skywalker",
+    "Darth Vader"
+   ],
+   [
+    "Skywalker",
+    "Shmi Skywalker",
+    "Luke Skywalker"
+   ],
+   [
+    "Lars",
+    "Beru Lars",
+    "Owen Lars"
+   ],
+   [
+    "Lars",
+    "Cliegg Lars",
+    "Owen Lars"
+   ]
+  ]
  },
  {
   "id": "stars",
-  "count": 134,
+  "count": 151,
+  "common": 36,
   "counts": {
-   "wikidata_raw": 135
+   "wikidata_raw": 152
   },
   "drops": {
    "untypeable name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "straits",
-  "count": 144,
+  "count": 145,
+  "common": 49,
   "counts": {
-   "wikidata_raw": 144
+   "wikidata_raw": 145
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "superheroes",
   "count": 208,
+  "common": 11,
   "counts": {
    "wikidata_raw": 211
   },
@@ -3127,107 +8758,695 @@
    "duplicate name": 3
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Peter Parker",
+    "Spider-Man",
+    "Peter Parker"
+   ],
+   [
+    "Bruce Wayne",
+    "Batman",
+    "Bruce Wayne"
+   ],
+   [
+    "Tony Stark",
+    "Iron Man",
+    "Tony Stark"
+   ],
+   [
+    "Natasha Romanoff",
+    "Black Widow",
+    "Natasha Romanoff"
+   ],
+   [
+    "Kara Zor-El",
+    "Supergirl",
+    "Kara Zor-El"
+   ],
+   [
+    "Cat",
+    "Black Cat",
+    "Catwoman"
+   ],
+   [
+    "Spider-Man",
+    "Miles Morales",
+    "Spider-Man"
+   ],
+   [
+    "Gordon",
+    "Barbara Gordon",
+    "Flash Gordon"
+   ],
+   [
+    "Batgirl",
+    "Barbara Gordon",
+    "Batgirl"
+   ],
+   [
+    "Spectre",
+    "Hal Jordan",
+    "Spectre"
+   ],
+   [
+    "Hawkwoman",
+    "Hawkgirl",
+    "Hawkwoman"
+   ],
+   [
+    "Robin",
+    "Tim Drake",
+    "Robin"
+   ],
+   [
+    "Batman",
+    "Tim Drake",
+    "Batman"
+   ],
+   [
+    "Anthony Stark",
+    "Tony Stark",
+    "Iron Man"
+   ],
+   [
+    "Anthony Edward Stark",
+    "Tony Stark",
+    "Iron Man"
+   ],
+   [
+    "Iron Man",
+    "Tony Stark",
+    "Iron Man"
+   ],
+   [
+    "Wolverine",
+    "X-23",
+    "Wolverine"
+   ],
+   [
+    "Natalie Rushman",
+    "Natasha Romanoff",
+    "Black Widow"
+   ],
+   [
+    "Natalia Alianovna Romanova",
+    "Natasha Romanoff",
+    "Black Widow"
+   ],
+   [
+    "Jaime Reyes",
+    "Blue Beetle",
+    "Jaime Reyes"
+   ],
+   [
+    "Robin",
+    "Jason Todd",
+    "Robin"
+   ],
+   [
+    "Robin",
+    "Damian Wayne",
+    "Robin"
+   ],
+   [
+    "Batman",
+    "Damian Wayne",
+    "Batman"
+   ],
+   [
+    "Nightwing",
+    "Damian Wayne",
+    "Dick Grayson"
+   ],
+   [
+    "Captain America",
+    "U.S. Agent",
+    "Bucky Barnes"
+   ],
+   [
+    "Flash",
+    "Wally West",
+    "Barry Allen"
+   ],
+   [
+    "Kid Flash",
+    "Wally West",
+    "Kid Flash"
+   ],
+   [
+    "The Flash",
+    "Wally West",
+    "Barry Allen"
+   ],
+   [
+    "Supergirl",
+    "Kara Zor-El",
+    "Supergirl"
+   ],
+   [
+    "Nightwing",
+    "Power Girl",
+    "Dick Grayson"
+   ],
+   [
+    "Supergirl",
+    "Power Girl",
+    "Supergirl"
+   ],
+   [
+    "Kara Zor-El",
+    "Power Girl",
+    "Kara Zor-El"
+   ],
+   [
+    "Spider-Woman",
+    "Jessica Drew",
+    "Spider-Woman"
+   ],
+   [
+    "Robin",
+    "Stephanie Brown",
+    "Robin"
+   ],
+   [
+    "Batgirl",
+    "Stephanie Brown",
+    "Batgirl"
+   ],
+   [
+    "Allen",
+    "Bart Allen",
+    "Barry Allen"
+   ],
+   [
+    "Flash",
+    "Bart Allen",
+    "Barry Allen"
+   ],
+   [
+    "Kid Flash",
+    "Bart Allen",
+    "Kid Flash"
+   ],
+   [
+    "The Flash",
+    "Bart Allen",
+    "Barry Allen"
+   ],
+   [
+    "Spider-Man",
+    "Ben Reilly",
+    "Spider-Man"
+   ],
+   [
+    "Peter Parker",
+    "Ben Reilly",
+    "Peter Parker"
+   ],
+   [
+    "Green Lantern",
+    "John Stewart",
+    "Hal Jordan"
+   ],
+   [
+    "Green Lantern",
+    "Guy Gardner",
+    "Hal Jordan"
+   ],
+   [
+    "Batgirl",
+    "Cassandra Cain",
+    "Batgirl"
+   ],
+   [
+    "Ross",
+    "Betty Ross",
+    "Thunderbolt Ross"
+   ],
+   [
+    "Superwoman",
+    "Lana Lang",
+    "Superwoman"
+   ],
+   [
+    "Flash",
+    "Jay Garrick",
+    "Barry Allen"
+   ],
+   [
+    "The Flash",
+    "Jay Garrick",
+    "Barry Allen"
+   ],
+   [
+    "Green Lantern",
+    "Alan Scott",
+    "Hal Jordan"
+   ],
+   [
+    "Batgirl",
+    "Huntress",
+    "Batgirl"
+   ],
+   [
+    "Phoenix",
+    "Rachel Summers",
+    "Jean Grey"
+   ],
+   [
+    "Marvel Girl",
+    "Rachel Summers",
+    "Jean Grey"
+   ],
+   [
+    "Green Lantern",
+    "Kyle Rayner",
+    "Hal Jordan"
+   ],
+   [
+    "Wonder Girl",
+    "Donna Troy",
+    "Wonder Girl"
+   ],
+   [
+    "Peter Parker",
+    "Spider-Man Noir",
+    "Peter Parker"
+   ],
+   [
+    "Captain Marvel",
+    "Mary Marvel",
+    "Captain Marvel"
+   ],
+   [
+    "Shazam",
+    "Captain Marvel Jr.",
+    "Captain Marvel"
+   ],
+   [
+    "Wayne",
+    "Thomas Wayne",
+    "Damian Wayne"
+   ],
+   [
+    "Superboy",
+    "Conner Kent",
+    "Superboy"
+   ],
+   [
+    "Superman",
+    "Conner Kent",
+    "Superman"
+   ],
+   [
+    "Speedy",
+    "Roy Harper",
+    "Speedy"
+   ],
+   [
+    "Roy Harper",
+    "Speedy",
+    "Roy Harper"
+   ],
+   [
+    "Spider-Man",
+    "Kaine",
+    "Spider-Man"
+   ],
+   [
+    "Peter Parker",
+    "Kaine",
+    "Peter Parker"
+   ],
+   [
+    "Scarlet Spider",
+    "Kaine",
+    "Ben Reilly"
+   ],
+   [
+    "Bart Allen",
+    "Kid Flash",
+    "Bart Allen"
+   ],
+   [
+    "Wally West",
+    "Kid Flash",
+    "Wally West"
+   ],
+   [
+    "Lang",
+    "Cassandra Lang",
+    "Lana Lang"
+   ],
+   [
+    "Green Lantern",
+    "Jessica Cruz",
+    "Hal Jordan"
+   ],
+   [
+    "Flash",
+    "Jesse Chambers",
+    "Barry Allen"
+   ],
+   [
+    "The Flash",
+    "Jesse Chambers",
+    "Barry Allen"
+   ],
+   [
+    "Green Lantern",
+    "Jade",
+    "Hal Jordan"
+   ],
+   [
+    "Batman",
+    "Terry McGinnis",
+    "Batman"
+   ],
+   [
+    "Blue Beetle",
+    "Jaime Reyes",
+    "Blue Beetle"
+   ],
+   [
+    "Wayne",
+    "Bruce Wayne",
+    "Damian Wayne"
+   ],
+   [
+    "Batman",
+    "Bruce Wayne",
+    "Batman"
+   ],
+   [
+    "Peter Benjamin Parker",
+    "Peter Parker",
+    "Spider-Man"
+   ],
+   [
+    "Spider-Man",
+    "Peter Parker",
+    "Spider-Man"
+   ],
+   [
+    "Shayera Hol",
+    "Hawkwoman",
+    "Hawkgirl"
+   ],
+   [
+    "Banshee",
+    "Siryn",
+    "Banshee"
+   ],
+   [
+    "Question",
+    "Renee Montoya",
+    "Question"
+   ],
+   [
+    "Kal-El",
+    "Superboy-Prime",
+    "Superman"
+   ],
+   [
+    "Superboy",
+    "Superboy-Prime",
+    "Superboy"
+   ],
+   [
+    "Superman",
+    "Superboy-Prime",
+    "Superman"
+   ],
+   [
+    "Clark Kent",
+    "Superboy-Prime",
+    "Superman"
+   ]
+  ]
  },
  {
   "id": "swords-and-blades",
-  "count": 80,
+  "count": 84,
+  "common": 7,
   "counts": {
-   "wikidata_raw": 65,
+   "wikidata_raw": 66,
    "wordnet_raw": 25,
    "wordnet_added": 24,
-   "wordnet_merged": 1
+   "wordnet_popularity_p8814": 15,
+   "wordnet_popularity_label": 5
   },
   "drops": {
-   "wordnet below min_sitelinks": 7,
+   "wordnet lemma naming another concept": 4,
+   "wordnet below min_sitelinks": 4,
    "name too long": 1,
    "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Sabre",
+    "Saber",
+    "Cavalry sword"
+   ]
+  ]
  },
  {
   "id": "teas",
   "count": 52,
+  "common": 3,
   "counts": {
    "wikidata_raw": 45,
    "wordnet_raw": 7,
-   "wordnet_added": 7
+   "wordnet_added": 7,
+   "wordnet_popularity_p8814": 2
   },
   "drops": {},
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Powchong",
+    "Baozhong",
+    "Powchong"
+   ],
+   [
+    "Baojhong",
+    "Powchong",
+    "Baozhong"
+   ],
+   [
+    "Baozhong",
+    "Powchong",
+    "Baozhong"
+   ],
+   [
+    "Pouchong",
+    "Powchong",
+    "Baozhong"
+   ]
+  ]
  },
  {
   "id": "tech-companies",
-  "count": 146,
+  "count": 172,
+  "common": 44,
   "counts": {
-   "wikidata_raw": 147
+   "wikidata_raw": 173
   },
   "drops": {
    "name too long": 1
   },
   "coverage": {
-   "year": 0.9931506849315068
+   "year": 0.9941860465116279
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Namco",
+    "Bandai Namco Entertainment",
+    "Namco"
+   ]
+  ]
  },
  {
   "id": "tennis-players",
-  "count": 186,
+  "count": 191,
+  "common": 129,
   "counts": {
-   "wikidata_raw": 186
+   "wikidata_raw": 191
   },
   "drops": {},
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Williams",
+    "Venus Williams",
+    "Serena Williams"
+   ],
+   [
+    "Zverev",
+    "Natasha Zvereva",
+    "Alexander Zverev"
+   ],
+   [
+    "Suárez",
+    "Carla Suárez Navarro",
+    "Paola Suárez"
+   ]
+  ]
  },
  {
   "id": "tools",
-  "count": 75,
+  "count": 70,
+  "common": 15,
   "counts": {
    "wordnet_raw": 156,
-   "wordnet_added": 155,
-   "wordnet_merged": 1
+   "wordnet_added": 148,
+   "wordnet_popularity_p8814": 46,
+   "wordnet_popularity_label": 38
   },
   "drops": {
-   "wordnet below min_sitelinks": 80
+   "wordnet lemma naming another concept": 16,
+   "wordnet below min_sitelinks": 78
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "toys",
   "count": 38,
+  "common": 10,
   "counts": {
    "wordnet_raw": 50,
-   "wordnet_added": 50
+   "wordnet_added": 45,
+   "wordnet_popularity_p8814": 35,
+   "wordnet_popularity_label": 5
   },
   "drops": {
-   "wordnet below min_sitelinks": 12
+   "wordnet lemma naming another concept": 12,
+   "wordnet below min_sitelinks": 7
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "trees",
-  "count": 119,
+  "count": 360,
+  "common": 189,
   "counts": {
    "wordnet_raw": 999,
-   "wordnet_added": 875,
-   "wordnet_merged": 124
+   "wordnet_added": 998,
+   "wordnet_popularity_p8814": 628,
+   "wordnet_popularity_label": 96
   },
   "drops": {
-   "wordnet below min_sitelinks": 756
+   "wordnet lemma naming another concept": 19,
+   "wordnet below min_sitelinks": 624,
+   "duplicate name": 14
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pawpaw",
+    "Papaya",
+    "Pawpaw"
+   ],
+   [
+    "White fir",
+    "Amabilis fir",
+    "White fir"
+   ],
+   [
+    "Japanese plum",
+    "Loquat",
+    "Japanese plum"
+   ],
+   [
+    "Sycamore",
+    "Plane tree",
+    "Sycamore"
+   ],
+   [
+    "Wine palm",
+    "Palmyra",
+    "Wine palm"
+   ],
+   [
+    "Spruce pine",
+    "Shore pine",
+    "Spruce pine"
+   ],
+   [
+    "Mock orange",
+    "Osage orange",
+    "Cherry laurel"
+   ],
+   [
+    "Lime",
+    "Linden",
+    "Lime"
+   ],
+   [
+    "Lime tree",
+    "Linden",
+    "Lime"
+   ],
+   [
+    "Spruce pine",
+    "Black spruce",
+    "Spruce pine"
+   ],
+   [
+    "Black pine",
+    "Japanese black pine",
+    "Black pine"
+   ],
+   [
+    "Ironwood",
+    "Rose chestnut",
+    "Eastern hop hornbeam"
+   ],
+   [
+    "Ironwood tree",
+    "Rose chestnut",
+    "Eastern hop hornbeam"
+   ],
+   [
+    "Toddy palm",
+    "Wine palm",
+    "Palmyra"
+   ],
+   [
+    "Black pine",
+    "Jeffrey pine",
+    "Black pine"
+   ],
+   [
+    "Black birch",
+    "Sweet birch",
+    "Black birch"
+   ],
+   [
+    "Red pine",
+    "Rimu",
+    "Red pine"
+   ]
+  ]
  },
  {
   "id": "tv-series",
   "count": 235,
+  "common": 147,
   "counts": {
    "wikidata_raw": 238
   },
@@ -3239,82 +9458,329 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "typefaces",
-  "count": 75,
+  "count": 79,
+  "common": 2,
   "counts": {
-   "wikidata_raw": 77
+   "wikidata_raw": 81
   },
   "drops": {
    "untypeable name": 1,
    "duplicate name": 1
   },
   "coverage": {
-   "year": 0.7066666666666667
+   "year": 0.7215189873417721
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "uk-cities-and-towns",
-  "count": 327,
+  "count": 331,
+  "common": 177,
   "counts": {
-   "wikidata_raw": 328
+   "wikidata_raw": 332
   },
   "drops": {
    "duplicate name": 1
   },
   "coverage": {
-   "population": 0.9908256880733946
+   "population": 0.9909365558912386
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Westminster",
+    "City of Westminster",
+    "Westminster"
+   ],
+   [
+    "Bury",
+    "Bury St Edmunds",
+    "Bury"
+   ],
+   [
+    "Wrecsam",
+    "Wrexham County Borough",
+    "Wrexham"
+   ],
+   [
+    "Wrexham",
+    "Wrexham County Borough",
+    "Wrexham"
+   ],
+   [
+    "Bradford",
+    "Bradford-on-Avon",
+    "Bradford"
+   ]
+  ]
  },
  {
   "id": "uk-prime-ministers",
-  "count": 54,
+  "count": 52,
+  "common": 50,
   "counts": {
-   "wikidata_raw": 61
+   "wikidata_raw": 60
   },
   "drops": {
-   "name too long": 7
+   "name too long": 7,
+   "missing required field": 1
   },
   "coverage": {
-   "year": 0.9259259259259259
+   "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pitt",
+    "William Pitt, 1st Earl of Chatham",
+    "William Pitt the Younger"
+   ]
+  ]
  },
  {
   "id": "units-of-measurement",
   "count": 219,
+  "common": 219,
   "counts": {
-   "wikidata_raw": 220
+   "wikidata_raw": 221
   },
   "drops": {
-   "untypeable name": 1
+   "untypeable name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pound",
+    "Pound sterling",
+    "Pound"
+   ],
+   [
+    "Ruble",
+    "Russian ruble",
+    "Ruble"
+   ],
+   [
+    "Dollar",
+    "Australian dollar",
+    "United States dollar"
+   ],
+   [
+    "Dollar",
+    "New Zealand dollar",
+    "United States dollar"
+   ],
+   [
+    "Dollar",
+    "Singapore dollar",
+    "United States dollar"
+   ],
+   [
+    "Dinar",
+    "Serbian dinar",
+    "Dinar"
+   ],
+   [
+    "Denar",
+    "Macedonian denar",
+    "Dinar"
+   ],
+   [
+    "Rupee",
+    "Nepalese rupee",
+    "Indian rupee"
+   ],
+   [
+    "Dollar",
+    "Hong Kong dollar",
+    "United States dollar"
+   ],
+   [
+    "Dirham",
+    "United Arab Emirates dirham",
+    "Dirham"
+   ],
+   [
+    "Dinar",
+    "Algerian dinar",
+    "Dinar"
+   ],
+   [
+    "Denar",
+    "Dirham",
+    "Dinar"
+   ],
+   [
+    "Dinar",
+    "Dirham",
+    "Dinar"
+   ],
+   [
+    "Peso",
+    "Philippine peso",
+    "Peso"
+   ],
+   [
+    "Soʻm",
+    "Uzbek som",
+    "Kyrgyz som"
+   ],
+   [
+    "Dinar",
+    "Jordanian dinar",
+    "Dinar"
+   ],
+   [
+    "Franc",
+    "French franc",
+    "Swiss franc"
+   ],
+   [
+    "Peso",
+    "Colombian peso",
+    "Peso"
+   ]
+  ]
  },
  {
   "id": "universities",
-  "count": 210,
+  "count": 211,
+  "common": 202,
   "counts": {
-   "wikidata_raw": 219
+   "wikidata_raw": 220
   },
   "drops": {
    "name too long": 9
   },
   "coverage": {
-   "year": 0.9952380952380953
+   "year": 0.995260663507109
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "CU",
+    "Cornell University",
+    "Columbia University"
+   ],
+   [
+    "University of California",
+    "University of California, Berkeley",
+    "University of California"
+   ],
+   [
+    "King's College",
+    "University of Toronto",
+    "Columbia University"
+   ],
+   [
+    "UT",
+    "University of Tartu",
+    "University of Tübingen"
+   ],
+   [
+    "CU",
+    "University of Calcutta",
+    "Columbia University"
+   ],
+   [
+    "UvA",
+    "University of Amsterdam",
+    "University of Virginia"
+   ],
+   [
+    "CU",
+    "Cairo University",
+    "Columbia University"
+   ],
+   [
+    "Egyptian University",
+    "Cairo University",
+    "Al-Azhar University"
+   ],
+   [
+    "U of M",
+    "University of Minnesota",
+    "University of Michigan"
+   ],
+   [
+    "UC",
+    "University of Coimbra",
+    "University of California"
+   ],
+   [
+    "UT",
+    "University of Texas at Austin",
+    "University of Tübingen"
+   ],
+   [
+    "UT",
+    "University of Tehran",
+    "University of Tübingen"
+   ],
+   [
+    "University of California",
+    "University of California, San Diego",
+    "University of California"
+   ],
+   [
+    "MSU",
+    "Michigan State University",
+    "Lomonosov Moscow State University"
+   ],
+   [
+    "U of A",
+    "University of Alberta",
+    "University of Arizona"
+   ],
+   [
+    "UB",
+    "University of Bucharest",
+    "University of Barcelona"
+   ],
+   [
+    "SU",
+    "Syracuse University",
+    "Stockholm University"
+   ],
+   [
+    "NTU",
+    "National Taiwan University",
+    "Nanyang Technological University"
+   ],
+   [
+    "UU",
+    "University of Utah",
+    "Utrecht University"
+   ],
+   [
+    "UM",
+    "University of Maryland",
+    "University of Michigan"
+   ],
+   [
+    "DU",
+    "University of Dhaka",
+    "University of Delhi"
+   ],
+   [
+    "York University",
+    "University of York",
+    "York University"
+   ]
+  ]
  },
  {
   "id": "us-cities",
-  "count": 187,
+  "count": 188,
+  "common": 188,
   "counts": {
-   "wikidata_raw": 195
+   "wikidata_raw": 196
   },
   "drops": {
    "duplicate name": 8
@@ -3322,23 +9788,94 @@
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "River City",
+    "San Antonio",
+    "Sacramento"
+   ],
+   [
+    "City of Trees",
+    "Boise",
+    "Sacramento"
+   ],
+   [
+    "Cowtown",
+    "Fort Worth",
+    "Columbus"
+   ],
+   [
+    "Gem City",
+    "Erie",
+    "Dayton"
+   ]
+  ]
  },
  {
   "id": "us-presidents",
-  "count": 56,
+  "count": 45,
+  "common": 45,
   "counts": {
-   "wikidata_raw": 56
+   "wikidata_raw": 45
   },
   "drops": {},
   "coverage": {
-   "year": 0.8214285714285714
+   "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Bush",
+    "George H. W. Bush",
+    "George W. Bush"
+   ],
+   [
+    "George Bush",
+    "George H. W. Bush",
+    "George W. Bush"
+   ],
+   [
+    "Roosevelt",
+    "Theodore Roosevelt",
+    "Franklin Delano Roosevelt"
+   ],
+   [
+    "Adams",
+    "John Quincy Adams",
+    "John Adams"
+   ],
+   [
+    "John Adams",
+    "John Quincy Adams",
+    "John Adams"
+   ],
+   [
+    "Johnson",
+    "Andrew Johnson",
+    "Lyndon B. Johnson"
+   ],
+   [
+    "President Johnson",
+    "Andrew Johnson",
+    "Lyndon B. Johnson"
+   ],
+   [
+    "Harrison",
+    "Benjamin Harrison",
+    "William Henry Harrison"
+   ],
+   [
+    "President Harrison",
+    "Benjamin Harrison",
+    "William Henry Harrison"
+   ]
+  ]
  },
  {
   "id": "us-sports-teams",
   "count": 127,
+  "common": 68,
   "counts": {
    "wikidata_raw": 127
   },
@@ -3346,23 +9883,94 @@
   "coverage": {
    "year": 0.984251968503937
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Pittsburgh Pirates",
+    "Pittsburgh Steelers",
+    "Pittsburgh Pirates"
+   ],
+   [
+    "Oakland Raiders",
+    "Las Vegas Raiders",
+    "Oakland Raiders"
+   ],
+   [
+    "St. Louis Cardinals",
+    "Arizona Cardinals",
+    "St. Louis Cardinals"
+   ],
+   [
+    "Boston Braves",
+    "Atlanta Braves",
+    "Washington Commanders"
+   ],
+   [
+    "Birds",
+    "Baltimore Orioles",
+    "Philadelphia Eagles"
+   ],
+   [
+    "Giants",
+    "San Francisco Giants",
+    "New York Giants"
+   ],
+   [
+    "New York Giants",
+    "San Francisco Giants",
+    "New York Giants"
+   ],
+   [
+    "Browns",
+    "St. Louis Cardinals",
+    "Cleveland Browns"
+   ],
+   [
+    "Bucs",
+    "Pittsburgh Pirates",
+    "Tampa Bay Buccaneers"
+   ],
+   [
+    "Senators",
+    "Minnesota Twins",
+    "Texas Rangers"
+   ],
+   [
+    "Washington Senators",
+    "Minnesota Twins",
+    "Texas Rangers"
+   ],
+   [
+    "Blues",
+    "Cleveland Guardians",
+    "St. Louis Blues"
+   ]
+  ]
  },
  {
   "id": "us-state-capitals",
-  "count": 49,
+  "count": 50,
+  "common": 50,
   "counts": {
-   "wikidata_raw": 49
+   "wikidata_raw": 50
   },
   "drops": {},
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "City of Trees",
+    "Boise",
+    "Sacramento"
+   ]
+  ]
  },
  {
   "id": "us-states",
   "count": 50,
+  "common": 50,
   "counts": {
    "wikidata_raw": 50
   },
@@ -3372,42 +9980,69 @@
    "population": 1.0,
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "vegetables",
-  "count": 70,
+  "count": 117,
+  "common": 75,
   "counts": {
-   "wordnet_raw": 175,
-   "wordnet_added": 173,
-   "wordnet_merged": 2
+   "wordnet_raw": 178,
+   "wordnet_added": 178,
+   "wordnet_popularity_p8814": 112,
+   "wordnet_popularity_label": 17
   },
   "drops": {
-   "wordnet below min_sitelinks": 103
+   "wordnet lemma naming another concept": 11,
+   "wordnet below min_sitelinks": 60,
+   "duplicate name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "vehicles",
-  "count": 190,
+  "count": 242,
+  "common": 118,
   "counts": {
    "wordnet_raw": 487,
-   "wordnet_added": 444,
-   "wordnet_merged": 41
+   "wordnet_added": 469,
+   "wordnet_popularity_p8814": 325,
+   "wordnet_popularity_label": 67
   },
   "drops": {
-   "wordnet ambiguous merge": 2,
-   "wordnet below min_sitelinks": 254
+   "wordnet lemma naming another concept": 93,
+   "wordnet below min_sitelinks": 218,
+   "duplicate name": 9
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Bike",
+    "Motorcycle",
+    "Bicycle"
+   ],
+   [
+    "Waggon",
+    "Wagon",
+    "Beach wagon"
+   ],
+   [
+    "Hydroplane",
+    "Hydrofoil",
+    "Seaplane"
+   ]
+  ]
  },
  {
   "id": "video-game-companies",
-  "count": 171,
+  "count": 201,
+  "common": 20,
   "counts": {
-   "wikidata_raw": 172
+   "wikidata_raw": 202
   },
   "drops": {
    "name too long": 1
@@ -3415,61 +10050,144 @@
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Namco",
+    "Bandai Namco Entertainment",
+    "Namco"
+   ],
+   [
+    "Koei",
+    "Koei Tecmo Holdings",
+    "Koei"
+   ]
+  ]
  },
  {
   "id": "video-game-consoles",
-  "count": 103,
+  "count": 129,
+  "common": 30,
   "counts": {
-   "wikidata_raw": 103
+   "wikidata_raw": 131
   },
-  "drops": {},
+  "drops": {
+   "duplicate name": 2
+  },
   "coverage": {
-   "year": 0.912621359223301
+   "year": 0.9302325581395349
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Atari VCS",
+    "Atari 2600",
+    "Atari VCS"
+   ],
+   [
+    "Nvidia Shield",
+    "Nvidia Shield TV",
+    "Shield Portable"
+   ]
+  ]
  },
  {
   "id": "video-game-franchises",
-  "count": 133,
+  "count": 194,
+  "common": 11,
   "counts": {
-   "wikidata_raw": 133
+   "wikidata_raw": 194
   },
   "drops": {},
   "coverage": {
-   "year": 0.3233082706766917
+   "year": 0.33505154639175255
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "MK",
+    "Mario Kart",
+    "Mortal Kombat"
+   ]
+  ]
  },
  {
   "id": "video-games",
-  "count": 229,
+  "count": 307,
+  "common": 98,
   "counts": {
-   "wikidata_raw": 230
+   "wikidata_raw": 311
   },
   "drops": {
-   "duplicate name": 1
+   "untypeable name": 1,
+   "duplicate name": 3
   },
   "coverage": {
    "year": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "GTA",
+    "Grand Theft Auto Advance",
+    "Grand Theft Auto"
+   ],
+   [
+    "Grand Theft Auto",
+    "Grand Theft Auto Advance",
+    "Grand Theft Auto"
+   ],
+   [
+    "HL",
+    "Hogwarts Legacy",
+    "Half-Life"
+   ],
+   [
+    "Final Fantasy II",
+    "Final Fantasy IV",
+    "Final Fantasy II"
+   ],
+   [
+    "GoW",
+    "Gears of War",
+    "God of War"
+   ],
+   [
+    "FF",
+    "Free Fire",
+    "Final Fantasy"
+   ]
+  ]
  },
  {
   "id": "volcanoes",
-  "count": 248,
+  "count": 249,
+  "common": 58,
   "counts": {
-   "wikidata_raw": 248
+   "wikidata_raw": 249
   },
   "drops": {},
   "coverage": {
-   "elevation_m": 0.967741935483871
+   "elevation_m": 0.963855421686747
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Charles I.",
+    "Española Island",
+    "Floreana Island"
+   ],
+   [
+    "Charles Is.",
+    "Española Island",
+    "Floreana Island"
+   ]
+  ]
  },
  {
   "id": "wars",
   "count": 101,
+  "common": 101,
   "counts": {
    "wikidata_raw": 102
   },
@@ -3479,11 +10197,39 @@
   "coverage": {
    "year": 0.9900990099009901
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Russo-Ukrainian War",
+    "full-scale Russo-Ukrainian war",
+    "Russo-Ukrainian war"
+   ],
+   [
+    "Russo-Ukrainian war",
+    "full-scale Russo-Ukrainian war",
+    "Russo-Ukrainian war"
+   ],
+   [
+    "Iraq War",
+    "Gulf War",
+    "Iraq War"
+   ],
+   [
+    "Gulf War",
+    "Iran-Iraq War",
+    "Gulf War"
+   ],
+   [
+    "Russian Campaign",
+    "French invasion of Russia",
+    "Eastern Front"
+   ]
+  ]
  },
  {
   "id": "waterfalls",
   "count": 223,
+  "common": 7,
   "counts": {
    "wikidata_raw": 223
   },
@@ -3491,99 +10237,236 @@
   "coverage": {
    "height_m": 0.6098654708520179
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "weapons",
-  "count": 91,
+  "count": 96,
+  "common": 50,
   "counts": {
    "wordnet_raw": 193,
-   "wordnet_added": 189,
-   "wordnet_merged": 4
+   "wordnet_added": 187,
+   "wordnet_popularity_p8814": 84,
+   "wordnet_popularity_label": 40
   },
   "drops": {
-   "wordnet below min_sitelinks": 98
+   "wordnet lemma naming another concept": 27,
+   "wordnet below min_sitelinks": 91
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Sabre",
+    "Saber",
+    "Cavalry sword"
+   ]
+  ]
  },
  {
   "id": "weather",
-  "count": 90,
+  "count": 94,
+  "common": 51,
   "counts": {
    "wordnet_raw": 173,
-   "wordnet_added": 170,
-   "wordnet_merged": 3
+   "wordnet_added": 171,
+   "wordnet_popularity_p8814": 58,
+   "wordnet_popularity_label": 69
   },
   "drops": {
-   "wordnet below min_sitelinks": 80
+   "wordnet lemma naming another concept": 30,
+   "wordnet below min_sitelinks": 75,
+   "duplicate name": 2
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": []
  },
  {
   "id": "websites",
-  "count": 215,
+  "count": 231,
+  "common": 231,
   "counts": {
-   "wikidata_raw": 217
+   "wikidata_raw": 233
   },
   "drops": {
    "name too long": 2
   },
   "coverage": {
-   "year": 0.9348837209302325
+   "year": 0.935064935064935
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Wikipedia",
+    "English Wikipedia",
+    "Wikipedia"
+   ],
+   [
+    "Internet Archive",
+    "Wayback Machine",
+    "Internet Archive"
+   ],
+   [
+    "Wikipedia",
+    "German Wikipedia",
+    "Wikipedia"
+   ],
+   [
+    "WP",
+    "The Washington Post",
+    "Wikipedia"
+   ],
+   [
+    "RT",
+    "Rotten Tomatoes",
+    "RT"
+   ],
+   [
+    "Wikipedia",
+    "Serbian Wikipedia",
+    "Wikipedia"
+   ],
+   [
+    "Wikipedia",
+    "Hindi Wikipedia",
+    "Wikipedia"
+   ]
+  ]
  },
  {
   "id": "whales-and-dolphins",
-  "count": 86,
+  "count": 112,
+  "common": 43,
   "counts": {
    "wikidata_raw": 128,
+   "taxon renamed to common name": 29,
    "wordnet_raw": 32,
-   "wordnet_merged": 18,
-   "wordnet_added": 14
+   "wordnet_merged_p8814": 22,
+   "wordnet_merged": 25,
+   "wordnet_merged_label": 3,
+   "wordnet_added": 6,
+   "wordnet_popularity_p8814": 1,
+   "wordnet_popularity_label": 1
   },
   "drops": {
-   "scientific name only": 46,
-   "wordnet below min_sitelinks": 10
+   "wordnet lemma naming another concept": 6,
+   "wordnet below min_sitelinks": 4,
+   "scientific name only": 15,
+   "duplicate name": 3
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Bottlenose dolphin",
+    "Common bottlenose dolphin",
+    "Bottlenose dolphin"
+   ],
+   [
+    "Blackfish",
+    "Long-finned pilot whale",
+    "Pilot whale"
+   ],
+   [
+    "Black whale",
+    "Long-finned pilot whale",
+    "Sperm whale"
+   ],
+   [
+    "Pilot whale",
+    "Long-finned pilot whale",
+    "Pilot whale"
+   ],
+   [
+    "South Asian river dolphin",
+    "Indian river dolphin",
+    "Ganges river dolphin"
+   ]
+  ]
  },
  {
   "id": "wild-cats",
-  "count": 76,
+  "count": 108,
+  "common": 59,
   "counts": {
-   "wikidata_raw": 134,
+   "wikidata_raw": 137,
+   "taxon renamed to common name": 33,
    "wordnet_raw": 18,
-   "wordnet_merged": 11,
-   "wordnet_added": 7
+   "wordnet_merged_label": 1,
+   "wordnet_merged": 10,
+   "wordnet_merged_p8814": 9,
+   "wordnet_added": 8,
+   "wordnet_popularity_p8814": 2,
+   "wordnet_popularity_label": 2
   },
   "drops": {
-   "scientific name only": 58,
-   "wordnet below min_sitelinks": 5,
+   "wordnet lemma naming another concept": 2,
+   "wordnet below min_sitelinks": 4,
+   "scientific name only": 25,
    "untypeable name": 1,
-   "duplicate name": 1
+   "duplicate name": 7
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Asiatic lion",
+    "Lion",
+    "Asiatic lion"
+   ],
+   [
+    "Tigress",
+    "Tiger",
+    "Tigress"
+   ],
+   [
+    "Panther",
+    "Leopard",
+    "Panther"
+   ]
+  ]
  },
  {
   "id": "world-cities",
-  "count": 263,
+  "count": 266,
+  "common": 266,
   "counts": {
-   "wikidata_raw": 263
+   "wikidata_raw": 266
   },
   "drops": {},
   "coverage": {
    "population": 1.0
   },
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Capital of the World",
+    "New York City",
+    "Rome"
+   ],
+   [
+    "Pearl of the Orient",
+    "Manila",
+    "Shanghai"
+   ],
+   [
+    "Emerald City",
+    "Seattle",
+    "Sydney"
+   ],
+   [
+    "Pink City",
+    "Toulouse",
+    "Yerevan"
+   ]
+  ]
  },
  {
   "id": "writing-systems",
   "count": 178,
+  "common": 62,
   "counts": {
    "wikidata_raw": 181
   },
@@ -3592,6 +10475,53 @@
    "untypeable name": 1
   },
   "coverage": {},
-  "rejected": []
+  "rejected": [],
+  "collisions": [
+   [
+    "Hanja",
+    "Chinese characters",
+    "Hanja"
+   ],
+   [
+    "Kanji",
+    "Chinese characters",
+    "Kanji"
+   ],
+   [
+    "Chữ Nôm",
+    "Chinese characters",
+    "chữ Nôm"
+   ],
+   [
+    "Kana",
+    "Katakana",
+    "Kana"
+   ],
+   [
+    "Hanzi",
+    "traditional Chinese characters",
+    "Chinese characters"
+   ],
+   [
+    "Chinese characters",
+    "traditional Chinese characters",
+    "Chinese characters"
+   ],
+   [
+    "Japanese characters",
+    "Japanese writing system",
+    "Chinese characters"
+   ],
+   [
+    "Phoenician alphabet",
+    "Paleo-Hebrew alphabet",
+    "Phoenician script"
+   ],
+   [
+    "Cyrillic",
+    "Early Cyrillic alphabet",
+    "Cyrillic script"
+   ]
+  ]
  }
 ]

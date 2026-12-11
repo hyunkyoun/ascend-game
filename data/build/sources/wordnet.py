@@ -25,7 +25,7 @@ def init(data_dir: Path) -> None:
     data_dir.mkdir(parents=True, exist_ok=True)
     if str(data_dir) not in nltk.data.path:
         nltk.data.path.insert(0, str(data_dir))
-    for corpus in ("wordnet", "omw-1.4"):
+    for corpus in ("wordnet", "wordnet31", "omw-1.4"):
         try:
             nltk.data.find(f"corpora/{corpus}.zip")
         except LookupError:
@@ -35,6 +35,11 @@ def init(data_dir: Path) -> None:
 def _wn():
     from nltk.corpus import wordnet as wn  # imported lazily so init() can set the path first
     return wn
+
+
+def _wn31():
+    from nltk.corpus import wordnet31  # WordNet 3.1, only used to map synsets to Wikidata P8814
+    return wordnet31
 
 
 @dataclass
@@ -132,6 +137,139 @@ def in_closure(root: str, lemma: str) -> str | None:
 def is_noun(word: str) -> bool:
     """True if WordNet knows `word` as a noun (used to decide whether inflect can be trusted)."""
     return bool(_wn().synsets(word.replace(" ", "_"), pos="n"))
+
+
+@lru_cache(maxsize=None)
+def is_common_noun(word: str) -> bool:
+    """True if WordNet has `word` as a lowercase noun lemma ("woman", "mouse"), so "Beethoven" or
+    "Haydn", which WordNet only knows capitalized, are not mistaken for ordinary words."""
+    target = word.strip().lower().replace(" ", "_")
+    return any(lemma.name() == target
+               for synset in _wn().synsets(target, pos="n") for lemma in synset.lemmas())
+
+
+@lru_cache(maxsize=None)
+def wn31_id(synset_name: str) -> str | None:
+    """WordNet 3.1 id of a (3.0) synset in Wikidata's P8814 format, e.g. "02086723-n".
+
+    NLTK's default WordNet is 3.0; synset names are mostly stable in 3.1, so the same name is
+    tried first and accepted when the lemma sets overlap; otherwise the 3.1 synset of the first
+    lemma with the largest lemma overlap is used.
+    """
+    wn, wn31 = _wn(), _wn31()
+    try:
+        s30 = wn.synset(synset_name)
+    except Exception:
+        return None
+    lemmas = {l.lower() for l in s30.lemma_names()}
+    best = None
+    try:
+        same = wn31.synset(synset_name)
+        if lemmas & {l.lower() for l in same.lemma_names()}:
+            best = same
+    except Exception:
+        pass
+    if best is None:
+        scored = []
+        for cand in wn31.synsets(s30.lemma_names()[0], pos=s30.pos()):
+            overlap = len(lemmas & {l.lower() for l in cand.lemma_names()})
+            if overlap:
+                scored.append((overlap, -len(scored), cand))
+        if scored:
+            best = max(scored, key=lambda t: (t[0], t[1]))[2]
+    if best is None:
+        return None
+    return f"{best.offset():08d}-{best.pos() if best.pos() != 's' else 'a'}"
+
+
+@lru_cache(maxsize=None)
+def names_other_concept(lemma: str, synset_name: str) -> bool:
+    """True if `lemma` is the headword (first lemma) of another noun synset. Such a secondary
+    lemma ("hedgehog" in the porcupine synset, "painter" in the cougar synset, "gold" in the
+    amber-colour synset) means a different thing to players and must not become an alias here."""
+    wn = _wn()
+    key = lemma.strip().lower().replace(" ", "_")
+    try:
+        own_lex = wn.synset(synset_name).lexname()
+    except Exception:
+        own_lex = ""
+    for synset in wn.synsets(key, pos="n"):
+        if synset.name() == synset_name:
+            continue
+        # The plant and the food (garlic.n.01 / garlic.n.02) are the same thing to players.
+        if {own_lex, synset.lexname()} <= {"noun.plant", "noun.food"}:
+            continue
+        if synset.lemma_names()[0].lower() == key:
+            return True
+    return False
+
+
+_NATURAL_LEXNAMES = {"noun.plant", "noun.food", "noun.animal"}
+_ABSTRACT_LEXNAMES = {"noun.cognition", "noun.attribute", "noun.feeling", "noun.act", "noun.state",
+                      "noun.communication", "noun.event", "noun.process", "noun.relation",
+                      "noun.time", "noun.quantity", "noun.motive", "noun.phenomenon", "noun.Tops"}
+_PLANT_FOOD = {"noun.plant", "noun.food"}
+
+
+def is_natural(synset_name: str) -> bool:
+    """True for plant, food and animal senses."""
+    try:
+        return _wn().synset(synset_name).lexname() in _NATURAL_LEXNAMES
+    except Exception:
+        return False
+
+
+@lru_cache(maxsize=None)
+def sibling_wn31_ids(synset_name: str) -> tuple[str, ...]:
+    """WordNet 3.1 ids of the other plant/food senses headed by the same word: garlic as
+    food (garlic.n.02) -> garlic the plant (garlic.n.01), whose Wikidata item carries P8814.
+    Empty unless `synset_name` is itself a plant/food sense (animal senses of one word are often
+    different animals: the peacock bird and the peacock butterfly)."""
+    wn = _wn()
+    try:
+        synset = wn.synset(synset_name)
+    except Exception:
+        return ()
+    if synset.lexname() not in _PLANT_FOOD:
+        return ()
+    head = synset.lemma_names()[0]
+    out = []
+    for other in wn.synsets(head, pos="n"):
+        if other == synset or other.lexname() not in _PLANT_FOOD:
+            continue
+        if other.lemma_names()[0].lower() != head.lower():
+            continue
+        wid = wn31_id(other.name())
+        if wid:
+            out.append(wid)
+    return tuple(out)
+
+
+@lru_cache(maxsize=None)
+def is_primary_sense(lemma: str, synset_name: str, max_rank: int = 0) -> bool:
+    """True if `synset_name` is the most frequent noun sense of `lemma` (WordNet sense order),
+    ignoring abstract senses ranked above it: the organ is the primary concrete "heart"
+    (heart.n.01 is "the locus of feelings"), so it is still the heart players mean.
+    `max_rank=1` also accepts the second concrete sense (table.n.02 the furniture after
+    table.n.01 the data table; skirt.n.02 the garment), but not kettle.n.04 "kettledrum"."""
+    wn = _wn()
+    synsets = wn.synsets(lemma.strip().replace(" ", "_"), pos="n")
+    if not synsets:
+        return False
+    concrete_before = 0
+    for synset in synsets:
+        if synset.name() == synset_name:
+            if concrete_before <= max_rank:
+                return True
+            break
+        if synset.lexname() not in _ABSTRACT_LEXNAMES:
+            concrete_before += 1
+    # Primary sense is the plant and this is the food (or vice versa): same thing.
+    try:
+        own_lex = wn.synset(synset_name).lexname()
+    except Exception:
+        return False
+    return {own_lex, synsets[0].lexname()} <= {"noun.plant", "noun.food"}
 
 
 @lru_cache(maxsize=1)

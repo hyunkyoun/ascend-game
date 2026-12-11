@@ -2,7 +2,7 @@
   {
     "id": "actors",
     "name": "Film actors",
-    "item_count": 150,
+    "item_count": 159,
     "available_fields": [
       "year"
     ],
@@ -14,7 +14,7 @@
   {
     "id": "aircraft",
     "name": "Aircraft models",
-    "item_count": 405,
+    "item_count": 409,
     "available_fields": [
       "year"
     ],
@@ -26,7 +26,7 @@
   {
     "id": "airlines",
     "name": "Airlines",
-    "item_count": 148,
+    "item_count": 153,
     "available_fields": [
       "year"
     ],
@@ -34,7 +34,8 @@
       "transport",
       "brands",
       "travel"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "airports",
@@ -63,7 +64,7 @@
   {
     "id": "alcoholic-drinks",
     "name": "Alcoholic drinks",
-    "item_count": 95,
+    "item_count": 87,
     "available_fields": [],
     "tags": [
       "drinks",
@@ -73,7 +74,7 @@
   {
     "id": "amphibians",
     "name": "Amphibians",
-    "item_count": 267,
+    "item_count": 418,
     "available_fields": [],
     "tags": [
       "animals",
@@ -93,17 +94,18 @@
   {
     "id": "animals",
     "name": "Animals",
-    "item_count": 532,
+    "item_count": 734,
     "available_fields": [],
     "tags": [
       "animals",
       "nature"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "animated-films",
     "name": "Animated films",
-    "item_count": 151,
+    "item_count": 260,
     "available_fields": [
       "year"
     ],
@@ -115,7 +117,7 @@
   {
     "id": "animated-tv-series",
     "name": "Animated TV series",
-    "item_count": 235,
+    "item_count": 238,
     "available_fields": [
       "year"
     ],
@@ -140,7 +142,7 @@
   {
     "id": "architects",
     "name": "Architects",
-    "item_count": 174,
+    "item_count": 178,
     "available_fields": [
       "year"
     ],
@@ -163,7 +165,7 @@
   {
     "id": "astronauts",
     "name": "Astronauts",
-    "item_count": 85,
+    "item_count": 88,
     "available_fields": [
       "year"
     ],
@@ -175,7 +177,7 @@
   {
     "id": "astronomers",
     "name": "Astronomers",
-    "item_count": 199,
+    "item_count": 204,
     "available_fields": [
       "year"
     ],
@@ -188,7 +190,7 @@
   {
     "id": "australian-cities",
     "name": "Australian cities and towns",
-    "item_count": 296,
+    "item_count": 297,
     "available_fields": [
       "population"
     ],
@@ -213,7 +215,7 @@
   {
     "id": "bands",
     "name": "Bands",
-    "item_count": 204,
+    "item_count": 209,
     "available_fields": [
       "year"
     ],
@@ -225,7 +227,7 @@
   {
     "id": "basketball-players",
     "name": "Basketball players",
-    "item_count": 288,
+    "item_count": 357,
     "available_fields": [
       "year"
     ],
@@ -248,20 +250,30 @@
     ]
   },
   {
+    "id": "beverages",
+    "name": "Drinks",
+    "item_count": 44,
+    "available_fields": [],
+    "tags": [
+      "drinks"
+    ]
+  },
+  {
     "id": "birds",
     "name": "Birds",
-    "item_count": 303,
+    "item_count": 549,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "birds"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "birds-of-prey",
     "name": "Birds of prey",
-    "item_count": 126,
+    "item_count": 127,
     "available_fields": [],
     "tags": [
       "animals",
@@ -272,27 +284,30 @@
   {
     "id": "board-games",
     "name": "Board games",
-    "item_count": 186,
+    "item_count": 191,
     "available_fields": [],
     "tags": [
       "games"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "boats",
     "name": "Boats and ships (types)",
-    "item_count": 79,
+    "item_count": 95,
     "available_fields": [],
     "tags": [
       "transport",
       "water",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "bodies-of-water",
     "name": "Bodies of water (types)",
-    "item_count": 328,
+    "item_count": 364,
     "available_fields": [],
     "tags": [
       "geography",
@@ -303,22 +318,26 @@
   {
     "id": "body-parts",
     "name": "Body parts",
-    "item_count": 153,
+    "item_count": 211,
     "available_fields": [],
     "tags": [
       "body",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "bones",
     "name": "Bones of the body",
-    "item_count": 72,
+    "item_count": 91,
     "available_fields": [],
     "tags": [
       "science",
       "body"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "boxers",
@@ -345,7 +364,7 @@
   {
     "id": "brazilian-cities",
     "name": "Brazilian cities",
-    "item_count": 182,
+    "item_count": 183,
     "available_fields": [
       "population"
     ],
@@ -358,12 +377,14 @@
   {
     "id": "breads",
     "name": "Breads",
-    "item_count": 80,
+    "item_count": 94,
     "available_fields": [],
     "tags": [
       "food",
       "baking"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "bridges",
@@ -389,13 +410,14 @@
       "people",
       "history",
       "uk",
-      "royalty"
+      "royalty",
+      "office-holders"
     ]
   },
   {
     "id": "building-types",
     "name": "Types of building",
-    "item_count": 129,
+    "item_count": 159,
     "available_fields": [],
     "tags": [
       "buildings",
@@ -405,7 +427,7 @@
   {
     "id": "butterflies-and-moths",
     "name": "Butterflies and moths",
-    "item_count": 72,
+    "item_count": 309,
     "available_fields": [],
     "tags": [
       "animals",
@@ -416,18 +438,20 @@
   {
     "id": "cakes",
     "name": "Cakes",
-    "item_count": 68,
+    "item_count": 79,
     "available_fields": [],
     "tags": [
       "food",
       "baking",
       "sweets"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "canadian-cities",
     "name": "Canadian cities",
-    "item_count": 220,
+    "item_count": 221,
     "available_fields": [],
     "tags": [
       "geography",
@@ -438,7 +462,7 @@
   {
     "id": "candy",
     "name": "Sweets and candy",
-    "item_count": 65,
+    "item_count": 71,
     "available_fields": [],
     "tags": [
       "food",
@@ -448,7 +472,7 @@
   {
     "id": "capital-cities",
     "name": "Capital cities",
-    "item_count": 202,
+    "item_count": 203,
     "available_fields": [
       "population"
     ],
@@ -456,12 +480,13 @@
       "geography",
       "cities",
       "countries"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "car-brands",
     "name": "Car brands",
-    "item_count": 186,
+    "item_count": 82,
     "available_fields": [
       "year"
     ],
@@ -469,12 +494,13 @@
       "cars",
       "brands",
       "transport"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "car-models",
     "name": "Car models",
-    "item_count": 76,
+    "item_count": 84,
     "available_fields": [],
     "tags": [
       "cars",
@@ -484,7 +510,7 @@
   {
     "id": "card-games",
     "name": "Card games",
-    "item_count": 131,
+    "item_count": 128,
     "available_fields": [],
     "tags": [
       "games"
@@ -510,7 +536,8 @@
       "animals",
       "pets",
       "cats"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "cathedrals",
@@ -538,12 +565,14 @@
   {
     "id": "cheeses",
     "name": "Cheeses",
-    "item_count": 99,
+    "item_count": 100,
     "available_fields": [],
     "tags": [
       "food",
       "dairy"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "chemical-elements",
@@ -556,12 +585,13 @@
     "tags": [
       "science",
       "chemistry"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "chemists",
     "name": "Chemists",
-    "item_count": 229,
+    "item_count": 233,
     "available_fields": [
       "year"
     ],
@@ -633,7 +663,7 @@
   {
     "id": "chinese-dishes",
     "name": "Chinese dishes",
-    "item_count": 58,
+    "item_count": 59,
     "available_fields": [],
     "tags": [
       "food",
@@ -644,7 +674,7 @@
   {
     "id": "classic-films",
     "name": "Classic films (before 1970)",
-    "item_count": 244,
+    "item_count": 288,
     "available_fields": [
       "year"
     ],
@@ -655,38 +685,42 @@
   {
     "id": "clothing",
     "name": "Clothing",
-    "item_count": 107,
+    "item_count": 134,
     "available_fields": [],
     "tags": [
       "clothing",
       "everyday",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "cocktails",
     "name": "Cocktails",
-    "item_count": 86,
+    "item_count": 85,
     "available_fields": [],
     "tags": [
       "drinks",
       "alcohol"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "colors",
     "name": "Colours",
-    "item_count": 96,
+    "item_count": 85,
     "available_fields": [],
     "tags": [
       "art",
       "words"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "comets",
     "name": "Comets",
-    "item_count": 86,
+    "item_count": 89,
     "available_fields": [
       "year"
     ],
@@ -698,11 +732,12 @@
   {
     "id": "comic-characters",
     "name": "Comic book characters",
-    "item_count": 164,
+    "item_count": 165,
     "available_fields": [],
     "tags": [
       "fiction",
-      "comics"
+      "comics",
+      "people"
     ]
   },
   {
@@ -726,7 +761,8 @@
       "people",
       "music",
       "classical"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "constellations",
@@ -736,12 +772,13 @@
     "tags": [
       "space",
       "science"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "containers",
     "name": "Containers",
-    "item_count": 184,
+    "item_count": 196,
     "available_fields": [],
     "tags": [
       "everyday",
@@ -762,7 +799,7 @@
   {
     "id": "countries",
     "name": "Countries",
-    "item_count": 196,
+    "item_count": 197,
     "available_fields": [
       "area_km2",
       "population"
@@ -770,12 +807,13 @@
     "tags": [
       "geography",
       "countries"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "countries-of-africa",
     "name": "Countries of Africa",
-    "item_count": 53,
+    "item_count": 54,
     "available_fields": [
       "area_km2",
       "population"
@@ -784,7 +822,8 @@
       "geography",
       "countries",
       "africa"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "countries-of-asia",
@@ -798,7 +837,8 @@
       "geography",
       "countries",
       "asia"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "countries-of-europe",
@@ -812,7 +852,8 @@
       "geography",
       "countries",
       "europe"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "currencies",
@@ -822,17 +863,19 @@
     "tags": [
       "money",
       "culture"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "dances",
     "name": "Dances",
-    "item_count": 259,
+    "item_count": 255,
     "available_fields": [],
     "tags": [
       "dance",
       "culture"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "dc-characters",
@@ -841,13 +884,14 @@
     "available_fields": [],
     "tags": [
       "fiction",
-      "comics"
+      "comics",
+      "people"
     ]
   },
   {
     "id": "department-stores-and-retailers",
     "name": "Retail chains",
-    "item_count": 112,
+    "item_count": 113,
     "available_fields": [
       "year"
     ],
@@ -864,28 +908,32 @@
     "tags": [
       "geography",
       "nature"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "desserts",
     "name": "Desserts",
-    "item_count": 80,
+    "item_count": 86,
     "available_fields": [],
     "tags": [
       "food",
       "sweets"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "dinosaurs",
     "name": "Dinosaurs",
-    "item_count": 126,
+    "item_count": 127,
     "available_fields": [],
     "tags": [
       "animals",
       "prehistory",
       "science"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "diseases",
@@ -910,7 +958,7 @@
   {
     "id": "disney-animated-films",
     "name": "Disney animated films",
-    "item_count": 77,
+    "item_count": 86,
     "available_fields": [
       "year"
     ],
@@ -918,7 +966,9 @@
       "film",
       "animation",
       "disney"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "dog-breeds",
@@ -929,7 +979,8 @@
       "animals",
       "pets",
       "dogs"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "dynasties",
@@ -953,12 +1004,13 @@
   {
     "id": "emotions",
     "name": "Emotions",
-    "item_count": 146,
+    "item_count": 176,
     "available_fields": [],
     "tags": [
       "mind",
       "words"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "english-counties",
@@ -973,7 +1025,7 @@
   {
     "id": "explorers",
     "name": "Explorers",
-    "item_count": 108,
+    "item_count": 109,
     "available_fields": [
       "year"
     ],
@@ -986,7 +1038,7 @@
   {
     "id": "f1-drivers",
     "name": "Formula One drivers",
-    "item_count": 72,
+    "item_count": 78,
     "available_fields": [
       "year"
     ],
@@ -999,7 +1051,7 @@
   {
     "id": "fabrics",
     "name": "Fabrics",
-    "item_count": 168,
+    "item_count": 136,
     "available_fields": [],
     "tags": [
       "clothing",
@@ -1022,7 +1074,7 @@
   {
     "id": "fashion-designers",
     "name": "Fashion designers",
-    "item_count": 110,
+    "item_count": 118,
     "available_fields": [
       "year"
     ],
@@ -1041,12 +1093,14 @@
     "tags": [
       "food",
       "brands"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "film-directors",
     "name": "Film directors",
-    "item_count": 168,
+    "item_count": 171,
     "available_fields": [
       "year"
     ],
@@ -1068,7 +1122,7 @@
   {
     "id": "films-1970s",
     "name": "Films of the 1970s",
-    "item_count": 203,
+    "item_count": 247,
     "available_fields": [
       "year"
     ],
@@ -1079,7 +1133,7 @@
   {
     "id": "films-1980s",
     "name": "Films of the 1980s",
-    "item_count": 250,
+    "item_count": 359,
     "available_fields": [
       "year"
     ],
@@ -1090,18 +1144,19 @@
   {
     "id": "films-1990s",
     "name": "Films of the 1990s",
-    "item_count": 144,
+    "item_count": 295,
     "available_fields": [
       "year"
     ],
     "tags": [
       "film"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "films-2000s",
     "name": "Films of the 2000s",
-    "item_count": 207,
+    "item_count": 387,
     "available_fields": [
       "year"
     ],
@@ -1112,7 +1167,7 @@
   {
     "id": "films-2010s",
     "name": "Films of the 2010s",
-    "item_count": 202,
+    "item_count": 395,
     "available_fields": [
       "year"
     ],
@@ -1123,23 +1178,27 @@
   {
     "id": "fish",
     "name": "Fish",
-    "item_count": 110,
+    "item_count": 255,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "sea-life"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "flowers",
     "name": "Flowers",
-    "item_count": 69,
+    "item_count": 168,
     "available_fields": [],
     "tags": [
       "plants",
       "nature"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "football-clubs",
@@ -1156,7 +1215,7 @@
   {
     "id": "footballers",
     "name": "Footballers",
-    "item_count": 163,
+    "item_count": 165,
     "available_fields": [
       "year"
     ],
@@ -1169,17 +1228,19 @@
   {
     "id": "footwear",
     "name": "Shoes and footwear",
-    "item_count": 51,
+    "item_count": 52,
     "available_fields": [],
     "tags": [
       "clothing",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "french-cities",
     "name": "French cities",
-    "item_count": 220,
+    "item_count": 221,
     "available_fields": [
       "population"
     ],
@@ -1203,29 +1264,32 @@
   {
     "id": "fruits",
     "name": "Fruits",
-    "item_count": 90,
+    "item_count": 126,
     "available_fields": [],
     "tags": [
       "food",
       "plants",
       "fruit"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "furniture",
     "name": "Furniture",
-    "item_count": 86,
+    "item_count": 102,
     "available_fields": [],
     "tags": [
       "home",
       "everyday",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "gemstones",
     "name": "Gemstones",
-    "item_count": 87,
+    "item_count": 88,
     "available_fields": [],
     "tags": [
       "science",
@@ -1236,7 +1300,7 @@
   {
     "id": "german-cities",
     "name": "German cities",
-    "item_count": 150,
+    "item_count": 151,
     "available_fields": [
       "population"
     ],
@@ -1272,18 +1336,19 @@
   {
     "id": "greek-deities",
     "name": "Greek gods and goddesses",
-    "item_count": 222,
+    "item_count": 259,
     "available_fields": [],
     "tags": [
       "myth",
       "religion",
       "greek"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "hairstyles",
     "name": "Hairstyles",
-    "item_count": 95,
+    "item_count": 94,
     "available_fields": [],
     "tags": [
       "body",
@@ -1293,39 +1358,44 @@
   {
     "id": "harry-potter-characters",
     "name": "Harry Potter characters",
-    "item_count": 291,
+    "item_count": 293,
     "available_fields": [],
     "tags": [
       "fiction",
       "literature",
-      "fantasy"
-    ]
+      "fantasy",
+      "people"
+    ],
+    "musts": "pass"
   },
   {
     "id": "hats",
     "name": "Hats",
-    "item_count": 69,
+    "item_count": 70,
     "available_fields": [],
     "tags": [
       "clothing",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "herbs",
     "name": "Herbs",
-    "item_count": 130,
+    "item_count": 432,
     "available_fields": [],
     "tags": [
       "plants",
       "food",
       "cooking"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "hindu-deities",
     "name": "Hindu deities",
-    "item_count": 70,
+    "item_count": 72,
     "available_fields": [],
     "tags": [
       "myth",
@@ -1335,7 +1405,7 @@
   {
     "id": "holidays",
     "name": "Holidays and festivals",
-    "item_count": 171,
+    "item_count": 172,
     "available_fields": [],
     "tags": [
       "culture",
@@ -1350,7 +1420,9 @@
     "tags": [
       "animals",
       "horses"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "indian-cities",
@@ -1377,18 +1449,19 @@
   {
     "id": "insects",
     "name": "Insects",
-    "item_count": 70,
+    "item_count": 165,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "bugs"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "inventors",
     "name": "Inventors",
-    "item_count": 166,
+    "item_count": 168,
     "available_fields": [
       "year"
     ],
@@ -1401,7 +1474,7 @@
   {
     "id": "islands",
     "name": "Islands",
-    "item_count": 171,
+    "item_count": 172,
     "available_fields": [
       "area_km2"
     ],
@@ -1409,7 +1482,9 @@
       "geography",
       "nature",
       "islands"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "italian-cities",
@@ -1427,7 +1502,7 @@
   {
     "id": "italian-dishes",
     "name": "Italian dishes",
-    "item_count": 98,
+    "item_count": 99,
     "available_fields": [],
     "tags": [
       "food",
@@ -1472,18 +1547,20 @@
   {
     "id": "kitchen-utensils",
     "name": "Kitchen utensils",
-    "item_count": 56,
+    "item_count": 47,
     "available_fields": [],
     "tags": [
       "home",
       "cooking",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "knots",
     "name": "Knots",
-    "item_count": 57,
+    "item_count": 58,
     "available_fields": [],
     "tags": [
       "everyday",
@@ -1506,7 +1583,7 @@
   {
     "id": "landforms",
     "name": "Landforms",
-    "item_count": 194,
+    "item_count": 212,
     "available_fields": [],
     "tags": [
       "geography",
@@ -1522,17 +1599,20 @@
     "tags": [
       "language",
       "culture"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "legendary-creatures",
     "name": "Mythical creatures",
-    "item_count": 334,
+    "item_count": 336,
     "available_fields": [],
     "tags": [
       "myth",
       "fantasy"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "literary-genres",
@@ -1547,7 +1627,7 @@
   {
     "id": "magazines",
     "name": "Magazines",
-    "item_count": 82,
+    "item_count": 84,
     "available_fields": [
       "year"
     ],
@@ -1558,13 +1638,14 @@
   {
     "id": "mammals",
     "name": "Mammals",
-    "item_count": 209,
+    "item_count": 299,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "mammals"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "manga",
@@ -1580,9 +1661,19 @@
     ]
   },
   {
+    "id": "martial-arts",
+    "name": "Martial arts",
+    "item_count": 40,
+    "available_fields": [],
+    "tags": [
+      "sports",
+      "fighting"
+    ]
+  },
+  {
     "id": "mathematicians",
     "name": "Mathematicians",
-    "item_count": 163,
+    "item_count": 171,
     "available_fields": [
       "year"
     ],
@@ -1604,7 +1695,7 @@
   {
     "id": "metals-and-alloys",
     "name": "Metals and alloys",
-    "item_count": 121,
+    "item_count": 115,
     "available_fields": [],
     "tags": [
       "science",
@@ -1628,7 +1719,7 @@
   {
     "id": "mexican-dishes",
     "name": "Mexican dishes",
-    "item_count": 51,
+    "item_count": 53,
     "available_fields": [],
     "tags": [
       "food",
@@ -1659,7 +1750,7 @@
   {
     "id": "moons",
     "name": "Moons",
-    "item_count": 251,
+    "item_count": 255,
     "available_fields": [
       "year"
     ],
@@ -1671,7 +1762,7 @@
   {
     "id": "motorcycle-brands",
     "name": "Motorcycle manufacturers",
-    "item_count": 83,
+    "item_count": 84,
     "available_fields": [
       "year"
     ],
@@ -1696,7 +1787,7 @@
   {
     "id": "mountains",
     "name": "Mountains",
-    "item_count": 193,
+    "item_count": 194,
     "available_fields": [
       "elevation_m"
     ],
@@ -1704,12 +1795,14 @@
       "geography",
       "nature",
       "mountains"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "museums",
     "name": "Museums",
-    "item_count": 87,
+    "item_count": 53,
     "available_fields": [
       "year"
     ],
@@ -1720,9 +1813,20 @@
     ]
   },
   {
+    "id": "mushrooms",
+    "name": "Mushrooms and fungi",
+    "item_count": 52,
+    "available_fields": [],
+    "tags": [
+      "plants",
+      "nature",
+      "food"
+    ]
+  },
+  {
     "id": "music-genres",
     "name": "Music genres",
-    "item_count": 173,
+    "item_count": 174,
     "available_fields": [],
     "tags": [
       "music",
@@ -1732,12 +1836,13 @@
   {
     "id": "musical-instruments",
     "name": "Musical instruments",
-    "item_count": 126,
+    "item_count": 99,
     "available_fields": [],
     "tags": [
       "music",
       "words"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "musicals",
@@ -1747,12 +1852,13 @@
     "tags": [
       "theatre",
       "music"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "national-parks",
     "name": "National parks",
-    "item_count": 275,
+    "item_count": 276,
     "available_fields": [
       "area_km2",
       "year"
@@ -1766,7 +1872,7 @@
   {
     "id": "newspapers",
     "name": "Newspapers",
-    "item_count": 75,
+    "item_count": 76,
     "available_fields": [
       "year"
     ],
@@ -1777,7 +1883,7 @@
   {
     "id": "nobel-literature-laureates",
     "name": "Nobel Prize in Literature laureates",
-    "item_count": 121,
+    "item_count": 122,
     "available_fields": [
       "year"
     ],
@@ -1789,7 +1895,7 @@
   {
     "id": "nobel-physics-laureates",
     "name": "Nobel Prize in Physics laureates",
-    "item_count": 226,
+    "item_count": 231,
     "available_fields": [
       "year"
     ],
@@ -1801,7 +1907,7 @@
   {
     "id": "noble-titles",
     "name": "Royal and noble titles",
-    "item_count": 161,
+    "item_count": 162,
     "available_fields": [],
     "tags": [
       "history",
@@ -1816,19 +1922,22 @@
     "tags": [
       "myth",
       "religion"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "novelists",
     "name": "Novelists",
-    "item_count": 188,
+    "item_count": 195,
     "available_fields": [
       "year"
     ],
     "tags": [
       "people",
       "literature"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "novels",
@@ -1840,7 +1949,8 @@
     "tags": [
       "literature",
       "books"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "occupations",
@@ -1851,12 +1961,14 @@
       "people",
       "work",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "operas",
     "name": "Operas",
-    "item_count": 128,
+    "item_count": 129,
     "available_fields": [
       "year"
     ],
@@ -1869,7 +1981,7 @@
   {
     "id": "operating-systems",
     "name": "Operating systems",
-    "item_count": 163,
+    "item_count": 224,
     "available_fields": [
       "year"
     ],
@@ -1881,19 +1993,20 @@
   {
     "id": "painters",
     "name": "Painters",
-    "item_count": 237,
+    "item_count": 245,
     "available_fields": [
       "year"
     ],
     "tags": [
       "people",
       "art"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "paintings",
     "name": "Famous paintings",
-    "item_count": 168,
+    "item_count": 169,
     "available_fields": [
       "year"
     ],
@@ -1920,12 +2033,14 @@
     "tags": [
       "food",
       "italian"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "pastries",
     "name": "Pastries",
-    "item_count": 88,
+    "item_count": 92,
     "available_fields": [],
     "tags": [
       "food",
@@ -1946,7 +2061,7 @@
   {
     "id": "philosophers",
     "name": "Philosophers",
-    "item_count": 284,
+    "item_count": 294,
     "available_fields": [
       "year"
     ],
@@ -1968,7 +2083,7 @@
   {
     "id": "physicists",
     "name": "Physicists",
-    "item_count": 317,
+    "item_count": 322,
     "available_fields": [
       "year"
     ],
@@ -1980,7 +2095,7 @@
   {
     "id": "playwrights",
     "name": "Playwrights",
-    "item_count": 169,
+    "item_count": 175,
     "available_fields": [
       "year"
     ],
@@ -1993,7 +2108,7 @@
   {
     "id": "poets",
     "name": "Poets",
-    "item_count": 291,
+    "item_count": 297,
     "available_fields": [
       "year"
     ],
@@ -2011,46 +2126,52 @@
       "fiction",
       "games",
       "anime"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "popes",
     "name": "Popes",
     "item_count": 267,
-    "available_fields": [],
+    "available_fields": [
+      "year"
+    ],
     "tags": [
       "people",
       "history",
-      "religion"
+      "religion",
+      "office-holders"
     ]
   },
   {
     "id": "primates",
     "name": "Primates",
-    "item_count": 84,
+    "item_count": 134,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "mammals"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "programming-languages",
     "name": "Programming languages",
-    "item_count": 156,
+    "item_count": 163,
     "available_fields": [
       "year"
     ],
     "tags": [
       "technology",
       "computing"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "rappers",
     "name": "Rappers",
-    "item_count": 129,
+    "item_count": 163,
     "available_fields": [
       "year"
     ],
@@ -2063,7 +2184,7 @@
   {
     "id": "record-labels",
     "name": "Record labels",
-    "item_count": 149,
+    "item_count": 151,
     "available_fields": [
       "year"
     ],
@@ -2080,23 +2201,25 @@
     "tags": [
       "religion",
       "culture"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "reptiles",
     "name": "Reptiles",
-    "item_count": 202,
+    "item_count": 291,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "reptiles"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "revolutions",
     "name": "Revolutions",
-    "item_count": 75,
+    "item_count": 76,
     "available_fields": [
       "year"
     ],
@@ -2125,7 +2248,8 @@
       "geography",
       "nature",
       "water"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "rockets",
@@ -2151,7 +2275,7 @@
   {
     "id": "rodents",
     "name": "Rodents",
-    "item_count": 111,
+    "item_count": 163,
     "available_fields": [],
     "tags": [
       "animals",
@@ -2162,21 +2286,21 @@
   {
     "id": "roman-emperors",
     "name": "Roman emperors",
-    "item_count": 100,
-    "available_fields": [
-      "year"
-    ],
+    "item_count": 99,
+    "available_fields": [],
     "tags": [
       "people",
       "history",
       "ancient",
-      "royalty"
-    ]
+      "royalty",
+      "office-holders"
+    ],
+    "musts": "pass"
   },
   {
     "id": "rooms",
     "name": "Rooms",
-    "item_count": 94,
+    "item_count": 103,
     "available_fields": [],
     "tags": [
       "buildings",
@@ -2197,7 +2321,7 @@
   {
     "id": "salads",
     "name": "Salads",
-    "item_count": 41,
+    "item_count": 42,
     "available_fields": [],
     "tags": [
       "food",
@@ -2217,7 +2341,7 @@
   {
     "id": "sauces",
     "name": "Sauces and condiments",
-    "item_count": 92,
+    "item_count": 105,
     "available_fields": [],
     "tags": [
       "food",
@@ -2237,7 +2361,7 @@
   {
     "id": "sculptors",
     "name": "Sculptors",
-    "item_count": 138,
+    "item_count": 141,
     "available_fields": [
       "year"
     ],
@@ -2249,12 +2373,21 @@
   {
     "id": "sculptures",
     "name": "Famous sculptures",
-    "item_count": 175,
-    "available_fields": [
-      "year"
-    ],
+    "item_count": 176,
+    "available_fields": [],
     "tags": [
       "art"
+    ]
+  },
+  {
+    "id": "sea-creatures",
+    "name": "Sea creatures (invertebrates)",
+    "item_count": 69,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "sea-life"
     ]
   },
   {
@@ -2270,50 +2403,59 @@
   {
     "id": "shakespeare-plays",
     "name": "Shakespeare plays",
-    "item_count": 51,
-    "available_fields": [],
+    "item_count": 39,
+    "available_fields": [
+      "year"
+    ],
     "tags": [
       "literature",
       "theatre"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "shapes",
     "name": "Shapes",
-    "item_count": 124,
+    "item_count": 110,
     "available_fields": [],
     "tags": [
       "science",
       "maths",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "sharks",
     "name": "Sharks",
-    "item_count": 140,
+    "item_count": 187,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "sea-life"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "simpsons-characters",
     "name": "The Simpsons characters",
-    "item_count": 86,
+    "item_count": 87,
     "available_fields": [],
     "tags": [
       "fiction",
       "tv",
-      "animation"
-    ]
+      "animation",
+      "people"
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "sitcoms",
     "name": "Sitcoms",
-    "item_count": 122,
+    "item_count": 123,
     "available_fields": [
       "year"
     ],
@@ -2325,7 +2467,7 @@
   {
     "id": "skyscrapers",
     "name": "Skyscrapers",
-    "item_count": 156,
+    "item_count": 157,
     "available_fields": [
       "height_m",
       "year"
@@ -2338,7 +2480,7 @@
   {
     "id": "smartphones",
     "name": "Smartphones",
-    "item_count": 146,
+    "item_count": 163,
     "available_fields": [],
     "tags": [
       "technology"
@@ -2347,28 +2489,31 @@
   {
     "id": "snakes",
     "name": "Snakes",
-    "item_count": 103,
+    "item_count": 193,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "reptiles"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "soft-drinks",
     "name": "Soft drinks",
-    "item_count": 47,
+    "item_count": 48,
     "available_fields": [],
     "tags": [
       "drinks",
       "brands"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "songs",
     "name": "Hit songs",
-    "item_count": 255,
+    "item_count": 258,
     "available_fields": [
       "year"
     ],
@@ -2380,7 +2525,7 @@
   {
     "id": "soups",
     "name": "Soups",
-    "item_count": 67,
+    "item_count": 71,
     "available_fields": [],
     "tags": [
       "food",
@@ -2402,7 +2547,7 @@
   {
     "id": "spanish-cities",
     "name": "Spanish cities and towns",
-    "item_count": 43,
+    "item_count": 44,
     "available_fields": [
       "population"
     ],
@@ -2425,36 +2570,52 @@
   {
     "id": "spices",
     "name": "Spices",
-    "item_count": 45,
+    "item_count": 46,
     "available_fields": [],
     "tags": [
       "food",
       "cooking"
+    ],
+    "musts": "fail",
+    "active": false
+  },
+  {
+    "id": "spiders",
+    "name": "Spiders and arachnids",
+    "item_count": 123,
+    "available_fields": [],
+    "tags": [
+      "animals",
+      "nature",
+      "bugs"
     ]
   },
   {
     "id": "sports",
     "name": "Sports",
-    "item_count": 164,
+    "item_count": 150,
     "available_fields": [],
     "tags": [
       "sports"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "sports-equipment",
     "name": "Sports equipment",
-    "item_count": 65,
+    "item_count": 59,
     "available_fields": [],
     "tags": [
       "sports",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "stadiums",
     "name": "Stadiums",
-    "item_count": 229,
+    "item_count": 230,
     "available_fields": [
       "year"
     ],
@@ -2472,13 +2633,15 @@
     "tags": [
       "fiction",
       "film",
-      "sci-fi"
-    ]
+      "sci-fi",
+      "people"
+    ],
+    "musts": "pass"
   },
   {
     "id": "stars",
     "name": "Stars",
-    "item_count": 134,
+    "item_count": 151,
     "available_fields": [],
     "tags": [
       "space",
@@ -2488,7 +2651,7 @@
   {
     "id": "straits",
     "name": "Straits",
-    "item_count": 144,
+    "item_count": 145,
     "available_fields": [],
     "tags": [
       "geography",
@@ -2502,13 +2665,16 @@
     "available_fields": [],
     "tags": [
       "fiction",
-      "comics"
-    ]
+      "comics",
+      "people"
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "swords-and-blades",
     "name": "Swords and blades",
-    "item_count": 80,
+    "item_count": 84,
     "available_fields": [],
     "tags": [
       "history",
@@ -2527,7 +2693,7 @@
   {
     "id": "tech-companies",
     "name": "Tech companies",
-    "item_count": 146,
+    "item_count": 172,
     "available_fields": [
       "year"
     ],
@@ -2539,7 +2705,7 @@
   {
     "id": "tennis-players",
     "name": "Tennis players",
-    "item_count": 186,
+    "item_count": 191,
     "available_fields": [
       "year"
     ],
@@ -2552,22 +2718,26 @@
   {
     "id": "tools",
     "name": "Tools",
-    "item_count": 75,
+    "item_count": 70,
     "available_fields": [],
     "tags": [
       "everyday",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "trees",
     "name": "Trees",
-    "item_count": 119,
+    "item_count": 360,
     "available_fields": [],
     "tags": [
       "plants",
       "nature"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "tv-series",
@@ -2583,7 +2753,7 @@
   {
     "id": "typefaces",
     "name": "Typefaces",
-    "item_count": 75,
+    "item_count": 79,
     "available_fields": [],
     "tags": [
       "technology",
@@ -2593,7 +2763,7 @@
   {
     "id": "uk-cities-and-towns",
     "name": "UK cities and towns",
-    "item_count": 327,
+    "item_count": 331,
     "available_fields": [
       "population"
     ],
@@ -2601,12 +2771,13 @@
       "geography",
       "cities",
       "uk"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "uk-prime-ministers",
     "name": "UK prime ministers",
-    "item_count": 54,
+    "item_count": 52,
     "available_fields": [
       "year"
     ],
@@ -2614,8 +2785,10 @@
       "people",
       "history",
       "uk",
-      "politics"
-    ]
+      "politics",
+      "office-holders"
+    ],
+    "musts": "pass"
   },
   {
     "id": "units-of-measurement",
@@ -2630,7 +2803,7 @@
   {
     "id": "universities",
     "name": "Universities",
-    "item_count": 210,
+    "item_count": 211,
     "available_fields": [
       "year"
     ],
@@ -2642,7 +2815,7 @@
   {
     "id": "us-cities",
     "name": "US cities",
-    "item_count": 187,
+    "item_count": 188,
     "available_fields": [
       "population"
     ],
@@ -2650,19 +2823,25 @@
       "geography",
       "cities",
       "usa"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "us-presidents",
     "name": "US presidents",
-    "item_count": 56,
-    "available_fields": [],
+    "item_count": 45,
+    "available_fields": [
+      "year"
+    ],
     "tags": [
       "people",
       "history",
       "usa",
-      "politics"
-    ]
+      "politics",
+      "office-holders"
+    ],
+    "musts": "pass"
   },
   {
     "id": "us-sports-teams",
@@ -2679,7 +2858,7 @@
   {
     "id": "us-state-capitals",
     "name": "US state capitals",
-    "item_count": 49,
+    "item_count": 50,
     "available_fields": [
       "population"
     ],
@@ -2687,7 +2866,8 @@
       "geography",
       "usa",
       "cities"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "us-states",
@@ -2701,33 +2881,37 @@
     "tags": [
       "geography",
       "usa"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "vegetables",
     "name": "Vegetables",
-    "item_count": 70,
+    "item_count": 117,
     "available_fields": [],
     "tags": [
       "food",
       "plants",
       "vegetables"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "vehicles",
     "name": "Vehicles",
-    "item_count": 190,
+    "item_count": 242,
     "available_fields": [],
     "tags": [
       "transport",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "video-game-companies",
     "name": "Video game companies",
-    "item_count": 171,
+    "item_count": 201,
     "available_fields": [
       "year"
     ],
@@ -2740,7 +2924,7 @@
   {
     "id": "video-game-consoles",
     "name": "Video game consoles",
-    "item_count": 103,
+    "item_count": 129,
     "available_fields": [
       "year"
     ],
@@ -2748,12 +2932,13 @@
       "games",
       "video-games",
       "technology"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "video-game-franchises",
     "name": "Video game franchises",
-    "item_count": 133,
+    "item_count": 194,
     "available_fields": [],
     "tags": [
       "games",
@@ -2763,19 +2948,20 @@
   {
     "id": "video-games",
     "name": "Video games",
-    "item_count": 229,
+    "item_count": 307,
     "available_fields": [
       "year"
     ],
     "tags": [
       "games",
       "video-games"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "volcanoes",
     "name": "Volcanoes",
-    "item_count": 248,
+    "item_count": 249,
     "available_fields": [
       "elevation_m"
     ],
@@ -2811,7 +2997,7 @@
   {
     "id": "weapons",
     "name": "Weapons",
-    "item_count": 91,
+    "item_count": 96,
     "available_fields": [],
     "tags": [
       "history",
@@ -2822,18 +3008,20 @@
   {
     "id": "weather",
     "name": "Weather phenomena",
-    "item_count": 90,
+    "item_count": 94,
     "available_fields": [],
     "tags": [
       "science",
       "nature",
       "words"
-    ]
+    ],
+    "musts": "fail",
+    "active": false
   },
   {
     "id": "websites",
     "name": "Websites",
-    "item_count": 215,
+    "item_count": 231,
     "available_fields": [
       "year"
     ],
@@ -2845,37 +3033,40 @@
   {
     "id": "whales-and-dolphins",
     "name": "Whales and dolphins",
-    "item_count": 86,
+    "item_count": 112,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "sea-life",
       "mammals"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "wild-cats",
     "name": "Wild cats",
-    "item_count": 76,
+    "item_count": 108,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "mammals"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "world-cities",
     "name": "Major world cities",
-    "item_count": 263,
+    "item_count": 266,
     "available_fields": [
       "population"
     ],
     "tags": [
       "geography",
       "cities"
-    ]
+    ],
+    "musts": "pass"
   },
   {
     "id": "writing-systems",

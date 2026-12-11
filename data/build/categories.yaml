@@ -8,19 +8,27 @@
 #     taxon: Qxx            descendants in the parent-taxon tree (wdt:P171+)
 #     where: |              raw SPARQL pattern binding ?item
 #     extra: |              extra constraints appended to the pattern
+#     exclude: [Qxx, ..]    drop these items
+#     exclude_class: [Qxx]  drop instances/subclasses of these classes
 #     min_sitelinks: N      drop items with fewer Wikipedia/Wikimedia sitelinks (default below)
 #   wordnet:
 #     synset: x.n.01        hyponym closure supplies members/aliases
 #     mode: members|aliases members (default) adds unmatched synsets as items; aliases only enriches
 #     exclude: [..]         subtrees to skip
-#     min_sitelinks: N      drop WordNet-only items whose same-label Wikidata item has fewer sitelinks
+#     min_sitelinks: N      drop WordNet-only items whose Wikidata item (P8814, else same label) has fewer sitelinks
+#     add_synsets: [..]     extra synsets (no hyponyms) that belong here but sit elsewhere in WordNet
 #   fields: {name: [props]} year: earliest year of the first date property present;
 #                           *_m / *_km / *_km2: quantities converted to metres / km / km2;
 #                           anything else: largest numeric value (population, atomic_number)
-#   person: true            people: surname aliases, stricter alias filter, no plurals
+#   person: true            people: surname aliases, stricter alias filter, no plurals; tagged `people`
+#                           (except myth categories) so Newer reads "born later"
+#   office: [Qxx]           office holders: year = earliest term start (P39 = office, P580 qualifier);
+#                           tagged `office-holders` so Newer reads "took office later"
+#   prehistory: true        keep years before -3500 (otherwise such items are dropped, as are future years)
 #   plurals: auto|always|never   auto = pluralize common-noun (lowercase) labels only
 #   keep_taxon_names: true  keep items whose label is the scientific name (dinosaur genera)
 #   require: [field]        drop items missing these fields
+#   min_items: N            keep the category with fewer than the default 40 items (closed sets)
 #
 # Optional verified candidate lists live in data/candidates/<id>.txt.
 
@@ -476,8 +484,14 @@ categories:
     name: Museums
     tags: [places, buildings, art]
     wikidata:
+      # Museums proper: not castles, palaces, archaeological sites, churches, mosques, camps,
+      # monuments, amphitheatres, fortifications, people, towers or ships that also house one.
       class: Q33506
-      min_sitelinks: 50
+      exclude_class: [Q23413, Q16560, Q839954, Q16970, Q32815, Q152081, Q4989906, Q54831, Q2977, Q57821,
+        Q5, Q1248784, Q3918, Q7075]
+      exclude: [Q2909160, Q42049, Q463179, Q91274, Q215897, Q201428, Q212867, Q208181, Q131631, Q154996,
+        Q272560, Q263655, Q11993457, Q157886, Q456800, Q192988]
+      min_sitelinks: 45
     fields:
       year: [P571, P1619]
 
@@ -672,7 +686,7 @@ categories:
     name: Body parts
     tags: [body, words]
     wordnet:
-      synset: [external_body_part.n.01, organ.n.01]
+      synset: [external_body_part.n.01, organ.n.01, joint.n.01]
       min_sitelinks: 10
 
   - id: units-of-measurement
@@ -803,7 +817,7 @@ categories:
     tags: [animals, nature, mammals]
     wikidata:
       taxon: Q7377
-      min_sitelinks: 90
+      min_sitelinks: 80
     wordnet:
       synset: mammal.n.01
       min_sitelinks: 60
@@ -1115,6 +1129,7 @@ categories:
     plurals: always
     wordnet:
       synset: edible_fruit.n.01
+      add_synsets: [coconut.n.02, tomato.n.01, avocado.n.01, olive.n.04]
       min_sitelinks: 8
 
   - id: vegetables
@@ -1123,6 +1138,7 @@ categories:
     plurals: always
     wordnet:
       synset: vegetable.n.01
+      add_synsets: [garlic.n.02, corn.n.03, ginger.n.03]
       min_sitelinks: 8
 
   - id: nuts-and-seeds
@@ -1556,11 +1572,19 @@ categories:
     tags: [music, words]
     plurals: always
     wikidata:
+      # Instrument kinds are subclasses (P279) of musical instrument, not instances; instances
+      # are individual objects, software and brands. Voices, audio gear and the abstract
+      # families (wind/brass/string instrument, idiophone...) are excluded by hand.
       class: Q34379
-      min_sitelinks: 25
+      path: wdt:P279+
+      min_sitelinks: 40
+      exclude: [Q46384, Q570, Q23856, Q131765, Q1798603, Q116434, Q133163, Q30903, Q173453, Q186819,
+        Q27914, Q52954, Q27911, Q180744, Q201898, Q31687, Q181247, Q186506, Q37137, Q29279406, Q213608,
+        Q326426, Q12639, Q192096, Q7112808, Q212892, Q659216, Q205234, Q208173, Q216217, Q646683,
+        Q864184, Q798062, Q223166]
     wordnet:
       synset: musical_instrument.n.01
-      min_sitelinks: 10
+      mode: aliases
 
   - id: sports-equipment
     name: Sports equipment
@@ -1587,8 +1611,9 @@ categories:
       path: wdt:P31
       min_sitelinks: 15
     wordnet:
-      synset: chromatic_color.n.01
-      min_sitelinks: 5
+      synset: [chromatic_color.n.01, achromatic_color.n.01]
+      keep_first_lemma: true  # colour names are mostly other things first (orange, violet, olive)
+      min_sitelinks: 15
 
   - id: emotions
     name: Emotions
@@ -1684,7 +1709,8 @@ categories:
     tags: [myth, religion, greek]
     person: true
     wikidata:
-      class: [Q22989102, Q178885]
+      # Greek deity, Greek goddess, Olympian god (Hermes), titan (Cronus), primordial deity (Gaia)
+      class: [Q22989102, Q178885, Q113103481, Q45713, Q878099]
       path: wdt:P31
       extra: "FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 }"
       min_sitelinks: 15
@@ -1778,51 +1804,48 @@ categories:
     name: US presidents
     tags: [people, history, usa, politics]
     person: true
+    office: [Q11696]
+    require: [year]
     wikidata:
-      where: "?item wdt:P39 wd:Q11696 ."
+      where: "?item wdt:P39 wd:Q11696 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 1
-    fields:
-      year: [P569]
 
   - id: uk-prime-ministers
     name: UK prime ministers
     tags: [people, history, uk, politics]
     person: true
+    office: [Q14211]
+    require: [year]
     wikidata:
-      where: "?item wdt:P39 wd:Q14211 ."
+      where: "?item wdt:P39 wd:Q14211 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 1
-    fields:
-      year: [P569]
 
   - id: british-monarchs
     name: English and British monarchs
     tags: [people, history, uk, royalty]
     person: true
+    office: [Q18810062, Q9134365, Q110324075]
     wikidata:
-      where: "VALUES ?office { wd:Q18810062 wd:Q9134365 wd:Q110324075 } ?item wdt:P39 ?office ."
+      where: "VALUES ?office { wd:Q18810062 wd:Q9134365 wd:Q110324075 } ?item wdt:P39 ?office ; wdt:P31 wd:Q5 ."
       min_sitelinks: 1
-    fields:
-      year: [P569]
 
   - id: roman-emperors
     name: Roman emperors
     tags: [people, history, ancient, royalty]
     person: true
+    office: [Q842606]
     wikidata:
-      where: "?item wdt:P39 wd:Q842606 ."
+      where: "?item wdt:P39 wd:Q842606 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 15
-    fields:
-      year: [P569]
 
   - id: popes
     name: Popes
     tags: [people, history, religion]
     person: true
+    office: [Q19546]
     wikidata:
-      where: "?item wdt:P39 wd:Q19546 ."
+      where: "?item wdt:P39 wd:Q19546 ; wdt:P31 wd:Q5 ."
       min_sitelinks: 35
-    fields:
-      year: [P569]
 
   - id: painters
     name: Painters
@@ -2141,7 +2164,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1970 && ?y < 1980)
       min_sitelinks: 30
     fields:
@@ -2153,7 +2176,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1980 && ?y < 1990)
       min_sitelinks: 30
     fields:
@@ -2165,7 +2188,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 1990 && ?y < 2000)
       min_sitelinks: 40
     fields:
@@ -2177,7 +2200,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 2000 && ?y < 2010)
       min_sitelinks: 45
     fields:
@@ -2189,7 +2212,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y >= 2010 && ?y < 2020)
       min_sitelinks: 45
     fields:
@@ -2201,7 +2224,7 @@ categories:
     plurals: never
     wikidata:
       where: |
-        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31 wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
+        { SELECT ?item (MIN(YEAR(?d)) AS ?y) WHERE { ?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P577 ?d } GROUP BY ?item }
         FILTER(?y < 1970)
       min_sitelinks: 40
     fields:
@@ -2287,6 +2310,9 @@ categories:
     plurals: never
     wikidata:
       where: "{ ?item wdt:P31/wdt:P279* wd:Q8261 } UNION { ?item wdt:P7937/wdt:P279* wd:Q8261 }"
+      # no epic poems (Odyssey, Gilgamesh) or other verse works
+      extra: "FILTER NOT EXISTS { ?item wdt:P31|wdt:P7937 ?form . VALUES ?verse { wd:Q37484 wd:Q5185279 } ?form wdt:P279* ?verse . }"
+      exclude: [Q35160, Q8272, Q199774]
       min_sitelinks: 40
     fields:
       year: [P577, P571]
@@ -2306,10 +2332,19 @@ categories:
     tags: [literature, theatre]
     plurals: never
     wikidata:
-      where: "?item wdt:P50 wd:Q692 . { ?item wdt:P31/wdt:P279* wd:Q25379 } UNION { ?item wdt:P7937 wd:Q25379 }"
-      min_sitelinks: 5
+      # The canon (First Folio + Pericles, The Two Noble Kinsmen, Edward III), no apocrypha or
+      # lost plays. Year = inception (composition); publication dates are mostly the 1623 Folio,
+      # so if composition years are missing the category simply has no Newer axis.
+      where: |
+        VALUES ?item { wd:Q41567 wd:Q83186 wd:Q130283 wd:Q181598 wd:Q26833 wd:Q104871 wd:Q215750 wd:Q86440
+          wd:Q206400 wd:Q221211 wd:Q237572 wd:Q606830 wd:Q232042 wd:Q332387 wd:Q506505 wd:Q130851 wd:Q652011
+          wd:Q272169 wd:Q463126 wd:Q183304 wd:Q284641 wd:Q665446 wd:Q743194 wd:Q495954 wd:Q506865 wd:Q844836
+          wd:Q128610 wd:Q631855 wd:Q649562 wd:Q661222 wd:Q730212 wd:Q584729 wd:Q672059 wd:Q1232349 wd:Q643236
+          wd:Q1236216 wd:Q53590 wd:Q1241754 wd:Q1232635 }
+      min_sitelinks: 1
+    min_items: 35
     fields:
-      year: [P577, P571, P1191]
+      year: [P571]
 
   - id: musicals
     name: Musicals
@@ -2488,9 +2523,12 @@ categories:
       class: [Q349, Q31629]
       path: wdt:P31
       min_sitelinks: 40
+      # exercises, styles, history articles and umbrella terms
+      exclude: [Q1755746, Q471257, Q41103, Q242791, Q7128792, Q309162, Q61065, Q877517, Q204368,
+        Q194326, Q164761, Q327742, Q11417, Q1081491]
     wordnet:
       synset: sport.n.01
-      min_sitelinks: 20
+      min_sitelinks: 30
 
   - id: martial-arts
     name: Martial arts
@@ -2668,8 +2706,17 @@ categories:
     tags: [cars, brands, transport]
     plurals: never
     wikidata:
-      class: Q786820
-      min_sitelinks: 25
+      # Car brands (Q10429667) plus companies that are directly automobile manufacturers; not
+      # subclasses (truck/bus/motorcycle makers) and not groups (VW Group, Stellantis, GM is a brand).
+      # Company-style names ("Audi AG", "Škoda Auto") are renamed in overrides.yaml.
+      where: |
+        { ?item wdt:P31/wdt:P279* wd:Q10429667 . }
+        UNION { ?item wdt:P31 wd:Q786820 . }
+        UNION { VALUES ?item { wd:Q6742 wd:Q478214 } }
+      exclude: [Q156578, Q27530, Q181114, Q275623, Q97439162, Q15678788, Q15330, Q1275062, Q27489,
+        Q638156, Q28616, Q2309, Q215657, Q938615, Q1251215, Q22956043, Q110856516, Q796784, Q867667,
+        Q59243, Q756669, Q154470, Q679888]
+      min_sitelinks: 35
     fields:
       year: [P571]
 

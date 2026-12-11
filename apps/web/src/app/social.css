@@ -46,24 +46,22 @@
   z-index: 2;
 }
 /* Usernames run to 20 characters: the account link takes what the row has (on the narrowest
-   phones it wraps under Friends rather than truncating), ellipsis only past the full width. */
+   phones it wraps under Friends), and only a name wider than the whole row breaks onto a
+   second line; nothing is truncated. 28px line + 16px padding = a 44px target. */
 .topbar__link {
-  /* a block (not flex) so text-overflow works; 28px line + 16px padding = a 44px target */
   display: block;
   min-height: 44px;
   min-width: 44px;
   line-height: 28px;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 22px; /* a pill on one line, a rounded box if a long name wraps */
   background: rgba(31, 27, 77, 0.72);
   color: var(--paper);
   font-weight: 650;
   font-size: 0.95rem;
   text-decoration: none;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .topbar__link:focus-visible {
   outline: 3px solid var(--amber);

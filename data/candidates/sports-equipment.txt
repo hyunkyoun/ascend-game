@@ -1,0 +1,56 @@
+# Common sports equipment (verified: a WordNet artifact sense, see candidate_lexnames).
+ball
+bat
+racket
+helmet
+skateboard
+skis
+snowboard
+surfboard
+goalpost
+net
+puck
+treadmill
+frisbee
+javelin
+discus
+shuttlecock
+golf club
+hockey stick
+baseball glove
+boxing glove
+dumbbell
+barbell
+kettlebell
+skipping rope
+trampoline
+hurdle
+pole
+paddle
+oar
+canoe
+kayak
+bicycle
+skates
+roller skates
+ice skates
+ski pole
+sled
+bow
+arrow
+target
+dartboard
+dart
+cue
+shin guard
+mouthguard
+goggles
+wetsuit
+saddle
+stirrup
+baton
+shot put
+hammer
+medicine ball
+punching bag
+mat

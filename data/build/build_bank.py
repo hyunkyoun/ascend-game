@@ -38,6 +38,11 @@ take ``s`` from the Wikidata item that carries their WordNet 3.1 synset id (P881
 that, from a same-label item, but only when that synset is the label's primary WordNet sense
 (so the "Empire" apple doesn't inherit the sitelinks of the political empire); failing that
 ``s = 0`` (popularity 0).
+
+Everyday words are well known regardless of Wikipedia coverage: a WordNet-only item whose name
+is a lowercase headword in its first or second concrete sense and that SemCor has seen in that
+sense ("herring", "chisel", "tulip") gets ``s = max(s, 50)`` (popularity about 0.52), and no
+category ``min_sitelinks`` floor drops it. Secondary lemmas are never promoted this way.
 """
 
 from __future__ import annotations
@@ -91,6 +96,8 @@ MAX_MUSTS_MISSED = 2
 POP_LO = 10  # sitelinks at popularity 0
 POP_HI = 200  # sitelinks at popularity 1
 WORDNET_COUNT_SITELINKS = 50  # stand-in sitelinks for unmapped WordNet words seen in SemCor (count >= 2)
+# and for everyday words (see CategoryBuild.lookup_wordnet_popularity)
+WELL_KNOWN_SITELINKS = 46  # popularity 0.5 with POP_LO/POP_HI
 # Taxon ranks (P105) too broad to be an answer: class, subclass, superclass, phylum, subphylum,
 # kingdom, superorder, magnorder. Dropped from taxon categories unless `keep_high_ranks: true`.
 HIGH_TAXON_RANKS = {"Q37517", "Q5867051", "Q3504061", "Q38348", "Q1153785", "Q36732", "Q5868144", "Q6054237"}
@@ -335,7 +342,8 @@ class CategoryBuild:
         mode = src.get("mode", "members")
         wn_members = wnet.members(src["synset"], exclude=src.get("exclude"), max_depth=src.get("max_depth"),
                                   include_root=src.get("include_root", False),
-                                  leaves_only=src.get("leaves_only", False))
+                                  leaves_only=src.get("leaves_only", False),
+                                  instances=src.get("instances", True))
         # Synsets that belong to the category but sit elsewhere in WordNet (garlic is a
         # "flavorer", not a vegetable; the tomato is filed as a vegetable, not a fruit).
         seen = {m.synset for m in wn_members}
@@ -441,8 +449,14 @@ class CategoryBuild:
                     rec["scientific_label"] = False
             self.counts["candidates_verified_wikidata"] = len(self.records) - before
         wn_src = self.cat.get("wordnet")
+        lexnames = set(self.cat.get("candidate_lexnames") or [])
         for name in still:
             synset = wnet.in_closure(wn_src["synset"], name) if wn_src else None
+            if synset is None and lexnames:
+                # WordNet files many everyday members elsewhere (the rose is a shrub, not a
+                # flower.n.01): a curated candidate also verifies if one of the word's first two
+                # concrete senses has an allowed lexname ("noun.plant" for flowers).
+                synset = wnet.concrete_sense_in(name, lexnames)
             owner = next((r for r in self.records if synset and synset in r.get("synsets", [])), None)
             if owner is not None:
                 owner["aliases_raw"].append(name)  # same WordNet sense as an existing item
@@ -451,7 +465,7 @@ class CategoryBuild:
                 wid = wnet.wn31_id(synset)
                 self.records.append({
                     "id": f"wn:{synset}", "qid": None, "label": name, "aliases_raw": [],
-                    "sitelinks": 0, "common": name == name.lower(), "taxon_names": set(),
+                    "sitelinks": 0, "common": wnet.headword_is_lowercase(synset), "taxon_names": set(),
                     "scientific_label": False, "fields": {}, "origin": "candidate-wordnet",
                     "synsets": [synset], "wn31": {wid} if wid else set(),
                 })
@@ -487,13 +501,22 @@ class CategoryBuild:
                 best = max(found, key=lambda kv: kv[1])
                 rec["sitelinks"], rec["lookup_qid"] = best[1], best[0]
                 self.counts["wordnet_popularity_p8814"] += 1
-            if rec["sitelinks"] >= POP_LO:
-                continue
-            # Same-label lookup only for ordinary lowercase words, in their primary sense or as a
-            # plant/food; capitalized cultivar names ("Empire", "Delicious") would hit unrelated items.
             label = clean_label(rec["label"])
-            if rec["common"] and any(wnet.is_primary_sense(label, s) or wnet.is_natural(s)
-                                     for s in rec.get("synsets", [])):
+            synsets = rec.get("synsets", [])
+            # Everyday words ("herring", "tulip", "chisel": a lowercase headword in its first or
+            # second concrete sense, seen in SemCor) are well known whatever Wikipedia says.
+            rec["everyday"] = bool(rec["common"] and synsets and wnet.is_everyday_word(label, synsets[0]))
+            if rec["sitelinks"] >= WELL_KNOWN_SITELINKS:
+                continue
+            # Same-label lookup only for ordinary lowercase words in their first sense (or one that
+            # is the same thing, birch the wood/tree): the busiest same-label item is that sense,
+            # so a later sense would borrow another thing's fame ("Kiss" the cookie, "Aster" the
+            # cell part, "Pin" the leg). Capitalized cultivar names ("Empire", "Delicious") would
+            # hit unrelated items. P8814 often points at a stub (birch.n.02 -> a 12-sitelink item)
+            # while the same-label item is the familiar one.
+            if not rec["common"]:
+                continue
+            if any(wnet.is_first_sense(label, s) for s in synsets):
                 unresolved.append(rec)
         if unresolved:
             names = sorted({clean_label(r["label"]) for r in unresolved})
@@ -616,6 +639,21 @@ class CategoryBuild:
                 self._log(f"over max_items {cap}", rec, sitelinks=_effective_sitelinks(rec))
             self.drops[f"over max_items {cap}"] += len(kept) - cap
             kept = kept[:cap]
+        affixes = self.cat.get("affix_aliases") or {}
+        if affixes:
+            # The short form must not be some other word: "Blue cheese" -> "Blue", "Quarter horse"
+            # -> "Quarter", "Dundee cake" -> "Dundee" are refused; a short form WordNet knows only
+            # as a member of the category ("Gouda", "Fuji", "Arabian") is fine.
+            roots = list(affixes.get("synsets") or [])
+            wn_root = (self.cat.get("wordnet") or {}).get("synset")
+            roots += [wn_root] if isinstance(wn_root, str) else list(wn_root or [])
+            for rec in kept:
+                for short in affix_alias(rec["name"], affixes.get("prefixes", []), affixes.get("suffixes", [])):
+                    if not wnet.affix_short_form_ok(short, roots):
+                        self._log("affix alias is another word", rec, short)
+                        continue
+                    rec["aliases_raw"].append(short)
+                    self.counts["affix aliases"] += 1
         if self.cat.get("fictional"):
             # A family name shared by several characters ("Simpson") credits none of them.
             shared = shared_family_names(kept)
@@ -724,6 +762,20 @@ _TITLE_WORDS = {"mr", "mrs", "ms", "miss", "dr", "doctor", "professor", "prof", 
                 "the", "st", "mayor", "judge", "nurse", "coach", "commander", "admiral", "colonel", "major"}
 
 
+def affix_alias(name: str, prefixes: list[str], suffixes: list[str]) -> list[str]:
+    """The name without a category-generic prefix or suffix ("Mount Fuji" -> "Fuji",
+    "Wensleydale cheese" -> "Wensleydale"), if at least 3 letters remain. Case-insensitive."""
+    out = []
+    lower = name.lower()
+    for prefix in prefixes:
+        if lower.startswith(prefix.lower()) and len(name) - len(prefix) >= 3:
+            out.append(name[len(prefix):].strip())
+    for suffix in suffixes:
+        if lower.endswith(suffix.lower()) and len(name) - len(suffix) >= 3:
+            out.append(name[:len(name) - len(suffix)].strip())
+    return [o for o in out if o]
+
+
 def shared_family_names(records: list[dict[str, Any]]) -> set[str]:
     """Matcher keys of last words that end two or more character names ("Simpson")."""
     lasts: Counter[str] = Counter()
@@ -796,7 +848,10 @@ def _alias_rank(alias: str, name_words: set[str], person: bool) -> tuple:
 
 
 def _effective_sitelinks(rec: dict[str, Any]) -> int:
-    """Sitelinks, or a fixed stand-in for WordNet words that SemCor shows in real use."""
+    """Sitelinks, or a fixed stand-in for WordNet words that SemCor shows in real use. Everyday
+    words (`everyday`) count as at least well known, so no sitelinks floor drops them."""
+    if rec.get("everyday"):
+        return max(rec["sitelinks"], WORDNET_COUNT_SITELINKS)
     if rec["sitelinks"] > 0:
         return rec["sitelinks"]
     if rec.get("wn_count", 0) >= 2:

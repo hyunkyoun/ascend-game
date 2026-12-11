@@ -20,6 +20,9 @@
 #     exclude: [..]         subtrees to skip
 #     min_sitelinks: N      drop WordNet-only items whose Wikidata item (P8814, else same label) has fewer sitelinks
 #     add_synsets: [..]     extra synsets (no hyponyms) that belong here but sit elsewhere in WordNet
+#     instances: false      leave out named individuals (instance hyponyms such as "USS Cole")
+#     keep_first_lemma: true  keep each synset's headword even if its everyday sense is elsewhere
+#                           (in a bones list "radius" is the bone)
 #   fields: {name: [props]} year: earliest year of the first date property present;
 #                           *_m / *_km / *_km2: quantities converted to metres / km / km2;
 #                           anything else: largest numeric value (population, atomic_number)
@@ -34,6 +37,13 @@
 #   keep_taxon_names: true  keep items whose label is the scientific name (dinosaur genera)
 #   require: [field]        drop items missing these fields
 #   min_items: N            keep the category with fewer than the default 40 items (closed sets)
+#   affix_aliases: {prefixes: ["Mount "], suffixes: [" cheese"], synsets: [..]}   alias without a
+#                           generic affix ("Mount Fuji" -> "Fuji"); the usual alias filters and
+#                           collisions apply, and the short form must not be an ordinary word
+#                           ("Blue cheese" -> "Blue" is refused) unless WordNet files that word
+#                           under `synsets` or the category's wordnet synset
+#   candidate_lexnames: [noun.plant]   a data/candidates/<id>.txt entry also verifies if one of its
+#                           first two concrete WordNet senses has one of these lexnames
 #   max_items: N            keep at most N items (most sitelinks first)
 #
 # Optional verified candidate lists live in data/candidates/<id>.txt.
@@ -176,7 +186,7 @@ categories:
     name: US cities
     tags: [geography, cities, usa]
     wikidata:
-      class: Q515
+      class: Q1093829  # "city in the United States" (LA is a charter city of California, P279 of it)
       extra: "?item wdt:P17 wd:Q30 ."
       min_sitelinks: 70
     fields:
@@ -327,10 +337,11 @@ categories:
     tags: [geography, nature, mountains]
     wikidata:
       class: Q8502
-      path: wdt:P31
+      # volcanoes and massifs (Kilimanjaro) are subclasses of mountain
       min_sitelinks: 40
     fields:
       elevation_m: [P2044]
+    affix_aliases: {prefixes: ["Mount ", "Mt. ", "Mt "], synsets: [mountain.n.01, mountain_peak.n.01, volcano.n.02]}
 
   - id: mountain-ranges
     name: Mountain ranges
@@ -355,8 +366,10 @@ categories:
     name: Islands
     tags: [geography, nature, islands]
     wikidata:
-      class: Q23442
-      path: wdt:P31
+      # islands and island countries (Madagascar, Cuba, Iceland); Sicily, Sardinia, Corsica and
+      # Tasmania are filed as regions/states, with a separate little-linked "island" item each
+      where: "{ VALUES ?cls { wd:Q23442 wd:Q112099 } ?item wdt:P31/wdt:P279* ?cls . } UNION { VALUES ?item { wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 } }"
+      exclude_class: [Q5107]  # continents
       min_sitelinks: 60
     fields:
       area_km2: [P2046]
@@ -686,14 +699,20 @@ categories:
       min_sitelinks: 20
     wordnet:
       synset: bone.n.01
+      # In a bones list "radius" is the bone (radius.n.04), not the circle's radius.
+      keep_first_lemma: true
+      add_synsets: [pelvis.n.01, spinal_column.n.01]
       min_sitelinks: 5
 
   - id: body-parts
     name: Body parts
     tags: [body, words]
     wordnet:
-      synset: [external_body_part.n.01, organ.n.01, joint.n.01]
-      min_sitelinks: 10
+      # body_part.n.01 (mouth, brain, shoulder are not "external body parts"); skin is a body covering
+      synset: [body_part.n.01]
+      add_synsets: [skin.n.01]
+      min_sitelinks: 15
+    max_items: 250
 
   - id: units-of-measurement
     name: Units of measurement
@@ -707,6 +726,8 @@ categories:
     tags: [science, maths, words]
     wordnet:
       synset: [plane_figure.n.01, solid.n.03]
+      keep_first_lemma: true  # pentagon, star and heart are the shapes here
+      add_synsets: [sphere.n.05, cone.n.02]
       min_sitelinks: 10
 
   - id: branches-of-science
@@ -722,6 +743,8 @@ categories:
     tags: [science, nature, words]
     wordnet:
       synset: atmospheric_phenomenon.n.01
+      # fog, mist and clouds are aerosols, thunder an event, a rainbow an "object", frost a substance
+      add_synsets: [cloud.n.01, fog.n.01, mist.n.01, thunder.n.02, rainbow.n.01, frost.n.01, sunlight.n.01]
       min_sitelinks: 10
 
   - id: mathematicians
@@ -859,11 +882,13 @@ categories:
     tags: [animals, nature, sea-life]
     wikidata:
       taxon: Q127282
-      min_sitelinks: 70
+      min_sitelinks: 45
     wordnet:
       synset: [fish.n.01, food_fish.n.01]
+      keep_first_lemma: true  # "bass", "sole", "pike" are the fish here
       min_sitelinks: 25
     plurals: always
+    max_items: 400
 
   - id: sharks
     name: Sharks
@@ -1042,6 +1067,7 @@ categories:
     wordnet:
       synset: horse.n.01
       mode: aliases
+    affix_aliases: {suffixes: [" horse", " pony"]}
 
   - id: cattle-breeds
     name: Cattle breeds
@@ -1075,6 +1101,7 @@ categories:
     plurals: always
     wordnet:
       synset: tree.n.01
+      add_synsets: [redwood.n.01, sequoia.n.01]
       min_sitelinks: 25
 
   - id: flowers
@@ -1084,6 +1111,9 @@ categories:
     wordnet:
       synset: flower.n.01
       min_sitelinks: 15
+    # WordNet files the rose as a shrub and the tulip as a bulbous plant: the curated list in
+    # data/candidates/flowers.txt adds them, verified as WordNet plant senses.
+    candidate_lexnames: [noun.plant]
 
   - id: herbs
     name: Herbs
@@ -1099,10 +1129,14 @@ categories:
     plurals: always
     wikidata:
       class: Q42527
-      min_sitelinks: 3
+      kinds: both
+      min_sitelinks: 10
     wordnet:
       synset: spice.n.02
       min_sitelinks: 3
+    # Spices are often filed as their plant (Curcuma longa) or as condiments: the curated list
+    # data/candidates/spices.txt adds them, verified as WordNet food or plant senses.
+    candidate_lexnames: [noun.food, noun.plant]
 
   - id: cacti-and-succulents
     name: Cacti and succulents
@@ -1169,10 +1203,12 @@ categories:
     plurals: always
     wikidata:
       class: Q10943
-      min_sitelinks: 10
+      kinds: both  # feta, halloumi, provolone are subclasses of cheese
+      min_sitelinks: 15
     wordnet:
       synset: cheese.n.01
       min_sitelinks: 3
+    affix_aliases: {prefixes: ["Queso "], suffixes: [" cheese"]}
 
   - id: pasta-shapes
     name: Pasta shapes
@@ -1180,7 +1216,8 @@ categories:
     plurals: never
     wikidata:
       class: Q178
-      min_sitelinks: 1
+      kinds: both  # fusilli, cannelloni are subclasses of pasta
+      min_sitelinks: 8
     wordnet:
       synset: pasta.n.02
       min_sitelinks: 0
@@ -1191,9 +1228,11 @@ categories:
     plurals: always
     wikidata:
       class: Q7802
-      min_sitelinks: 8
+      kinds: both  # ciabatta, focaccia, tortilla are subclasses (kinds) of bread
+      min_sitelinks: 12
     wordnet:
       synset: bread.n.01
+      exclude: [meat_loaf.n.01, cracker.n.01]  # meat loaf is a loaf; crackers aren't bread
       min_sitelinks: 2
 
   - id: cakes
@@ -1202,10 +1241,14 @@ categories:
     plurals: always
     wikidata:
       class: Q13276
-      min_sitelinks: 6
+      kinds: both  # carrot cake, Black Forest cake are subclasses of cake
+      min_sitelinks: 10
     wordnet:
       synset: cake.n.03
+      # cake.n.03 is "baked goods": cookies, waffles, pancakes and doughnuts sit under it
+      exclude: [cookie.n.01, waffle.n.01, pancake.n.01, friedcake.n.01, crumpet.n.01]
       min_sitelinks: 1
+    affix_aliases: {suffixes: [" cake"]}
 
   - id: cookies-and-biscuits
     name: Cookies and biscuits
@@ -1235,7 +1278,8 @@ categories:
     plurals: always
     wikidata:
       class: Q182940
-      min_sitelinks: 12
+      kinds: both  # apple pie, baklava, doughnut are subclasses of dessert
+      min_sitelinks: 15
     wordnet:
       synset: dessert.n.01
       min_sitelinks: 3
@@ -1427,7 +1471,10 @@ categories:
     plurals: never
     wikidata:
       class: Q147538
-      min_sitelinks: 1
+      kinds: both  # brands (Coca-Cola, Sprite) and kinds (cola, ginger ale) are subclasses of soft drink
+      # fermented milk product (cheese, kefir, ayran) is filed under soft drink; alcoholic beverage, tea, coffee
+      exclude_class: [Q3506176, Q154, Q6097, Q8486]
+      min_sitelinks: 3  # Lilt (6), Tizer (3)
     fields:
       year: [P571, P577]
 
@@ -1435,7 +1482,9 @@ categories:
     name: Fast food chains
     tags: [food, brands]
     wikidata:
-      class: Q18509232
+      # fast food chains, café and bakery chains (Starbucks, Greggs), and restaurant chains whose
+      # industry is fast food (Chipotle, Tim Hortons)
+      where: "{ ?item wdt:P31/wdt:P279* wd:Q18509232 } UNION { ?item wdt:P31/wdt:P279* wd:Q76212517 } UNION { ?item wdt:P31/wdt:P279* wd:Q63869263 } UNION { ?item wdt:P31/wdt:P279* wd:Q18534542 ; wdt:P452 wd:Q81799 }"
       min_sitelinks: 6
     fields:
       year: [P571]
@@ -1447,6 +1496,9 @@ categories:
     plurals: always
     wordnet:
       synset: furniture.n.01
+      keep_first_lemma: true  # "ottoman" is the footstool here, not the Turk
+      # WordNet files these as a mattress, a storage space and a support
+      add_synsets: [futon.n.01, cupboard.n.01, shelf.n.01]
       min_sitelinks: 5
 
   - id: clothing
@@ -1454,18 +1506,21 @@ categories:
     tags: [clothing, everyday, words]
     plurals: always
     wordnet:
-      synset: garment.n.01
+      # clothing.n.01, not garment.n.01: dresses and blouses are "woman's clothing", socks "hosiery"
+      synset: clothing.n.01
       min_sitelinks: 15
+    max_items: 300
 
   - id: hats
-    name: Hats
+    name: Hats and headwear
     tags: [clothing, words]
     plurals: always
     wikidata:
-      class: Q80151
-      min_sitelinks: 1
+      class: Q14952
+      kinds: both  # beret, baseball cap, balaclava are subclasses of headgear
+      min_sitelinks: 12
     wordnet:
-      synset: hat.n.01
+      synset: [hat.n.01, headdress.n.01]
       min_sitelinks: 0
 
   - id: footwear
@@ -1474,9 +1529,11 @@ categories:
     plurals: always
     wikidata:
       class: Q22676
-      min_sitelinks: 10
+      kinds: both  # sneakers, high heels, ballet flats are subclasses of shoe/footwear
+      min_sitelinks: 12
     wordnet:
       synset: footwear.n.02
+      keep_first_lemma: true  # "oxford" is the shoe here
       min_sitelinks: 1
 
   - id: fabrics
@@ -1513,6 +1570,9 @@ categories:
     wordnet:
       synset: [kitchen_utensil.n.01, cutlery.n.02, cooking_utensil.n.01]
       min_sitelinks: 1
+    # WordNet files knives under tools, ladles under containers, sieves under devices: the curated
+    # list data/candidates/kitchen-utensils.txt adds them, verified as WordNet artifacts.
+    candidate_lexnames: [noun.artifact]
 
   - id: home-appliances
     name: Home appliances
@@ -1527,8 +1587,12 @@ categories:
     tags: [everyday, words]
     plurals: always
     wordnet:
-      synset: hand_tool.n.01
+      # tool.n.01 (drills, axes, chisels and rakes are tools but not "hand tools")
+      synset: tool.n.01
+      keep_first_lemma: true  # file, mallet, level are the tools here
+      add_synsets: [crowbar.n.01, vise.n.01, level.n.05, tape.n.04, emery_paper.n.01]
       min_sitelinks: 3
+    max_items: 300
 
   - id: containers
     name: Containers
@@ -1562,7 +1626,9 @@ categories:
     tags: [transport, words]
     plurals: always
     wordnet:
-      synset: [wheeled_vehicle.n.01, craft.n.02]
+      # buses, trains and trams are "public transport" in WordNet, not wheeled vehicles or craft
+      synset: [wheeled_vehicle.n.01, craft.n.02, public_transport.n.01]
+      keep_first_lemma: true  # "van" is the vehicle here
       min_sitelinks: 20
 
   - id: boats
@@ -1570,7 +1636,11 @@ categories:
     tags: [transport, water, words]
     plurals: always
     wordnet:
-      synset: [boat.n.01, ship.n.01]
+      # vessel.n.02 holds boats, ships and the yacht/sailboat/trawler subtrees; the raft is a "float"
+      synset: [vessel.n.02]
+      instances: false  # types of boat, not named ships ("USS Cole", "Nautilus")
+      exclude: [shipwreck.n.01, wreck.n.04, abandoned_ship.n.01, sister_ship.n.01]
+      add_synsets: [raft.n.01]
       min_sitelinks: 10
 
   - id: musical-instruments
@@ -1599,6 +1669,9 @@ categories:
     wordnet:
       synset: sports_equipment.n.01
       min_sitelinks: 1
+    # Balls, rackets and boards sit under game equipment, implements and boards in WordNet: the
+    # curated list data/candidates/sports-equipment.txt adds them, verified as WordNet artifacts.
+    candidate_lexnames: [noun.artifact]
 
   - id: toys
     name: Toys
@@ -1635,8 +1708,8 @@ categories:
     plurals: always
     wikidata:
       class: [Q28640, Q12737077]
-      path: wdt:P31
-      min_sitelinks: 70
+      # lawyer is a "legal profession", dentist a "health profession": instances of subclasses
+      min_sitelinks: 45
 
   - id: knots
     name: Knots
@@ -1753,6 +1826,7 @@ categories:
     plurals: always
     wikidata:
       class: Q2239243
+      kinds: both  # unicorn, griffin, vampire are subclasses (kinds) of mythical creature
       min_sitelinks: 25
 
   - id: dynasties
@@ -1927,7 +2001,8 @@ categories:
     wikidata:
       class: Q5
       path: wdt:P31
-      extra: "?item wdt:P106 wd:Q6625963 ."
+      # occupation novelist, or a writer whose notable work is a novel (Orwell is only a "writer")
+      extra: "{ ?item wdt:P106 wd:Q6625963 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P31/wdt:P279* wd:Q8261 . }"
       min_sitelinks: 100
     fields:
       year: [P569]
@@ -2104,8 +2179,9 @@ categories:
     tags: [fiction, comics]
     person: true
     wikidata:
-      class: Q188784
-      path: wdt:P31/wdt:P279*|wdt:P106
+      # typed superheroes, plus members of the hero teams (Thor, Hulk, Ant-Man are typed only as
+      # comics characters)
+      where: "{ ?item wdt:P31/wdt:P279*|wdt:P106 wd:Q188784 . } UNION { VALUES ?team { wd:Q322646 wd:Q128452 wd:Q609250 wd:Q938034 wd:Q2264980 } ?item wdt:P463 ?team . }"
       min_sitelinks: 10
     fields:
       year: [P4584]
@@ -2124,6 +2200,7 @@ categories:
     name: Harry Potter characters
     tags: [fiction, literature, fantasy]
     person: true
+    fictional: true
     wikidata:
       where: "?item wdt:P1080 wd:Q5410773 ."
       min_sitelinks: 8
@@ -2132,6 +2209,7 @@ categories:
     name: The Simpsons characters
     tags: [fiction, tv, animation]
     person: true
+    fictional: true
     wikidata:
       where: "?item wdt:P1441 wd:Q886 ; wdt:P31/wdt:P279* wd:Q95074 ."
       min_sitelinks: 5
@@ -2140,6 +2218,7 @@ categories:
     name: Star Wars characters
     tags: [fiction, film, sci-fi]
     person: true
+    fictional: true
     wikidata:
       where: "{ ?item wdt:P1080 wd:Q19786052 } UNION { ?item wdt:P1441 wd:Q462 } ?item wdt:P31/wdt:P279* wd:Q95074 ."
       min_sitelinks: 6
@@ -2158,8 +2237,10 @@ categories:
     tags: [film, animation, disney]
     plurals: never
     wikidata:
-      where: "?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P272 wd:Q1047410 ."
-      min_sitelinks: 5
+      # Walt Disney Animation Studios' films are credited to WDAS, Walt Disney Pictures or (the
+      # classics) The Walt Disney Company; Pixar's are not Disney Animation films.
+      where: "?item wdt:P31/wdt:P279* wd:Q202866 . VALUES ?studio { wd:Q1047410 wd:Q191224 wd:Q7414 } ?item wdt:P272 ?studio . FILTER NOT EXISTS { ?item wdt:P272 wd:Q127552 }"
+      min_sitelinks: 25
     fields:
       year: [P577]
 

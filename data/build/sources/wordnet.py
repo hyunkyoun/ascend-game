@@ -90,8 +90,10 @@ def display(lemma: str) -> str:
 
 
 def members(root: str, exclude: list[str] | None = None, max_depth: int | None = None,
-            include_root: bool = False, leaves_only: bool = False) -> list[WordNetMember]:
-    """Hyponym closure of `root`, skipping the subtrees rooted at `exclude`."""
+            include_root: bool = False, leaves_only: bool = False,
+            instances: bool = True) -> list[WordNetMember]:
+    """Hyponym closure of `root`, skipping the subtrees rooted at `exclude`. With
+    `instances=False`, named individuals (instance hyponyms: "USS Cole", "Nautilus") are left out."""
     wn = _wn()
     roots = [root] if isinstance(root, str) else list(root)
     excluded = {wn.synset(e) for e in (exclude or [])}
@@ -101,7 +103,7 @@ def members(root: str, exclude: list[str] | None = None, max_depth: int | None =
         synset, depth = stack.pop()
         if synset in excluded or synset.name() in seen:
             continue
-        children = synset.hyponyms() + synset.instance_hyponyms()
+        children = synset.hyponyms() + (synset.instance_hyponyms() if instances else [])
         if depth > 0 or include_root:
             if not (leaves_only and children):
                 names = [display(l) for l in synset.lemma_names() if not is_scientific(l)]
@@ -196,8 +198,9 @@ def names_other_concept(lemma: str, synset_name: str) -> bool:
     for synset in wn.synsets(key, pos="n"):
         if synset.name() == synset_name:
             continue
-        # The plant and the food (garlic.n.01 / garlic.n.02) are the same thing to players.
-        if {own_lex, synset.lexname()} <= {"noun.plant", "noun.food"}:
+        # The plant and the food (garlic.n.01 / garlic.n.02), or the fish and its meat
+        # (tuna.n.01 / tuna.n.03), are the same thing to players.
+        if same_thing(own_lex, synset.lexname()):
             continue
         if synset.lemma_names()[0].lower() == key:
             return True
@@ -209,6 +212,54 @@ _ABSTRACT_LEXNAMES = {"noun.cognition", "noun.attribute", "noun.feeling", "noun.
                       "noun.communication", "noun.event", "noun.process", "noun.relation",
                       "noun.time", "noun.quantity", "noun.motive", "noun.phenomenon", "noun.Tops"}
 _PLANT_FOOD = {"noun.plant", "noun.food"}
+
+
+def same_thing(lex_a: str, lex_b: str) -> bool:
+    """Senses players treat as one thing: plant/food (garlic), animal/food (tuna, herring).
+    Two animal senses are not (the peacock bird and the peacock butterfly)."""
+    pair = {lex_a, lex_b}
+    return pair <= _PLANT_FOOD or pair == {"noun.animal", "noun.food"}
+
+
+def is_first_sense(lemma: str, synset_name: str) -> bool:
+    """True if `synset_name` is the lemma's first noun sense, passing over only earlier senses that
+    are the same thing (tuna the food before tuna the fish). Stricter than is_primary_sense: used
+    where a same-label Wikidata item stands in for the synset, since that item is the label's
+    first sense ("Kiss" the act, not the cookie; "Aster" the flower, not the cell part)."""
+    try:
+        own = _wn().synset(synset_name)
+    except Exception:
+        return False
+    for s in _wn().synsets(lemma.replace(" ", "_"), pos="n"):
+        if s == own:
+            return True
+        if not same_thing(s.lexname(), own.lexname()):
+            return False
+    return False
+
+
+def affix_short_form_ok(short: str, roots: list[str]) -> bool:
+    """A name with its generic affix removed ("Gouda" from "Gouda cheese") may be an alias unless it
+    is an ordinary word: a lowercase WordNet lemma ("Blue", "Fresh", "Quarter", "Shire", "Carrot")
+    in a sense outside `roots`, or a phrase with a lowercase word ("Puffed rice", "Sheep milk").
+    Proper names are fine ("Fuji", "Arabian", "Lancashire", "Black Forest"): in the category they
+    can only mean the member."""
+    words = short.split()
+    if any(w[:1].islower() for w in words[1:]):
+        return False
+    key = short.replace(" ", "_").lower()
+    common = [s for s in _wn().synsets(key)
+              if any(l.name().lower() == key and l.name()[:1].islower() for l in s.lemmas())]
+    return all(roots and in_closure_synset(roots, s) for s in common)
+
+
+def in_closure_synset(roots: list[str], synset) -> bool:
+    wn = _wn()
+    root_set = {wn.synset(r) for r in roots}
+    paths = synset.hypernym_paths()
+    for inst in synset.instance_hypernyms():
+        paths.extend(inst.hypernym_paths())
+    return any(r in path for path in paths for r in root_set)
 
 
 def is_natural(synset_name: str) -> bool:
@@ -223,19 +274,19 @@ def is_natural(synset_name: str) -> bool:
 def sibling_wn31_ids(synset_name: str) -> tuple[str, ...]:
     """WordNet 3.1 ids of the other plant/food senses headed by the same word: garlic as
     food (garlic.n.02) -> garlic the plant (garlic.n.01), whose Wikidata item carries P8814.
-    Empty unless `synset_name` is itself a plant/food sense (animal senses of one word are often
-    different animals: the peacock bird and the peacock butterfly)."""
+    Also the fish and its meat (tuna). Never another animal sense
+    (the peacock bird and the peacock butterfly are different animals)."""
     wn = _wn()
     try:
         synset = wn.synset(synset_name)
     except Exception:
         return ()
-    if synset.lexname() not in _PLANT_FOOD:
+    if synset.lexname() not in _NATURAL_LEXNAMES:
         return ()
     head = synset.lemma_names()[0]
     out = []
     for other in wn.synsets(head, pos="n"):
-        if other == synset or other.lexname() not in _PLANT_FOOD:
+        if other == synset or not same_thing(synset.lexname(), other.lexname()):
             continue
         if other.lemma_names()[0].lower() != head.lower():
             continue
@@ -256,20 +307,35 @@ def is_primary_sense(lemma: str, synset_name: str, max_rank: int = 0) -> bool:
     synsets = wn.synsets(lemma.strip().replace(" ", "_"), pos="n")
     if not synsets:
         return False
+    try:
+        own_lex = wn.synset(synset_name).lexname()
+    except Exception:
+        return False
     concrete_before = 0
     for synset in synsets:
         if synset.name() == synset_name:
             if concrete_before <= max_rank:
                 return True
             break
-        if synset.lexname() not in _ABSTRACT_LEXNAMES:
+        # Abstract senses don't compete, nor does the same thing as food (tuna the fish/the meat).
+        if synset.lexname() not in _ABSTRACT_LEXNAMES and not same_thing(own_lex, synset.lexname()):
             concrete_before += 1
-    # Primary sense is the plant and this is the food (or vice versa): same thing.
+    # Primary sense is the plant and this is the food, or the food and this is the fish: same thing.
+    return same_thing(own_lex, synsets[0].lexname())
+
+
+def concrete_sense_in(lemma: str, lexnames: set[str]) -> str | None:
+    """The first of `lemma`'s first two concrete noun senses whose lexname is allowed, else None."""
+    concrete = [s for s in _wn().synsets(lemma.strip().replace(" ", "_"), pos="n")
+                if s.lexname() not in _ABSTRACT_LEXNAMES][:2]
+    return next((s.name() for s in concrete if s.lexname() in lexnames), None)
+
+
+def headword_is_lowercase(synset_name: str) -> bool:
     try:
-        own_lex = wn.synset(synset_name).lexname()
+        return _wn().synset(synset_name).lemma_names()[0][:1].islower()
     except Exception:
         return False
-    return {own_lex, synsets[0].lexname()} <= {"noun.plant", "noun.food"}
 
 
 @lru_cache(maxsize=None)

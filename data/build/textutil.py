@@ -28,6 +28,7 @@ _TYPEABLE_RE = re.compile(r"^[A-Za-z0-9 '\-.,&!?:/+]+$")
 _PAREN_RE = re.compile(r"\s*[\(\[].*?[\)\]]\s*")
 _SPACE_RE = re.compile(r"\s+")
 _WIKI_QUOTES_RE = re.compile(r"'{2,}")
+_DOMAIN_RE = re.compile(r"\.(com|org|net|co|io|gov|edu|info|uk|de|fr)\b", re.IGNORECASE)
 
 MAX_NAME_LEN = 40
 MAX_ALIAS_WORDS = 6
@@ -129,6 +130,8 @@ def alias_ok(alias: str, name: str, other_names: list[str], taxon_names: set[str
         return False
     if ":" in alias or ("," in alias and "," not in name):
         return False
+    if _DOMAIN_RE.search(alias) and not _DOMAIN_RE.search(name):
+        return False  # "7up.com", "Python.org": a website, not a name
     if any(ch.isdigit() for ch in alias) and not any(ch.isdigit() for ch in name):
         return False
     if is_scientific_alias(alias, taxon_names):

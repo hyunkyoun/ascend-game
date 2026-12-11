@@ -1,0 +1,41 @@
+# Common spices (verified: a WordNet food or plant sense, see candidate_lexnames).
+pepper
+black pepper
+turmeric
+cumin
+paprika
+saffron
+cardamom
+vanilla
+chili
+mustard
+cayenne pepper
+sumac
+cinnamon
+nutmeg
+clove
+ginger
+coriander
+fennel
+star anise
+anise
+allspice
+mace
+caraway
+fenugreek
+juniper berry
+sesame
+poppy seed
+garam masala
+curry powder
+chili powder
+white pepper
+pink pepper
+sichuan pepper
+asafoetida
+nigella
+celery seed
+dill seed
+mustard seed
+za'atar
+five-spice powder

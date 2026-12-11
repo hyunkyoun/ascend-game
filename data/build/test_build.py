@@ -90,6 +90,42 @@ class TextTest(unittest.TestCase):
         self.assertEqual(clean_label("Thor (Marvel Comics)"), "Thor")
         self.assertEqual(clean_label("Mercury [planet]"), "Mercury")
 
+    def test_website_aliases_are_rejected(self):
+        from textutil import alias_ok
+        self.assertFalse(alias_ok("7up.com", "7 Up", [], set()))
+        self.assertTrue(alias_ok("Dr. Pepper", "Dr Pepper", [], set()))
+
+
+class LabelSenseTest(unittest.TestCase):
+    def test_first_sense_for_label_popularity(self):
+        self.assertTrue(wnet.is_first_sense("birch", "birch.n.02"))  # wood/tree are the same thing
+        self.assertTrue(wnet.is_first_sense("tulip", "tulip.n.01"))
+        self.assertFalse(wnet.is_first_sense("kiss", "kiss.n.02"))  # the cookie borrows the act's fame
+        self.assertFalse(wnet.is_first_sense("aster", "aster.n.02"))  # cell part vs flower
+        self.assertFalse(wnet.is_first_sense("pin", "pin.n.05"))  # slang for leg
+
+
+class AffixShortFormTest(unittest.TestCase):
+    def test_ordinary_words_are_refused(self):
+        ok = wnet.affix_short_form_ok
+        self.assertTrue(ok("Gouda", ["cheese.n.01"]))
+        self.assertTrue(ok("Cheddar", ["cheese.n.01"]))  # the village is a proper name
+        self.assertTrue(ok("Black Forest", ["cake.n.03"]))
+        self.assertTrue(ok("Kilimanjaro", []))
+        self.assertFalse(ok("Blue", ["cheese.n.01"]))
+        self.assertFalse(ok("Quarter", ["horse.n.01"]))
+        self.assertFalse(ok("Puffed rice", ["cake.n.03"]))
+        self.assertFalse(ok("Wedding", ["cake.n.03"]))
+
+
+class WordNetInstancesTest(unittest.TestCase):
+    def test_named_individuals_can_be_left_out(self):
+        def names(**kw):
+            return {n for m in wnet.members("vessel.n.02", **kw) for n in m.names}
+        self.assertIn("USS Cole", names())
+        self.assertNotIn("USS Cole", names(instances=False))
+        self.assertIn("Canoe", {x.capitalize() for x in names(instances=False)})
+
 
 class YearTest(unittest.TestCase):
     def test_ancient_year_removed_but_item_kept(self):
@@ -108,6 +144,47 @@ class SenseTest(unittest.TestCase):
         self.assertTrue(wnet.is_primary_sense("heart", "heart.n.02"))  # heart.n.01 is abstract
         self.assertTrue(wnet.is_primary_sense("table", "table.n.02", max_rank=1))
         self.assertFalse(wnet.is_primary_sense("kettle", "kettle.n.04", max_rank=1))
+
+
+class AffixAliasTest(unittest.TestCase):
+    def test_prefix_and_suffix(self):
+        self.assertEqual(bb.affix_alias("Mount Fuji", ["Mount "], []), ["Fuji"])
+        self.assertEqual(bb.affix_alias("Wensleydale cheese", [], [" cheese"]), ["Wensleydale"])
+        self.assertEqual(bb.affix_alias("Mount", ["Mount "], []), [])
+        self.assertEqual(bb.affix_alias("Feta", [], [" cheese"]), [])
+
+    def test_affix_alias_in_build(self):
+        items = build_items({"affix_aliases": {"suffixes": [" horse"]}}, [rec("Friesian horse")])
+        self.assertIn("Friesian", items[0]["aliases"])
+
+
+class EverydayWordTest(unittest.TestCase):
+    def test_same_thing(self):
+        self.assertTrue(wnet.same_thing("noun.plant", "noun.food"))
+        self.assertTrue(wnet.same_thing("noun.animal", "noun.food"))
+        self.assertFalse(wnet.same_thing("noun.animal", "noun.animal"))
+        self.assertFalse(wnet.same_thing("noun.animal", "noun.artifact"))
+
+    def test_fish_and_its_meat(self):
+        # tuna.n.01 is the food; the fish (tuna.n.03) is the same thing to players.
+        self.assertTrue(wnet.is_primary_sense("tuna", "tuna.n.03", max_rank=1))
+
+    def test_everyday_words(self):
+        self.assertTrue(wnet.is_everyday_word("chisel", "chisel.n.01"))
+        self.assertTrue(wnet.is_everyday_word("tulip", "tulip.n.01"))
+        self.assertFalse(wnet.is_everyday_word("hacksaw", "hacksaw.n.01"))  # never seen in SemCor
+        self.assertFalse(wnet.is_everyday_word("kettle", "kettle.n.04"))  # kettledrum: 4th sense
+        self.assertFalse(wnet.is_everyday_word("tunny", "tuna.n.03"))  # secondary lemma
+
+    def test_everyday_words_beat_the_floor(self):
+        everyday = rec("chisel", 3, origin="wordnet", everyday=True)
+        obscure = rec("spokeshave", 3, origin="wordnet")
+        self.assertEqual(bb._effective_sitelinks(everyday), bb.WORDNET_COUNT_SITELINKS)
+        self.assertEqual(bb._effective_sitelinks(obscure), 3)
+
+    def test_candidate_lexnames(self):
+        self.assertEqual(wnet.concrete_sense_in("rose", {"noun.plant"}), "rose.n.01")
+        self.assertIsNone(wnet.concrete_sense_in("tango", {"noun.plant"}))
 
 
 if __name__ == "__main__":

@@ -272,9 +272,13 @@ def membership_pattern(src: dict[str, Any]) -> str:
     if src.get("exclude"):
         parts.append("FILTER(?item NOT IN (" + ", ".join(f"wd:{q}" for q in src["exclude"]) + "))")
     if src.get("exclude_class"):
-        # Drop items that are instances or subclasses of these classes (people, companies, ...).
+        # Drop items that are instances of these classes (people, companies, ...); in a subclass
+        # collection also whole subtrees (Wikidata files "fermented milk product" under soft drink).
         values = " ".join(f"wd:{q}" for q in src["exclude_class"])
         parts.append(f"FILTER NOT EXISTS {{ VALUES ?xcls {{ {values} }} ?item wdt:P31/wdt:P279* ?xcls . }}")
+        if src.get("kinds", "instances") != "instances":
+            parts.append(f"FILTER NOT EXISTS {{ VALUES ?xcls {{ {values} }} ?item wdt:P279+ ?xcls . }}")
+            parts.append(f"FILTER(?item NOT IN ({', '.join(f'wd:{q}' for q in src['exclude_class'])}))")
     return "\n  ".join(parts)
 
 

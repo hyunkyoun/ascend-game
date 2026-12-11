@@ -62,6 +62,30 @@ function comparable(s: RunState) {
 
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]!;
 
+/** Generous timeout for the heavy tests, so a loaded machine never times them out. */
+const PERF_TIMEOUT_MS = 30_000;
+
+/**
+ * Median ms per call of fn after a warm-up. Each sample repeats fn until at least 25ms have
+ * passed, so fast calls are measured above Date.now()'s 1ms resolution.
+ */
+function msPerCall(fn: () => void, samples = 3): number {
+  fn();
+  const out: number[] = [];
+  for (let s = 0; s < samples; s++) {
+    let reps = 0;
+    let elapsed = 0;
+    const t0 = Date.now();
+    do {
+      fn();
+      reps++;
+      elapsed = Date.now() - t0;
+    } while (elapsed < 25);
+    out.push(elapsed / reps);
+  }
+  return median(out);
+}
+
 const puzzle = makePuzzle(animals, 'alphabetical');
 
 // ---- validateAttempts ---------------------------------------------------------------------
@@ -191,7 +215,7 @@ describe('live reducer keeps attempts valid', () => {
       const replayed = replayRun(puzzle, live.attempts, now - startAt);
       expect(comparable(replayed)).toEqual(comparable(live));
     }
-  });
+  }, PERF_TIMEOUT_MS);
 
   it('ignores submits beyond maxAttempts and ends the run past maxAtMs', () => {
     const cat = bigCategory(2_100);
@@ -209,40 +233,74 @@ describe('live reducer keeps attempts valid', () => {
     expect(e.reduce(s, { type: 'tick', now: 3_600_000 }).status).toBe('running');
     expect(e.reduce(s, { type: 'tick', now: 3_600_001 }).status).toBe('ended');
     expect(e.reduce(s, { type: 'submit', input: 'Unicorn', now: 3_600_001 }).status).toBe('ended');
-  });
+  }, PERF_TIMEOUT_MS);
 });
 
 // ---- performance ------------------------------------------------------------------------------
 
 describe('replay performance', () => {
-  // Target < 200ms. The median of 7 runs after 2 warm-ups is asserted against 3x the target
-  // (headroom for parallel test workers); the old quadratic replay took tens of seconds.
-  it('replays 2,000 attempts on a 10,000-item list (target < 200ms)', () => {
-    const cat = bigCategory(10_000);
-    const p = makePuzzle(cat, 'alphabetical');
-    const sorted = cat.items.map((i) => i.name).sort();
-    const attempts: Attempt[] = [];
-    for (let k = 0; attempts.length < 2_000; k++) {
-      attempts.push({ input: sorted[k]!, atMs: 0 }); // accepted
-      attempts.push({ input: sorted[0]!, atMs: 0 }); // duplicate of the first answer
-      attempts.push({ input: 'qqqqqqqqqqqqqq', atMs: 0 }); // unknown
-      attempts.push({ input: `zzzz${k}q`, atMs: 0 }); // unknown (typo search runs)
-    }
-    attempts.length = 2_000;
-    replayRun(p, attempts); // warm-up
-    replayRun(p, attempts);
-    const times: number[] = [];
-    let s: RunState | null = null;
-    for (let k = 0; k < 7; k++) {
-      const t0 = Date.now();
-      s = replayRun(p, attempts);
-      times.push(Date.now() - t0);
-    }
-    expect(s!.chain.length).toBe(500);
-    expect(s!.wrongCount).toBe(1_500);
-    console.log(`[bench] replayRun(10,000 items, 2,000 attempts): median ${median(times)}ms (runs: ${times.join(', ')})`);
-    expect(median(times)).toBeLessThan(200 * 3);
-  });
+  // Linearity, asserted as a ratio so machine load doesn't distort it. On a 2,100-item list the
+  // fixed cost (index build, ~5ms) is about the cost of 2,000 accepted answers (~2us each), so
+  // linear replay takes ~1.8x as long for 2,000 attempts as for 200. Replay that does O(chain)
+  // work per submit (the old bug) is ~10x or more.
+  it(
+    'replays attempts in linear time as the chain grows',
+    () => {
+      const cat = bigCategory(2_100);
+      const p = makePuzzle(cat, 'alphabetical');
+      const sorted = cat.items.map((i) => i.name).sort();
+      const accepted = (n: number): Attempt[] => sorted.slice(0, n).map((input) => ({ input, atMs: 0 }));
+      const few = accepted(200);
+      const many = accepted(2_000);
+      expect(replayRun(p, many).chain.length).toBe(2_000);
+      expect(replayRun(p, few).chain.length).toBe(200);
+
+      const tFew = msPerCall(() => replayRun(p, few), 5);
+      const tMany = msPerCall(() => replayRun(p, many), 5);
+      const ratio = tMany / Math.max(tFew, 0.5);
+      console.log(`[bench] replayRun(2,100 items): 2,000 accepted ${tMany.toFixed(1)}ms, x${ratio.toFixed(1)} vs 200`);
+      expect(ratio).toBeLessThan(6);
+    },
+    PERF_TIMEOUT_MS,
+  );
+
+  // Target: 2,000 mixed attempts on a 10,000-item list in < 200ms (typically ~55-80ms alone).
+  // Checked as scaling in attempts (10x attempts may cost at most ~10x) plus a loose 10x
+  // absolute backstop, both on warm medians.
+  it(
+    'replays 2,000 mixed attempts on a 10,000-item list',
+    () => {
+      const cat = bigCategory(10_000);
+      const p = makePuzzle(cat, 'alphabetical');
+      const sorted = cat.items.map((i) => i.name).sort();
+      const makeAttempts = (n: number): Attempt[] => {
+        const attempts: Attempt[] = [];
+        for (let k = 0; attempts.length < n; k++) {
+          attempts.push({ input: sorted[k]!, atMs: 0 }); // accepted
+          attempts.push({ input: sorted[0]!, atMs: 0 }); // duplicate of the first answer
+          attempts.push({ input: 'qqqqqqqqqqqqqq', atMs: 0 }); // unknown
+          attempts.push({ input: `zzzz${k}q`, atMs: 0 }); // unknown (typo search runs)
+        }
+        attempts.length = n;
+        return attempts;
+      };
+      const few = makeAttempts(200);
+      const many = makeAttempts(2_000);
+
+      const s = replayRun(p, many);
+      expect(s.chain.length).toBe(500);
+      expect(s.wrongCount).toBe(1_500);
+      expect(replayRun(p, few).chain.length).toBe(50);
+
+      const tFew = msPerCall(() => replayRun(p, few));
+      const tMany = msPerCall(() => replayRun(p, many));
+      const ratio = tMany / Math.max(tFew, 0.5);
+      console.log(`[bench] replayRun(10,000 items): 2,000 attempts ${tMany.toFixed(1)}ms, x${ratio.toFixed(1)} vs 200 attempts`);
+      expect(ratio).toBeLessThan(10);
+      expect(tMany).toBeLessThan(200 * 10);
+    },
+    PERF_TIMEOUT_MS,
+  );
 });
 
 // ---- order independence -------------------------------------------------------------------

@@ -8,6 +8,41 @@ import { letterCount, normalize } from '../validate/normalize.ts';
 
 declare const console: { log(...args: unknown[]): void };
 
+// ---- timing helpers (inlined: sync-shared copies every non-test .ts file) ----------------------
+
+/** Generous per-test timeout for the heavy tests, so a loaded machine never times them out. */
+const PERF_TIMEOUT_MS = 30_000;
+/** Linear is ~10x and n log n ~13x for 10x more items; quadratic would be ~100x. */
+const MAX_RATIO = 50;
+
+/**
+ * Median ms per call of fn after a warm-up. Each sample repeats fn until at least 25ms have
+ * passed, so fast calls are measured above Date.now()'s 1ms resolution.
+ */
+function msPerCall(fn: () => void, samples = 3): number {
+  fn();
+  const out: number[] = [];
+  for (let s = 0; s < samples; s++) {
+    let reps = 0;
+    let elapsed = 0;
+    const t0 = Date.now();
+    do {
+      fn();
+      reps++;
+      elapsed = Date.now() - t0;
+    } while (elapsed < 25);
+    out.push(elapsed / reps);
+  }
+  return [...out].sort((a, b) => a - b)[Math.floor(samples / 2)]!;
+}
+
+/** Cost of the large case and its ratio to the small one (small floored at 0.5ms). */
+function scaling(small: () => void, large: () => void): { large: number; ratio: number } {
+  const s = msPerCall(small);
+  const l = msPerCall(large);
+  return { large: l, ratio: l / Math.max(s, 0.5) };
+}
+
 const item = (id: string, name: string, extra: Partial<Item> = {}): Item => ({ id, name, aliases: [], ...extra });
 const ans = (form: string, extra: Partial<Item> = {}): Answer => ({ item: item(form, form, extra), form, typed: form });
 
@@ -112,7 +147,7 @@ describe('longestChain scale', () => {
     expect(chain).toHaveLength(n + 1);
     expect(chain[0]!.item.id).toBe('z');
     expect(chain[n]!.form).toBe('b');
-  });
+  }, PERF_TIMEOUT_MS);
 
   it('alphabetical handles 20,000 items with colliding aliases', () => {
     const n = 20_000;
@@ -120,35 +155,39 @@ describe('longestChain scale', () => {
     for (let i = 0; i < n; i++) items.push(item(`i${i}`, key(i), { aliases: [key(i + 1)] }));
     items.push(item('x', key(0)));
     expect(alphabetical.maxChainLength(items)).toBe(n); // "x" shares i0's name and loses on id
-  });
+  }, PERF_TIMEOUT_MS);
 
-  // Target: difficultyStats (two chains + index) < 500ms and maxChainLength < 250ms on 10,000
-  // items. Medians of 3 runs after a warm-up are asserted against 3x the target (headroom for
-  // parallel test workers).
-  it('computes 10,000-item chains and stats quickly', () => {
-    const items: Item[] = Array.from({ length: 10_000 }, (_, i) =>
-      item(`i${i}`, key(i * 7) + 'name'.slice(0, i % 5), { aliases: i % 3 ? [key(i) + ' alias'] : [], year: 1800 + (i % 225), popularity: (i % 10) / 10 }),
-    );
-    const medianMs = (fn: () => void) => {
-      fn(); // warm-up
-      const times: number[] = [];
-      for (let k = 0; k < 3; k++) {
-        const t0 = Date.now();
-        fn();
-        times.push(Date.now() - t0);
+  // Scaling check: 10x more items may cost about 10-13x (n log n), never ~100x (quadratic).
+  // Asserting the ratio of warm medians instead of absolute ms keeps this stable when the
+  // whole suite (security included) loads the machine; a loose absolute backstop remains.
+  // Typical alone: difficultyStats ~50-125ms, maxChainLength ~50-65ms on 10,000 items.
+  it(
+    'computes 10,000-item chains and stats in n log n time',
+    () => {
+      const makeItems = (n: number): Item[] =>
+        Array.from({ length: n }, (_, i) =>
+          item(`i${i}`, key(i * 7) + 'name'.slice(0, i % 5), { aliases: i % 3 ? [key(i) + ' alias'] : [], year: 1800 + (i % 225), popularity: (i % 10) / 10 }),
+        );
+      const small = makeItems(1_000);
+      const large = makeItems(10_000);
+      for (const axis of [alphabetical, longer, newer]) {
+        const s = axis.difficultyStats(large);
+        expect(s.maxChain).toBeGreaterThan(0);
+        expect(s.maxChain).toBe(axis.maxChainLength(large));
+        const stats = scaling(() => axis.difficultyStats(small), () => axis.difficultyStats(large));
+        const chain = scaling(() => axis.maxChainLength(small), () => axis.maxChainLength(large));
+        console.log(
+          `[bench] ${axis.id} 10,000 items: difficultyStats ${stats.large.toFixed(1)}ms (x${stats.ratio.toFixed(1)} vs 1,000), ` +
+            `maxChainLength ${chain.large.toFixed(1)}ms (x${chain.ratio.toFixed(1)})`,
+        );
+        expect(stats.ratio).toBeLessThan(MAX_RATIO);
+        expect(chain.ratio).toBeLessThan(MAX_RATIO);
+        expect(stats.large).toBeLessThan(5_000);
+        expect(chain.large).toBeLessThan(5_000);
       }
-      return [...times].sort((a, b) => a - b)[1]!;
-    };
-    for (const axis of [alphabetical, longer, newer]) {
-      const s = axis.difficultyStats(items);
-      expect(s.maxChain).toBeGreaterThan(0);
-      const statsMs = medianMs(() => axis.difficultyStats(items));
-      const chainMs = medianMs(() => axis.maxChainLength(items));
-      console.log(`[bench] ${axis.id} on 10,000 items: difficultyStats ${statsMs}ms, maxChainLength ${chainMs}ms (maxChain ${s.maxChain})`);
-      expect(statsMs).toBeLessThan(500 * 3);
-      expect(chainMs).toBeLessThan(250 * 3);
-    }
-  });
+    },
+    PERF_TIMEOUT_MS,
+  );
 });
 
 describe('fields', () => {

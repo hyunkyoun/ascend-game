@@ -967,7 +967,8 @@ def run_postbuild(musts: dict[str, list[str]]) -> dict[str, Any] | None:
 
 def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str, Any]],
                  failed: list[dict[str, Any]], client_stats: dict[str, Any], metas: list[dict[str, Any]],
-                 musts_result: dict[str, Any] | None, musts: dict[str, list[str]]) -> None:
+                 musts_result: dict[str, Any] | None, musts: dict[str, list[str]],
+                 retired: dict[str, str] | None = None) -> None:
     total_items = sum(m["item_count"] for m in metas)
     inactive = [m for m in metas if m.get("active") is False]
     lines = [
@@ -1046,6 +1047,8 @@ def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str,
     else:
         lines.append("None.")
 
+    lines += ["", "## Retired categories (built, kept inactive)", ""]
+    lines += [f"- `{cid}`: {why}" for cid, why in sorted((retired or {}).items())] or ["None."]
     lines += ["", "## Dropped categories", ""]
     if dropped:
         lines += [f"- `{d['id']}`: {d['count']} items after filtering" for d in dropped]
@@ -1188,6 +1191,8 @@ def main(argv: list[str] | None = None) -> int:
             meta["musts"] = musts_status[cat["id"]]
             if musts_status[cat["id"]] == "fail":
                 meta["active"] = False
+        if cat.get("retired"):
+            meta["active"] = False  # built for the record, never scheduled (see `retired` in categories.yaml)
         metas.append(meta)
 
     (OUT_DIR / "categories.json").write_text(
@@ -1195,7 +1200,8 @@ def main(argv: list[str] | None = None) -> int:
     rows_path.write_text(json.dumps(sorted(rows, key=lambda r: r["id"]), ensure_ascii=False, indent=1) + "\n",
                          encoding="utf-8", newline="\n")
     write_report(OUT_DIR / "report.md", sorted(rows, key=lambda r: r["id"]), dropped, failed,
-                 client.stats, metas, musts_result, musts)
+                 client.stats, metas, musts_result, musts,
+                 {c["id"]: str(c["retired"]) for c in categories if c.get("retired")})
     unused = sorted(set(overrides.items) - overrides.used)
     if unused and not only:
         print(f"overrides.yaml entries that matched no item: {', '.join(unused)}", file=sys.stderr)

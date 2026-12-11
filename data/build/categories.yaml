@@ -45,6 +45,8 @@
 #   candidate_lexnames: [noun.plant]   a data/candidates/<id>.txt entry also verifies if one of its
 #                           first two concrete WordNet senses has one of these lexnames
 #   max_items: N            keep at most N items (most sitelinks first)
+#   retired: "reason"       built and uploaded for the record but always inactive: the category
+#                           can't be made clean (the reason is listed in report.md)
 #
 # Optional verified candidate lists live in data/candidates/<id>.txt.
 
@@ -366,9 +368,12 @@ categories:
     name: Islands
     tags: [geography, nature, islands]
     wikidata:
-      # islands and island countries (Madagascar, Cuba, Iceland); Sicily, Sardinia, Corsica and
-      # Tasmania are filed as regions/states, with a separate little-linked "island" item each
-      where: "{ VALUES ?cls { wd:Q23442 wd:Q112099 } ?item wdt:P31/wdt:P279* ?cls . } UNION { VALUES ?item { wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 } }"
+      # Islands, plus the places Wikidata files as a country or region with no busy "island" item
+      # of their own: one-island countries (Madagascar, Iceland, Cuba, Jamaica, Cyprus, Sri Lanka,
+      # Barbados, Nauru, Saint Lucia, Dominica), Greenland, and Sicily, Sardinia, Corsica,
+      # Tasmania. Not the "island country" class: it holds the UK, Japan, Indonesia, Fiji and
+      # other states made of many islands, which are not islands.
+      where: "{ ?item wdt:P31/wdt:P279* wd:Q23442 . } UNION { VALUES ?item { wd:Q1019 wd:Q189 wd:Q241 wd:Q766 wd:Q229 wd:Q854 wd:Q244 wd:Q697 wd:Q760 wd:Q784 wd:Q223 wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 } }"
       exclude_class: [Q5107]  # continents
       min_sitelinks: 60
     fields:
@@ -727,8 +732,15 @@ categories:
     wordnet:
       synset: [plane_figure.n.01, solid.n.03]
       keep_first_lemma: true  # pentagon, star and heart are the shapes here
+      instances: false
+      # Geometric figures only: solid.n.03 also files bumps and hollows (wart, keel, bowl, dome),
+      # rollers and rings, and plane_figure.n.01 tree diagrams and typography
+      exclude: [block.n.03, cast.n.03, concave_shape.n.01, convex_shape.n.01, tree.n.02, asterism.n.01,
+        box.n.05, equator.n.02, epicycle.n.01, circle_of_curvature.n.01, circlet.n.01, fairy_ring.n.01,
+        garden_roller.n.01, paint_roller.n.01, platen.n.03, roll.n.11, roller.n.04, rouleau.n.01,
+        rouleau.n.02, sprocket.n.01, trundle.n.02, bolt.n.05, delta.n.02, quadrate.n.01, quadrate.n.02]
       add_synsets: [sphere.n.05, cone.n.02]
-      min_sitelinks: 10
+      min_sitelinks: 0  # every member is a geometric figure; pentagon (4) and star (0) are obscure on Wikidata
 
   - id: branches-of-science
     name: Branches of science
@@ -745,6 +757,11 @@ categories:
       synset: atmospheric_phenomenon.n.01
       # fog, mist and clouds are aerosols, thunder an event, a rainbow an "object", frost a substance
       add_synsets: [cloud.n.01, fog.n.01, mist.n.01, thunder.n.02, rainbow.n.01, frost.n.01, sunlight.n.01]
+      # not weather: sky and space sights, pressure systems' jargon ("Low", "High"), "Draft", contrails
+      exclude: [afterglow.n.01, midnight_sun.n.01, sunset.n.02, sunrise.n.02, greenhouse_effect.n.01,
+        inversion.n.01, meteor_shower.n.01, air_pocket.n.01, sweat.n.03, elves.n.01, sprites.n.01,
+        jet.n.04, air_mass.n.01, fug.n.01, stillness.n.02, draft.n.02, contrail.n.01, firestorm.n.01,
+        nebule.n.01]
       min_sitelinks: 10
 
   - id: mathematicians
@@ -1202,9 +1219,11 @@ categories:
     tags: [food, dairy]
     plurals: always
     wikidata:
-      class: Q10943
-      kinds: both  # feta, halloumi, provolone are subclasses of cheese
-      min_sitelinks: 15
+      # feta, provolone are subclasses of cheese; halloumi only of goat cheese (Q198815), which
+      # Wikidata doesn't file under cheese
+      class: [Q10943, Q198815]
+      kinds: both
+      min_sitelinks: 12  # Wensleydale cheese (13)
     wordnet:
       synset: cheese.n.01
       min_sitelinks: 3
@@ -1217,6 +1236,10 @@ categories:
     wikidata:
       class: Q178
       kinds: both  # fusilli, cannelloni are subclasses of pasta
+      # "stuffed pasta" holds the world's dumplings (jiaozi, pierogi, mandu, dim sum): keep only the
+      # Italian ones (ravioli, tortellini), by class or country of origin
+      extra: "FILTER NOT EXISTS { ?item wdt:P279+ wd:Q3897491 . FILTER NOT EXISTS { ?item wdt:P279* wd:Q83629834 } FILTER NOT EXISTS { ?item wdt:P495 wd:Q38 } }"
+      exclude_class: [Q339836, Q715525]  # dim sum, spring roll
       min_sitelinks: 8
     wordnet:
       synset: pasta.n.02
@@ -1229,6 +1252,8 @@ categories:
     wikidata:
       class: Q7802
       kinds: both  # ciabatta, focaccia, tortilla are subclasses (kinds) of bread
+      # pancakes, doughnuts, cookies (Plätzchen, wafer cookie), buñuelos, fried rosettes, crullers, bread crumbs
+      exclude_class: [Q44541, Q192783, Q505115, Q1226651, Q8705390, Q2667251, Q2282540, Q658413]
       min_sitelinks: 12
     wordnet:
       synset: bread.n.01
@@ -1242,6 +1267,7 @@ categories:
     wikidata:
       class: Q13276
       kinds: both  # carrot cake, Black Forest cake are subclasses of cake
+      exclude_class: [Q15149436, Q29994343, Q470519]  # rice cakes and mochi (tteok, nian gao)
       min_sitelinks: 10
     wordnet:
       synset: cake.n.03
@@ -1279,6 +1305,7 @@ categories:
     wikidata:
       class: Q182940
       kinds: both  # apple pie, baklava, doughnut are subclasses of dessert
+      exclude_class: [Q125996418, Q856330, Q7323073]  # savory pudding (white pudding, moin moin), crackers
       min_sitelinks: 15
     wordnet:
       synset: dessert.n.01
@@ -1517,10 +1544,13 @@ categories:
     plurals: always
     wikidata:
       class: Q14952
-      kinds: both  # beret, baseball cap, balaclava are subclasses of headgear
+      # beret, baseball cap, balaclava are subclasses of headgear; instances are particular objects
+      # (the Imperial Crown of Russia, the Helmet of Cotofenesti), so kinds only
+      kinds: subclasses
       min_sitelinks: 12
     wordnet:
       synset: [hat.n.01, headdress.n.01]
+      instances: false
       min_sitelinks: 0
 
   - id: footwear
@@ -1590,6 +1620,7 @@ categories:
       # tool.n.01 (drills, axes, chisels and rakes are tools but not "hand tools")
       synset: tool.n.01
       keep_first_lemma: true  # file, mallet, level are the tools here
+      instances: false
       add_synsets: [crowbar.n.01, vise.n.01, level.n.05, tape.n.04, emery_paper.n.01]
       min_sitelinks: 3
     max_items: 300
@@ -1629,6 +1660,8 @@ categories:
       # buses, trains and trams are "public transport" in WordNet, not wheeled vehicles or craft
       synset: [wheeled_vehicle.n.01, craft.n.02, public_transport.n.01]
       keep_first_lemma: true  # "van" is the vehicle here
+      instances: false  # kinds of vehicle, not named ones (USS Cole, the Mayflower, B-52)
+      exclude: [shipwreck.n.01, wreck.n.04, abandoned_ship.n.01, sister_ship.n.01, hulk.n.02]
       min_sitelinks: 20
 
   - id: boats
@@ -1706,6 +1739,11 @@ categories:
     name: Occupations
     tags: [people, work, words]
     plurals: always
+    retired: >-
+      Wikidata's occupation and profession trees mix jobs with activities (translation, pottery,
+      physiotherapy), titles (Vice President of the United States, King of the Romans), roles
+      (student, pedestrian, godparent) and even vaccines; no class or floor separates them, and
+      WordNet's worker subtree is just as mixed.
     wikidata:
       class: [Q28640, Q12737077]
       # lawyer is a "legal profession", dentist a "health profession": instances of subclasses
@@ -1827,6 +1865,8 @@ categories:
     wikidata:
       class: Q2239243
       kinds: both  # unicorn, griffin, vampire are subclasses (kinds) of mythical creature
+      # deities (Anubis, Indra, the Titans) and characters of modern fiction (Blade, Frankenstein's monster)
+      exclude_class: [Q178885, Q1114461, Q15773347, Q3658341]
       min_sitelinks: 25
 
   - id: dynasties
@@ -2240,6 +2280,7 @@ categories:
       # Walt Disney Animation Studios' films are credited to WDAS, Walt Disney Pictures or (the
       # classics) The Walt Disney Company; Pixar's are not Disney Animation films.
       where: "?item wdt:P31/wdt:P279* wd:Q202866 . VALUES ?studio { wd:Q1047410 wd:Q191224 wd:Q7414 } ?item wdt:P272 ?studio . FILTER NOT EXISTS { ?item wdt:P272 wd:Q127552 }"
+      exclude_class: [Q24862]  # short films (Three Little Pigs, Paperman): features only
       min_sitelinks: 25
     fields:
       year: [P577]

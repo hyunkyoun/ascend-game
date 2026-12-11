@@ -243,3 +243,30 @@ items:
     drop_aliases: [Panter]
   Q15343:  # Platypus ("Watermole" typo-matches "water vole")
     drop_aliases: [Watermole]
+  # ------------------------------------------------------------------ fix3: recovered categories
+  wn:spinal_column.n.01:  # "spine" is also the plant/book spine; here it is the backbone
+    add_aliases: [Spine, Backbone]
+  wn:vise.n.01:
+    add_aliases: [Vice]  # British spelling
+  wn:truck.n.01:
+    add_aliases: [Lorry]  # British name; WordNet's lorry.n.01 is an obscure flatbed sense
+  wn:sunlight.n.01:
+    add_aliases: [Sunshine]
+  wn:tape.n.04:  # the measuring tape, not adhesive tape
+    name: Tape measure
+    drop_aliases: [Tape]
+  Q39231:  # Mount Fuji ("fuji" is also a cherry tree in WordNet, so the affix guard refuses it)
+    add_aliases: [Fuji]
+  Q991:  # Fyodor Dostoevsky
+    add_aliases: [Dostoevsky, Dostoyevsky]
+  Q136922:  # Ashure (Noah's pudding): saint names, not the dessert
+    drop_aliases: [Barbara, Varvara]
+  wn:atmosphere.n.04:  # "the weather or climate": a category word, not a phenomenon
+    drop: true
+    categories: [weather]
+  wn:atmospheric_electricity.n.01:
+    drop: true
+    categories: [weather]
+  wn:weather.n.01:
+    drop: true
+    categories: [weather]

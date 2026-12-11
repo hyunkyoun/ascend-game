@@ -71,7 +71,33 @@ function authMessage(error: { message?: string; code?: string; status?: number }
   if (/password should be at least|weak/i.test(m)) return m.replace(/^.*?(Password)/i, '$1');
   if (/rate limit|too many/i.test(m)) return 'Too many attempts. Wait a minute and try again.';
   if (/valid email|invalid email|unable to validate email/i.test(m)) return 'That doesn’t look like an email address.';
-  return m || 'Something went wrong. Try again.';
+  if (/same.*password|different from the old/i.test(m)) return 'Choose a password you haven’t used for this account.';
+  // Anything else: a fixed message, never the server's text.
+  return 'Something went wrong. Try again.';
+}
+
+/** Which kind of email link landed on /auth/callback (set in the redirect URL we ask for). */
+export type CallbackFlow = 'recovery' | 'signup' | 'oauth';
+
+/**
+ * Fixed, user-facing text for an auth redirect that failed. Never echoes error_description from
+ * the URL: anyone can craft a link to /auth/callback with arbitrary text in it.
+ */
+export function callbackErrorMessage(input: { errorCode?: string | null; error?: string | null; message?: string | null; flow: CallbackFlow }): string {
+  const code = (input.errorCode ?? input.error ?? '').toLowerCase();
+  const msg = input.message ?? '';
+  // PKCE: the link was opened in a different browser (or after clearing site data).
+  if (/code verifier|code_verifier|flow_state_not_found|bad_code_verifier/i.test(msg + ' ' + code)) {
+    if (input.flow === 'recovery') return 'Open the reset link in the browser where you asked for it, or ask for a new one here.';
+    if (input.flow === 'signup') return 'Your email is confirmed. Sign in to continue.';
+    return 'Sign-in didn’t finish in this browser. Start again here.';
+  }
+  if (code === 'otp_expired' || /expired|flow_state_expired/i.test(code + ' ' + msg)) {
+    return input.flow === 'recovery' ? 'That reset link has expired. Ask for a new one.' : 'That link has expired or was already used.';
+  }
+  if (code === 'access_denied') return input.flow === 'oauth' ? 'Sign-in was cancelled.' : 'That link has expired or was already used.';
+  if (code === 'email_not_confirmed') return 'Confirm your email first: check your inbox for the link.';
+  return 'Sign-in didn’t work. Try again.';
 }
 
 // ------------------------------------------------------------------ auth
@@ -112,13 +138,14 @@ export class SupabaseAuthRepo implements AuthRepo {
       password: input.password,
       options: {
         data: { username: input.username.trim(), ...(input.referralCode ? { referral_code: input.referralCode } : {}) },
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?flow=signup`,
       },
     });
     if (error) return { ok: false as const, message: authMessage(error), code: error.code ?? '' };
-    // With confirmations on, an existing address comes back as a user with no identities.
+    // With confirmations on, an existing address comes back as a user with no identities. Answer
+    // exactly as for a new address ("check your email") so sign-up can't be used to probe accounts.
     if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-      return { ok: false as const, message: 'An account with that email already exists. Sign in instead.' };
+      return { ok: true as const, needsConfirmation: true };
     }
     return { ok: true as const, needsConfirmation: !data.session };
   }
@@ -161,18 +188,24 @@ export class SupabaseAuthRepo implements AuthRepo {
   async completeRedirect() {
     const url = new URL(window.location.href);
     const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
-    const errDesc = url.searchParams.get('error_description') ?? hash.get('error_description');
-    if (errDesc) return { ok: false as const, message: errDesc.replace(/\+/g, ' ') };
     const recovery = url.searchParams.get('next') === '/auth/update-password' || hash.get('type') === 'recovery';
+    const flow: CallbackFlow = recovery ? 'recovery' : url.searchParams.get('flow') === 'signup' || hash.get('type') === 'signup' ? 'signup' : 'oauth';
+    const param = (k: string) => url.searchParams.get(k) ?? hash.get(k);
+    if (param('error') || param('error_code') || param('error_description')) {
+      return { ok: false as const, message: callbackErrorMessage({ errorCode: param('error_code'), error: param('error'), message: param('error_description'), flow }), flow };
+    }
     // detectSessionInUrl exchanges ?code= during client start-up; getSession waits for that.
     let { data } = await this.sb.auth.getSession();
     const code = url.searchParams.get('code');
     if (!data.session && code) {
       const ex = await this.sb.auth.exchangeCodeForSession(code);
-      if (ex.error) return { ok: false as const, message: authMessage(ex.error) };
+      if (ex.error) {
+        const e = ex.error as { code?: string; message?: string };
+        return { ok: false as const, message: callbackErrorMessage({ errorCode: e.code ?? null, message: e.message ?? null, flow }), flow };
+      }
       data = { session: ex.data.session };
     }
-    if (!data.session) return { ok: false as const, message: 'That sign-in link has expired or was already used.' };
+    if (!data.session) return { ok: false as const, message: 'That sign-in link has expired or was already used.', flow };
     return { ok: true as const, user: toAuthUser(data.session.user), recovery };
   }
 
@@ -357,7 +390,16 @@ function statsFrom(p: unknown): ProfileStats | null {
 export class SupabaseResultsRepo implements ResultsRepo {
   constructor(private readonly sb: SupabaseClient) {}
 
-  async submit(result: RunResult, opts: SubmitOptions = {}): Promise<SubmitOutcome> {
+  async submit(result: RunResult, userId: string, opts: SubmitOptions = {}): Promise<SubmitOutcome> {
+    // The function uses whatever session this client holds: make sure it is the run's owner.
+    let sessionUser: string | null = null;
+    try {
+      const { data } = await this.sb.auth.getSession();
+      sessionUser = data.session?.user.id ?? null;
+    } catch {
+      sessionUser = null;
+    }
+    if (sessionUser !== userId) return { ok: false, reason: 'unauthenticated', message: 'Signed in as someone else.' };
     const body = {
       puzzleId: result.puzzleId,
       mode: result.mode,

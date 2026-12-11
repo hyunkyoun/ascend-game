@@ -16,6 +16,10 @@ export const MAX_STORED_RESULTS = 120;
 export const RUN_KEY = 'ascend:v1:run';
 /** Results more than this many puzzles older than the newest keep their chain but drop attempts. */
 export const KEEP_ATTEMPTS_FOR = 2;
+/** Queued submissions older than this can't be accepted any more (puzzles are live ~2 days). */
+export const PENDING_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+/** At most this many queued submissions per account. */
+export const PENDING_MAX_PER_OWNER = 10;
 
 /** Last known progress, so a run can be closed out even if it can't be replayed. */
 export interface RunSnapshot {
@@ -47,7 +51,10 @@ export interface PendingSubmit {
   owner: Owner;
   puzzleId: string;
   listVersion?: number;
+  /** Server errors so far (network failures are not counted). */
   tries: number;
+  /** epoch ms when queued; entries older than PENDING_MAX_AGE_MS are dropped. */
+  createdAt: number;
 }
 
 export interface StoreV1 extends GuestStats {
@@ -59,12 +66,24 @@ export interface StoreV1 extends GuestStats {
   pending: PendingSubmit[];
   /** Guest results already claimed by an account (puzzleId -> userId, or 'expired'). */
   claims: Record<string, string>;
+  /** get_answer_list version each guest result was played with (RunResult itself is frozen). */
+  listVersions: Record<string, number>;
   inProgress: InProgressRun | null;
   referralCode: string | null;
 }
 
 export function emptyStore(): StoreV1 {
-  return { v: 1, ...EMPTY_STATS, results: {}, accountResults: {}, pending: [], claims: {}, inProgress: null, referralCode: null };
+  return {
+    v: 1,
+    ...EMPTY_STATS,
+    results: {},
+    accountResults: {},
+    pending: [],
+    claims: {},
+    listVersions: {},
+    inProgress: null,
+    referralCode: null,
+  };
 }
 
 // ------------------------------------------------------------------ parsing
@@ -167,7 +186,13 @@ function parsePending(v: unknown): PendingSubmit[] {
   const out: PendingSubmit[] = [];
   for (const p of v) {
     if (!isObj(p) || !str(p.owner) || !str(p.puzzleId)) continue;
-    const item: PendingSubmit = { owner: p.owner as string, puzzleId: p.puzzleId as string, tries: nonNeg(p.tries) };
+    const item: PendingSubmit = {
+      owner: p.owner as string,
+      puzzleId: p.puzzleId as string,
+      tries: nonNeg(p.tries),
+      // Phase-2 entries had no timestamp: treat them as queued now (they still age out).
+      createdAt: typeof p.createdAt === 'number' && Number.isFinite(p.createdAt) ? p.createdAt : Date.now(),
+    };
     if (typeof p.listVersion === 'number') item.listVersion = p.listVersion;
     out.push(item);
   }
@@ -190,6 +215,10 @@ export function parseStore(raw: string | null): StoreV1 {
   }
   const claims: Record<string, string> = {};
   if (isObj(data.claims)) for (const [k, v] of Object.entries(data.claims)) if (str(v)) claims[k] = v as string;
+  const listVersions: Record<string, number> = {};
+  if (isObj(data.listVersions)) {
+    for (const [k, v] of Object.entries(data.listVersions)) if (typeof v === 'number' && Number.isFinite(v)) listVersions[k] = v;
+  }
   const last = data.lastDailyNumber;
   return {
     v: 1,
@@ -202,6 +231,7 @@ export function parseStore(raw: string | null): StoreV1 {
     accountResults,
     pending: parsePending(data.pending),
     claims,
+    listVersions,
     inProgress: parseInProgress(data.inProgress),
     referralCode: str(data.referralCode),
   };
@@ -211,17 +241,25 @@ export function parseStore(raw: string | null): StoreV1 {
 
 /**
  * Caps the number of stored results and drops the attempt logs of old ones (only needed to
- * submit or claim a result, which the server allows for today and yesterday only).
+ * submit or claim a result, which the server allows for today and yesterday only). Results in
+ * `keep` (still queued for submission) are never dropped or compacted.
  */
-export function prune(results: Record<string, RunResult>): Record<string, RunResult> {
+export function prune(results: Record<string, RunResult>, keep: ReadonlySet<string> = new Set()): Record<string, RunResult> {
   let list = Object.values(results);
   if (list.length === 0) return results;
   list.sort((a, b) => b.puzzleNumber - a.puzzleNumber);
   const keepFrom = list[0]!.puzzleNumber - KEEP_ATTEMPTS_FOR;
-  const needsCompaction = list.some((r) => r.puzzleNumber < keepFrom && r.attempts.length > 0);
+  const compact = (r: RunResult) => r.puzzleNumber < keepFrom && r.attempts.length > 0 && !keep.has(r.puzzleId);
+  const needsCompaction = list.some(compact);
   if (list.length <= MAX_STORED_RESULTS && !needsCompaction) return results;
-  list = list.slice(0, MAX_STORED_RESULTS).map((r) => (r.puzzleNumber < keepFrom && r.attempts.length > 0 ? { ...r, attempts: [] } : r));
+  const kept = list.filter((r, i) => i < MAX_STORED_RESULTS || keep.has(r.puzzleId));
+  list = kept.map((r) => (compact(r) ? { ...r, attempts: [] } : r));
   return Object.fromEntries(list.map((r) => [r.puzzleId, r]));
+}
+
+/** Puzzle ids still queued for `owner`. */
+export function pendingIds(store: StoreV1, owner: Owner): Set<string> {
+  return new Set(store.pending.filter((p) => p.owner === owner).map((p) => p.puzzleId));
 }
 
 /** The finished runs of one owner. */
@@ -244,8 +282,15 @@ export function recordResult(store: StoreV1, result: RunResult, owner: Owner = G
     const stats = applyResultToStats(store, result);
     return { ...store, ...stats, results: prune({ ...store.results, [result.puzzleId]: result }), inProgress };
   }
-  const mine = prune({ ...resultsFor(store, owner), [result.puzzleId]: result });
+  const mine = prune({ ...resultsFor(store, owner), [result.puzzleId]: result }, pendingIds(store, owner));
   return { ...store, accountResults: { ...store.accountResults, [owner]: mine }, inProgress };
+}
+
+/** Remembers which answer-list version a guest result was played with (sent when it's claimed). */
+export function setGuestListVersion(store: StoreV1, puzzleId: string, version: number | undefined): StoreV1 {
+  if (version === undefined || store.listVersions[puzzleId] === version) return store;
+  const entries = Object.entries({ ...store.listVersions, [puzzleId]: version }).filter(([id]) => id === puzzleId || store.results[id]);
+  return { ...store, listVersions: Object.fromEntries(entries) };
 }
 
 /** Replaces an account's local copy with the server's (the server is the truth). */
@@ -253,13 +298,26 @@ export function putServerResult(store: StoreV1, owner: Owner, result: RunResult)
   if (owner === GUEST) return store;
   const ip = store.inProgress;
   const inProgress = ip?.puzzleId === result.puzzleId && inProgressOwner(ip) === owner ? null : ip;
-  const mine = prune({ ...resultsFor(store, owner), [result.puzzleId]: result });
+  const mine = prune({ ...resultsFor(store, owner), [result.puzzleId]: result }, pendingIds(store, owner));
   return { ...store, accountResults: { ...store.accountResults, [owner]: mine }, inProgress };
 }
 
-export function addPending(store: StoreV1, p: Omit<PendingSubmit, 'tries'>): StoreV1 {
+/** Queues a submission (once per owner + puzzle), keeping at most PENDING_MAX_PER_OWNER per owner. */
+export function addPending(store: StoreV1, p: Omit<PendingSubmit, 'tries' | 'createdAt'>, now = Date.now()): StoreV1 {
   if (store.pending.some((x) => x.owner === p.owner && x.puzzleId === p.puzzleId)) return store;
-  return { ...store, pending: [...store.pending, { ...p, tries: 0 }] };
+  let pending = [...store.pending, { ...p, tries: 0, createdAt: now }];
+  const mine = pending.filter((x) => x.owner === p.owner);
+  if (mine.length > PENDING_MAX_PER_OWNER) {
+    const drop = new Set(mine.slice(0, mine.length - PENDING_MAX_PER_OWNER));
+    pending = pending.filter((x) => !drop.has(x));
+  }
+  return { ...store, pending };
+}
+
+/** Drops queued submissions that are too old for the server to accept. */
+export function expirePending(store: StoreV1, now = Date.now()): StoreV1 {
+  const pending = store.pending.filter((x) => now - x.createdAt <= PENDING_MAX_AGE_MS);
+  return pending.length === store.pending.length ? store : { ...store, pending };
 }
 
 export function removePending(store: StoreV1, owner: Owner, puzzleId: string): StoreV1 {
@@ -273,6 +331,24 @@ export function bumpPending(store: StoreV1, owner: Owner, puzzleId: string): Sto
 
 export function markClaimed(store: StoreV1, puzzleId: string, by: string): StoreV1 {
   return store.claims[puzzleId] === by ? store : { ...store, claims: { ...store.claims, [puzzleId]: by } };
+}
+
+/**
+ * After sign-out: the account's finished results leave this device, except the ones still
+ * queued for submission (kept so they can be sent when that account signs in again).
+ */
+export function forgetAccount(store: StoreV1, owner: Owner, { keepPending }: { keepPending: boolean }): StoreV1 {
+  if (owner === GUEST) return store;
+  const keep = keepPending ? pendingIds(store, owner) : new Set<string>();
+  const mine = resultsFor(store, owner);
+  const left = Object.fromEntries(Object.entries(mine).filter(([id]) => keep.has(id)));
+  const accountResults = { ...store.accountResults };
+  if (Object.keys(left).length) accountResults[owner] = left;
+  else delete accountResults[owner];
+  const pending = keepPending ? store.pending : store.pending.filter((p) => p.owner !== owner);
+  const claims = keepPending ? store.claims : Object.fromEntries(Object.entries(store.claims).filter(([, by]) => by !== owner));
+  const inProgress = !keepPending && store.inProgress?.owner === owner ? null : store.inProgress;
+  return { ...store, accountResults, pending, claims, inProgress };
 }
 
 /** Guest daily results not yet claimed by any account, newest first, from `minNumber` on. */
@@ -293,6 +369,11 @@ export interface LocalStore {
   recordResult(result: RunResult, owner?: Owner): StoreV1;
   setReferralCode(code: string): void;
   clearReferralCode(): void;
+  /**
+   * Called after every write made through this store (same tab) and whenever another tab
+   * changes it (storage event). Returns an unsubscribe.
+   */
+  subscribe(listener: () => void): () => void;
 }
 
 export function createLocalStore(storage: StorageLike): LocalStore {
@@ -345,10 +426,28 @@ export function createLocalStore(storage: StorageLike): LocalStore {
     }
   };
 
+  const listeners = new Set<() => void>();
+  const notify = () => {
+    for (const l of [...listeners]) {
+      try {
+        l();
+      } catch {
+        // a listener's failure must not break the write path
+      }
+    }
+  };
+  let watchingTabs = false;
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === STORE_KEY || e.key === RUN_KEY) notify();
+  };
+
   const update = (fn: (s: StoreV1) => StoreV1) => {
     const before = read();
     const after = fn(before);
-    if (after !== before) write(before, after);
+    if (after !== before) {
+      write(before, after);
+      notify();
+    }
     return after;
   };
 
@@ -362,5 +461,19 @@ export function createLocalStore(storage: StorageLike): LocalStore {
     recordResult: (result, owner = GUEST) => update((s) => recordResult(s, result, owner)),
     setReferralCode: (code) => void update((s) => (s.referralCode === code ? s : { ...s, referralCode: code })),
     clearReferralCode: () => void update((s) => (s.referralCode === null ? s : { ...s, referralCode: null })),
+    subscribe: (listener) => {
+      listeners.add(listener);
+      if (!watchingTabs && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('storage', onStorage);
+        watchingTabs = true;
+      }
+      return () => {
+        listeners.delete(listener);
+        if (listeners.size === 0 && watchingTabs) {
+          window.removeEventListener('storage', onStorage);
+          watchingTabs = false;
+        }
+      };
+    },
   };
 }

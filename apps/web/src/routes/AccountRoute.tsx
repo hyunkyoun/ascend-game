@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PageShell } from '../app/PageShell.tsx';
 import { useServices } from '../app/services.tsx';
@@ -9,7 +9,7 @@ import { InvitePanel, inviteUrl } from '../features/invites/InvitePanel.tsx';
 import { currentStreak } from '../features/streaks/streak.ts';
 import { formatScore } from '../game/format.ts';
 import { clearEntitlementCache } from '../entitlements/hasEntitlement.ts';
-import { RUN_KEY, STORE_KEY } from '../storage/localStore.ts';
+import { forgetAccount } from '../storage/localStore.ts';
 import { BackHome } from './PuzzleGate.tsx';
 
 /** /account: sign-up / sign-in for guests, username onboarding, then the player's dashboard. */
@@ -88,10 +88,22 @@ function Dashboard() {
   const link = inviteUrl(env.publicUrl, profile.referralCode);
 
   const signOut = async () => {
+    // AuthProvider clears entitlements and this account's submitted results on sign-out.
     await auth.signOut();
-    clearEntitlementCache();
     navigate('/');
   };
+
+  // Delete confirmation: focus moves in (to the safe choice), Escape cancels, focus returns.
+  const deleteTrigger = useRef<HTMLButtonElement>(null);
+  const keepButton = useRef<HTMLButtonElement>(null);
+  const closeConfirm = () => {
+    setConfirmDelete(false);
+    setDeleteError(null);
+    requestAnimationFrame(() => deleteTrigger.current?.focus());
+  };
+  useEffect(() => {
+    if (confirmDelete) keepButton.current?.focus();
+  }, [confirmDelete]);
 
   const deleteAccount = async () => {
     setDeleting(true);
@@ -102,13 +114,9 @@ function Dashboard() {
       setDeleteError(r.message);
       return;
     }
-    // API.md: after delete-account, sign out and clear local storage.
-    try {
-      window.localStorage.removeItem(STORE_KEY);
-      window.localStorage.removeItem(RUN_KEY);
-    } catch {
-      store.update((s) => ({ ...s, accountResults: {}, pending: [], claims: {}, inProgress: null }));
-    }
+    // API.md: after delete-account, sign out and clear local data: only the deleted account's
+    // (guest results and other accounts on this device are not theirs to lose).
+    store.update((s) => forgetAccount(s, profile.id, { keepPending: false }));
     clearEntitlementCache();
     await auth.signOut().catch(() => {});
     navigate('/');
@@ -198,19 +206,39 @@ function Dashboard() {
       </div>
 
       <section className="account__danger">
-        {!confirmDelete ? (
-          <button type="button" className="btn btn--link account__delete" onClick={() => setConfirmDelete(true)} data-testid="delete-account">
-            Delete account
-          </button>
-        ) : (
-          <div role="alertdialog" aria-labelledby="delete-h" data-testid="delete-confirm">
+        <button
+          ref={deleteTrigger}
+          type="button"
+          className="btn btn--link account__delete"
+          onClick={() => setConfirmDelete(true)}
+          aria-expanded={confirmDelete}
+          aria-controls="delete-confirm"
+          disabled={confirmDelete}
+          data-testid="delete-account"
+        >
+          Delete account
+        </button>
+        {confirmDelete && (
+          <div
+            id="delete-confirm"
+            role="alertdialog"
+            aria-modal="false"
+            aria-labelledby="delete-h"
+            data-testid="delete-confirm"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && !deleting) {
+                e.stopPropagation();
+                closeConfirm();
+              }
+            }}
+          >
             <p id="delete-h" className="page__text">
               Delete your account, results, friends and invites? This can’t be undone.
             </p>
             <button type="button" className="btn btn--coral" disabled={deleting} onClick={deleteAccount} data-testid="delete-confirm-button">
               {deleting ? 'Deleting…' : 'Delete forever'}
             </button>
-            <button type="button" className="btn btn--link" onClick={() => setConfirmDelete(false)}>
+            <button ref={keepButton} type="button" className="btn btn--link" disabled={deleting} onClick={closeConfirm} data-testid="delete-cancel">
               Keep my account
             </button>
             {deleteError && (

@@ -30,7 +30,8 @@ const NO_BACKEND = 'Accounts need the online version of Ascend.';
 export class FixtureResultsRepo implements ResultsRepo {
   readonly submitted: RunResult[] = [];
   readonly guestPlays: RunResult[] = [];
-  async submit(result: RunResult): Promise<SubmitOutcome> {
+  async submit(result: RunResult, _userId: string): Promise<SubmitOutcome> {
+    void _userId;
     this.submitted.push(result);
     return { ok: true };
   }

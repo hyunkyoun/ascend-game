@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRunEngine, normalize, type Puzzle, type PuzzleMode, type RunEngine, type RunResult, type RunState } from '@ascend/engine';
 import { useServices } from '../app/services.tsx';
-import { addPending, GUEST, resultsFor, STORE_KEY, type Owner } from '../storage/localStore.ts';
+import { GUEST, type Owner } from '../storage/localStore.ts';
 import type { ProfileStats } from '../data/types.ts';
-import { finishRun, inProgressFrom, restoreRun, staleRunResult, type RestoredRun } from './runSession.ts';
+import { finishRun, inProgressFrom } from './runSession.ts';
+import { createRunStore } from './runStore.ts';
 
 /** submit-result accepts at most this many attempts per run (API.md). */
 export const SERVER_ATTEMPT_CAP = 400;
@@ -13,7 +14,7 @@ export interface RunOptions {
   owner?: Owner;
   /** get_answer_list().version, sent with the result. */
   listVersion?: number;
-  /** Admin preview of a future puzzle: never saved to the server. */
+  /** Admin preview of a future puzzle: never saved, recorded or submitted. */
   preview?: boolean;
   /** Fresh profile stats from the server after a submit. */
   onStats?: (stats: ProfileStats) => void;
@@ -40,37 +41,20 @@ export interface RunController {
 
 /**
  * One run of one puzzle: engine state, persistence after every submit, reload-resume,
- * one-run-per-day locking (across tabs too), result recording, server sync and the rejection log.
- * Mount it under a component keyed by puzzle.id + owner.
+ * one-run-per-day locking (across tabs and same-tab writes), result recording, server sync and
+ * the rejection log. Mount it under a component keyed by puzzle.id + owner.
  */
 export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}): RunController {
   const { data, store, sync, now } = useServices();
   const owner = opts.owner ?? GUEST;
-  const { preview } = opts;
+  const preview = opts.preview === true;
   const onStatsRef = useRef(opts.onStats);
   onStatsRef.current = opts.onStats;
   const engine = useMemo(() => createRunEngine(puzzle), [puzzle]);
-
-  /** Closes out a saved run of an earlier puzzle (left open at midnight) and queues it. */
-  const closeStale = (t: number): string | null => {
-    const snapshot = store.read();
-    const stale = staleRunResult(snapshot, puzzle.id, t);
-    if (!stale) return null;
-    const staleOwner = snapshot.inProgress?.owner ?? GUEST;
-    const lv = snapshot.inProgress?.listVersion;
-    store.recordResult(stale, staleOwner);
-    if (staleOwner !== GUEST) {
-      store.update((s) => addPending(s, { owner: staleOwner, puzzleId: stale.puzzleId, ...(lv !== undefined ? { listVersion: lv } : {}) }));
-    }
-    return staleOwner;
-  };
+  const runs = useMemo(() => createRunStore({ store, owner, preview, queue: sync.queue }), [store, owner, preview, sync]);
 
   // Restore once on mount (lazy state init runs before first paint, no flash of pre-run UI).
-  const [boot] = useState(() => {
-    const t = now();
-    const staleOwner = closeStale(t);
-    return { initial: restoreRun(puzzle, mode, store.read(), t, owner) as RestoredRun, staleOwner };
-  });
+  const [boot] = useState(() => runs.boot(puzzle, mode, now()));
   const initial = boot.initial;
 
   const stateRef = useRef<RunState>(initial.kind === 'resumed' ? initial.state : engine.initialState());
@@ -86,15 +70,16 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
 
   /** The list version the run was started with (saved with it), else the one just loaded. */
   const listVersionRef = useRef<number | undefined>(
-    (initial.kind === 'resumed' ? store.read().inProgress?.listVersion : undefined) ?? opts.listVersion,
+    (initial.kind === 'resumed' ? runs.savedListVersion(puzzle.id) : undefined) ?? opts.listVersion,
   );
 
   // Local copy first, then the server; the server's copy replaces ours when it answers.
   const submitResult = useCallback(
     (r: RunResult) => {
+      if (preview) return;
       const lv = listVersionRef.current;
       sync
-        .submitFinished(r, owner, { ...(lv !== undefined ? { listVersion: lv } : {}), ...(preview ? { preview } : {}) })
+        .submitFinished(r, owner, lv !== undefined ? { listVersion: lv } : {})
         .then((outcome) => {
           if (!outcome?.ok) return;
           if (outcome.result) setResult(outcome.result);
@@ -108,18 +93,19 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
     [sync, owner, preview],
   );
 
-  // A run that finished while away still has to be recorded and submitted (once); a stale run
-  // of an earlier puzzle closed out on mount is queued for its owner.
+  // A run that finished while away still has to be recorded and submitted (once). A stale run
+  // closed out on mount is sent only if it is this owner's; other owners' runs wait in the queue
+  // until that account signs in again.
   useEffect(() => {
-    if (boot.staleOwner && boot.staleOwner !== GUEST) void sync.flushPending(boot.staleOwner);
+    if (boot.closed?.mine && owner !== GUEST) void sync.flushPending(owner);
     if (initial.kind !== 'finished') return;
-    if (!store.getResult(initial.result.puzzleId, owner)) {
-      store.recordResult(initial.result, owner);
+    if (!runs.existing(initial.result.puzzleId)) {
+      runs.record(initial.result, listVersionRef.current);
       submitResult(initial.result);
     }
-  }, [boot, initial, store, owner, submitResult, sync]);
+  }, [boot, initial, runs, owner, submitResult, sync]);
 
-  /** Shows a result stored elsewhere (another tab, an earlier visit) and stops this run. */
+  /** Shows a result stored elsewhere (another tab, an earlier visit, a claim) and stops this run. */
   const lockTo = useCallback((stored: RunResult) => {
     finalizedRef.current = true;
     setResult(stored);
@@ -130,19 +116,19 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
     (s: RunState) => {
       if (finalizedRef.current) return;
       finalizedRef.current = true;
-      // Another tab may have finished this puzzle first: its stored result wins, unsent twice never.
-      const existing = store.getResult(puzzle.id, owner);
+      // Another tab may have finished this puzzle first: its stored result wins, never sent twice.
+      const existing = runs.existing(puzzle.id);
       if (existing) {
-        store.clearInProgress(puzzle.id);
+        runs.clear(puzzle.id);
         setResult(existing);
         return;
       }
       const r = finishRun(puzzle, s, mode, now());
-      store.recordResult(r, owner);
+      runs.record(r, listVersionRef.current);
       setResult(r);
       submitResult(r);
     },
-    [puzzle, mode, now, store, owner, submitResult],
+    [puzzle, mode, now, runs, submitResult],
   );
 
   const logRejection = useCallback(
@@ -173,34 +159,39 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
       setState(next);
       if (next.attempts !== prev.attempts || (prev.status === 'ready' && next.status === 'running')) {
         const saved = inProgressFrom(puzzle, mode, next, owner, listVersionRef.current);
-        if (saved && next.status === 'running') store.saveInProgress(saved);
+        if (saved && next.status === 'running') runs.save(saved);
       }
       if (next.eventSeq !== prev.eventSeq) logRejection(prev, next);
       if (next.status === 'ended' && prev.status !== 'ended') finalize(next);
     },
-    [engine, puzzle, mode, store, owner, logRejection, finalize],
+    [engine, puzzle, mode, runs, owner, logRejection, finalize],
   );
 
   const start = useCallback(() => {
     if (finalizedRef.current) return;
-    // Re-read: another tab may have finished or started this puzzle since this screen loaded.
     const t = now();
-    const restored = restoreRun(puzzle, mode, store.read(), t, owner);
-    if (restored.kind === 'locked' || restored.kind === 'finished') {
-      if (restored.kind === 'finished') store.recordResult(restored.result, owner);
-      lockTo(restored.kind === 'finished' ? (store.getResult(puzzle.id, owner) ?? restored.result) : restored.result);
-      if (restored.kind === 'finished') submitResult(restored.result);
+    // The single run slot may hold another account's run (signed in/out in between): close it
+    // out under its owner first, so it is never resumed or submitted as this player's.
+    const closed = runs.closeOtherOwnersRun(t);
+    if (closed?.mine && owner !== GUEST) void sync.flushPending(owner);
+    // Re-read: another tab may have finished or started this puzzle since this screen loaded.
+    const restored = runs.restore(puzzle, mode, t);
+    if (restored.kind === 'locked') return lockTo(restored.result);
+    if (restored.kind === 'finished') {
+      runs.record(restored.result, runs.savedListVersion(puzzle.id) ?? listVersionRef.current);
+      lockTo(runs.existing(puzzle.id) ?? restored.result);
+      submitResult(restored.result);
       return;
     }
     if (restored.kind === 'resumed') {
-      listVersionRef.current = store.read().inProgress?.listVersion ?? listVersionRef.current;
+      listVersionRef.current = runs.savedListVersion(puzzle.id) ?? listVersionRef.current;
       stateRef.current = restored.state;
       setState(restored.state);
       setResumed(true);
       return;
     }
     dispatch({ type: 'start', now: t });
-  }, [dispatch, now, puzzle, mode, store, owner, lockTo, submitResult]);
+  }, [dispatch, now, puzzle, mode, runs, owner, sync, lockTo, submitResult]);
 
   const submit = useCallback(
     (input: string) => {
@@ -212,18 +203,25 @@ export function useRun(puzzle: Puzzle, mode: PuzzleMode, opts: RunOptions = {}):
 
   const timeLeftMs = useCallback(() => engine.timeLeftMs(stateRef.current, now()), [engine, now]);
 
-  // Other tabs: a result stored for this puzzle locks this screen too (unless a run is going
-  // here, in which case finalize() will show the stored result when it ends).
+  // Any store change (this tab, e.g. a guest claim landing after sign-in, or another tab): a
+  // result stored for this puzzle locks this screen too, unless a run is going here, in which
+  // case finalize() shows the stored result when it ends.
   useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== null && e.key !== STORE_KEY) return;
-      if (finalizedRef.current || stateRef.current.status === 'running') return;
-      const stored = resultsFor(store.read(), owner)[puzzle.id];
-      if (stored) lockTo(stored);
+    if (preview) return;
+    let alive = true;
+    const off = store.subscribe(() =>
+      // Deferred: writes can happen while another component renders (e.g. a mount-time close-out).
+      queueMicrotask(() => {
+        if (!alive || finalizedRef.current || stateRef.current.status === 'running') return;
+        const stored = runs.existing(puzzle.id);
+        if (stored) lockTo(stored);
+      }),
+    );
+    return () => {
+      alive = false;
+      off();
     };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, [store, owner, puzzle.id, lockTo]);
+  }, [store, runs, puzzle.id, preview, lockTo]);
 
   // rAF clock: ends the run the moment time runs out. (Displays read timeLeftMs themselves.)
   useEffect(() => {

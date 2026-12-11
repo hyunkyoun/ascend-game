@@ -6,16 +6,20 @@ import { useAuth } from '../features/auth/AuthProvider.tsx';
 import { FriendsPanel } from '../features/friends/FriendsPanel.tsx';
 import { FriendsToday } from '../features/friends/FriendsToday.tsx';
 import { InvitePanel } from '../features/invites/InvitePanel.tsx';
+import { useLocalDay } from '../lib/hooks.ts';
 
 /** /friends: today's board, requests and friends, and invites. */
 export function FriendsRoute() {
   const auth = useAuth();
   const { data } = useServices();
   const [todayId, setTodayId] = useState<string | null>(null);
+  // Re-read on return to the tab, so "Today" follows the local date past midnight.
+  const day = useLocalDay();
 
   useEffect(() => {
     if (auth.status !== 'signed-in') return;
     let alive = true;
+    setTodayId(null);
     data.puzzles
       .loadPuzzle({ kind: 'today' })
       .then((r) => alive && r.ok && setTodayId(r.puzzle.id))
@@ -23,7 +27,7 @@ export function FriendsRoute() {
     return () => {
       alive = false;
     };
-  }, [data, auth.status]);
+  }, [data, auth.status, day]);
 
   if (auth.status !== 'signed-in') {
     return (

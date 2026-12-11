@@ -656,11 +656,25 @@ class CategoryBuild:
                     self.counts["affix aliases"] += 1
         if self.cat.get("fictional"):
             # A family name shared by several characters ("Simpson") credits none of them.
+            # A one-word alias that is an ordinary English word ("West" for Wally West, "Crazy",
+            # "Incredible") is not a name players would type for the character.
+            for rec in kept:
+                bare = re.sub(r"^the\s+", "", rec["name"], flags=re.IGNORECASE).lower()
+                drop = [a for a in rec["aliases_raw"]
+                        if " " not in a.strip() and a.strip().lower() != bare and wnet.is_ordinary_word(a)]
+                for alias in drop:
+                    self._log("alias is an ordinary word", rec, alias)
+                rec["aliases_raw"] = [a for a in rec["aliases_raw"] if a not in drop]
             shared = shared_family_names(kept)
             for rec in kept:
-                for alias in [a for a in rec["aliases_raw"] if normalize_key(a) in shared]:
+                drop = [a for a in rec["aliases_raw"] if normalize_key(a) in shared and shared[normalize_key(a)] is not rec]
+                for alias in drop:
                     self._log("family name shared by several characters", rec, alias)
-                rec["aliases_raw"] = [a for a in rec["aliases_raw"] if normalize_key(a) not in shared]
+                rec["aliases_raw"] = [a for a in rec["aliases_raw"] if a not in drop]
+            for key, owner in shared.items():
+                if owner is not None and key not in {normalize_key(a) for a in owner["aliases_raw"]}:
+                    owner["aliases_raw"].append(owner["name"].split()[-1])
+                    self.counts["family-name aliases"] += 1
             for rec, given in given_name_aliases(kept):
                 rec["aliases_raw"].append(given)
                 self.counts["given-name aliases"] += 1
@@ -776,15 +790,26 @@ def affix_alias(name: str, prefixes: list[str], suffixes: list[str]) -> list[str
     return [o for o in out if o]
 
 
-def shared_family_names(records: list[dict[str, Any]]) -> set[str]:
-    """Matcher keys of last words that end two or more character names ("Simpson")."""
-    lasts: Counter[str] = Counter()
+def shared_family_names(records: list[dict[str, Any]]) -> dict[str, dict[str, Any] | None]:
+    """Last words that end two or more character names ("Simpson", "Flanders"), each mapped to
+    the character the family name means on its own: one with at least twice the sitelinks of
+    every other bearer (Ned Flanders 34 vs Maude 16), else None (Homer 89, Marge 59, Lisa 56
+    Simpson: nobody). A shared name credits only that character."""
+    bearers: dict[str, list[dict[str, Any]]] = {}
     for rec in records:
         words = rec["name"].split()
         if len(words) >= 2:
-            lasts[normalize_key(words[-1])] += 1
+            bearers.setdefault(normalize_key(words[-1]), []).append(rec)
     names = {normalize_key(r["name"]) for r in records}
-    return {k for k, n in lasts.items() if n >= 2 and k not in names}
+    out: dict[str, dict[str, Any] | None] = {}
+    for key, recs in bearers.items():
+        if len(recs) < 2 or key in names:
+            continue
+        ranked = sorted(recs, key=lambda r: -int(r.get("sitelinks") or 0))
+        top, second = ranked[0], ranked[1]
+        dominant = int(top.get("sitelinks") or 0) >= 2 * max(1, int(second.get("sitelinks") or 0))
+        out[key] = top if dominant else None
+    return out
 
 
 def given_name_aliases(records: list[dict[str, Any]]) -> list[tuple[dict[str, Any], str]]:
@@ -802,6 +827,8 @@ def given_name_aliases(records: list[dict[str, Any]]) -> list[tuple[dict[str, An
             continue
         first = words[0].strip(".,'")
         if len(first) < 3 or not first[:1].isupper() or not first.isalpha() or first.lower() in _TITLE_WORDS:
+            continue
+        if wnet.is_ordinary_word(first):  # "Crazy Cat Lady", "Fat Tony", "Disco Stu"
             continue
         firsts.setdefault(normalize_key(first), []).append(rec)
     out: list[tuple[dict[str, Any], str]] = []

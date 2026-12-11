@@ -32,6 +32,8 @@
 #                           tagged `office-holders` so Newer reads "took office later"
 #   fictional: true         fictional characters: a given-name alias ("Homer") when unique in the
 #                           category; family names shared by several characters ("Simpson") are dropped
+#                           unless one bearer has twice the sitelinks of the rest ("Flanders" -> Ned), and
+#                           one-word aliases that are ordinary words ("West", "Crazy") are dropped
 #   prehistory: true        keep years before -3500 (otherwise the year is removed; future years drop the item)
 #   plurals: auto|always|never   auto = pluralize common-noun (lowercase) labels only
 #   keep_taxon_names: true  keep items whose label is the scientific name (dinosaur genera)
@@ -2041,8 +2043,9 @@ categories:
     wikidata:
       class: Q5
       path: wdt:P31
-      # occupation novelist, or a writer whose notable work is a novel (Orwell is only a "writer")
-      extra: "{ ?item wdt:P106 wd:Q6625963 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P31/wdt:P279* wd:Q8261 . }"
+      # occupation novelist, or a writer whose notable work is a novel by type or by form of work
+      # (Orwell is only a "writer"; Nineteen Eighty-Four's form of creative work, P7937, is novel)
+      extra: "{ ?item wdt:P106 wd:Q6625963 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P31/wdt:P279* wd:Q8261 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P7937/wdt:P279* wd:Q8261 . }"
       min_sitelinks: 100
     fields:
       year: [P569]
@@ -2218,10 +2221,12 @@ categories:
     name: Superheroes
     tags: [fiction, comics]
     person: true
+    fictional: true
     wikidata:
       # typed superheroes, plus members of the hero teams (Thor, Hulk, Ant-Man are typed only as
       # comics characters)
-      where: "{ ?item wdt:P31/wdt:P279*|wdt:P106 wd:Q188784 . } UNION { VALUES ?team { wd:Q322646 wd:Q128452 wd:Q609250 wd:Q938034 wd:Q2264980 } ?item wdt:P463 ?team . }"
+      # (Avengers, X-Men, X-Force, New Avengers; Doctor Strange via the New Avengers)
+      where: "{ ?item wdt:P31/wdt:P279*|wdt:P106 wd:Q188784 . } UNION { VALUES ?team { wd:Q322646 wd:Q128452 wd:Q938034 wd:Q2264980 } ?item wdt:P463 ?team . }"
       min_sitelinks: 10
     fields:
       year: [P4584]

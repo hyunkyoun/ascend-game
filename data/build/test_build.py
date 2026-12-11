@@ -80,6 +80,17 @@ class FictionalNamesTest(unittest.TestCase):
             self.assertNotIn("Principal", it["aliases"])
         self.assertIn("Abe Lincoln", items)  # parenthetical disambiguator stripped from the name
 
+    def test_dominant_bearer_keeps_a_shared_family_name(self):
+        records = [rec("Ned Flanders", 34), rec("Maude Flanders", 16), rec("Crazy Cat Lady", 5),
+                   rec("Fat Tony", 21), rec("Wally West", 18, ["West", "Kid Flash"]), rec("The Flash", 40, ["Flash"])]
+        items = {it["name"]: it for it in build_items({"person": True, "fictional": True}, records)}
+        self.assertIn("Flanders", items["Ned Flanders"]["aliases"])
+        self.assertNotIn("Flanders", items["Maude Flanders"]["aliases"])
+        self.assertNotIn("Crazy", items["Crazy Cat Lady"]["aliases"])  # ordinary words aren't names
+        self.assertNotIn("Fat", items["Fat Tony"]["aliases"])
+        self.assertNotIn("West", items["Wally West"]["aliases"])  # an ordinary word, not his name
+        self.assertIn("Kid Flash", items["Wally West"]["aliases"])
+
     def test_not_applied_without_the_flag(self):
         items = build_items({"person": True}, [rec("Homer Simpson", 90), rec("Ned Flanders", 70)])
         self.assertNotIn("Homer", items[0]["aliases"] + items[1]["aliases"])
@@ -175,6 +186,9 @@ class EverydayWordTest(unittest.TestCase):
         self.assertFalse(wnet.is_everyday_word("hacksaw", "hacksaw.n.01"))  # never seen in SemCor
         self.assertFalse(wnet.is_everyday_word("kettle", "kettle.n.04"))  # kettledrum: 4th sense
         self.assertFalse(wnet.is_everyday_word("tunny", "tuna.n.03"))  # secondary lemma
+        self.assertTrue(wnet.is_everyday_word("birch", "birch.n.02"))  # unseen in SemCor, many compounds
+        self.assertTrue(wnet.is_everyday_word("saw", "saw.n.02"))  # the proverb sense is abstract
+        self.assertFalse(wnet.is_everyday_word("aster", "aster.n.02"))  # cell part: 2nd concrete sense
 
     def test_everyday_words_beat_the_floor(self):
         everyday = rec("chisel", 3, origin="wordnet", everyday=True)

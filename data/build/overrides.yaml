@@ -270,3 +270,6 @@ items:
   wn:weather.n.01:
     drop: true
     categories: [weather]
+  Q430178:  # Doctor Doom: a supervillain, listed as an Avengers member
+    drop: true
+    categories: [superheroes]

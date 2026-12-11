@@ -347,10 +347,24 @@ def headword_count(synset_name: str) -> int:
         return 0
 
 
+@lru_cache(maxsize=1)
+def _compound_tokens() -> dict[str, int]:
+    """How many multiword noun lemmas contain each word ("white birch", "birch bark" -> birch)."""
+    counts: dict[str, int] = {}
+    for name in _wn().all_lemma_names(pos="n"):
+        if "_" in name:
+            for token in set(name.lower().split("_")):
+                counts[token] = counts.get(token, 0) + 1
+    return counts
+
+
 def is_everyday_word(lemma: str, synset_name: str) -> bool:
-    """An ordinary English word for this concept: a lowercase headword whose first or second
-    concrete sense this is, seen in real text (SemCor count >= 1). "herring", "tulip", "yew"
-    are; "hacksaw" (never in SemCor) and "kettle" as the kettledrum (4th sense) are not."""
+    """An ordinary English word for this concept: a lowercase headword in its first concrete sense
+    (earlier senses that are the same thing, the wood before the tree, don't count) that is in
+    real use: seen in SemCor, or the stem of at least 3 WordNet compounds ("birch", "yew",
+    "herring", "saw"). SemCor alone is too sparse (it never saw "birch" or "saw"). A second
+    sense would borrow the word's fame: "aster" the cell part, "pin" the leg. "hacksaw" (no
+    compounds, unseen) and "kettle" as the kettledrum are not everyday words."""
     key = lemma.strip().lower().replace(" ", "_")
     try:
         synset = _wn().synset(synset_name)
@@ -359,7 +373,29 @@ def is_everyday_word(lemma: str, synset_name: str) -> bool:
     first = synset.lemma_names()[0]
     if first != key or not first[:1].islower():
         return False
-    return headword_count(synset_name) >= 1 and is_primary_sense(lemma, synset_name, max_rank=1)
+    if not is_primary_sense(lemma, synset_name, max_rank=0):
+        return False
+    seen = sum(l.count() for s in _wn().synsets(key, pos="n") for l in s.lemmas() if l.name().lower() == key)
+    return seen >= 1 or ("_" not in key and _compound_tokens().get(key, 0) >= 3)
+
+
+def is_ordinary_word(word: str) -> bool:
+    """True if `word` reads as an ordinary English word rather than a name: an adjective or
+    adverb ("Crazy", "Fat", "Comic", "West"), or a common noun in real use with no capitalized
+    (proper-name) sense ("Disco", "Bumblebee", "Snowball"). "Homer" (also the poet), "Marge"
+    and "Lisa" are names."""
+    key = word.strip().lower().replace(" ", "_")
+    synsets = _wn().synsets(key)
+    if not synsets:
+        return False
+    if any(s.pos() in ("a", "s", "r") for s in synsets):
+        return True
+    nouns = [s for s in synsets if s.pos() == "n"]
+    lemma_names = [l.name() for s in nouns for l in s.lemmas() if l.name().lower() == key]
+    if not lemma_names or any(n[:1].isupper() for n in lemma_names):
+        return False
+    seen = sum(l.count() for s in nouns for l in s.lemmas() if l.name().lower() == key)
+    return seen >= 1 or _compound_tokens().get(key, 0) >= 3
 
 
 @lru_cache(maxsize=1)

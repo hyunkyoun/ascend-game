@@ -28,6 +28,8 @@ from pathlib import Path
 from typing import Any
 
 from SPARQLWrapper import JSON, POST, SPARQLWrapper
+from SPARQLWrapper.SPARQLExceptions import (EndPointInternalError, EndPointNotFound, QueryBadFormed,
+                                            Unauthorized, URITooLong)
 
 USER_AGENT = "AscendBankBuilder/0.1 (category bank build script)"
 ENDPOINTS = {
@@ -94,6 +96,11 @@ class SparqlClient:
     long Retry-After), "wdqs", "qlever", or a full endpoint URL. offline=True serves only from cache.
     """
 
+    # In auto mode, a query that fails this many times on WDQS is retried on QLever, and after
+    # this many consecutive such queries the rest of the run stays on QLever.
+    WDQS_FAILS_PER_QUERY = 2
+    WDQS_FAILED_QUERIES_TO_SWITCH = 3
+
     def __init__(self, cache_dir: Path, mode: str = "auto", offline: bool = False,
                  min_interval: float = 1.5, max_retries: int = 6, timeout: int = 300):
         self.cache_dir = cache_dir
@@ -104,11 +111,16 @@ class SparqlClient:
         self.max_retries = max_retries
         self.timeout = timeout
         self.current = "qlever" if mode == "qlever" else ("wdqs" if mode in ("auto", "wdqs") else mode)
+        # When True, cached responses are ignored (and overwritten). The build toggles this per
+        # category for `--refresh`; queries already refreshed in this run are served from cache.
+        self.refresh = False
+        self._refreshed: set[Path] = set()
+        self._wdqs_failed_queries = 0
         self._last_request = 0.0
         self.stats = {"cache_hits": 0, "requests": 0, "endpoints_used": set()}
 
-    def _url(self) -> str:
-        return ENDPOINTS.get(self.current, self.current)
+    def _url(self, endpoint: str) -> str:
+        return ENDPOINTS.get(endpoint, endpoint)
 
     def _cache_path(self, query: str) -> Path:
         digest = hashlib.sha1(query.encode("utf-8")).hexdigest()
@@ -118,66 +130,103 @@ class SparqlClient:
         """Run a SELECT query (PREFIXes are added) and return simplified bindings: {var: value}."""
         query = PREFIXES + body.strip() + "\n"
         path = self._cache_path(query)
-        if path.exists():
+        if path.exists() and (not self.refresh or path in self._refreshed):
             self.stats["cache_hits"] += 1
-            return json.loads(path.read_text(encoding="utf-8"))
+            cached = json.loads(path.read_text(encoding="utf-8"))
+            # Cache entries are {"endpoint", "fetched", "rows"}; older entries are bare row lists.
+            return cached["rows"] if isinstance(cached, dict) else cached
         if self.offline:
             raise SparqlError("query not in cache and --offline is set")
-        rows = self._fetch(query)
+        rows, endpoint = self._fetch(query)
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+        entry = {"endpoint": self._url(endpoint), "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                 "rows": rows}
+        tmp.write_text(json.dumps(entry, ensure_ascii=False), encoding="utf-8")
         tmp.replace(path)
+        self._refreshed.add(path)
         return rows
 
-    def _fetch(self, query: str) -> list[dict[str, Any]]:
+    def _request(self, endpoint: str, query: str) -> list[dict[str, Any]]:
+        wait = self.min_interval - (time.monotonic() - self._last_request)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_request = time.monotonic()
+        client = SPARQLWrapper(self._url(endpoint), agent=USER_AGENT)
+        client.setReturnFormat(JSON)
+        client.setTimeout(self.timeout)
+        if len(query) > 1500:
+            client.setMethod(POST)
+        client.setQuery(query)
+        self.stats["requests"] += 1
+        self.stats["endpoints_used"].add(endpoint)
+        result = client.query().convert()
+        if not isinstance(result, dict) or "results" not in result:
+            raise ValueError("response is not SPARQL JSON")
+        return [
+            {var: cell["value"] for var, cell in binding.items()}
+            for binding in result["results"]["bindings"]
+        ]
+
+    def _fetch(self, query: str) -> tuple[list[dict[str, Any]], str]:
+        """Fetch with retries. Returns (rows, endpoint used).
+
+        Errors that cannot succeed on retry (400 bad query, 401, 404, 414) raise immediately.
+        Transient errors (429, 5xx, timeouts, connection resets, truncated JSON) back off and retry.
+        In auto mode a query only moves to QLever after repeated WDQS failures (or a long 429),
+        so a single WDQS timeout does not change the endpoint for the whole run.
+        """
         delay = 5.0
+        endpoint = self.current
+        wdqs_fails = 0
         for attempt in range(1, self.max_retries + 1):
-            wait = self.min_interval - (time.monotonic() - self._last_request)
-            if wait > 0:
-                time.sleep(wait)
-            self._last_request = time.monotonic()
-            client = SPARQLWrapper(self._url(), agent=USER_AGENT)
-            client.setReturnFormat(JSON)
-            client.setTimeout(self.timeout)
-            if len(query) > 1500:
-                client.setMethod(POST)
-            client.setQuery(query)
             try:
-                self.stats["requests"] += 1
-                self.stats["endpoints_used"].add(self.current)
-                result = client.query().convert()
-                return [
-                    {var: cell["value"] for var, cell in binding.items()}
-                    for binding in result["results"]["bindings"]
-                ]
+                rows = self._request(endpoint, query)
+                if endpoint == "wdqs":
+                    self._wdqs_failed_queries = 0
+                return rows, endpoint
+            except (QueryBadFormed, Unauthorized, EndPointNotFound, URITooLong) as err:
+                message = (str(err).splitlines() or [""])[0][:300]
+                raise SparqlError(f"{type(err).__name__} from {endpoint}: {message}") from err
             except urllib.error.HTTPError as err:
                 retry_after = _retry_after(err)
-                if err.code == 429 and self.mode == "auto" and self.current == "wdqs" and retry_after > 90:
+                if err.code not in (429, 502, 503, 504):
+                    body = err.read()[:500].decode("utf-8", "replace") if hasattr(err, "read") else ""
+                    raise SparqlError(f"HTTP {err.code} from {endpoint}: {body}") from err
+                if err.code == 429 and self._may_switch(endpoint) and retry_after > 90:
                     print(f"  WDQS rate-limited (Retry-After {retry_after:.0f}s); switching to QLever",
                           file=sys.stderr)
-                    self.current = "qlever"
+                    self.current = endpoint = "qlever"
                     continue
-                if err.code in (429, 500, 502, 503, 504):
-                    sleep_for = max(delay, min(retry_after, 600))
-                    print(f"  HTTP {err.code}; retry {attempt}/{self.max_retries} in {sleep_for:.0f}s",
-                          file=sys.stderr)
-                    time.sleep(sleep_for)
-                    delay *= 2
+                sleep_for = max(delay, min(retry_after, 600))
+                failure = f"HTTP {err.code}"
+            except (EndPointInternalError, urllib.error.URLError, TimeoutError, ConnectionError,
+                    OSError, ValueError, KeyError) as err:
+                # WDQS reports query timeouts as HTTP 500 (EndPointInternalError); socket timeouts,
+                # resets and truncated/invalid JSON land here as well.
+                sleep_for = delay
+                failure = f"{type(err).__name__}: {(str(err).splitlines() or [''])[0][:160]}"
+            if self._may_switch(endpoint):
+                wdqs_fails += 1
+                if wdqs_fails >= self.WDQS_FAILS_PER_QUERY:
+                    self._wdqs_failed_queries += 1
+                    if self._wdqs_failed_queries >= self.WDQS_FAILED_QUERIES_TO_SWITCH:
+                        print(f"  WDQS failed {self._wdqs_failed_queries} queries in a row; "
+                              "using QLever for the rest of the run", file=sys.stderr)
+                        self.current = "qlever"
+                    else:
+                        print(f"  WDQS failed this query twice ({failure}); trying QLever for it",
+                              file=sys.stderr)
+                    endpoint = "qlever"
                     continue
-                body = err.read()[:500].decode("utf-8", "replace") if hasattr(err, "read") else ""
-                raise SparqlError(f"HTTP {err.code}: {body}") from err
-            except Exception as err:  # timeouts (WDQS answers 500 + TimeoutException), resets, bad JSON
-                message = str(err).splitlines()[0][:160]
-                if self.mode == "auto" and self.current == "wdqs":
-                    print(f"  WDQS failed ({type(err).__name__}); switching to QLever", file=sys.stderr)
-                    self.current = "qlever"
-                    continue
-                print(f"  {type(err).__name__}: {message}; retry {attempt}/{self.max_retries} in {delay:.0f}s",
-                      file=sys.stderr)
-                time.sleep(delay)
-                delay *= 2
+            print(f"  {failure} ({endpoint}); retry {attempt}/{self.max_retries} in {sleep_for:.0f}s",
+                  file=sys.stderr)
+            time.sleep(sleep_for)
+            delay *= 2
         raise SparqlError(f"query failed after {self.max_retries} attempts")
+
+    def _may_switch(self, endpoint: str) -> bool:
+        return self.mode == "auto" and endpoint == "wdqs"
 
 
 def _retry_after(err: urllib.error.HTTPError) -> float:
@@ -216,24 +265,41 @@ def membership_pattern(src: dict[str, Any]) -> str:
     return "\n  ".join(parts)
 
 
+LABEL_LANGS = ("en", "mul")  # English first; "mul" (default for all languages) when en is missing
+
+
 def fetch_members(client: SparqlClient, src: dict[str, Any], min_sitelinks: int) -> dict[str, dict[str, Any]]:
-    """Members with English label, sitelink count, English aliases and taxon name (P225)."""
+    """Members with label (English, else the language-neutral ``mul`` label), sitelink count,
+    en+mul aliases and taxon name (P225).
+
+    Many items now carry only a ``mul`` label (e.g. Titanic Q44578, The Matrix Q83495), so an
+    English-only label filter silently drops them.
+    """
     pattern = membership_pattern(src)
     body = f"""
-SELECT ?item ?label ?sl (GROUP_CONCAT(DISTINCT ?alt; separator="{ALIAS_SEP}") AS ?alts) WHERE {{
+SELECT ?item ?sl (SAMPLE(?en) AS ?enl) (SAMPLE(?mul) AS ?mull)
+       (GROUP_CONCAT(DISTINCT ?alt; separator="{ALIAS_SEP}") AS ?alts) WHERE {{
   {{ SELECT DISTINCT ?item WHERE {{
   {pattern}
   }} }}
   ?item wikibase:sitelinks ?sl . FILTER(?sl >= {int(min_sitelinks)})
-  ?item rdfs:label ?label . FILTER(LANG(?label) = "en")
-  OPTIONAL {{ ?item skos:altLabel ?alt . FILTER(LANG(?alt) = "en") }}
-}} GROUP BY ?item ?label ?sl
+  OPTIONAL {{ ?item rdfs:label ?en . FILTER(LANG(?en) = "en") }}
+  OPTIONAL {{ ?item rdfs:label ?mul . FILTER(LANG(?mul) = "mul") }}
+  OPTIONAL {{ ?item skos:altLabel ?alt . FILTER(LANG(?alt) = "en" || LANG(?alt) = "mul") }}
+}} GROUP BY ?item ?sl
 """
     members: dict[str, dict[str, Any]] = {}
     for row in client.query(body):
+        label = row.get("enl") or row.get("mull")
+        if not label:
+            continue
         qid = qid_of(row["item"])
         alts = [a for a in row.get("alts", "").split(ALIAS_SEP) if a]
-        members[qid] = {"label": row["label"], "sitelinks": int(float(row["sl"])), "aliases": sorted(set(alts))}
+        # When en exists, a differing mul label (often the scientific or native name) is an alias.
+        if row.get("enl") and row.get("mull") and row["mull"] != row["enl"]:
+            alts.append(row["mull"])
+        members[qid] = {"label": label, "sitelinks": int(float(row["sl"])),
+                        "aliases": sorted(set(a for a in alts if a != label))}
     if members and ("taxon" in src or src.get("taxon_names")):
         for qid, names in fetch_values(client, src, min_sitelinks, ["P225"], literal=True).items():
             if qid in members:
@@ -308,7 +374,7 @@ SELECT ?item ?amount ?unit ?r WHERE {{
 
 def fetch_label_values(client: SparqlClient, src: dict[str, Any], min_sitelinks: int,
                        prop: str) -> dict[str, list[str]]:
-    """English labels of the items linked by `prop` (e.g. P734 family name): {qid: [label, ...]}."""
+    """English or mul labels of the items linked by `prop` (e.g. P734 family name): {qid: [label, ...]}."""
     pattern = membership_pattern(src)
     body = f"""
 SELECT ?item ?vl WHERE {{
@@ -317,7 +383,7 @@ SELECT ?item ?vl WHERE {{
   }} }}
   ?item wikibase:sitelinks ?sl . FILTER(?sl >= {int(min_sitelinks)})
   ?item wdt:{prop} ?v .
-  ?v rdfs:label ?vl . FILTER(LANG(?vl) = "en")
+  ?v rdfs:label ?vl . FILTER(LANG(?vl) = "en" || LANG(?vl) = "mul")
 }}
 """
     out: dict[str, set[str]] = {}
@@ -354,14 +420,14 @@ def _literal_variants(text: str) -> list[str]:
     return sorted(v for v in variants if v)
 
 
-def _sparql_string(text: str) -> str:
-    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"@en'
+def _sparql_string(text: str, lang: str = "en") -> str:
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"@' + lang
 
 
 def lookup_labels(client: SparqlClient, names: list[str], src: dict[str, Any] | None,
                   min_sitelinks: int = 1, include_aliases: bool = False,
                   chunk: int = 250) -> dict[str, list[tuple[str, int]]]:
-    """Find Wikidata items whose English label (optionally alias) equals a name.
+    """Find Wikidata items whose English or mul label (optionally alias) equals a name.
 
     With `src`, only category members match (candidate verification); without it, any item
     except disambiguation pages, people, works and other misleading senses (popularity lookup).
@@ -383,7 +449,7 @@ def lookup_labels(client: SparqlClient, names: list[str], src: dict[str, Any] | 
         label_pattern = "{ ?item rdfs:label ?s . } UNION { ?item skos:altLabel ?s . }"
     for start in range(0, len(literals), chunk):
         part = literals[start:start + chunk]
-        values = " ".join(_sparql_string(s) for s in part)
+        values = " ".join(_sparql_string(s, lang) for s in part for lang in LABEL_LANGS)
         body = f"""
 SELECT ?s ?item ?sl WHERE {{
   VALUES ?s {{ {values} }}

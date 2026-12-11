@@ -150,12 +150,14 @@ export function ResultsScreen({ puzzle, result, streak, authStatus, authAvailabl
       )}
 
       <section className="card results__chain" aria-labelledby="chain-heading">
-        <h2 id="chain-heading" className="results__chain-title">
-          Your climb
-          <span>
+        <div className="results__chain-head">
+          <h2 id="chain-heading" className="results__chain-title">
+            Your climb
+          </h2>
+          <p className="results__chain-sub">
             {puzzle.category.name}, {axis.name.toLowerCase()}
-          </span>
-        </h2>
+          </p>
+        </div>
         {result.chain.length === 0 ? (
           <p className="results__empty">No answers this time. Tomorrow’s another climb.</p>
         ) : (

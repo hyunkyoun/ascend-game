@@ -157,6 +157,9 @@ a {
   padding: 14px 40px;
   font-size: 1.3rem;
   font-weight: 800;
+  /* when a narrow screen wraps the label, keep both lines centred */
+  text-align: center;
+  max-width: 100%;
 }
 
 /* ------------------------------------------------------------------ simple pages */
@@ -203,8 +206,10 @@ a {
   text-wrap: balance;
 }
 
+/* usernames are one long token: break anywhere rather than spill out of the card */
 .page__name {
   color: var(--amber);
+  overflow-wrap: anywhere;
 }
 
 .page__title-loading {
@@ -223,8 +228,26 @@ a {
   color: var(--slate);
 }
 
+/* Inline text links in page cards ("Back to today's puzzle"): the padding grows the hit area
+   to 44px tall without changing the line (vertical padding on an inline box doesn't take
+   layout space). */
+.page__card a:not(.btn) {
+  padding-block: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn {
     transition: none;
+  }
+}
+
+/* Windows high contrast: shadows are dropped, so buttons and cards get real edges. */
+@media (forced-colors: active) {
+  .btn:not(.btn--link) {
+    border: 1px solid ButtonText;
+  }
+  .card {
+    border: 1px solid CanvasText;
   }
 }

@@ -80,6 +80,10 @@ export const AnswerInput = forwardRef<AnswerInputHandle, Props>(function AnswerI
           disabled={disabled}
           // Keep the keyboard up: don't let the button steal focus from the input.
           onPointerDown={(e) => e.preventDefault()}
+          // Out of the tab order on purpose: Enter in the field submits the same form, and Tab
+          // from the field should reach the page's other controls rather than stop here (the
+          // field re-takes focus only on blurs to nothing, see onBlur above). Pointer and
+          // screen-reader users still reach it: it is a labelled, visible submit button.
           tabIndex={-1}
           aria-label="Submit answer"
         >

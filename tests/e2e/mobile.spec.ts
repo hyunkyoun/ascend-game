@@ -3,8 +3,8 @@
  * narrowest supported width (320px, iPhone SE), 44x44 CSS px tap targets on the core screens,
  * and the answer input staying visible on short viewports. Runs in the `mobile` project only.
  *
- * The test.fail() cases are known bugs found in the QA pass; they flip to "unexpectedly
- * passed" once fixed, so the marker can be dropped.
+ * The keyboard, landscape and account/friends tap-target cases are regressions for bugs found
+ * in that QA pass.
  */
 import type { Page } from '@playwright/test';
 import { answerInput, expect, openAt, openToday, play, runOutClock, startRun, test } from './helpers.ts';
@@ -106,9 +106,8 @@ test.describe('320px wide (iPhone SE)', () => {
   });
 
   test('account and friends: 44px tap targets', async ({ page }) => {
-    // Known bug (App/UI): "Back to today's puzzle" is an inline 150x17 link on /account and a
-    // 40px-tall .btn--link on /friends (signed in, every .btn--link is 40px tall).
-    test.fail();
+    // Regression (step 10 QA): "Back to today's puzzle" was an inline 150x17 link on /account
+    // and a 40px-tall .btn--link on /friends.
     for (const path of ['/account', '/friends']) {
       await openAt(page, { path });
       await expect(page.locator('h1').first()).toBeVisible({ timeout: 15_000 });
@@ -117,9 +116,8 @@ test.describe('320px wide (iPhone SE)', () => {
   });
 
   test('on-screen keyboard (visual viewport at 55%) keeps the input, timer and answer to beat visible', async ({ page }) => {
-    // Known bug (App/UI): the play stack doesn't shrink, so on a 320x568 phone the input ends
-    // below the area the keyboard leaves visible (input bottom ~362px vs 312px visible).
-    test.fail();
+    // Regression (step 10 QA): the play stack didn't shrink, so on a 320x568 phone the input
+    // ended below the area the keyboard leaves visible (input bottom ~362px vs 312px visible).
     await openToday(page);
     await startRun(page);
     await play(page, 'Cat');
@@ -143,9 +141,8 @@ test.describe('short landscape phone (740x360)', () => {
   test.use({ viewport: { width: 740, height: 360 } });
 
   test('the answer input is visible while playing', async ({ page }) => {
-    // Known bug (App/UI): the input sits at ~345-393px, below the 360px viewport, and the
-    // overlay can't scroll, so the player types blind.
-    test.fail();
+    // Regression (step 10 QA): the input sat at ~345-393px, below the 360px viewport, and the
+    // overlay can't scroll, so the player typed blind.
     await openToday(page);
     await expectNoHorizontalOverflow(page);
     await startRun(page);

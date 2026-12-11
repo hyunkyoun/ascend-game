@@ -91,8 +91,13 @@ export default defineConfig({
     },
     ...(sbEnv
       ? [
+          // Serves the Edge Functions (`supabase functions serve`) if the stack is up without them,
+          // and stops them again after the project ran.
+          { name: 'supabase-setup', testMatch: ['supabase/stack.setup.ts'], teardown: 'supabase-teardown' },
+          { name: 'supabase-teardown', testMatch: ['supabase/stack.teardown.ts'] },
           {
             name: 'supabase',
+            dependencies: ['supabase-setup'],
             testMatch: ['supabase/**/*.spec.ts'],
             // Real time against a real server: UTC keeps the client's "today" equal to the
             // server's UTC date, which is always a live puzzle.

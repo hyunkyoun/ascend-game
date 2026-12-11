@@ -17,6 +17,9 @@ import { loadSupabaseEnv, supabaseUnavailableReason } from '../support/supabaseE
 
 export { expect };
 
+/** The app's guest/local store key (apps/web/src/storage/localStore.ts). */
+export const STORE_KEY = 'ascend:v1';
+
 export interface TestUser {
   id: string;
   email: string;
@@ -71,6 +74,13 @@ export class UserFactory {
     this.usernames.add(username);
   }
 
+  /** Accounts the test creates through the UI: deleted by email afterwards (works even if no username was ever set). */
+  trackEmail(email: string): void {
+    this.emails.add(email.toLowerCase());
+  }
+
+  private readonly emails = new Set<string>();
+
   async profileByUsername(username: string): Promise<{ id: string; username: string; referred_by: string | null } | null> {
     const { data } = await this.admin.from('profiles').select('id, username, referred_by').eq('username', username).maybeSingle();
     return data as { id: string; username: string; referred_by: string | null } | null;
@@ -80,6 +90,11 @@ export class UserFactory {
     for (const name of this.usernames) {
       const p = await this.profileByUsername(name).catch(() => null);
       if (p) this.ids.add(p.id);
+    }
+    if (this.emails.size > 0) {
+      // Local stack: a few hundred users at most, so one page is enough.
+      const { data } = await this.admin.auth.admin.listUsers({ page: 1, perPage: 1000 }).catch(() => ({ data: null }));
+      for (const u of data?.users ?? []) if (u.email && this.emails.has(u.email.toLowerCase())) this.ids.add(u.id);
     }
     for (const id of this.ids) {
       await this.admin.auth.admin.deleteUser(id).catch(() => {});
@@ -150,8 +165,12 @@ export async function newDevice(browser: Browser, baseURL: string | undefined, u
   return page;
 }
 
-/** Fills the sign-up form on /account (email, username, password) and submits it. */
-export async function signUpViaUi(page: Page, opts: { email: string; username: string; password: string }): Promise<void> {
+/**
+ * Fills the sign-up form on /account (email, username, password) and submits it. The new
+ * account is registered with `users` for deletion after the test.
+ */
+export async function signUpViaUi(page: Page, users: UserFactory, opts: { email: string; username: string; password: string }): Promise<void> {
+  users.trackEmail(opts.email);
   await expect(page.getByTestId('auth-forms')).toBeVisible({ timeout: 20_000 });
   await page.getByTestId('tab-sign-up').click();
   await page.getByTestId('auth-email').fill(opts.email);

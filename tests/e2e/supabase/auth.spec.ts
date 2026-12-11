@@ -5,7 +5,7 @@ test('sign up with email and password, choosing a username', async ({ page, user
   const username = `e2e_${uniq()}`;
   users.track(username);
   await page.goto('/account');
-  await signUpViaUi(page, { email: `e2e-${uniq()}@example.com`, username, password: `pw-${uniq()}` });
+  await signUpViaUi(page, users, { email: `e2e-${uniq()}@example.com`, username, password: `pw-${uniq()}` });
 
   await expect(page.getByTestId('account-dashboard')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByTestId('account-username')).toHaveText(username);
@@ -23,7 +23,7 @@ test('a username that is already taken is chosen on the onboarding step instead'
   users.track(chosen);
   const email = `e2e-${uniq()}@example.com`;
   await page.goto('/account');
-  await signUpViaUi(page, { email, username: existing.username!, password: `pw-${uniq()}` });
+  await signUpViaUi(page, users, { email, username: existing.username!, password: `pw-${uniq()}` });
 
   // Either the form says the name is taken, or the account is created without a name and the
   // onboarding step asks for one. Both must end with the player choosing a free name.

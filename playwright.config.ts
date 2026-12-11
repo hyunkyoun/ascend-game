@@ -13,9 +13,12 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: false,
   retries: 0,
-  // Leave headroom for the dev server and other work on the machine: these tests drive a
-  // fake clock through heavy animation frames, and starved workers time out.
-  workers: process.env.CI ? 2 : '50%',
+  // Leave headroom for the dev server and other work on the machine: every test drives a fully
+  // animated scene, and starved renderers stall for tens of seconds. 50% of cores (8 here) was
+  // still flaky on a busy 16-thread machine; 25% was stable. Override with E2E_WORKERS.
+  workers: process.env.E2E_WORKERS ?? (process.env.CI ? 2 : '25%'),
+  // Generous per-test budget (test.slow() triples it for the long multi-phase tests).
+  timeout: 60_000,
   reporter: [['list'], ['html', { open: 'never' }]],
   // Default 5s is tight when other browsers and builds share the machine.
   expect: { timeout: 10_000 },

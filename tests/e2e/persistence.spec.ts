@@ -214,12 +214,7 @@ test.describe('daily reset at local midnight', () => {
   });
 
   test('a run that crosses midnight still shows its own results when it ends', async ({ page }) => {
-    // KNOWN BUG (App/UI, apps/web/src/routes/TodayRoute.tsx): once useLocalDay() has seen the new
-    // day during the run (focus/visibility event), the effect that waits for `running` to turn
-    // false swaps in the next day's PuzzleGate the instant the run ends. The result is recorded,
-    // but the player never sees the results of the run they just finished: the screen jumps
-    // straight to Puzzle #8's Start card. Remove test.fail() once fixed.
-    test.fail();
+    // Regression test for the midnight-hold bug (fixed in TodayRoute via useDayHold).
     await openToday(page, { day: 7, time: '23:59:50', clock: 'running' });
     await startRun(page);
     await play(page, 'Cat');
@@ -229,8 +224,7 @@ test.describe('daily reset at local midnight', () => {
     await expect(gameScreen(page)).toHaveAttribute('data-status', 'running');
 
     // Let the clock run out: the player should see the results of the run they just played.
-    await page.clock.fastForward(30_000);
-    await expect(page.getByTestId('results-screen')).toBeVisible();
+    await finishByTimeout(page);
     await expect(page.getByTestId('results-screen')).toContainText('Ascend #7');
     await expect(page.getByTestId('results-altitude')).toHaveText('1');
   });

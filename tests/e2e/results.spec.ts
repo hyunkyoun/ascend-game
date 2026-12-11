@@ -40,14 +40,17 @@ test('a run with no answers reports Street Level and an empty climb', async ({ p
   await expect(page.getByTestId('chain-item')).toHaveCount(0);
 });
 
-test('guest results show the account prompts and no invite button', async ({ page }) => {
+test('guest results show the invite note and no invite controls', async ({ page }) => {
   await openToday(page, { day: 7 });
   await startRun(page);
   await play(page, 'Lion');
   await runOutClock(page);
-  await expect(page.getByTestId('account-prompt')).toContainText('Create an account to keep your streak, add friends, and more.');
   await expect(page.getByTestId('invite-guest-note')).toHaveText('Create an account to invite friends');
   await expect(page.getByTestId('invite-friends')).toHaveCount(0);
+  await expect(page.getByTestId('invite-email')).toHaveCount(0);
+  // Fixture mode has no accounts (data.auth.available = false), so the "Create an account to
+  // keep your streak…" card is not offered here; tests/e2e/supabase/ checks it with a backend.
+  await expect(page.getByTestId('account-prompt')).toHaveCount(0);
 });
 
 test('"Copy result" copies a spoiler-free summary', async ({ page, context, baseURL }) => {

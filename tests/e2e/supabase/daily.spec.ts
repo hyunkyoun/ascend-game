@@ -131,10 +131,6 @@ test('guest results invite the player to create an account', async ({ page, toda
 });
 
 test('guest results use the spec wording for the account prompt', async ({ page, today }) => {
-  // BUG (App/UI, apps/web/src/game/ResultsScreen.tsx): the spec copy is "Create an account to
-  // keep your streak, add friends, and more." The app says "Create an account to keep your
-  // streak, invite friends, and compare climbs." Remove test.fail() once the copy matches.
-  test.fail();
   await seedGuestResult(page, today);
   await expect(page.getByTestId('account-prompt')).toContainText('Create an account to keep your streak, add friends, and more.', {
     timeout: 5_000,

@@ -130,7 +130,7 @@ export function ResultsScreen({ puzzle, result, streak, authStatus, authAvailabl
 
       {isGuest && authAvailable && (
         <section className="card card--paper results__account" data-testid="account-prompt">
-          <p>Create an account to keep your streak, invite friends, and compare climbs.</p>
+          <p>Create an account to keep your streak, add friends, and more.</p>
           <Link to="/account" className="btn btn--ink" data-testid="results-create-account">
             Create account
           </Link>

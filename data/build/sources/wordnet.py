@@ -272,6 +272,30 @@ def is_primary_sense(lemma: str, synset_name: str, max_rank: int = 0) -> bool:
     return {own_lex, synsets[0].lexname()} <= {"noun.plant", "noun.food"}
 
 
+@lru_cache(maxsize=None)
+def headword_count(synset_name: str) -> int:
+    """SemCor frequency of the synset's first lemma in this sense (0 if unseen)."""
+    try:
+        return _wn().synset(synset_name).lemmas()[0].count()
+    except Exception:
+        return 0
+
+
+def is_everyday_word(lemma: str, synset_name: str) -> bool:
+    """An ordinary English word for this concept: a lowercase headword whose first or second
+    concrete sense this is, seen in real text (SemCor count >= 1). "herring", "tulip", "yew"
+    are; "hacksaw" (never in SemCor) and "kettle" as the kettledrum (4th sense) are not."""
+    key = lemma.strip().lower().replace(" ", "_")
+    try:
+        synset = _wn().synset(synset_name)
+    except Exception:
+        return False
+    first = synset.lemma_names()[0]
+    if first != key or not first[:1].islower():
+        return False
+    return headword_count(synset_name) >= 1 and is_primary_sense(lemma, synset_name, max_rank=1)
+
+
 @lru_cache(maxsize=1)
 def irregular_plurals() -> dict[str, list[str]]:
     """Singular -> irregular plurals, from WordNet's noun exception list (mice -> mouse, ...)."""

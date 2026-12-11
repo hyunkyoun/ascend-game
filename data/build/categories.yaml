@@ -5,6 +5,9 @@
 #   wikidata:               membership pattern binding ?item (see sources/wikidata.py)
 #     class: Qxx            ?item <path> wd:Qxx   (path defaults to wdt:P31/wdt:P279*)
 #     path: wdt:P31         override the class path
+#     kinds: instances|subclasses|both   what counts as a member of `class`: instances (default,
+#                           P31/P279*), subclasses (P279+: soft drink -> Coca-Cola, cola), or both;
+#                           subclass collections are capped at 300 items unless `max_items` is set
 #     taxon: Qxx            descendants in the parent-taxon tree (wdt:P171+)
 #     where: |              raw SPARQL pattern binding ?item
 #     extra: |              extra constraints appended to the pattern
@@ -24,11 +27,14 @@
 #                           (except myth categories) so Newer reads "born later"
 #   office: [Qxx]           office holders: year = earliest term start (P39 = office, P580 qualifier);
 #                           tagged `office-holders` so Newer reads "took office later"
-#   prehistory: true        keep years before -3500 (otherwise such items are dropped, as are future years)
+#   fictional: true         fictional characters: a given-name alias ("Homer") when unique in the
+#                           category; family names shared by several characters ("Simpson") are dropped
+#   prehistory: true        keep years before -3500 (otherwise the year is removed; future years drop the item)
 #   plurals: auto|always|never   auto = pluralize common-noun (lowercase) labels only
 #   keep_taxon_names: true  keep items whose label is the scientific name (dinosaur genera)
 #   require: [field]        drop items missing these fields
 #   min_items: N            keep the category with fewer than the default 40 items (closed sets)
+#   max_items: N            keep at most N items (most sitelinks first)
 #
 # Optional verified candidate lists live in data/candidates/<id>.txt.
 

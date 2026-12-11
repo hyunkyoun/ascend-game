@@ -246,12 +246,19 @@ def membership_pattern(src: dict[str, Any]) -> str:
     parts: list[str] = []
     if "class" in src:
         classes = src["class"] if isinstance(src["class"], list) else [src["class"]]
-        path = src.get("path", "wdt:P31/wdt:P279*")
-        if len(classes) == 1:
-            parts.append(f"?item {path} wd:{classes[0]} .")
+        target = f"wd:{classes[0]}" if len(classes) == 1 else "?cls"
+        values = "" if len(classes) == 1 else "VALUES ?cls { " + " ".join(f"wd:{c}" for c in classes) + " } "
+        kinds = src.get("kinds", "instances")
+        if kinds == "instances":
+            parts.append(f"{values}?item {src.get('path', 'wdt:P31/wdt:P279*')} {target} .")
+        elif kinds == "subclasses":
+            # Kinds of the thing (soft drink -> Coca-Cola, cola, lemonade) are subclasses, not instances.
+            parts.append(f"{values}?item wdt:P279+ {target} .")
+        elif kinds == "both":
+            parts.append(f"{values}{{ ?item wdt:P279+ {target} . }} UNION "
+                         f"{{ ?item wdt:P31/wdt:P279* {target} . }}")
         else:
-            values = " ".join(f"wd:{c}" for c in classes)
-            parts.append(f"VALUES ?cls {{ {values} }} ?item {path} ?cls .")
+            raise ValueError(f"unknown kinds: {kinds!r} (instances | subclasses | both)")
     if "taxon" in src:
         parts.append(f"?item wdt:P171+ wd:{src['taxon']} .")
         if src.get("rank"):

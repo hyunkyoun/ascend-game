@@ -95,6 +95,9 @@ WORDNET_COUNT_SITELINKS = 50  # stand-in sitelinks for unmapped WordNet words se
 # kingdom, superorder, magnorder. Dropped from taxon categories unless `keep_high_ranks: true`.
 HIGH_TAXON_RANKS = {"Q37517", "Q5867051", "Q3504061", "Q38348", "Q1153785", "Q36732", "Q5868144", "Q6054237"}
 CURRENT_YEAR = datetime.date.today().year
+# Categories that collect subclasses (`kinds: subclasses|both`) can pull in whole class trees, so
+# they keep at most this many items (most sitelinks first) unless they set `max_items`.
+KINDS_MAX_ITEMS = 300
 MIN_YEAR = -3500  # older years are removed (item kept) unless the category is `prehistory: true`
 CORE_KEYS = ("id", "name", "aliases", "plurals", "popularity", "qid", "sitelinks")
 NON_AXIS_FIELDS = set(CORE_KEYS)
@@ -208,6 +211,19 @@ class CategoryBuild:
         self.rejected_candidates: list[str] = []
         self.collisions: list[tuple[str, str, str]] = []  # (alias, wanted by, owned by)
         self.notes: list[str] = []
+        # Set to a list to record every dropped record/alias (data/build/trace_musts.py uses it):
+        # (reason, record id, text, sitelinks, other names of the record).
+        self.trace_log: list[tuple[str, str, str, int, list[str]]] | None = None
+
+    def _log(self, reason: str, rec: dict[str, Any] | None = None, text: str | None = None,
+             sitelinks: int | None = None) -> None:
+        if self.trace_log is None:
+            return
+        rid = (rec or {}).get("id") or ""
+        label = text if text is not None else (rec or {}).get("label", "")
+        sl = sitelinks if sitelinks is not None else int((rec or {}).get("sitelinks") or 0)
+        names = [(rec or {}).get("label", ""), *((rec or {}).get("aliases_raw") or [])]
+        self.trace_log.append((reason, rid, label, sl, names))
 
     # -- sources
 
@@ -236,6 +252,7 @@ class CategoryBuild:
                 continue
             if set(ranks.get(qid, [])) & HIGH_TAXON_RANKS:
                 self.drops["taxon rank class or above"] += 1  # "Bird" (Aves), "Mammal" (Mammalia)
+                self._log("taxon rank class or above", {"id": qid, **members[qid]})
                 continue
             m = members[qid]
             taxon_names = set(m.get("taxon_names", []))
@@ -303,6 +320,7 @@ class CategoryBuild:
             if wnet.names_other_concept(name, member.synset) and (
                     i > 0 or not wnet.is_primary_sense(name, member.synset, max_rank=1)):
                 self.drops["wordnet lemma naming another concept"] += 1
+                self._log("wordnet lemma naming another concept", {"id": f"wn:{member.synset}", "label": name})
                 continue
             out.append(name)
         return out
@@ -356,6 +374,9 @@ class CategoryBuild:
                 self.counts["wordnet_merged"] += 1
                 continue
             if mode != "members" or not names:
+                self._log("wordnet synset not added (aliases-only mode)" if names
+                          else "wordnet synset with no usable lemma",
+                          {"id": f"wn:{member.synset}", "label": member.names[0], "aliases_raw": member.names[1:]})
                 continue
             rec = {
                 "id": f"wn:{member.synset}",
@@ -486,6 +507,9 @@ class CategoryBuild:
         floor = int(wn_src.get("min_sitelinks", 0))
         if floor:
             before = len(self.records)
+            for r in self.records:
+                if r["origin"] == "wordnet" and _effective_sitelinks(r) < floor:
+                    self._log(f"wordnet below min_sitelinks {floor}", r, sitelinks=_effective_sitelinks(r))
             self.records = [r for r in self.records
                             if r["origin"] != "wordnet" or _effective_sitelinks(r) >= floor]
             self.drops["wordnet below min_sitelinks"] += before - len(self.records)
@@ -501,6 +525,7 @@ class CategoryBuild:
                 continue
             if entry.get("drop"):
                 self.drops["dropped by overrides.yaml"] += 1
+                self._log("dropped by overrides.yaml", rec)
                 continue
             if entry.get("name") and entry["name"] != rec["label"]:
                 rec["aliases_raw"].append(rec["label"])
@@ -511,18 +536,28 @@ class CategoryBuild:
             kept.append(rec)
         self.records = kept
 
+    def max_items(self) -> int | None:
+        """The category's item cap: `max_items`, or KINDS_MAX_ITEMS for subclass collections."""
+        if self.cat.get("max_items"):
+            return int(self.cat["max_items"])
+        if (self.cat.get("wikidata") or {}).get("kinds", "instances") != "instances":
+            return KINDS_MAX_ITEMS
+        return None
+
     def _year_ok(self, rec: dict[str, Any]) -> bool:
         year = rec["fields"].get("year")
         if year is None:
             return True
         if year > CURRENT_YEAR:
             self.drops["future year"] += 1
+            self._log("future year", rec)
             return False
         if year < MIN_YEAR and not self.cat.get("prehistory"):
             # An absurd/prehistoric date (copper, gold, the wheel) only spoils the Newer
             # axis: keep the item, drop its year. Items that need a year are dropped.
             if "year" in (self.cat.get("require") or []):
                 self.drops["year before -3500"] += 1
+                self._log("year before -3500", rec)
                 return False
             del rec["fields"]["year"]
             self.drops["year before -3500 (year removed)"] += 1
@@ -538,17 +573,21 @@ class CategoryBuild:
         for rec in self.records:
             if rec.get("scientific_label") and not keep_taxon:
                 self.drops["scientific name only"] += 1
+                self._log("scientific name only", rec)
                 continue
             name = display_case(clean_label(rec["label"]))
             if not name or not is_typeable(name):
                 self.drops["untypeable name"] += 1
+                self._log("untypeable name", rec)
                 continue
             if len(name) > MAX_NAME_LEN:
                 self.drops["name too long"] += 1
+                self._log("name too long", rec)
                 continue
             if self.cat.get("require"):
                 if any(f not in rec["fields"] for f in self.cat["require"]):
                     self.drops["missing required field"] += 1
+                    self._log("missing required field", rec)
                     continue
             if not self._year_ok(rec):
                 continue
@@ -564,10 +603,29 @@ class CategoryBuild:
             key = normalize_key(rec["name"])
             if not key or key in claimed:
                 self.drops["duplicate name"] += 1
+                self._log(f"duplicate name (kept {names_by_owner.get(claimed.get(key), '?')})", rec, rec["name"])
                 continue
             claimed[key] = id(rec)
             names_by_owner[id(rec)] = rec["name"]
             kept.append(rec)
+        # Hard cap (kept is already sorted by sitelinks): a widened query can't flood the bank.
+        cap = self.max_items()
+        if cap and len(kept) > cap:
+            for rec in kept[cap:]:
+                del claimed[normalize_key(rec["name"])]
+                self._log(f"over max_items {cap}", rec, sitelinks=_effective_sitelinks(rec))
+            self.drops[f"over max_items {cap}"] += len(kept) - cap
+            kept = kept[:cap]
+        if self.cat.get("fictional"):
+            # A family name shared by several characters ("Simpson") credits none of them.
+            shared = shared_family_names(kept)
+            for rec in kept:
+                for alias in [a for a in rec["aliases_raw"] if normalize_key(a) in shared]:
+                    self._log("family name shared by several characters", rec, alias)
+                rec["aliases_raw"] = [a for a in rec["aliases_raw"] if normalize_key(a) not in shared]
+            for rec, given in given_name_aliases(kept):
+                rec["aliases_raw"].append(given)
+                self.counts["given-name aliases"] += 1
         # Curated aliases claim their keys before any harvested alias can.
         for rec in kept:
             for alias in rec.get("forced_aliases", []):
@@ -582,14 +640,19 @@ class CategoryBuild:
             rec["plural_aliases"] = []
             dropped_keys = rec.get("dropped_alias_keys", set())
             raw = [display_case(clean_label(a)) for a in rec["aliases_raw"]]
+            for a in raw:
+                if a and normalize_key(a) in dropped_keys:
+                    self._log("alias dropped by overrides.yaml", rec, a)
             raw = list(dict.fromkeys(a for a in raw if a and normalize_key(a) not in dropped_keys))
             own_keys = {normalize_key(rec["name"])} | {normalize_key(a) for a in raw}
             forced = [a for a in rec.get("forced_aliases", []) if claimed.get(normalize_key(a)) == id(rec)]
             candidates = []
             for alias in raw:
                 if not alias_ok(alias, rec["name"], raw, all_taxa, self.overrides.allow_codes):
+                    self._log(f"alias rejected by alias_ok (item {rec['name']})", rec, alias)
                     continue
                 if person and not person_alias_ok(alias, rec["name"]):
+                    self._log(f"alias rejected by person_alias_ok (item {rec['name']})", rec, alias)
                     continue
                 singular = singular_of(alias)
                 if singular and normalize_key(singular) in own_keys and normalize_key(singular) != normalize_key(alias):
@@ -606,12 +669,18 @@ class CategoryBuild:
                 owner = claimed.get(key)
                 if owner is not None and owner != id(rec):
                     self.collisions.append((alias, rec["name"], names_by_owner.get(owner, "?")))
+                    self._log(f"alias collision (item {rec['name']}, kept by {names_by_owner.get(owner, '?')})",
+                              rec, alias)
                     continue
                 if owner is None:
                     claimed[key] = id(rec)
                 if alias not in aliases:
                     aliases.append(alias)
                 if len(aliases) >= max_aliases + len(forced):
+                    if self.trace_log is not None:
+                        rest = [*forced, *candidates]
+                        for later in rest[rest.index(alias) + 1:]:
+                            self._log(f"alias over cap (item {rec['name']})", rec, later)
                     break
             # Keep only one spelling per matcher key.
             seen_keys = {normalize_key(rec["name"])}
@@ -644,6 +713,55 @@ class CategoryBuild:
         items = [_to_item(rec) for rec in kept]
         items.sort(key=lambda it: (normalize_key(it["name"]), it["name"], it["id"]))
         return items
+
+
+# Words that open a character's name without being a given name ("Principal Skinner").
+_TITLE_WORDS = {"mr", "mrs", "ms", "miss", "dr", "doctor", "professor", "prof", "captain", "general",
+                "lord", "lady", "sir", "dame", "king", "queen", "prince", "princess", "uncle", "aunt",
+                "grampa", "grandpa", "grandma", "principal", "chief", "superintendent", "reverend",
+                "father", "mother", "sister", "brother", "baby", "little", "big", "old", "young",
+                "officer", "detective", "agent", "count", "baron", "duke", "master", "madame", "saint",
+                "the", "st", "mayor", "judge", "nurse", "coach", "commander", "admiral", "colonel", "major"}
+
+
+def shared_family_names(records: list[dict[str, Any]]) -> set[str]:
+    """Matcher keys of last words that end two or more character names ("Simpson")."""
+    lasts: Counter[str] = Counter()
+    for rec in records:
+        words = rec["name"].split()
+        if len(words) >= 2:
+            lasts[normalize_key(words[-1])] += 1
+    names = {normalize_key(r["name"]) for r in records}
+    return {k for k, n in lasts.items() if n >= 2 and k not in names}
+
+
+def given_name_aliases(records: list[dict[str, Any]]) -> list[tuple[dict[str, Any], str]]:
+    """Given-name aliases for a category of fictional characters (`fictional: true`).
+
+    "Homer" for "Homer Simpson" when no other character's name starts with "Homer"; a shared
+    first word ("Simpson" is a surname anyway, but also two "Abe"s) gives nobody the alias.
+    Titles ("Principal Skinner", "Mr. Burns") are not given names. Returned as (record, alias);
+    the usual alias filters and the category's collision rules still apply.
+    """
+    firsts: dict[str, list[dict[str, Any]]] = {}
+    for rec in records:
+        words = rec["name"].replace("-", " ").split()
+        if len(words) < 2:
+            continue
+        first = words[0].strip(".,'")
+        if len(first) < 3 or not first[:1].isupper() or not first.isalpha() or first.lower() in _TITLE_WORDS:
+            continue
+        firsts.setdefault(normalize_key(first), []).append(rec)
+    out: list[tuple[dict[str, Any], str]] = []
+    for key, recs in firsts.items():
+        if len(recs) == 1:
+            rec = recs[0]
+            # Unique as a first word, and not another character's whole name ("Lisa" vs "Lisa Simpson").
+            owners = [r for r in records if r is not rec and (normalize_key(r["name"]) == key or any(
+                normalize_key(a) == key for a in r["aliases_raw"]))]
+            if not owners:
+                out.append((rec, rec["name"].replace("-", " ").split()[0].strip(".,'")))
+    return out
 
 
 _GROUP_WORDS = {"family", "order", "genus", "subfamily", "suborder", "superfamily", "tribe", "clade", "group"}
@@ -714,9 +832,11 @@ def _to_item(rec: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_category(cat: dict[str, Any], defaults: dict[str, Any], client: wd.SparqlClient,
-                   overrides: Overrides | None = None) -> CategoryBuild:
-    """Run every configured source for one category definition."""
+                   overrides: Overrides | None = None, trace: bool = False) -> CategoryBuild:
+    """Run every configured source for one category definition (``trace`` records every drop)."""
     build = CategoryBuild(cat, defaults, overrides)
+    if trace:
+        build.trace_log = []
     src = cat.get("wikidata")
     if src:
         min_sl = int(src.get("min_sitelinks", defaults.get("min_sitelinks", 10)))

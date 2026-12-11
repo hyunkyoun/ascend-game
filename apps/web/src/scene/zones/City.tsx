@@ -251,7 +251,7 @@ function LifeItem({ l, geo, tone }: { l: Life; geo: SceneGeo; tone: Tone }) {
           className="as-amb as-flicker"
           style={box(geo, l.x, l.y, l.w, l.h, {
             background: l.warm ? tone.lit : '#bfe0ff',
-            animationDuration: `${l.dur}s`,
+            animationDuration: `${(l.dur * 3).toFixed(2)}s`, // keyframes hold 3 cycles
             animationDelay: `${l.delay}s`,
           })}
         />

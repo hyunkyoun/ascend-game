@@ -73,12 +73,23 @@
   /* linear with short ramps rather than steps(): no discrete jumps, so no main-thread recalcs per step */
   animation: as-flicker 8s linear infinite;
 }
+/* baked: 3 cycles per iteration (durations are set x3 inline) */
 @keyframes as-flicker {
-  0%, 40% { opacity: 1; }
-  40.6%, 42% { opacity: 0.12; }
-  42.6%, 44% { opacity: 0.85; }
-  44.6%, 72% { opacity: 0.08; }
-  73%, 100% { opacity: 1; }
+  0%, 13.333% { opacity: 1; }
+  13.533%, 14% { opacity: 0.12; }
+  14.2%, 14.667% { opacity: 0.85; }
+  14.867%, 24% { opacity: 0.08; }
+  24.333%, 33.333% { opacity: 1; }
+  33.333%, 46.667% { opacity: 1; }
+  46.867%, 47.333% { opacity: 0.12; }
+  47.533%, 48% { opacity: 0.85; }
+  48.2%, 57.333% { opacity: 0.08; }
+  57.667%, 66.667% { opacity: 1; }
+  66.667%, 80% { opacity: 1; }
+  80.2%, 80.667% { opacity: 0.12; }
+  80.867%, 81.333% { opacity: 0.85; }
+  81.533%, 90.667% { opacity: 0.08; }
+  91%, 100% { opacity: 1; }
 }
 
 .as-pace {

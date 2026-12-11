@@ -14,9 +14,15 @@
  *   chain  = 1 - clamp01(log(maxChainCommon / T.minMaxChainCommon) / log(4))   few well-known chain options -> hard
  *   pool   = 1 - clamp01(log(commonCount / T.minCommonCount) / log(8))         few well-known items -> hard
  *   tight  = 1 - clamp01(tightDensity)                                          few tight (bonus) steps -> hard
- *   difficulty = 0.45 * chain + 0.30 * pool + 0.25 * tight
+ *   difficulty = 0.45 * chain + 0.30 * pool + 0.25 * tight      (alphabetical: 0.55 / 0.40 / 0.05,
+ *                                                               since tight density barely varies there)
  * So a pair right at the thresholds with no tight steps scores 1; one with 4x the common chain,
  * 8x the common pool and all-tight steps scores 0.
+ *
+ * "Well-known" (maxChainCommon, commonCount) uses item popularity >= DIFFICULTY.commonPopularity,
+ * and popularity is ABSOLUTE (data/build/build_bank.py: log-scaled sitelinks between fixed global
+ * anchors 10 and 200, so 0.5 ~ 46 sitelinks in every category). A big list of obscure items
+ * therefore has few well-known items and scores hard; a familiar list (countries) scores easy.
  *
  * Band: tertiles of difficulty within each axis' playable pairs (lowest third easy, middle medium,
  * top hard), so every axis has pairs in every band. Unplayable pairs get the band their difficulty
@@ -55,13 +61,31 @@ export function isPlayable(stats: DifficultyStats, t: PlayableThresholds): boole
   return stats.maxChainCommon >= t.minMaxChainCommon && stats.maxChain <= t.maxMaxChain && stats.commonCount >= t.minCommonCount;
 }
 
+export interface DifficultyWeights {
+  chain: number;
+  pool: number;
+  tight: number;
+}
+
+/** Default component weights; they sum to 1. */
+export const DEFAULT_WEIGHTS: DifficultyWeights = { chain: 0.45, pool: 0.3, tight: 0.25 };
+
+/**
+ * Per-axis overrides. Alphabetical: nearly every list has adjacent-letter neighbours, so tight
+ * density barely separates categories; its weight goes to the well-known chain and pool.
+ */
+export const AXIS_WEIGHTS: Record<string, DifficultyWeights> = {
+  alphabetical: { chain: 0.55, pool: 0.4, tight: 0.05 },
+};
+
 /** Difficulty in 0..1 (see the file header for the formula). Rounded to 3 decimals. */
-export function difficultyScore(stats: DifficultyStats, t: PlayableThresholds): number {
+export function difficultyScore(stats: DifficultyStats, t: PlayableThresholds, axisId?: string): number {
+  const w = (axisId && AXIS_WEIGHTS[axisId]) || DEFAULT_WEIGHTS;
   const ratio = (value: number, base: number) => (base > 0 ? Math.max(value, 1e-9) / base : Math.max(value, 1));
   const chain = 1 - clamp01(Math.log(ratio(stats.maxChainCommon, t.minMaxChainCommon)) / Math.log(4));
   const pool = 1 - clamp01(Math.log(ratio(stats.commonCount, t.minCommonCount)) / Math.log(8));
   const tight = 1 - clamp01(stats.tightDensity);
-  return Math.round((0.45 * chain + 0.3 * pool + 0.25 * tight) * 1000) / 1000;
+  return Math.round((w.chain * chain + w.pool * pool + w.tight * tight) * 1000) / 1000;
 }
 
 /** Tertile cut points of the playable difficulties: [easyMax, mediumMax]. */
@@ -131,7 +155,7 @@ export function scorePairs(
           categoryId: category.id,
           axisId: axis.id,
           playable: isPlayable(stats, thresholds),
-          difficulty: difficultyScore(stats, thresholds),
+          difficulty: difficultyScore(stats, thresholds, axis.id),
           stats,
         });
       } catch (err) {

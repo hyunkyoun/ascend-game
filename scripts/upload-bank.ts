@@ -1,28 +1,45 @@
 /**
  * Upload the generated category bank (data/out) to Supabase.
  *
- *   npm run upload-bank                 # validate, then upsert categories + answer_lists
+ *   npm run upload-bank                 # validate, then upsert answer_lists + categories
  *   npm run upload-bank -- --dry-run    # validate only and print counts (no network)
  *   npm run upload-bank -- --deactivate-missing   # also set active=false on DB categories not in the bank
+ *   npm run upload-bank -- --activate-new         # new categories without musts start active
  *
  * Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (read from the process env, or from .env at the repo root).
  *
- * Upserts only the bank-owned columns, so admin choices (categories.active) survive re-uploads.
+ * Order: NEW categories are first inserted inactive (answer_lists references them), then the
+ * changed answer lists are upserted, and only then are the category rows upserted (item_count,
+ * fields, tags, active), so a category never goes live pointing at a list that isn't there yet.
+ *
+ * `active` (see resolveActive): a category whose musts failed in the build (categories.json
+ * `musts: "fail"`, also `active: false`) is set inactive. A NEW category starts active only if
+ * its musts passed (or, with --activate-new, if it has no musts). Otherwise the DB value is kept,
+ * so admin choices survive re-uploads.
+ *
+ * Every category row carries the same columns, including `updated_at` (the previous value when
+ * unchanged): supabase-js bulk upserts send the union of all rows' keys and fill missing ones
+ * with NULL, which once wrote updated_at = NULL on unchanged rows.
  * `version` is bumped on categories and answer_lists whose content changed since the last upload.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { CategoryMeta, Item } from '@ascend/engine';
+import { normalize } from '../packages/engine/src/validate/normalize.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CATEGORY_ID_RE = /^[a-z0-9-]+$/;
 const QID_RE = /^Q\d+$/;
 const FIELD_COVERAGE = 0.9;
-const CORE_KEYS = new Set(['id', 'name', 'aliases', 'plurals', 'popularity', 'qid']);
+const CORE_KEYS = new Set(['id', 'name', 'aliases', 'plurals', 'popularity', 'qid', 'sitelinks']);
+export const MIN_YEAR = -3500;
+
+/** CategoryMeta as written by the build: plus the musts outcome and an optional active flag. */
+export type BankCategory = CategoryMeta & { musts?: 'pass' | 'fail'; active?: boolean };
 
 export interface Bank {
-  categories: CategoryMeta[];
+  categories: BankCategory[];
   lists: Map<string, Item[]>;
 }
 
@@ -35,18 +52,38 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((v) => typeof v === 'string');
 }
 
-/** Contract checks for one Item (packages/engine/src/types.ts). Returns problems as strings. */
-export function validateItem(item: unknown, where: string): string[] {
+/**
+ * Contract checks for one Item (packages/engine/src/types.ts), using the engine's own normalize:
+ * names and aliases must not normalize to nothing, an alias must not equal the name (or another
+ * alias) after normalization, and years must be integers between MIN_YEAR and the current year.
+ * Returns problems as strings.
+ */
+export function validateItem(item: unknown, where: string, currentYear = new Date().getUTCFullYear()): string[] {
   const problems: string[] = [];
   if (typeof item !== 'object' || item === null || Array.isArray(item)) return [`${where}: not an object`];
   const it = item as Record<string, unknown>;
   if (typeof it.id !== 'string' || it.id.length === 0) problems.push(`${where}: id must be a non-empty string`);
   if (typeof it.name !== 'string' || it.name.trim().length === 0) problems.push(`${where}: name must be a non-empty string`);
+  else if (normalize(it.name) === '') problems.push(`${where}: name "${it.name}" normalizes to nothing`);
   if (!isStringArray(it.aliases)) problems.push(`${where}: aliases must be string[]`);
-  else if (it.aliases.some((a) => a.trim().length === 0)) problems.push(`${where}: empty alias`);
+  else {
+    const nameKey = typeof it.name === 'string' ? normalize(it.name) : '';
+    const seen = new Set<string>();
+    for (const alias of it.aliases) {
+      const key = normalize(alias);
+      if (alias.trim().length === 0 || key === '') problems.push(`${where}: alias "${alias}" normalizes to nothing`);
+      else if (key === nameKey) problems.push(`${where}: alias "${alias}" equals the name after normalization`);
+      else if (seen.has(key)) problems.push(`${where}: duplicate alias "${alias}" after normalization`);
+      seen.add(key);
+    }
+  }
   if (it.plurals !== undefined && !isStringArray(it.plurals)) problems.push(`${where}: plurals must be string[]`);
   if (it.year !== undefined && !(typeof it.year === 'number' && Number.isInteger(it.year)))
     problems.push(`${where}: year must be an integer`);
+  else if (typeof it.year === 'number' && (it.year > currentYear || it.year < MIN_YEAR))
+    problems.push(`${where}: year ${it.year} outside ${MIN_YEAR}..${currentYear}`);
+  if (it.sitelinks !== undefined && !(typeof it.sitelinks === 'number' && Number.isInteger(it.sitelinks) && it.sitelinks >= 0))
+    problems.push(`${where}: sitelinks must be a non-negative integer`);
   if (
     it.popularity !== undefined &&
     !(typeof it.popularity === 'number' && it.popularity >= 0 && it.popularity <= 1)
@@ -70,6 +107,8 @@ export function validateCategory(meta: unknown, items: Item[] | undefined): Vali
     errors.push(`${id}: item_count must be a non-negative integer`);
   if (!isStringArray(m.available_fields)) errors.push(`${id}: available_fields must be string[]`);
   if (!isStringArray(m.tags)) errors.push(`${id}: tags must be string[]`);
+  if (m.musts !== undefined && m.musts !== 'pass' && m.musts !== 'fail') errors.push(`${id}: musts must be "pass" or "fail"`);
+  if (m.active !== undefined && typeof m.active !== 'boolean') errors.push(`${id}: active must be a boolean`);
   if (!items) {
     errors.push(`${id}: answer list file is missing`);
     return { errors, warnings };
@@ -89,9 +128,10 @@ export function validateCategory(meta: unknown, items: Item[] | undefined): Vali
       ids.add(item.id);
     }
     if (typeof item?.name === 'string') {
-      const key = item.name.toLowerCase();
+      // Two items with the same matcher key are indistinguishable to players.
+      const key = normalize(item.name);
       const prev = names.get(key);
-      if (prev) warnings.push(`${id}: duplicate name "${item.name}" (${prev}, ${item.id})`);
+      if (prev) errors.push(`${id}: duplicate name "${item.name}" after normalization (${prev}, ${item.id})`);
       names.set(key, item.id);
     }
     for (const key of Object.keys(item ?? {})) {
@@ -111,7 +151,7 @@ export function validateCategory(meta: unknown, items: Item[] | undefined): Vali
 export function readBank(dir: string): Bank {
   const categoriesPath = join(dir, 'categories.json');
   if (!existsSync(categoriesPath)) throw new Error(`${categoriesPath} not found; run data/build/build_bank.py first`);
-  const categories = JSON.parse(readFileSync(categoriesPath, 'utf8')) as CategoryMeta[];
+  const categories = JSON.parse(readFileSync(categoriesPath, 'utf8')) as BankCategory[];
   if (!Array.isArray(categories)) throw new Error('categories.json must be an array');
   const lists = new Map<string, Item[]>();
   for (const meta of categories) {
@@ -186,7 +226,73 @@ async function withRetry<T>(label: string, fn: () => Promise<T>, attempts = 4): 
   }
 }
 
-async function upload(bank: Bank, deactivateMissing: boolean): Promise<void> {
+export interface ExistingCategory {
+  version: number;
+  active: boolean;
+  updated_at: string | null;
+  /** canonicalJson of the bank-owned columns (id, name, item_count, available_fields, tags). */
+  json: string;
+}
+
+export interface CategoryRow {
+  id: string;
+  name: string;
+  item_count: number;
+  available_fields: string[];
+  tags: string[];
+  active: boolean;
+  version: number;
+  updated_at: string;
+  changed: boolean;
+}
+
+/**
+ * The `active` value to upload: musts failed -> false; new category -> true only if its musts
+ * passed (or it has none and `activateNew`); existing category -> keep the DB value.
+ */
+export function resolveActive(meta: BankCategory, prev: ExistingCategory | undefined, activateNew = false): boolean {
+  if (meta.musts === 'fail' || meta.active === false) return false;
+  if (!prev) return meta.musts === 'pass' || activateNew;
+  return prev.active;
+}
+
+/** Category rows with identical keys: version bumped and updated_at = now only when something changed. */
+export function planCategoryRows(
+  categories: BankCategory[],
+  existing: Map<string, ExistingCategory>,
+  now: string,
+  activateNew = false,
+): CategoryRow[] {
+  return categories.map((meta) => {
+    const base = { id: meta.id, name: meta.name, item_count: meta.item_count, available_fields: meta.available_fields, tags: meta.tags };
+    const prev = existing.get(meta.id);
+    const active = resolveActive(meta, prev, activateNew);
+    const contentChanged = !prev || prev.json !== canonicalJson(base);
+    const changed = contentChanged || prev.active !== active;
+    return {
+      ...base,
+      active,
+      version: prev ? prev.version + (contentChanged ? 1 : 0) : 1,
+      updated_at: changed || !prev.updated_at ? now : prev.updated_at,
+      changed,
+    };
+  });
+}
+
+export function planListRows(
+  bank: Bank,
+  existing: Map<string, { version: number; json: string }>,
+  now: string,
+): { category_id: string; items: Item[]; version: number; updated_at: string; changed: boolean }[] {
+  return bank.categories.map((meta) => {
+    const items = bank.lists.get(meta.id) ?? [];
+    const prev = existing.get(meta.id);
+    const changed = !prev || prev.json !== canonicalJson(items);
+    return { category_id: meta.id, items, version: prev ? prev.version + (changed ? 1 : 0) : 1, updated_at: now, changed };
+  });
+}
+
+async function upload(bank: Bank, deactivateMissing: boolean, options: { activateNew: boolean }): Promise<void> {
   loadDotEnv();
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -206,45 +312,39 @@ async function upload(bank: Bank, deactivateMissing: boolean): Promise<void> {
     for (const row of data ?? []) existingLists.set(row.category_id as string, { version: row.version as number, json: canonicalJson(row.items) });
     if (!data || data.length < pageSize) break;
   }
-  const existingCats = new Map<string, { version: number; json: string }>();
+  const existingCats = new Map<string, ExistingCategory>();
   {
     const res = await withRetry('read categories', async () => {
-      const r = await db.from('categories').select('id, name, item_count, available_fields, tags, version');
+      const r = await db.from('categories').select('id, name, item_count, available_fields, tags, version, active, updated_at');
       if (r.error) throw new Error(r.error.message);
       return r;
     });
     for (const row of res.data ?? []) {
-      const { version, ...rest } = row as Record<string, unknown> & { version: number };
-      existingCats.set(rest.id as string, { version, json: canonicalJson(rest) });
+      const { version, active, updated_at, ...rest } = row as Record<string, unknown> & {
+        version: number;
+        active: boolean;
+        updated_at: string | null;
+      };
+      existingCats.set(rest.id as string, { version, active, updated_at, json: canonicalJson(rest) });
     }
   }
 
   const now = new Date().toISOString();
-  const categoryRows = bank.categories.map((meta) => {
-    const base = { id: meta.id, name: meta.name, item_count: meta.item_count, available_fields: meta.available_fields, tags: meta.tags };
-    const prev = existingCats.get(meta.id);
-    const changed = !prev || prev.json !== canonicalJson(base);
-    return { ...base, version: prev ? prev.version + (changed ? 1 : 0) : 1, updated_at: changed ? now : undefined, changed };
-  });
-  const listRows = bank.categories.map((meta) => {
-    const items = bank.lists.get(meta.id) ?? [];
-    const prev = existingLists.get(meta.id);
-    const changed = !prev || prev.json !== canonicalJson(items);
-    return { category_id: meta.id, items, version: prev ? prev.version + (changed ? 1 : 0) : 1, updated_at: changed ? now : undefined, changed };
-  });
+  const categoryRows = planCategoryRows(bank.categories, existingCats, now, options.activateNew);
+  const listRows = planListRows(bank, existingLists, now);
+  const strip = <T extends { changed: boolean }>(rows: T[]) => rows.map(({ changed: _changed, ...rest }) => rest);
 
-  const strip = <T extends { changed: boolean; updated_at?: string }>(rows: T[]) =>
-    rows.map(({ changed: _changed, updated_at, ...rest }) => (updated_at ? { ...rest, updated_at } : rest));
-
-  const catBatches = batchRows(strip(categoryRows), 200, 2_000_000);
-  for (const [i, batch] of catBatches.entries()) {
-    await withRetry(`categories batch ${i + 1}`, async () => {
-      const { error } = await db.from('categories').upsert(batch, { onConflict: 'id' });
+  // 1. New categories exist (inactive) before their answer lists reference them.
+  const fresh = categoryRows.filter((r) => !existingCats.has(r.id)).map((r) => ({ ...strip([r])[0]!, active: false }));
+  for (const [i, batch] of batchRows(fresh, 200, 2_000_000).entries()) {
+    await withRetry(`new categories batch ${i + 1}`, async () => {
+      const { error } = await db.from('categories').insert(batch);
       if (error) throw new Error(error.message);
     });
   }
-  console.log(`categories: upserted ${categoryRows.length} (${categoryRows.filter((r) => r.changed).length} new or changed)`);
+  if (fresh.length > 0) console.log(`categories: inserted ${fresh.length} new (inactive until their lists are in)`);
 
+  // 2. Answer lists.
   const changedLists = listRows.filter((r) => r.changed);
   const listBatches = batchRows(strip(changedLists), 50, 4_000_000);
   for (const [i, batch] of listBatches.entries()) {
@@ -255,6 +355,20 @@ async function upload(bank: Bank, deactivateMissing: boolean): Promise<void> {
     console.log(`  answer_lists batch ${i + 1}/${listBatches.length}: ${batch.length} rows`);
   }
   console.log(`answer_lists: ${changedLists.length} new or changed, ${listRows.length - changedLists.length} unchanged`);
+
+  // 3. Category rows (metadata and active flag); every row carries the same columns.
+  const catBatches = batchRows(strip(categoryRows), 200, 2_000_000);
+  for (const [i, batch] of catBatches.entries()) {
+    await withRetry(`categories batch ${i + 1}`, async () => {
+      const { error } = await db.from('categories').upsert(batch, { onConflict: 'id' });
+      if (error) throw new Error(error.message);
+    });
+  }
+  const inactive = categoryRows.filter((r) => !r.active).map((r) => r.id);
+  console.log(
+    `categories: upserted ${categoryRows.length} (${categoryRows.filter((r) => r.changed).length} new or changed, ` +
+      `${inactive.length} inactive${inactive.length ? ': ' + inactive.slice(0, 30).join(', ') : ''})`,
+  );
 
   if (deactivateMissing) {
     const bankIds = new Set(bank.categories.map((c) => c.id));
@@ -303,7 +417,7 @@ async function main(argv: string[]): Promise<number> {
     console.log('dry run: validation passed, nothing uploaded');
     return 0;
   }
-  await upload(bank, deactivateMissing);
+  await upload(bank, deactivateMissing, { activateNew: argv.includes('--activate-new') });
   return 0;
 }
 

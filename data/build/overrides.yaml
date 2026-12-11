@@ -134,7 +134,18 @@ items:
     drop_aliases: [Mr Green, Colonel Warden, Mr. Green]
   Q9696:  # John F. Kennedy
     add_aliases: [JFK, Kennedy]
-  Q8007:  # Franklin D. Roosevelt
-    add_aliases: [FDR]
   Q9640:  # Lyndon B. Johnson
     add_aliases: [LBJ]
+
+  # ------------------------------------------------------------------ animals
+  Q40171:  # Neanderthal (an extinct human species, not an "animal" answer)
+    drop: true
+    categories: [animals, mammals, primates]
+  Q25222:  # Strigiformes (its only common-name alias is "owl order")
+    name: Owl
+  wn:peafowl.n.01:
+    add_aliases: [Peacock, Peahen]
+  Q281460:  # Pipe organ
+    add_aliases: [Organ]
+  Q8007:  # Franklin Delano Roosevelt
+    add_aliases: [FDR, Franklin D. Roosevelt, Franklin Roosevelt]

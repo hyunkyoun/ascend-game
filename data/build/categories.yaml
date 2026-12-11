@@ -8,12 +8,15 @@
 #     taxon: Qxx            descendants in the parent-taxon tree (wdt:P171+)
 #     where: |              raw SPARQL pattern binding ?item
 #     extra: |              extra constraints appended to the pattern
+#     exclude: [Qxx, ..]    drop these items
+#     exclude_class: [Qxx]  drop instances/subclasses of these classes
 #     min_sitelinks: N      drop items with fewer Wikipedia/Wikimedia sitelinks (default below)
 #   wordnet:
 #     synset: x.n.01        hyponym closure supplies members/aliases
 #     mode: members|aliases members (default) adds unmatched synsets as items; aliases only enriches
 #     exclude: [..]         subtrees to skip
-#     min_sitelinks: N      drop WordNet-only items whose same-label Wikidata item has fewer sitelinks
+#     min_sitelinks: N      drop WordNet-only items whose Wikidata item (P8814, else same label) has fewer sitelinks
+#     add_synsets: [..]     extra synsets (no hyponyms) that belong here but sit elsewhere in WordNet
 #   fields: {name: [props]} year: earliest year of the first date property present;
 #                           *_m / *_km / *_km2: quantities converted to metres / km / km2;
 #                           anything else: largest numeric value (population, atomic_number)
@@ -1119,6 +1122,7 @@ categories:
     plurals: always
     wordnet:
       synset: edible_fruit.n.01
+      add_synsets: [coconut.n.02, tomato.n.01, avocado.n.01, olive.n.04]
       min_sitelinks: 8
 
   - id: vegetables
@@ -1127,6 +1131,7 @@ categories:
     plurals: always
     wordnet:
       synset: vegetable.n.01
+      add_synsets: [garlic.n.02, corn.n.03, ginger.n.03]
       min_sitelinks: 8
 
   - id: nuts-and-seeds
@@ -1560,11 +1565,19 @@ categories:
     tags: [music, words]
     plurals: always
     wikidata:
+      # Instrument kinds are subclasses (P279) of musical instrument, not instances; instances
+      # are individual objects, software and brands. Voices, audio gear and the abstract
+      # families (wind/brass/string instrument, idiophone...) are excluded by hand.
       class: Q34379
-      min_sitelinks: 25
+      path: wdt:P279+
+      min_sitelinks: 40
+      exclude: [Q46384, Q570, Q23856, Q131765, Q1798603, Q116434, Q133163, Q30903, Q173453, Q186819,
+        Q27914, Q52954, Q27911, Q180744, Q201898, Q31687, Q181247, Q186506, Q37137, Q29279406, Q213608,
+        Q326426, Q12639, Q192096, Q7112808, Q212892, Q659216, Q205234, Q208173, Q216217, Q646683,
+        Q864184, Q798062, Q223166]
     wordnet:
       synset: musical_instrument.n.01
-      min_sitelinks: 10
+      mode: aliases
 
   - id: sports-equipment
     name: Sports equipment

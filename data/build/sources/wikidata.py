@@ -262,6 +262,12 @@ def membership_pattern(src: dict[str, Any]) -> str:
         parts.append(src["extra"].strip())
     if not parts:
         raise ValueError("wikidata source needs class, taxon or where")
+    if src.get("exclude"):
+        parts.append("FILTER(?item NOT IN (" + ", ".join(f"wd:{q}" for q in src["exclude"]) + "))")
+    if src.get("exclude_class"):
+        # Drop items that are instances or subclasses of these classes (people, companies, ...).
+        values = " ".join(f"wd:{q}" for q in src["exclude_class"])
+        parts.append(f"FILTER NOT EXISTS {{ VALUES ?xcls {{ {values} }} ?item wdt:P31/wdt:P279* ?xcls . }}")
     return "\n  ".join(parts)
 
 

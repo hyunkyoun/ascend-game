@@ -189,19 +189,74 @@ def names_other_concept(lemma: str, synset_name: str) -> bool:
     amber-colour synset) means a different thing to players and must not become an alias here."""
     wn = _wn()
     key = lemma.strip().lower().replace(" ", "_")
+    try:
+        own_lex = wn.synset(synset_name).lexname()
+    except Exception:
+        own_lex = ""
     for synset in wn.synsets(key, pos="n"):
         if synset.name() == synset_name:
+            continue
+        # The plant and the food (garlic.n.01 / garlic.n.02) are the same thing to players.
+        if {own_lex, synset.lexname()} <= {"noun.plant", "noun.food"}:
             continue
         if synset.lemma_names()[0].lower() == key:
             return True
     return False
 
 
+_NATURAL_LEXNAMES = {"noun.plant", "noun.food", "noun.animal"}
+_PLANT_FOOD = {"noun.plant", "noun.food"}
+
+
+def is_natural(synset_name: str) -> bool:
+    """True for plant, food and animal senses."""
+    try:
+        return _wn().synset(synset_name).lexname() in _NATURAL_LEXNAMES
+    except Exception:
+        return False
+
+
+@lru_cache(maxsize=None)
+def sibling_wn31_ids(synset_name: str) -> tuple[str, ...]:
+    """WordNet 3.1 ids of the other plant/food senses headed by the same word: garlic as
+    food (garlic.n.02) -> garlic the plant (garlic.n.01), whose Wikidata item carries P8814.
+    Empty unless `synset_name` is itself a plant/food sense (animal senses of one word are often
+    different animals: the peacock bird and the peacock butterfly)."""
+    wn = _wn()
+    try:
+        synset = wn.synset(synset_name)
+    except Exception:
+        return ()
+    if synset.lexname() not in _PLANT_FOOD:
+        return ()
+    head = synset.lemma_names()[0]
+    out = []
+    for other in wn.synsets(head, pos="n"):
+        if other == synset or other.lexname() not in _PLANT_FOOD:
+            continue
+        if other.lemma_names()[0].lower() != head.lower():
+            continue
+        wid = wn31_id(other.name())
+        if wid:
+            out.append(wid)
+    return tuple(out)
+
+
 @lru_cache(maxsize=None)
 def is_primary_sense(lemma: str, synset_name: str) -> bool:
     """True if `synset_name` is the most frequent noun sense of `lemma` (WordNet sense order)."""
-    synsets = _wn().synsets(lemma.strip().replace(" ", "_"), pos="n")
-    return bool(synsets) and synsets[0].name() == synset_name
+    wn = _wn()
+    synsets = wn.synsets(lemma.strip().replace(" ", "_"), pos="n")
+    if not synsets:
+        return False
+    if synsets[0].name() == synset_name:
+        return True
+    # Primary sense is the plant and this is the food (or vice versa): same thing.
+    try:
+        own_lex = wn.synset(synset_name).lexname()
+    except Exception:
+        return False
+    return {own_lex, synsets[0].lexname()} <= {"noun.plant", "noun.food"}
 
 
 @lru_cache(maxsize=1)

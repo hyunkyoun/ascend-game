@@ -91,6 +91,9 @@ MAX_MUSTS_MISSED = 2
 POP_LO = 10  # sitelinks at popularity 0
 POP_HI = 200  # sitelinks at popularity 1
 WORDNET_COUNT_SITELINKS = 50  # stand-in sitelinks for unmapped WordNet words seen in SemCor (count >= 2)
+# Taxon ranks (P105) too broad to be an answer: class, subclass, superclass, phylum, subphylum,
+# kingdom, superorder, magnorder. Dropped from taxon categories unless `keep_high_ranks: true`.
+HIGH_TAXON_RANKS = {"Q37517", "Q5867051", "Q3504061", "Q38348", "Q1153785", "Q36732", "Q5868144", "Q6054237"}
 CURRENT_YEAR = datetime.date.today().year
 MIN_YEAR = -3500  # older years are only kept in categories marked `prehistory: true`
 CORE_KEYS = ("id", "name", "aliases", "plurals", "popularity", "qid", "sitelinks")
@@ -224,9 +227,15 @@ class CategoryBuild:
         wn31: dict[str, list[str]] = {}
         if self.cat.get("wordnet"):
             wn31 = wd.fetch_values(client, src, min_sl, ["P8814"], literal=True)
+        ranks: dict[str, list[str]] = {}
+        if "taxon" in src and not self.cat.get("keep_high_ranks"):
+            ranks = wd.fetch_values(client, src, min_sl, ["P105"])
         existing = {r.get("qid") for r in self.records}
         for qid in sorted(members, key=_qid_sort):
             if qid in existing:
+                continue
+            if set(ranks.get(qid, [])) & HIGH_TAXON_RANKS:
+                self.drops["taxon rank class or above"] += 1  # "Bird" (Aves), "Mammal" (Mammalia)
                 continue
             m = members[qid]
             taxon_names = set(m.get("taxon_names", []))
@@ -245,6 +254,15 @@ class CategoryBuild:
                 "origin": origin,
                 "wn31": set(wn31.get(qid, [])),
             }
+            if rec["scientific_label"]:
+                common = _common_name(m["aliases"], taxon_names)
+                if common:
+                    # "Felidae" (aliases: cat, cat family, felid) is the answer "Cat".
+                    rec["aliases_raw"].append(rec["label"])
+                    rec["label"] = common
+                    rec["common"] = common == common.lower()
+                    rec["scientific_label"] = False
+                    self.counts["taxon renamed to common name"] += 1
             self.records.append(rec)
 
     def _person_aliases(self, label: str, surnames: list[str]) -> list[str]:
@@ -268,9 +286,12 @@ class CategoryBuild:
     def _wordnet_aliases(self, member: wnet.WordNetMember) -> list[str]:
         """The synset's lemmas, minus secondary lemmas that head another synset (a different
         concept: "hedgehog" in the porcupine synset, "gold" in the amber colour synset)."""
-        out = [member.names[0]]
-        for name in member.names[1:]:
-            if wnet.names_other_concept(name, member.synset):
+        out = []
+        for i, name in enumerate(member.names):
+            # Even the first lemma goes when its everyday sense is something else: kettle.n.04 is
+            # "kettle, kettledrum, timpani", but a "kettle" is a pot, so the item is "Kettledrum".
+            if wnet.names_other_concept(name, member.synset) and (
+                    i > 0 or not wnet.is_primary_sense(name, member.synset)):
                 self.drops["wordnet lemma naming another concept"] += 1
                 continue
             out.append(name)
@@ -287,6 +308,14 @@ class CategoryBuild:
         wn_members = wnet.members(src["synset"], exclude=src.get("exclude"), max_depth=src.get("max_depth"),
                                   include_root=src.get("include_root", False),
                                   leaves_only=src.get("leaves_only", False))
+        # Synsets that belong to the category but sit elsewhere in WordNet (garlic is a
+        # "flavorer", not a vegetable; the tomato is filed as a vegetable, not a fruit).
+        seen = {m.synset for m in wn_members}
+        for extra in src.get("add_synsets", []):
+            for m in wnet.members(extra, include_root=True, max_depth=0):
+                if m.synset not in seen:
+                    wn_members.append(m)
+                    seen.add(m.synset)
         self.counts["wordnet_raw"] += len(wn_members)
         index = self._key_index()
         by_wn31: dict[str, int] = {}
@@ -299,24 +328,24 @@ class CategoryBuild:
             hit = by_wn31.get(wid) if wid else None
             if hit is not None:
                 self.counts["wordnet_merged_p8814"] += 1
-            else:
-                cand = index.get(normalize_key(member.names[0]))
+            elif names and names[0] == member.names[0]:
+                cand = index.get(normalize_key(names[0]))
                 if cand is not None and not self.records[cand].get("wn31"):
                     hit = cand
                     self.counts["wordnet_merged_label"] += 1
             if hit is not None:
                 rec = self.records[hit]
-                if rec.get("scientific_label"):
+                if rec.get("scientific_label") and names:
                     # A taxon labelled "Erinaceus europaeus" is shown under WordNet's common name.
                     rec["aliases_raw"].append(rec["label"])
-                    rec["label"] = member.names[0]
+                    rec["label"] = names[0]
                     rec["common"] = member.common
                     rec["scientific_label"] = False
                 rec["aliases_raw"].extend(names)
                 rec.setdefault("synsets", []).append(member.synset)
                 self.counts["wordnet_merged"] += 1
                 continue
-            if mode != "members":
+            if mode != "members" or not names:
                 continue
             rec = {
                 "id": f"wn:{member.synset}",
@@ -414,22 +443,33 @@ class CategoryBuild:
         targets = [r for r in self.records if r["qid"] is None]
         if not targets:
             return
-        by_wid = wd.lookup_wordnet_ids(client, sorted({w for r in targets for w in r.get("wn31", ())}))
+        for rec in targets:
+            # Own synset first; then the plant/food/animal senses of the same headword
+            # (garlic the food -> garlic the plant), which is where Wikidata puts P8814.
+            rec["wn31_lookup"] = list(rec.get("wn31", ())) + [
+                w for s in rec.get("synsets", []) for w in wnet.sibling_wn31_ids(s)]
+        by_wid = wd.lookup_wordnet_ids(client, sorted({w for r in targets for w in r["wn31_lookup"]}))
         unresolved = []
         for rec in targets:
-            found = [hit for w in rec.get("wn31", ()) for hit in by_wid.get(w, [])]
+            found = [hit for w in rec["wn31_lookup"] for hit in by_wid.get(w, [])]
             if found:
                 best = max(found, key=lambda kv: kv[1])
                 rec["sitelinks"], rec["lookup_qid"] = best[1], best[0]
                 self.counts["wordnet_popularity_p8814"] += 1
-            elif any(wnet.is_primary_sense(clean_label(rec["label"]), s) for s in rec.get("synsets", [])):
+            if rec["sitelinks"] >= POP_LO:
+                continue
+            # Same-label lookup only for ordinary lowercase words, in their primary sense or as a
+            # plant/food; capitalized cultivar names ("Empire", "Delicious") would hit unrelated items.
+            label = clean_label(rec["label"])
+            if rec["common"] and any(wnet.is_primary_sense(label, s) or wnet.is_natural(s)
+                                     for s in rec.get("synsets", [])):
                 unresolved.append(rec)
         if unresolved:
             names = sorted({clean_label(r["label"]) for r in unresolved})
             hits = wd.lookup_labels(client, names, None, min_sitelinks=1)
             for rec in unresolved:
                 found = hits.get(clean_label(rec["label"]))
-                if found:
+                if found and found[0][1] > rec["sitelinks"]:
                     rec["sitelinks"], rec["lookup_qid"] = found[0][1], found[0][0]
                     self.counts["wordnet_popularity_label"] += 1
         wn_src = self.cat.get("wordnet") or {}
@@ -589,6 +629,29 @@ class CategoryBuild:
         items = [_to_item(rec) for rec in kept]
         items.sort(key=lambda it: (normalize_key(it["name"]), it["name"], it["id"]))
         return items
+
+
+_GROUP_WORDS = {"family", "order", "genus", "subfamily", "suborder", "superfamily", "tribe", "clade", "group"}
+
+
+def _common_name(aliases: list[str], taxon_names: set[str]) -> str | None:
+    """Best common name among a taxon's aliases: not scientific, not plural, no "family"/"order",
+    at most 3 words; ordinary English nouns and fewer words first, then shorter."""
+    options = []
+    for alias in aliases:
+        text = clean_label(alias)
+        words = text.split()
+        if not words or len(words) > 3 or not is_typeable(text):
+            continue
+        if text.lower() in taxon_names or words[-1].lower() in _GROUP_WORDS:
+            continue
+        if any(ch.isdigit() for ch in text) or (len(words) == 1 and singular_of(text)):
+            continue
+        if len(words) == 2 and words[1][:1].islower() and words[0][:1].isupper() and words[0].lower() in {
+                t.split()[0] for t in taxon_names}:
+            continue  # binomial
+        options.append(((not wnet.is_common_noun(words[-1].lower())), len(words), len(text), text.lower(), text))
+    return min(options)[-1] if options else None
 
 
 def _alias_rank(alias: str, name_words: set[str], person: bool) -> tuple:

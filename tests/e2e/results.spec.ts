@@ -2,7 +2,7 @@
  * Results screen (guest): score, altitude, best combo, full chain, spoiler-free copy text,
  * guest account prompts. Puzzle #7 (Alphabetical · Animals), clock paused.
  */
-import { expect, expectedPoints, openToday, play, runOutClock, startRun, test } from './helpers.ts';
+import { advance, expect, expectedPoints, openToday, play, runOutClock, startRun, test } from './helpers.ts';
 
 const CHAIN = ['Aardvark', 'Alligator', 'Bear', 'Beaver', 'Dolphin'];
 
@@ -10,7 +10,7 @@ test('results show score, altitude, best combo and the whole chain', async ({ pa
   await openToday(page, { day: 7 });
   await startRun(page);
   for (const a of CHAIN) {
-    await page.clock.runFor(4_000); // never fast, to keep the arithmetic simple
+    await advance(page, 4_000); // never fast, to keep the arithmetic simple
     await play(page, a);
   }
   await runOutClock(page);
@@ -55,7 +55,7 @@ test('"Copy result" copies a spoiler-free summary', async ({ page, context, base
   await openToday(page, { day: 7 });
   await startRun(page);
   for (const a of CHAIN) {
-    await page.clock.runFor(4_000);
+    await advance(page, 4_000);
     await play(page, a);
   }
   await runOutClock(page);

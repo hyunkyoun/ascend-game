@@ -75,7 +75,7 @@ export async function openAt(page: Page, opts: OpenOptions = {}): Promise<Date> 
 /** Opens today's puzzle and waits for the pre-run screen. */
 export async function openToday(page: Page, opts: OpenOptions = {}): Promise<void> {
   await openAt(page, opts);
-  await expect(page.getByTestId('start-button')).toBeVisible();
+  await expect(page.getByTestId('start-button')).toBeVisible({ timeout: CLOCK_EXPECT_TIMEOUT });
 }
 
 export const gameScreen = (page: Page) => page.getByTestId('game-screen');
@@ -84,8 +84,8 @@ export const answerInput = (page: Page) => page.getByTestId('answer-input');
 /** Presses Start and waits until the run is live. */
 export async function startRun(page: Page): Promise<void> {
   await page.getByTestId('start-button').click();
-  await expect(gameScreen(page)).toHaveAttribute('data-status', 'running');
-  await expect(answerInput(page)).toBeEnabled();
+  await expect(gameScreen(page)).toHaveAttribute('data-status', 'running', { timeout: CLOCK_EXPECT_TIMEOUT });
+  await expect(answerInput(page)).toBeEnabled({ timeout: CLOCK_EXPECT_TIMEOUT });
 }
 
 /** Types an answer and submits it with Enter (the input keeps focus, like a real player). */
@@ -93,7 +93,7 @@ export async function play(page: Page, answer: string): Promise<void> {
   const input = answerInput(page);
   await input.fill(answer);
   await input.press('Enter');
-  await expect(input).toHaveValue('');
+  await expect(input).toHaveValue('', { timeout: CLOCK_EXPECT_TIMEOUT });
 }
 
 /** The timer as a number of seconds ("24" -> 24, "4.3" -> 4.3). */
@@ -108,6 +108,21 @@ export async function readTimer(page: Page): Promise<number> {
 export const FRAME_MS = 20;
 
 /**
+ * Timeout for expectations that wait on the fake clock or on app work it triggers. Generous on
+ * purpose: on a loaded machine (other browsers, builds) the page can lag well behind the test.
+ */
+export const CLOCK_EXPECT_TIMEOUT = 15_000;
+
+/**
+ * Jumps the fake clock forward by exactly `ms`. Uses clock.fastForward (due timers fire at most
+ * once) rather than runFor, which would execute every animation frame in between: thousands of
+ * frames of scene animation per call, which starves the page on a busy machine.
+ */
+export async function advance(page: Page, ms: number): Promise<void> {
+  await page.clock.fastForward(ms);
+}
+
+/**
  * Checks the timer text. The timer is painted from requestAnimationFrame, which (with a paused
  * fake clock) only fires when time moves, so this advances the clock by one frame (FRAME_MS)
  * first. Tests keep the clock half a second off whole seconds so the frame never changes the
@@ -115,7 +130,7 @@ export const FRAME_MS = 20;
  */
 export async function expectTimer(page: Page, text: string | RegExp): Promise<void> {
   await page.clock.runFor(FRAME_MS);
-  await expect(page.getByTestId('timer')).toHaveText(text);
+  await expect(page.getByTestId('timer')).toHaveText(text, { timeout: CLOCK_EXPECT_TIMEOUT });
 }
 
 /** Parses "1,234" style numbers. */
@@ -141,26 +156,33 @@ export async function expectPopups(page: Page, include: string[], exclude: strin
       const texts = await popupTexts(page);
       const ok = include.every((t) => texts.includes(t)) && !texts.some((t) => exclude.some((p) => t.startsWith(p)));
       return ok ? 'ok' : texts;
-    }, { message: `popups should include ${JSON.stringify(include)} and nothing starting with ${JSON.stringify(exclude)}` })
+    }, {
+      message: `popups should include ${JSON.stringify(include)} and nothing starting with ${JSON.stringify(exclude)}`,
+      timeout: CLOCK_EXPECT_TIMEOUT,
+    })
     .toBe('ok');
 }
 
 /** Score in the HUD, formatted like the app ("1,234"). Retries. */
 export async function expectScore(page: Page, score: number): Promise<void> {
-  await expect(page.getByTestId('score')).toHaveText(score.toLocaleString('en-US'));
+  await expect(page.getByTestId('score')).toHaveText(score.toLocaleString('en-US'), { timeout: CLOCK_EXPECT_TIMEOUT });
 }
 
-/** In 'paused' mode: lets the clock run out, then waits for the results screen. */
-export async function runOutClock(page: Page): Promise<void> {
-  // Advance in 5s steps (the run can have any amount of time banked).
-  for (let i = 0; i < 100; i++) {
-    if ((await gameScreen(page).getAttribute('data-status')) === 'ended') break;
-    await page.clock.runFor(5_000);
-  }
+/**
+ * Lets the run's clock run out and waits for the results screen. Works in both clock modes and
+ * never depends on real time passing: it keeps jumping the fake clock until the run has ended
+ * (the run can have any amount of time banked) and the results, which slide in after a short
+ * setTimeout beat, are on screen.
+ */
+export async function runOutClock(page: Page, firstJumpMs = 5_000): Promise<void> {
+  const results = page.getByTestId('results-screen');
+  await advance(page, firstJumpMs);
+  await expect(async () => {
+    if (await results.isVisible()) return;
+    await advance(page, 10_000);
+    await expect(results).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: CLOCK_EXPECT_TIMEOUT * 2 });
   await expect(gameScreen(page)).toHaveAttribute('data-status', 'ended');
-  // The results slide in after a short beat.
-  await page.clock.runFor(2_000);
-  await expect(page.getByTestId('results-screen')).toBeVisible();
 }
 
 /** The focused element's data-testid (document.activeElement). */

@@ -1,9 +1,11 @@
 /**
  * Core run rules: hidden category, timer, accept/reject feedback, scoring and popups, focus.
- * Puzzle #7 (2026-12-07): Alphabetical · Animals. Clock paused: time only moves via runFor().
+ * Puzzle #7 (2026-12-07): Alphabetical · Animals. Clock paused: time only moves via advance()
+ * (clock.fastForward) and the one-frame runFor() inside expectTimer.
  */
 import {
   activeTestId,
+  advance,
   answerInput,
   expect,
   expectedPoints,
@@ -11,6 +13,7 @@ import {
   expectRejected,
   expectScore,
   expectTimer,
+  FRAME_MS,
   gameScreen,
   openToday,
   play,
@@ -48,12 +51,13 @@ test('category stays hidden until Start, then the run begins with the input focu
 });
 
 test('timer: starts at 20s, +5s per correct answer, -1s per wrong one, no cap, ends at 0', async ({ page }) => {
+  test.slow(); // many steps, each waiting on the page; give a loaded machine room
   await startRun(page);
   // Painted on Start, before any time passes.
   await expect(page.getByTestId('timer')).toHaveText('20');
 
   // Elapsed time is tracked in comments (each expectTimer adds a 20ms frame).
-  await page.clock.runFor(500);
+  await advance(page, 500);
   await expectTimer(page, '19'); // 19.48 left
 
   await play(page, 'Aardvark'); // correct: +5
@@ -72,16 +76,17 @@ test('timer: starts at 20s, +5s per correct answer, -1s per wrong one, no cap, e
   await expectTimer(page, '51'); // 51.38
 
   // Under 5 seconds the clock shows tenths and turns urgent.
-  await page.clock.runFor(47_000);
+  await advance(page, 47_000);
   await expectTimer(page, '4.3'); // 4.36
   await expect(page.locator('.hud-timer')).toHaveClass(/is-urgent/);
 
-  await page.clock.runFor(4_000);
+  await advance(page, 4_000);
   await expectTimer(page, '0.3'); // 0.34
   await expect(gameScreen(page)).toHaveAttribute('data-status', 'running');
 
   // The run ends when the timer hits 0.
-  await page.clock.runFor(400);
+  await advance(page, 400);
+  await page.clock.runFor(FRAME_MS);
   await expect(gameScreen(page)).toHaveAttribute('data-status', 'ended');
   await expect(page.getByTestId('timer')).toHaveText('0.0');
   await expect(answerInput(page)).toBeDisabled();
@@ -137,7 +142,7 @@ test('rejects unknown, rule-breaking and duplicate answers with a reason and a s
 
 test('empty submits are ignored (no penalty)', async ({ page }) => {
   await startRun(page);
-  await page.clock.runFor(500);
+  await advance(page, 500);
   await answerInput(page).fill('   ');
   await answerInput(page).press('Enter');
   await expectTimer(page, '19'); // 19.48: no -1s
@@ -146,25 +151,26 @@ test('empty submits are ignored (no penalty)', async ({ page }) => {
 });
 
 test('scoring: base 100+10(n-1), tight +50 with combo multiplier, fast +25, popups', async ({ page }) => {
+  test.slow(); // a full run with many steps
   await startRun(page);
   let total = 0;
 
   // 1. Aardvark at 0.5s: first answer is never tight; fast (<= 3s from start).
-  await page.clock.runFor(500);
+  await advance(page, 500);
   await play(page, 'Aardvark');
   total += expectedPoints(1, { fast: true });
   await expectScore(page, total); // 125
   await expectPopups(page, ['+100', 'FAST +25', '+5s'], ['TIGHT', 'COMBO']);
 
   // 2. Alligator 4s later: same first letter = tight (combo ×1, no COMBO popup), not fast.
-  await page.clock.runFor(4_000);
+  await advance(page, 4_000);
   await play(page, 'Alligator');
   total += expectedPoints(2, { combo: 1 });
   await expectScore(page, total);
   await expectPopups(page, ['+110', 'TIGHT +50'], ['COMBO', 'FAST']);
 
   // 3. Bear: next letter = tight, 2nd in a row -> ×1.5.
-  await page.clock.runFor(4_000);
+  await advance(page, 4_000);
   await play(page, 'Bear');
   total += expectedPoints(3, { combo: 2 });
   await expectScore(page, total);
@@ -175,7 +181,7 @@ test('scoring: base 100+10(n-1), tight +50 with combo multiplier, fast +25, popu
   await expectRejected(page, /isn't in Animals/);
 
   // 4. Beaver exactly 3.000s after Bear: tight ×2 and still fast (the window is inclusive).
-  await page.clock.runFor(3_000);
+  await advance(page, 3_000);
   await play(page, 'Beaver');
   total += expectedPoints(4, { combo: 3, fast: true });
   await expectScore(page, total);
@@ -183,14 +189,14 @@ test('scoring: base 100+10(n-1), tight +50 with combo multiplier, fast +25, popu
   await expect(page.getByTestId('popup').filter({ hasText: 'COMBO ×2' })).toBeVisible();
 
   // 5. Giraffe 3.001s later: not tight (b -> g), not fast; resets the combo.
-  await page.clock.runFor(3_001);
+  await advance(page, 3_001);
   await play(page, 'Giraffe');
   total += expectedPoints(5);
   await expectScore(page, total);
   await expectPopups(page, ['+140', '+5s'], ['TIGHT', 'COMBO', 'FAST']);
 
   // 6. Goose: tight again, combo restarted at ×1.
-  await page.clock.runFor(5_000);
+  await advance(page, 5_000);
   await play(page, 'Goose');
   total += expectedPoints(6, { combo: 1 });
   await expectScore(page, total);

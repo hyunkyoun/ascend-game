@@ -13,7 +13,12 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: false,
   retries: 0,
+  // Leave headroom for the dev server and other work on the machine: these tests drive a
+  // fake clock through heavy animation frames, and starved workers time out.
+  workers: process.env.CI ? 2 : '50%',
   reporter: [['list'], ['html', { open: 'never' }]],
+  // Default 5s is tight when other browsers and builds share the machine.
+  expect: { timeout: 10_000 },
   use: {
     baseURL,
     trace: 'retain-on-failure',

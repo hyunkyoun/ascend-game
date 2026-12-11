@@ -12,20 +12,24 @@ import {
   readScore,
   readStore,
   readTimer,
+  runOutClock,
   startRun,
   STORE_KEY,
   test,
 } from './helpers.ts';
 import type { Page } from '@playwright/test';
 
-/** Lets a running-mode run time out and waits for the results. */
+/**
+ * Lets the run time out and waits for the results. Only the fake clock moves the run along
+ * (runOutClock keeps jumping it until the results are up), so a slow machine can't make it miss.
+ */
 async function finishByTimeout(page: Page) {
-  await page.clock.fastForward(60_000);
-  await expect(page.getByTestId('results-screen')).toBeVisible();
+  await runOutClock(page, 60_000);
 }
 
 test.describe('one scored run per day', () => {
   test('after finishing, reloading "/" shows the results and no Start button', async ({ page }) => {
+    test.slow(); // a full run plus a reload and a second route
     await openToday(page, { day: 7, clock: 'running' });
     await startRun(page);
     await play(page, 'Cat');
@@ -148,6 +152,7 @@ test.describe('streaks (guest, localStorage)', () => {
   });
 
   test('consecutive days played in the browser build the streak (day 7 then day 8)', async ({ page }) => {
+    test.slow(); // two full runs
     await openToday(page, { day: 7, time: '23:58:00', clock: 'running' });
     await startRun(page);
     await play(page, 'Cat');
@@ -169,6 +174,7 @@ test.describe('streaks (guest, localStorage)', () => {
 
 test.describe('daily reset at local midnight', () => {
   test('the next visit after midnight shows the next puzzle, playable again', async ({ page }) => {
+    test.slow(); // a full run plus three navigations
     await openToday(page, { day: 7, time: '23:59:00', clock: 'running' });
     await expect(page.getByTestId('pre-run')).toContainText('Puzzle #7');
     await startRun(page);

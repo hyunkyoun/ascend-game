@@ -12,6 +12,10 @@ import { applyResultToStats, EMPTY_STATS, type GuestStats } from '../features/st
 export const STORE_KEY = 'ascend:v1';
 /** Oldest results are dropped beyond this many, to stay well inside localStorage quotas. */
 export const MAX_STORED_RESULTS = 120;
+/** The run in progress lives under its own key: it is rewritten after every answer. */
+export const RUN_KEY = 'ascend:v1:run';
+/** Results more than this many puzzles older than the newest keep their chain but drop attempts. */
+export const KEEP_ATTEMPTS_FOR = 2;
 
 /** Last known progress, so a run can be closed out even if it can't be replayed. */
 export interface RunSnapshot {
@@ -128,7 +132,7 @@ function parseSnapshot(v: unknown): RunSnapshot | undefined {
   };
 }
 
-function parseInProgress(v: unknown): InProgressRun | null {
+export function parseInProgress(v: unknown): InProgressRun | null {
   if (!isObj(v)) return null;
   const puzzleId = str(v.puzzleId);
   if (!puzzleId || typeof v.puzzleNumber !== 'number' || typeof v.startedAtEpochMs !== 'number') return null;
@@ -205,12 +209,19 @@ export function parseStore(raw: string | null): StoreV1 {
 
 // ------------------------------------------------------------------ pure updates
 
-function prune(results: Record<string, RunResult>): Record<string, RunResult> {
-  if (Object.keys(results).length <= MAX_STORED_RESULTS) return results;
-  const keep = Object.values(results)
-    .sort((a, b) => b.puzzleNumber - a.puzzleNumber)
-    .slice(0, MAX_STORED_RESULTS);
-  return Object.fromEntries(keep.map((r) => [r.puzzleId, r]));
+/**
+ * Caps the number of stored results and drops the attempt logs of old ones (only needed to
+ * submit or claim a result, which the server allows for today and yesterday only).
+ */
+export function prune(results: Record<string, RunResult>): Record<string, RunResult> {
+  let list = Object.values(results);
+  if (list.length === 0) return results;
+  list.sort((a, b) => b.puzzleNumber - a.puzzleNumber);
+  const keepFrom = list[0]!.puzzleNumber - KEEP_ATTEMPTS_FOR;
+  const needsCompaction = list.some((r) => r.puzzleNumber < keepFrom && r.attempts.length > 0);
+  if (list.length <= MAX_STORED_RESULTS && !needsCompaction) return results;
+  list = list.slice(0, MAX_STORED_RESULTS).map((r) => (r.puzzleNumber < keepFrom && r.attempts.length > 0 ? { ...r, attempts: [] } : r));
+  return Object.fromEntries(list.map((r) => [r.puzzleId, r]));
 }
 
 /** The finished runs of one owner. */
@@ -285,26 +296,62 @@ export interface LocalStore {
 }
 
 export function createLocalStore(storage: StorageLike): LocalStore {
-  const read = () => {
+  // Parsed copies, keyed by the raw strings they came from: reads stay cheap until storage
+  // changes (including changes made by another tab).
+  let mainCache: { raw: string | null; value: StoreV1 } | null = null;
+  let runCache: { raw: string; value: InProgressRun | null } | null = null;
+
+  const get = (key: string): string | null => {
     try {
-      return parseStore(storage.getItem(STORE_KEY));
+      return storage.getItem(key);
     } catch {
-      return emptyStore();
+      return null;
     }
   };
-  const write = (s: StoreV1) => {
+  const set = (key: string, value: string) => {
     try {
-      storage.setItem(STORE_KEY, JSON.stringify(s));
+      storage.setItem(key, value);
     } catch {
       // Quota or blocked storage: the game keeps working, it just won't persist.
     }
   };
+
+  const read = (): StoreV1 => {
+    const mainRaw = get(STORE_KEY);
+    if (!mainCache || mainCache.raw !== mainRaw) mainCache = { raw: mainRaw, value: parseStore(mainRaw) };
+    const runRaw = get(RUN_KEY);
+    if (runRaw === null) return mainCache.value; // phase-1 data keeps its run in the main key
+    if (!runCache || runCache.raw !== runRaw) {
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(runRaw);
+      } catch {
+        parsed = null;
+      }
+      runCache = { raw: runRaw, value: parseInProgress(parsed) };
+    }
+    return { ...mainCache.value, inProgress: runCache.value };
+  };
+
+  const write = (before: StoreV1, after: StoreV1) => {
+    const runMissing = get(RUN_KEY) === null;
+    if (after.inProgress !== before.inProgress || runMissing) {
+      set(RUN_KEY, JSON.stringify(after.inProgress));
+    }
+    const mainChanged = (Object.keys(after) as (keyof StoreV1)[]).some((k) => k !== 'inProgress' && after[k] !== before[k]);
+    // Also rewrite once to move a phase-1 in-progress run out of the main key.
+    if (mainChanged || runMissing || get(STORE_KEY) === null) {
+      set(STORE_KEY, JSON.stringify({ ...after, inProgress: null }));
+    }
+  };
+
   const update = (fn: (s: StoreV1) => StoreV1) => {
     const before = read();
     const after = fn(before);
-    if (after !== before) write(after);
+    if (after !== before) write(before, after);
     return after;
   };
+
   return {
     read,
     update,

@@ -15,6 +15,7 @@ import { AscentScene } from '../scene/index.ts';
 import { PageShell } from './PageShell.tsx';
 import { ServicesProvider, useServices, type Services } from './services.tsx';
 import './app.css';
+import './social.css';
 
 function createServices(): Services {
   const env = appEnv();

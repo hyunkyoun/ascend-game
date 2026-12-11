@@ -9,7 +9,7 @@ import { InvitePanel, inviteUrl } from '../features/invites/InvitePanel.tsx';
 import { currentStreak } from '../features/streaks/streak.ts';
 import { formatScore } from '../game/format.ts';
 import { clearEntitlementCache } from '../entitlements/hasEntitlement.ts';
-import { STORE_KEY } from '../storage/localStore.ts';
+import { RUN_KEY, STORE_KEY } from '../storage/localStore.ts';
 import { BackHome } from './PuzzleGate.tsx';
 
 /** /account: sign-up / sign-in for guests, username onboarding, then the player's dashboard. */
@@ -105,6 +105,7 @@ function Dashboard() {
     // API.md: after delete-account, sign out and clear local storage.
     try {
       window.localStorage.removeItem(STORE_KEY);
+      window.localStorage.removeItem(RUN_KEY);
     } catch {
       store.update((s) => ({ ...s, accountResults: {}, pending: [], claims: {}, inProgress: null }));
     }

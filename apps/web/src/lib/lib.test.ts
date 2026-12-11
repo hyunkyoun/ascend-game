@@ -50,3 +50,21 @@ describe('parseEnv', () => {
     expect(parseEnv({ VITE_LAUNCH_DATE: '2027-01-01' }, 'o').launchDate).toBe('2027-01-01');
   });
 });
+
+describe('nextActiveDay (review #2: midnight hold)', () => {
+  it('follows today only when the screen is not busy', async () => {
+    const { nextActiveDay } = await import('./hooks.ts');
+    expect(nextActiveDay('2026-12-10', '2026-12-11', true)).toBe('2026-12-10');
+    expect(nextActiveDay('2026-12-10', '2026-12-11', false)).toBe('2026-12-11');
+  });
+});
+
+describe('wallNow (review #5)', () => {
+  it('is Date.now()', async () => {
+    const { wallNow } = await import('./clock.ts');
+    const before = Date.now();
+    const t = wallNow();
+    expect(t).toBeGreaterThanOrEqual(before);
+    expect(t).toBeLessThanOrEqual(Date.now());
+  });
+});

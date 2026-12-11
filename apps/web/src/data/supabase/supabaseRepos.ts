@@ -28,6 +28,7 @@ import {
   type SubmitOutcome,
 } from '../types.ts';
 import { functionFailure, isNetworkError, OFFLINE_MESSAGE, repoError, type PgError } from './errors.ts';
+import { parseChain } from '../../storage/localStore.ts';
 
 // ------------------------------------------------------------------ helpers
 
@@ -335,7 +336,7 @@ export function mergeServerResult(local: RunResult, server: ServerResult | undef
     score: n(server.score, local.score),
     altitude: n(server.altitude, local.altitude),
     bestComboStreak: n(server.bestCombo, local.bestComboStreak),
-    chain: Array.isArray(server.chain) ? server.chain : local.chain,
+    chain: Array.isArray(server.chain) ? parseChain(server.chain) : local.chain,
     startedAt: server.startedAt ?? local.startedAt,
     endedAt: server.endedAt ?? local.endedAt,
   };

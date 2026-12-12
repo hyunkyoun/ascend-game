@@ -230,11 +230,20 @@ def is_first_sense(lemma: str, synset_name: str) -> bool:
         own = _wn().synset(synset_name)
     except Exception:
         return False
-    for s in _wn().synsets(lemma.replace(" ", "_"), pos="n"):
+    key = lemma.strip().lower().replace(" ", "_")
+    for s in _wn().synsets(key, pos="n"):
         if s == own:
             return True
-        if not same_thing(s.lexname(), own.lexname()):
-            return False
+        if same_thing(s.lexname(), own.lexname()):
+            continue
+        # A sense where the word is only a secondary lemma ("kale" = money, under boodle.n.01)
+        # isn't what a same-label item means; nor is the music when this is the dance (both
+        # abstract: "conga", "rumba").
+        if s.lemma_names()[0].lower() != key:
+            continue
+        if s.lexname() in _ABSTRACT_LEXNAMES and own.lexname() in _ABSTRACT_LEXNAMES:
+            continue
+        return False
     return False
 
 

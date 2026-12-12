@@ -6,6 +6,7 @@
 #     add_aliases: [..]              always added (bypass the alias filters, claim their keys first)
 #     drop_aliases: [..]             removed (compared by matcher key)
 #     drop: true                     remove the item
+#     keep: true                     a WordNet-only item the category's min_sitelinks must not drop
 #     categories: [ids]              optional: only apply in these categories (default: everywhere)
 # allow_codes: [..]                  short codes / abbreviations allowed through the code filter
 #                                    whenever they appear as an alias (compared by matcher key)
@@ -245,6 +246,7 @@ items:
     drop_aliases: [Watermole]
   # ------------------------------------------------------------------ fix3: recovered categories
   wn:spinal_column.n.01:  # "spine" is also the plant/book spine; here it is the backbone
+    keep: true  # no Wikidata item carries its WordNet id or label ("vertebral column")
     add_aliases: [Spine, Backbone]
   wn:vise.n.01:
     add_aliases: [Vice]  # British spelling
@@ -273,3 +275,79 @@ items:
   Q430178:  # Doctor Doom: a supervillain, listed as an Avengers member
     drop: true
     categories: [superheroes]
+  Q692939:  # American Paint Horse
+    add_aliases: [Paint horse]
+  Q51482:  # Red Bull: the record label is another thing
+    drop_aliases: [Red Bull Records]
+  Q190562:  # Mount Cameroon: "Cameroon" is the country
+    drop_aliases: [Cameroon]
+  Q695221:  # Aburaj (Mount Abu's peak): "Abu" is a given name / the hill station
+    drop_aliases: [Abu]
+  Q1064893:  # Outback Steakhouse: casual dining, not fast food
+    drop: true
+    categories: [fast-food-chains]
+  Q1025921:  # Hooters: casual dining
+    drop: true
+    categories: [fast-food-chains]
+  Q5168667:  # Coppelia: a state ice-cream parlour, not a chain restaurant brand
+    drop: true
+    categories: [fast-food-chains]
+  wn:beef.n.01:  # "beef" is the meat; the cattle sense is not a mammal players would name
+    drop: true
+  wn:sorrel.n.05:  # the horse colour, not an animal
+    drop: true
+  Q167884:  # Burqa: a full-body garment, not headwear
+    drop: true
+    categories: [hats]
+  wn:bar.n.02:  # a counter; "bar" means the pub
+    drop: true
+    categories: [furniture]
+  wn:file.n.03:  # "file" is the document; the furniture is the filing cabinet
+    name: Filing cabinet
+    drop_aliases: [File]
+    categories: [furniture]
+  wn:lamp.n.02:
+    drop: true
+    categories: [furniture]
+  wn:wine_bar.n.01:
+    drop: true
+    categories: [furniture]
+  wn:salad_bar.n.01:
+    drop: true
+    categories: [furniture]
+  wn:mercy_seat.n.01:  # the cover of the Ark of the Covenant
+    drop: true
+    categories: [furniture]
+  Q1690265:  # Kugelis: a savory potato pudding
+    drop: true
+    categories: [desserts]
+  wn:pease_pudding.n.01:  # savory
+    drop: true
+    categories: [desserts]
+  Q13266:  # Cookie: a cracker is not a cookie
+    drop_aliases: [Cracker]
+  Q599644:  # Ox (a zodiac sign / ordinary animal), not a mythical creature
+    drop: true
+    categories: [legendary-creatures]
+  Q209758:  # Xenomorph: a film creature ("Alien")
+    drop: true
+    categories: [legendary-creatures]
+  # Wikidata aliases of fish that are ordinary words or other species
+  Q165278:  # Northern pike
+    drop_aliases: [Jack, Wolf, Ged, Luce]
+  Q187986:  # Rainbow trout: lake, brook and speckled trout are other fish
+    drop_aliases: [Rainbow, Lake trout, Brook trout, Silver trout, Speckled trout]
+  Q187981:  # Ruffe
+    drop_aliases: [Pope]
+  Q200594:  # Common rudd
+    drop_aliases: [Shallow]
+  Q200473:  # Bleak
+    drop_aliases: [Tailor]
+  Q203572:  # Three-spined stickleback: dialect names that are ordinary words
+    drop_aliases: [Spawn, Prickly, Tiddler, Thornback, Pinfish, Cushy]
+  Q131431:  # Neon tetra
+    drop_aliases: [Neon]
+  Q1144668:  # Livarot
+    drop_aliases: [The Colonel]
+  Q615403:  # Tin whistle
+    drop_aliases: [Siren]

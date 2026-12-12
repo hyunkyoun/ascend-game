@@ -530,11 +530,15 @@ class CategoryBuild:
         floor = int(wn_src.get("min_sitelinks", 0))
         if floor:
             before = len(self.records)
+
+            def below(r: dict[str, Any]) -> bool:
+                # overrides.yaml `keep: true`: a curated member the floor must not drop
+                keep = (self.overrides.get(r["id"], self.id) or {}).get("keep")
+                return r["origin"] == "wordnet" and _effective_sitelinks(r) < floor and not keep
             for r in self.records:
-                if r["origin"] == "wordnet" and _effective_sitelinks(r) < floor:
+                if below(r):
                     self._log(f"wordnet below min_sitelinks {floor}", r, sitelinks=_effective_sitelinks(r))
-            self.records = [r for r in self.records
-                            if r["origin"] != "wordnet" or _effective_sitelinks(r) >= floor]
+            self.records = [r for r in self.records if not below(r)]
             self.drops["wordnet below min_sitelinks"] += before - len(self.records)
 
     # -- finishing

@@ -375,7 +375,7 @@ categories:
       # Barbados, Nauru, Saint Lucia, Dominica), Greenland, and Sicily, Sardinia, Corsica,
       # Tasmania. Not the "island country" class: it holds the UK, Japan, Indonesia, Fiji and
       # other states made of many islands, which are not islands.
-      where: "{ ?item wdt:P31/wdt:P279* wd:Q23442 . } UNION { VALUES ?item { wd:Q1019 wd:Q189 wd:Q241 wd:Q766 wd:Q229 wd:Q854 wd:Q244 wd:Q697 wd:Q760 wd:Q784 wd:Q223 wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 } }"
+      where: "{ ?item wdt:P31/wdt:P279* wd:Q23442 . FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q112099 . } } UNION { VALUES ?item { wd:Q1019 wd:Q189 wd:Q241 wd:Q766 wd:Q229 wd:Q854 wd:Q244 wd:Q697 wd:Q760 wd:Q784 wd:Q223 wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 } }"
       exclude_class: [Q5107]  # continents
       min_sitelinks: 60
     fields:
@@ -1223,8 +1223,8 @@ categories:
     wikidata:
       # feta, provolone are subclasses of cheese; halloumi only of goat cheese (Q198815), which
       # Wikidata doesn't file under cheese
-      class: [Q10943, Q198815]
-      kinds: both
+      # (spelled out: a VALUES list of classes under wdt:P279+ is too costly for QLever)
+      where: "{ ?item wdt:P279+ wd:Q10943 . } UNION { ?item wdt:P31/wdt:P279* wd:Q10943 . } UNION { ?item wdt:P279+ wd:Q198815 . }"
       min_sitelinks: 12  # Wensleydale cheese (13)
     wordnet:
       synset: cheese.n.01
@@ -1867,8 +1867,10 @@ categories:
     wikidata:
       class: Q2239243
       kinds: both  # unicorn, griffin, vampire are subclasses (kinds) of mythical creature
-      # deities (Anubis, Indra, the Titans) and characters of modern fiction (Blade, Frankenstein's monster)
-      exclude_class: [Q178885, Q1114461, Q15773347, Q3658341]
+      # Not individual deities (Anubis, Indra, the Titans: instances of deity). Excluding the deity
+      # subtree, or comics/film/literary characters, also removes fairies, goblins and banshees, so
+      # modern-fiction creatures (Xenomorph, Blade) are dropped in overrides.yaml instead.
+      extra: "FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q178885 . }"
       min_sitelinks: 25
 
   - id: dynasties
@@ -2043,9 +2045,10 @@ categories:
     wikidata:
       class: Q5
       path: wdt:P31
-      # occupation novelist, or a writer whose notable work is a novel by type or by form of work
-      # (Orwell is only a "writer"; Nineteen Eighty-Four's form of creative work, P7937, is novel)
-      extra: "{ ?item wdt:P106 wd:Q6625963 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P31/wdt:P279* wd:Q8261 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P7937/wdt:P279* wd:Q8261 . }"
+      # occupation novelist, or a writer whose notable work is a novel. Orwell is only a "writer"
+      # and his novels are typed "literary work", so he is listed by hand (matching works by
+      # P7937 "form: novel" instead pulled in Nietzsche, Chaucer and Xenophon).
+      extra: "{ ?item wdt:P106 wd:Q6625963 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P31/wdt:P279* wd:Q8261 . } UNION { VALUES ?item { wd:Q3335 } }"
       min_sitelinks: 100
     fields:
       year: [P569]

@@ -358,6 +358,7 @@ class CategoryBuild:
         for i, rec in enumerate(self.records):
             for w in rec.get("wn31", ()):
                 by_wn31.setdefault(w, i)
+        keep_first = bool(src.get("keep_first_lemma"))
         for member in wn_members:
             wid = wnet.wn31_id(member.synset)
             names = self._wordnet_aliases(member)
@@ -381,6 +382,11 @@ class CategoryBuild:
                 rec.setdefault("synsets", []).append(member.synset)
                 self.counts["wordnet_merged"] += 1
                 continue
+            if names and not keep_first:
+                # Show the plain common name, not an ambiguous headword ("Okra", not "Gumbo").
+                k = wnet.display_index(names, member.synset)
+                if k:
+                    names = [names[k]] + names[:k] + names[k + 1:]
             if mode != "members" or not names:
                 self._log("wordnet synset not added (aliases-only mode)" if names
                           else "wordnet synset with no usable lemma",
@@ -656,6 +662,9 @@ class CategoryBuild:
             roots += [wn_root] if isinstance(wn_root, str) else list(wn_root or [])
             for rec in kept:
                 for short in affix_alias(rec["name"], affixes.get("prefixes", []), affixes.get("suffixes", [])):
+                    if len(short.split()) < int(affixes.get("min_words", 1)):
+                        self._log("affix alias too short for this category", rec, short)
+                        continue
                     if not wnet.affix_short_form_ok(short, roots):
                         self._log("affix alias is another word", rec, short)
                         continue
@@ -667,8 +676,11 @@ class CategoryBuild:
             # "Incredible") is not a name players would type for the character.
             for rec in kept:
                 bare = re.sub(r"^the\s+", "", rec["name"], flags=re.IGNORECASE).lower()
+                # A surname stays even when it is a word too (Moody, Fudge, Black, Solo, Grievous).
+                surname = rec["name"].split()[-1].lower() if len(rec["name"].split()) >= 2 else ""
                 drop = [a for a in rec["aliases_raw"]
-                        if " " not in a.strip() and a.strip().lower() != bare and wnet.is_ordinary_word(a)]
+                        if " " not in a.strip() and a.strip().lower() not in (bare, surname)
+                        and wnet.is_ordinary_word(a)]
                 for alias in drop:
                     self._log("alias is an ordinary word", rec, alias)
                 rec["aliases_raw"] = [a for a in rec["aliases_raw"] if a not in drop]
@@ -707,6 +719,9 @@ class CategoryBuild:
             forced = [a for a in rec.get("forced_aliases", []) if claimed.get(normalize_key(a)) == id(rec)]
             candidates = []
             for alias in raw:
+                if not person and own_name_word(alias, rec):
+                    self._log("alias is an ordinary word of the item's own name", rec, alias)
+                    continue
                 if not alias_ok(alias, rec["name"], raw, all_taxa, self.overrides.allow_codes):
                     self._log(f"alias rejected by alias_ok (item {rec['name']})", rec, alias)
                     continue
@@ -775,7 +790,9 @@ class CategoryBuild:
 
 
 # Words that open a character's name without being a given name ("Principal Skinner").
-_TITLE_WORDS = {"mr", "mrs", "ms", "miss", "dr", "doctor", "professor", "prof", "captain", "general",
+_TITLE_WORDS = {"moff", "darth", "jedi", "emperor", "empress", "supreme", "grand", "admiral", "commander",
+                "lieutenant", "colonel", "sergeant", "major", "senator", "chancellor", "governor", "nurse",
+                "mr", "mrs", "ms", "miss", "dr", "doctor", "professor", "prof", "captain", "general",
                 "lord", "lady", "sir", "dame", "king", "queen", "prince", "princess", "uncle", "aunt",
                 "grampa", "grandpa", "grandma", "principal", "chief", "superintendent", "reverend",
                 "father", "mother", "sister", "brother", "baby", "little", "big", "old", "young",
@@ -797,10 +814,32 @@ def affix_alias(name: str, prefixes: list[str], suffixes: list[str]) -> list[str
     return [o for o in out if o]
 
 
+def own_name_word(alias: str, rec: dict[str, Any]) -> bool:
+    """True if `alias` is one ordinary word lifted out of the item's own longer name: "Cake" for
+    "Sponge cake", "Sweet" for "Sweet bread", "Breed" for "Kladruber breed", "Tree" for "Bodhi
+    tree". Such a word is the category, or a modifier, not this item. Kept: the name without its
+    article ("Beatles"), the title before a colon ("Halo"), and a word that is a lemma of the
+    item's own WordNet synset ("Organ" for the pipe organ, "Horn" for the French horn)."""
+    word = alias.strip()
+    if not word or " " in word:
+        return False
+    low = word.lower()
+    name = rec["name"]
+    head = re.split(r":| – | — | - ", name)[0].strip()
+    if low == head.lower():
+        return False
+    words = [w.strip(".,'()\"") for w in re.sub(r"^(the|a|an)\s+", "", name, flags=re.IGNORECASE).split()]
+    if len(words) < 2 or low not in {w.lower() for w in words}:
+        return False
+    if any(low in wnet.synset_lemmas(s) for s in rec.get("synsets", [])):
+        return False
+    return wnet.is_ordinary_word(word)
+
+
 def shared_family_names(records: list[dict[str, Any]]) -> dict[str, dict[str, Any] | None]:
     """Last words that end two or more character names ("Simpson", "Flanders"), each mapped to
-    the character the family name means on its own: one with at least twice the sitelinks of
-    every other bearer (Ned Flanders 34 vs Maude 16), else None (Homer 89, Marge 59, Lisa 56
+    the character the family name means on its own: one with at least 1.5 times the sitelinks of
+    every other bearer (Ned Flanders 34 vs Maude 16; Boba Fett over Jango), else None (Homer 89, Marge 59, Lisa 56
     Simpson: nobody). A shared name credits only that character."""
     bearers: dict[str, list[dict[str, Any]]] = {}
     for rec in records:
@@ -814,7 +853,7 @@ def shared_family_names(records: list[dict[str, Any]]) -> dict[str, dict[str, An
             continue
         ranked = sorted(recs, key=lambda r: -int(r.get("sitelinks") or 0))
         top, second = ranked[0], ranked[1]
-        dominant = int(top.get("sitelinks") or 0) >= 2 * max(1, int(second.get("sitelinks") or 0))
+        dominant = int(top.get("sitelinks") or 0) >= 1.5 * max(1, int(second.get("sitelinks") or 0))
         out[key] = top if dominant else None
     return out
 
@@ -829,15 +868,21 @@ def given_name_aliases(records: list[dict[str, Any]]) -> list[tuple[dict[str, An
     """
     firsts: dict[str, list[dict[str, Any]]] = {}
     for rec in records:
-        words = rec["name"].replace("-", " ").split()
+        words = rec["name"].split()
         if len(words) < 2:
             continue
+        # A hyphenated first name is one name ("Qui-Gon", "Obi-Wan"), never its fragment ("Qui").
         first = words[0].strip(".,'")
-        if len(first) < 3 or not first[:1].isupper() or not first.isalpha() or first.lower() in _TITLE_WORDS:
+        parts = first.split("-")
+        if (len(first) < 3 or not all(p[:1].isupper() and p.isalpha() for p in parts)
+                or first.lower() in _TITLE_WORDS or parts[0].lower() in _TITLE_WORDS):
             continue
-        if wnet.is_ordinary_word(first):  # "Crazy Cat Lady", "Fat Tony", "Disco Stu"
+        # Not an adjective ("Crazy Cat Lady", "Fat Tony", "Mad-Eye") or a verb form ("Moaning
+        # Myrtle", "Sorting Hat", "Whomping Willow"); a noun that is also a name is fine (Rose Tico).
+        if wnet.is_adjective_word(first) or wnet.is_verb_form(first):
             continue
-        firsts.setdefault(normalize_key(first), []).append(rec)
+        firsts.setdefault(normalize_key(first), [])
+        firsts[normalize_key(first)].append(rec)
     out: list[tuple[dict[str, Any], str]] = []
     for key, recs in firsts.items():
         if len(recs) == 1:
@@ -846,7 +891,7 @@ def given_name_aliases(records: list[dict[str, Any]]) -> list[tuple[dict[str, An
             owners = [r for r in records if r is not rec and (normalize_key(r["name"]) == key or any(
                 normalize_key(a) == key for a in r["aliases_raw"]))]
             if not owners:
-                out.append((rec, rec["name"].replace("-", " ").split()[0].strip(".,'")))
+                out.append((rec, rec["name"].split()[0].strip(".,'")))
     return out
 
 

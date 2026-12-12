@@ -45,7 +45,8 @@
 #                           generic affix ("Mount Fuji" -> "Fuji"); the usual alias filters and
 #                           collisions apply, and the short form must not be an ordinary word
 #                           ("Blue cheese" -> "Blue" is refused) unless WordNet files that word
-#                           under `synsets` or the category's wordnet synset
+#                           under `synsets` or the category's wordnet synset; `min_words: 2`
+#                           keeps only multiword short forms
 #   candidate_lexnames: [noun.plant]   a data/candidates/<id>.txt entry also verifies if one of its
 #                           first two concrete WordNet senses has one of these lexnames
 #   max_items: N            keep at most N items (most sitelinks first)
@@ -1295,7 +1296,9 @@ categories:
       # cake.n.03 is "baked goods": cookies, waffles, pancakes and doughnuts sit under it
       exclude: [cookie.n.01, waffle.n.01, pancake.n.01, friedcake.n.01, crumpet.n.01]
       min_sitelinks: 1
-    affix_aliases: {suffixes: [" cake"]}
+    # two-word short forms only ("Red velvet", "Angel food", "Black Forest"): a one-word one is
+    # usually a place or brand ("Kyiv", "Fanta", "Dundee"), not what players call the cake
+    affix_aliases: {suffixes: [" cake"], min_words: 2}
 
   - id: cookies-and-biscuits
     name: Cookies and biscuits
@@ -2283,7 +2286,8 @@ categories:
     person: true
     fictional: true
     wikidata:
-      where: "?item wdt:P1080 wd:Q5410773 ."
+      # characters only: not Diagon Alley, the Death Eaters or Felix Felicis
+      where: "?item wdt:P1080 wd:Q5410773 ; wdt:P31/wdt:P279* wd:Q95074 ."
       min_sitelinks: 8
 
   - id: simpsons-characters

@@ -97,8 +97,22 @@ class FictionalNamesTest(unittest.TestCase):
         self.assertNotIn("Flanders", items["Maude Flanders"]["aliases"])
         self.assertNotIn("Crazy", items["Crazy Cat Lady"]["aliases"])  # ordinary words aren't names
         self.assertNotIn("Fat", items["Fat Tony"]["aliases"])
-        self.assertNotIn("West", items["Wally West"]["aliases"])  # an ordinary word, not his name
+        self.assertIn("West", items["Wally West"]["aliases"])  # a surname stays even if it is a word
         self.assertIn("Kid Flash", items["Wally West"]["aliases"])
+
+    def test_given_names_are_whole_names_not_titles_or_verbs(self):
+        records = [rec("Qui-Gon Jinn", 40), rec("Moff Gideon", 20), rec("Moaning Myrtle", 30),
+                   rec("Sorting Hat", 25), rec("Mad-Eye Moody", 35, ["Moody"]), rec("Bill Weasley", 30),
+                   rec("Darth Bane", 20), rec("Cad Bane", 18)]
+        items = {it["name"]: it for it in build_items({"person": True, "fictional": True}, records)}
+        self.assertIn("Qui-Gon", items["Qui-Gon Jinn"]["aliases"])
+        self.assertNotIn("Qui", items["Qui-Gon Jinn"]["aliases"])
+        self.assertNotIn("Moff", items["Moff Gideon"]["aliases"])
+        self.assertNotIn("Moaning", items["Moaning Myrtle"]["aliases"])
+        self.assertNotIn("Sorting", items["Sorting Hat"]["aliases"])
+        self.assertIn("Mad-Eye", items["Mad-Eye Moody"]["aliases"])  # a whole nickname, not a fragment
+        self.assertIn("Moody", items["Mad-Eye Moody"]["aliases"])
+        self.assertIn("Bill", items["Bill Weasley"]["aliases"])
 
     def test_not_applied_without_the_flag(self):
         items = build_items({"person": True}, [rec("Homer Simpson", 90), rec("Ned Flanders", 70)])
@@ -128,6 +142,32 @@ class LabelSenseTest(unittest.TestCase):
         self.assertTrue(wnet.is_first_sense("wasp", "wasp.n.02"))
         self.assertFalse(wnet.is_first_sense("surrey", "surrey.n.02"))
         self.assertFalse(wnet.is_first_sense("medusa", "medusa.n.02"))
+
+
+class DisplayNameTest(unittest.TestCase):
+    def test_plain_common_name_is_shown(self):
+        def shown(synset):
+            from nltk.corpus import wordnet as wn
+            names = [n.replace("_", " ").capitalize() for n in wn.synset(synset).lemma_names()]
+            return names[wnet.display_index(names, synset)]
+        self.assertEqual(shown("gumbo.n.03"), "Okra")
+        self.assertEqual(shown("tabasco.n.03"), "Red pepper")
+        self.assertEqual(shown("emperor.n.03"), "Emperor moth")
+        self.assertEqual(shown("index.n.05"), "Index finger")
+        self.assertEqual(shown("nasal.n.02"), "Nasal bone")
+        self.assertEqual(shown("bottom.n.07"), "Freighter")
+        self.assertEqual(shown("electric.n.01"), "Electric automobile")
+        self.assertEqual(shown("tuna.n.03"), "Tuna")  # the prickly pear is another plant/food
+        self.assertEqual(shown("heart.n.02"), "Heart")
+        self.assertEqual(shown("bicycle.n.01"), "Bicycle")
+
+    def test_own_name_words_are_not_aliases(self):
+        self.assertTrue(bb.own_name_word("Cake", {"name": "Sponge cake"}))
+        self.assertTrue(bb.own_name_word("Sweet", {"name": "Sweet bread"}))
+        self.assertFalse(bb.own_name_word("Beatles", {"name": "The Beatles"}))
+        self.assertFalse(bb.own_name_word("Halo", {"name": "Halo: Combat Evolved"}))
+        self.assertFalse(bb.own_name_word("Organ", {"name": "Pipe organ", "synsets": ["pipe_organ.n.01"]}))
+        self.assertFalse(bb.own_name_word("Korea", {"name": "South Korea"}))  # a name, not a word
 
 
 class PersonAliasTest(unittest.TestCase):

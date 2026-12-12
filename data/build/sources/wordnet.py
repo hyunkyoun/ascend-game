@@ -392,6 +392,59 @@ def is_everyday_word(lemma: str, synset_name: str) -> bool:
     return seen >= 1 or ("_" not in key and _compound_tokens().get(key, 0) >= 3)
 
 
+def display_index(names: list[str], synset_name: str) -> int:
+    """Which of a synset's lemmas (display strings, headword first) to show as the item's name.
+    The headword, unless it is ambiguous and a plainer lemma exists:
+    * a longer lemma that spells the headword out ("Index finger", "Emperor moth", "Nasal bone",
+      "Electric car") when the headword's first sense is something else or it is an adjective;
+    * otherwise the first lemma heading no other concept ("Okra" for gumbo.n.03, "Red pepper"
+      for tabasco.n.03, "Freighter" for bottom.n.07) when the headword's primary concrete sense
+      is something else (the soup, the Mexican state, the lowest part)."""
+    if len(names) < 2:
+        return 0
+    head = names[0].lower()
+    key = head.replace(" ", "_")
+    adjective = any(s.pos() in ("a", "s") for s in _wn().synsets(key))
+    if adjective or not is_first_sense(head, synset_name):
+        for i, name in enumerate(names[1:], 1):
+            if head in name.lower().split():
+                return i
+    if not is_primary_sense(head, synset_name):
+        # Not when the word's main sense is another plant, animal or food (tuna.n.01 the prickly
+        # pear): "Tuna" is still what players call the fish.
+        first = next((s for s in _wn().synsets(key, pos="n")
+                      if s.lexname() not in _ABSTRACT_LEXNAMES), None)
+        if first is not None and first.lexname() in _NATURAL_LEXNAMES:
+            return 0
+        for i, name in enumerate(names[1:], 1):
+            if not names_other_concept(name, synset_name):
+                return i
+    return 0
+
+
+def synset_lemmas(synset_name: str) -> set[str]:
+    """The synset's lemmas, lowercased with spaces ("pipe organ", "organ")."""
+    try:
+        return {n.lower().replace("_", " ") for n in _wn().synset(synset_name).lemma_names()}
+    except Exception:
+        return set()
+
+
+def is_adjective_word(word: str) -> bool:
+    """True if WordNet knows `word` as an adjective or adverb ("Crazy", "Fat", "Grievous")."""
+    key = word.strip().lower().replace(" ", "_")
+    return any(s.pos() in ("a", "s", "r") for s in _wn().synsets(key))
+
+
+def is_verb_form(word: str) -> bool:
+    """True for an -ing or -ed form of an English verb ("Moaning", "Sorting", "Whomping")."""
+    low = word.strip().lower()
+    if not (low.endswith("ing") or low.endswith("ed")) or " " in low:
+        return False
+    base = _wn().morphy(low, "v")
+    return bool(base) and base != low or (low.endswith("ing") and bool(_wn().synsets(low[:-3], pos="v")))
+
+
 def is_ordinary_word(word: str) -> bool:
     """True if `word` reads as an ordinary English word rather than a name: an adjective or
     adverb ("Crazy", "Fat", "Comic", "West"), or a common noun in real use with no capitalized

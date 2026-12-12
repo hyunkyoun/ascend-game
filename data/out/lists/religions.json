@@ -64,7 +64,7 @@
 {"id":"Q230386","name":"Isma'ilism","aliases":["Ismaili"],"popularity":0.665,"sitelinks":75,"qid":"Q230386"},
 {"id":"Q9232","name":"Jainism","aliases":["Jaina","Jainy","Jainatva","Nirgrantha","Jain mata","Jain dharma"],"popularity":0.926,"sitelinks":161,"qid":"Q9232","year":-500},
 {"id":"Q1287","name":"Jansenism","aliases":["Anti-cristo"],"popularity":0.56,"sitelinks":55,"qid":"Q1287"},
-{"id":"Q35269","name":"Jehovah's Witnesses","aliases":["Jw.org"],"popularity":0.85,"sitelinks":129,"qid":"Q35269","year":1881},
+{"id":"Q35269","name":"Jehovah's Witnesses","aliases":[],"popularity":0.85,"sitelinks":129,"qid":"Q35269","year":1881},
 {"id":"Q9268","name":"Judaism","aliases":["Jewish religion"],"popularity":1,"sitelinks":266,"qid":"Q9268","year":-500},
 {"id":"Q208398","name":"Karaite Judaism","aliases":["Karaim","Karaism","Karaiut","Qaraism","Karaites","Qaraites","Karaite Jews","Qaraite Jews","Karaite Jewish","Qaraite Jewish","Yehadut Karait","Yehadut Qarait","Yehudim Karaim","Yehudim Qaraim","Qaraite Judaism"],"popularity":0.485,"sitelinks":44,"qid":"Q208398"},
 {"id":"Q189570","name":"Kharijites","aliases":["Khawarij","Shurat Islam"],"popularity":0.642,"sitelinks":70,"qid":"Q189570","year":657},

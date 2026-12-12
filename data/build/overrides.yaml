@@ -326,6 +326,132 @@ items:
     categories: [desserts]
   Q13266:  # Cookie: a cracker is not a cookie
     drop_aliases: [Cracker]
+  # Everyday-word members (fix3) that aren't what the category means, or are ordinary words
+  wn:blister.n.03:  # Blister (body-parts)
+    drop: true
+    categories: [body-parts]
+  wn:bubo.n.01:  # Bubo (body-parts)
+    drop: true
+    categories: [body-parts]
+  wn:blue.n.02:  # Blue (clothing)
+    drop: true
+    categories: [clothing]
+  wn:lumberjack.n.02:  # Lumberjack (clothing)
+    drop: true
+    categories: [clothing]
+  wn:furnishing.n.01:  # Furnishing (clothing)
+    drop: true
+    categories: [clothing]
+  wn:seat_belt.n.01:  # Seat belt (clothing)
+    drop: true
+    categories: [clothing]
+  wn:weeds.n.01:  # Weeds (clothing)
+    drop: true
+    categories: [clothing]
+  wn:drag.n.04:  # Drag (clothing)
+    drop: true
+    categories: [clothing]
+  Q311170:  # GIFT (fish)
+    drop: true
+    categories: [fish]
+  wn:hind.n.01:  # Hind (fish)
+    drop: true
+    categories: [fish]
+  wn:whiff.n.02:  # Whiff (fish)
+    drop: true
+    categories: [fish]
+  wn:checkout.n.03:  # Checkout (furniture)
+    drop: true
+    categories: [furniture]
+  Q2718948:  # Hackamore (hats)
+    drop: true
+    categories: [hats]
+  Q13403557:  # Halter (hats)
+    drop: true
+    categories: [hats]
+  wn:upset.n.04:  # Upset (tools)
+    drop: true
+    categories: [tools]
+  wn:scuffle.n.02:  # Scuffle (tools)
+    drop: true
+    categories: [tools]
+  wn:bender.n.01:  # Bender (tools)
+    drop: true
+    categories: [tools]
+  wn:ram.n.04:  # Ram (tools)
+    drop: true
+    categories: [tools]
+  wn:sawmill.n.01:  # Sawmill (tools)
+    drop: true
+    categories: [tools]
+  wn:arbor.n.01:  # Arbor (trees)
+    drop: true
+    categories: [trees]
+  wn:trial_balloon.n.02:  # Trial balloon (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:rigger.n.04:  # Rigger (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:local.n.01:  # Local (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:commuter.n.01:  # Commuter (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:funny_wagon.n.01:  # Funny wagon (vehicles)
+    drop: true
+    categories: [vehicles]
+  # fix3: team-membership and chain-class widening
+  Q578094:  # Doctor Octopus: a villain
+    drop: true
+    categories: [superheroes]
+  Q431862:  # Sabretooth: a villain
+    drop: true
+    categories: [superheroes]
+  Q840291:  # Magneto: a villain
+    drop: true
+    categories: [superheroes]
+  Q2552350:  # Swordsman: a villain
+    drop: true
+    categories: [superheroes]
+  Q8347897:  # Phoenix Force: a cosmic entity
+    drop: true
+    categories: [superheroes]
+  Q1319784:  # Maria Hill: a S.H.I.E.L.D. agent, no powers or costume
+    drop: true
+    categories: [superheroes]
+  Q3268010:  # Circle K: a convenience store chain
+    drop: true
+    categories: [fast-food-chains]
+  Q12127250:  # Pussy: a vulgar word as a guess
+    drop: true
+    categories: [soft-drinks]
+  # WordNet members of broad trees that aren't what the category means
+  wn:main_course.n.02:  # a sail, not a fabric
+    drop: true
+    categories: [fabrics]
+  wn:spanker.n.02:  # a sail
+    drop: true
+    categories: [fabrics]
+  wn:tomato.n.02:  # the plant: botanically an herb, not a culinary one
+    drop: true
+    categories: [herbs]
+  wn:dump_truck.n.01:  # a vehicle
+    drop: true
+    categories: [containers]
+  wn:surrey.n.02:  # a carriage
+    drop: true
+    categories: [containers]
+  wn:gut.n.02:  # a narrow channel; "gut" is an ordinary word for something else
+    drop: true
+    categories: [bodies-of-water]
+  wn:shadow.n.04:  # not an emotion
+    drop: true
+    categories: [emotions]
+  wn:sensation.n.03:  # a perception, not an emotion
+    drop: true
+    categories: [emotions]
   Q51797:  # Princess Leia: her full name starts with the name's last word, so the inversion filter drops it
     add_aliases: [Leia Organa, Leia Organa Solo]
   Q599644:  # Ox (a zodiac sign / ordinary animal), not a mythical creature

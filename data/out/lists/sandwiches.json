@@ -44,6 +44,6 @@
 {"id":"Q3425445","name":"Sol over Gudhjem","aliases":[],"popularity":0,"sitelinks":8,"qid":"Q3425445"},
 {"id":"Q1760470","name":"Tramezzino","aliases":[],"popularity":0.03,"sitelinks":11,"qid":"Q1760470"},
 {"id":"wn:tunaburger.n.01","name":"Tunaburger","aliases":[],"popularity":0,"sitelinks":0},
-{"id":"wn:western.n.02","name":"Western","aliases":["Western sandwich"],"popularity":0.578,"sitelinks":58},
-{"id":"wn:wrap.n.02","name":"Wrap","aliases":[],"popularity":0.334,"sitelinks":28}
+{"id":"wn:western.n.02","name":"Western","aliases":["Western sandwich"],"popularity":0,"sitelinks":8},
+{"id":"wn:wrap.n.02","name":"Wrap","aliases":[],"popularity":0,"sitelinks":0}
 ]

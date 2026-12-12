@@ -239,10 +239,11 @@ def is_first_sense(lemma: str, synset_name: str) -> bool:
             continue
         # A sense where the word is only a secondary lemma ("kale" = money, under boodle.n.01)
         # isn't what a same-label item means; nor is the music when this is the dance (both
-        # abstract: "conga", "rumba"); nor a differently cased word (WASP before wasp, the
-        # Gorgon Medusa before the jellyfish, the Ewe people before the sheep).
+        # abstract: "conga", "rumba"); nor an acronym (WASP before wasp), whose Wikidata item has
+        # another label. A capitalized sense still counts: "Surrey" the county and "Medusa" the
+        # Gorgon are what a same-label item for the carriage or the jellyfish would really be.
         first = s.lemma_names()[0]
-        if first.lower() != key or first != own_form:
+        if first.lower() != key or (first.isupper() and not own_form.isupper()):
             continue
         if s.lexname() in _ABSTRACT_LEXNAMES and own.lexname() in _ABSTRACT_LEXNAMES:
             continue

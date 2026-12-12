@@ -1,5 +1,4 @@
 [
-{"id":"wn:admiral.n.02","name":"Admiral","aliases":[],"popularity":0.708,"sitelinks":85},
 {"id":"Q25699504","name":"Adonis blue","aliases":[],"popularity":0.388,"sitelinks":33,"qid":"Q25699504"},
 {"id":"Q1315652","name":"African giant swallowtail","aliases":[],"popularity":0.223,"sitelinks":20,"qid":"Q1315652"},
 {"id":"Q1462214","name":"Ailanthus silkmoth","aliases":["Cynthia moth"],"popularity":0.357,"sitelinks":30,"qid":"Q1462214"},
@@ -89,7 +88,7 @@
 {"id":"wn:eggar.n.01","name":"Eggar","aliases":["Egger"],"popularity":0,"sitelinks":7},
 {"id":"Q161384","name":"Elephant Hawk-moth","aliases":[],"popularity":0.418,"sitelinks":36,"qid":"Q161384"},
 {"id":"Q923431","name":"Emperor butterfly","aliases":[],"popularity":0.269,"sitelinks":23,"qid":"Q923431"},
-{"id":"Q30964","name":"Emperor moth","aliases":["Small emperor moth"],"popularity":0.418,"sitelinks":36,"qid":"Q30964"},
+{"id":"Q30964","name":"Emperor moth","aliases":["Emperor","Small emperor moth"],"popularity":0.418,"sitelinks":36,"qid":"Q30964"},
 {"id":"Q1083863","name":"Emporer butterflies","aliases":["Emporers"],"popularity":0.283,"sitelinks":24,"qid":"Q1083863"},
 {"id":"Q1314980","name":"Epicallia villica","aliases":[],"popularity":0.322,"sitelinks":27,"qid":"Q1314980"},
 {"id":"Q2068481","name":"Erebid","aliases":[],"popularity":0.388,"sitelinks":33,"qid":"Q2068481"},

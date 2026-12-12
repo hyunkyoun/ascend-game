@@ -124,10 +124,10 @@ class LabelSenseTest(unittest.TestCase):
         self.assertFalse(wnet.is_first_sense("aster", "aster.n.02"))  # cell part vs flower
         self.assertFalse(wnet.is_first_sense("pin", "pin.n.05"))  # slang for leg
         self.assertFalse(wnet.is_first_sense("admiral", "admiral.n.02"))  # butterfly vs naval officer
-        # a differently cased earlier sense is another word: WASP, the Gorgon, the Ewe people
+        # an acronym is another word (WASP); a capitalized sense is not (Surrey the county)
         self.assertTrue(wnet.is_first_sense("wasp", "wasp.n.02"))
-        self.assertTrue(wnet.is_first_sense("medusa", "medusa.n.02"))
-        self.assertTrue(wnet.is_first_sense("ewe", "ewe.n.03"))
+        self.assertFalse(wnet.is_first_sense("surrey", "surrey.n.02"))
+        self.assertFalse(wnet.is_first_sense("medusa", "medusa.n.02"))
 
 
 class PersonAliasTest(unittest.TestCase):

@@ -53,7 +53,7 @@
 {"id":"Q166886","name":"Duke","aliases":[],"popularity":0.679,"sitelinks":78,"qid":"Q166886"},
 {"id":"Q824569","name":"Duke of Edinburgh","aliases":[],"plurals":["Dukes of Edinburgh"],"popularity":0.469,"sitelinks":42,"qid":"Q824569"},
 {"id":"Q337222","name":"Duke of York","aliases":[],"plurals":["Dukes of York"],"popularity":0.477,"sitelinks":43,"qid":"Q337222"},
-{"id":"Q60719","name":"Ecumenical Patriarch of Constantinople","aliases":["Patriarchate.org","Ecumenical Patriarch","bishop of Bizance","Patriarch of Constantinople","Archbishop of Constantinople"],"plurals":["Ecumenical Patriarches of Constantinople","Patriarches of Constantinople","Archbishops of Constantinople"],"popularity":0.541,"sitelinks":52,"qid":"Q60719"},
+{"id":"Q60719","name":"Ecumenical Patriarch of Constantinople","aliases":["Ecumenical Patriarch","bishop of Bizance","Patriarch of Constantinople","Archbishop of Constantinople"],"plurals":["Ecumenical Patriarches of Constantinople","Patriarches of Constantinople","Archbishops of Constantinople"],"popularity":0.541,"sitelinks":52,"qid":"Q60719"},
 {"id":"Q589298","name":"Editor-in-chief","aliases":["EiC","Top editor","Lead editor","Chief editor","Executive editor","Principal editor","Editorial director"],"popularity":0.492,"sitelinks":45,"qid":"Q589298"},
 {"id":"Q211830","name":"Emeritus","aliases":["Emerita","Emeritus retirement"],"popularity":0.528,"sitelinks":50,"qid":"Q211830"},
 {"id":"Q39018","name":"Emperor","aliases":["Imperator"],"popularity":0.839,"sitelinks":125,"qid":"Q39018"},

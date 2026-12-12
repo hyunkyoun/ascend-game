@@ -326,11 +326,256 @@ items:
     categories: [desserts]
   Q13266:  # Cookie: a cracker is not a cookie
     drop_aliases: [Cracker]
+  Q51797:  # Princess Leia: her full name starts with the name's last word, so the inversion filter drops it
+    add_aliases: [Leia Organa, Leia Organa Solo]
   Q599644:  # Ox (a zodiac sign / ordinary animal), not a mythical creature
     drop: true
     categories: [legendary-creatures]
   Q209758:  # Xenomorph: a film creature ("Alien")
     drop: true
+    categories: [legendary-creatures]
+  # Mythical creatures: Wikidata files named angels, epic heroes, zodiac animals and film monsters
+  # under mythical creature. Named monsters of legend (Pegasus, Cerberus, Polyphemus) stay.
+  Q81989:  # Gabriel: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q45581:  # Michael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q56951:  # Raphael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q209378:  # Uriel: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q490838:  # Azrael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1674747:  # Israfil: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q651204:  # Metatron: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q51664:  # Jesus in Islam: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q35230:  # Satan: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q273101:  # Iblīs: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q180627:  # Lilith: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q779725:  # Samael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1587839:  # Harut and Marut: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1368147:  # Munkar and Nakir: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1433459:  # Melek Taus: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2031359:  # Santa Muerte: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q276765:  # Abaddon: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q733322:  # Asmodeus: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q815594:  # Belial: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q830172:  # Astaroth: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q721135:  # Azazel: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q243362:  # Baphomet: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q161936:  # Death: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1266031:  # angel in Islam: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q290015:  # Houri: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q476808:  # Kurma: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1052353:  # Purusha: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q611361:  # Chthonic deities: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q466470:  # Demigod: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q940138:  # Cabeiri: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q922942:  # Pleiades: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q646049:  # Hyades: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q185790:  # Arjuna: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q235102:  # Rāvaṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2727397:  # Karṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q272054:  # Guinevere: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q321305:  # Morgan le Fay: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q192785:  # Goliath: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q177439:  # Rubeus Hagrid: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q616178:  # Väinämöinen: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q3285505:  # Vibhīṣaṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2043788:  # Indrajit: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1987450:  # Kumbhakarṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2044664:  # Irāvān: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1976196:  # Ghaṭotkaca: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q663318:  # Mahishasura: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1200843:  # Zahhak: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q11773777:  # Sun Wukong: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1148977:  # Zhu Bajie: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q892442:  # Ariel: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q272805:  # Mephistopheles: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q519334:  # Argos: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2021531:  # Frankenstein's monster: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q881024:  # Blade: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q721997:  # Rat: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q822621:  # Rooster: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q869595:  # Horse: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q867696:  # Goat: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q740674:  # Monkey: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q844723:  # Rabbit: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q755126:  # Dog: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q877261:  # Pig: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q740762:  # Tiger: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q756692:  # Snake: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1178242:  # Cattle in religion and mythology: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1861098:  # Lion of Saint Mark: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q722475:  # Zimbabwe Bird: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q974896:  # Nehushtan: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q756990:  # Uraeus: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q167681:  # Vahana: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q6567:  # Godzilla: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q216810:  # King Kong: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q1423458:  # Mothra: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q1470558:  # King Ghidorah: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q780746:  # Rodan: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q2633346:  # Zombie apocalyptic fiction: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q3072049:  # Zombie film: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q902180:  # Trickster: concept, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q245122:  # Scapegoat: concept, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q830493:  # the water spirit; "Neck" is an ordinary word
+    name: Nix
+    drop_aliases: [Neck]
     categories: [legendary-creatures]
   # Wikidata aliases of fish that are ordinary words or other species
   Q165278:  # Northern pike

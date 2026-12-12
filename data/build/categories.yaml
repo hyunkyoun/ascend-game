@@ -11,6 +11,8 @@
 #     taxon: Qxx            descendants in the parent-taxon tree (wdt:P171+)
 #     where: |              raw SPARQL pattern binding ?item
 #     extra: |              extra constraints appended to the pattern
+#     include: [Qxx, ..]    hand-listed members Wikidata files under another class (troll is
+#                           "mythical people"); unioned in, then filtered like every other item
 #     exclude: [Qxx, ..]    drop these items
 #     exclude_class: [Qxx]  drop instances/subclasses of these classes
 #     min_sitelinks: N      drop items with fewer Wikipedia/Wikimedia sitelinks (default below)
@@ -47,6 +49,10 @@
 #   candidate_lexnames: [noun.plant]   a data/candidates/<id>.txt entry also verifies if one of its
 #                           first two concrete WordNet senses has one of these lexnames
 #   max_items: N            keep at most N items (most sitelinks first)
+#   everyday_words: true    WordNet members that are everyday words (lowercase headword in its
+#                           first sense, seen in SemCor or in >= 3 compounds: herring, tulip,
+#                           chisel) count as well known, so min_sitelinks can't drop them. Opt-in:
+#                           in broad trees (container, fabric, herb) it admits wagons and sails
 #   retired: "reason"       built and uploaded for the record but always inactive: the category
 #                           can't be made clean (the reason is listed in report.md)
 #
@@ -700,6 +706,7 @@ categories:
 
   - id: bones
     name: Bones of the body
+    everyday_words: true
     tags: [science, body]
     wikidata:
       class: Q265868
@@ -713,6 +720,7 @@ categories:
 
   - id: body-parts
     name: Body parts
+    everyday_words: true
     tags: [body, words]
     wordnet:
       # body_part.n.01 (mouth, brain, shoulder are not "external body parts"); skin is a body covering
@@ -730,6 +738,7 @@ categories:
 
   - id: shapes
     name: Shapes
+    everyday_words: true
     tags: [science, maths, words]
     wordnet:
       synset: [plane_figure.n.01, solid.n.03]
@@ -754,6 +763,7 @@ categories:
 
   - id: weather
     name: Weather phenomena
+    everyday_words: true
     tags: [science, nature, words]
     wordnet:
       synset: atmospheric_phenomenon.n.01
@@ -898,6 +908,7 @@ categories:
 
   - id: fish
     name: Fish
+    everyday_words: true
     tags: [animals, nature, sea-life]
     wikidata:
       taxon: Q127282
@@ -1078,6 +1089,7 @@ categories:
 
   - id: horse-breeds
     name: Horse breeds
+    everyday_words: true
     tags: [animals, horses]
     plurals: always
     wikidata:
@@ -1116,6 +1128,7 @@ categories:
   # ------------------------------------------------------------------ plants & fungi
   - id: trees
     name: Trees
+    everyday_words: true
     tags: [plants, nature]
     plurals: always
     wordnet:
@@ -1125,6 +1138,7 @@ categories:
 
   - id: flowers
     name: Flowers
+    everyday_words: true
     tags: [plants, nature]
     plurals: always
     wordnet:
@@ -1144,6 +1158,7 @@ categories:
 
   - id: spices
     name: Spices
+    everyday_words: true
     tags: [food, cooking]
     plurals: always
     wikidata:
@@ -1218,6 +1233,7 @@ categories:
 
   - id: cheeses
     name: Cheeses
+    everyday_words: true
     tags: [food, dairy]
     plurals: always
     wikidata:
@@ -1233,6 +1249,7 @@ categories:
 
   - id: pasta-shapes
     name: Pasta shapes
+    everyday_words: true
     tags: [food, italian]
     plurals: never
     wikidata:
@@ -1249,6 +1266,7 @@ categories:
 
   - id: breads
     name: Breads
+    everyday_words: true
     tags: [food, baking]
     plurals: always
     wikidata:
@@ -1264,6 +1282,7 @@ categories:
 
   - id: cakes
     name: Cakes
+    everyday_words: true
     tags: [food, baking, sweets]
     plurals: always
     wikidata:
@@ -1302,6 +1321,7 @@ categories:
 
   - id: desserts
     name: Desserts
+    everyday_words: true
     tags: [food, sweets]
     plurals: always
     wikidata:
@@ -1521,6 +1541,7 @@ categories:
   # ------------------------------------------------------------------ everyday objects (WordNet)
   - id: furniture
     name: Furniture
+    everyday_words: true
     tags: [home, everyday, words]
     plurals: always
     wordnet:
@@ -1532,6 +1553,7 @@ categories:
 
   - id: clothing
     name: Clothing
+    everyday_words: true
     tags: [clothing, everyday, words]
     plurals: always
     wordnet:
@@ -1542,6 +1564,7 @@ categories:
 
   - id: hats
     name: Hats and headwear
+    everyday_words: true
     tags: [clothing, words]
     plurals: always
     wikidata:
@@ -1557,6 +1580,7 @@ categories:
 
   - id: footwear
     name: Shoes and footwear
+    everyday_words: true
     tags: [clothing, words]
     plurals: always
     wikidata:
@@ -1597,6 +1621,7 @@ categories:
 
   - id: kitchen-utensils
     name: Kitchen utensils
+    everyday_words: true
     tags: [home, cooking, words]
     plurals: always
     wordnet:
@@ -1616,6 +1641,7 @@ categories:
 
   - id: tools
     name: Tools
+    everyday_words: true
     tags: [everyday, words]
     plurals: always
     wordnet:
@@ -1656,6 +1682,7 @@ categories:
 
   - id: vehicles
     name: Vehicles
+    everyday_words: true
     tags: [transport, words]
     plurals: always
     wordnet:
@@ -1668,6 +1695,7 @@ categories:
 
   - id: boats
     name: Boats and ships (types)
+    everyday_words: true
     tags: [transport, water, words]
     plurals: always
     wordnet:
@@ -1699,6 +1727,7 @@ categories:
 
   - id: sports-equipment
     name: Sports equipment
+    everyday_words: true
     tags: [sports, words]
     plurals: always
     wordnet:
@@ -1869,8 +1898,12 @@ categories:
       kinds: both  # unicorn, griffin, vampire are subclasses (kinds) of mythical creature
       # Not individual deities (Anubis, Indra, the Titans: instances of deity). Excluding the deity
       # subtree, or comics/film/literary characters, also removes fairies, goblins and banshees, so
-      # modern-fiction creatures (Xenomorph, Blade) are dropped in overrides.yaml instead.
+      # modern-fiction creatures (Xenomorph, Blade), named angels, epic heroes and zodiac animals are
+      # dropped in overrides.yaml instead.
       extra: "FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q178885 . }"
+      # Troll, ghoul, imp and selkie are "mythical people" in Wikidata; that class also holds real and
+      # legendary peoples (Pelasgians, Myrmidons) and Tolkien characters, so they are listed instead.
+      include: [Q12581, Q208446, Q2266278, Q1549047]
       min_sitelinks: 25
 
   - id: dynasties

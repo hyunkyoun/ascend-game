@@ -265,6 +265,13 @@ def membership_pattern(src: dict[str, Any]) -> str:
             parts.append(f"?item wdt:P105 wd:{src['rank']} .")
     if "where" in src:
         parts.append(src["where"].strip())
+    if src.get("include"):
+        # Hand-listed members that Wikidata files under another class (troll is "mythical people");
+        # they still pass `extra`, the exclusions and the sitelinks floor like any other item.
+        if not parts:
+            raise ValueError("wikidata include needs class, taxon or where")
+        values = " ".join(f"wd:{q}" for q in src["include"])
+        parts = [f"{{ {' '.join(parts)} }} UNION {{ VALUES ?item {{ {values} }} }}"]
     if "extra" in src:
         parts.append(src["extra"].strip())
     if not parts:

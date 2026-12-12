@@ -187,10 +187,10 @@ def person_alias_ok(alias: str, name: str = "") -> bool:
     if len(words) > 4:
         return False
     name_words = name.replace("-", " ").split()
-    # "Dickens Charles" for "Charles Dickens"; not "Leia Organa" for "Princess Leia" (the alias's
-    # last word must be the name's first for it to be an inversion)
-    if (len(words) >= 2 and len(name_words) >= 2 and words[0].lower() == name_words[-1].lower()
-            and words[-1].lower() == name_words[0].lower()):
+    # "Dickens Charles" for "Charles Dickens", "Sagan CE", and also catalogue junk that starts with
+    # the surname ("Hamilton Mathematics Institute", "Federer Express"); the rare real alias of this
+    # shape ("Leia Organa" for "Princess Leia") goes in overrides.yaml
+    if len(words) >= 2 and len(name_words) >= 2 and words[0].lower() == name_words[-1].lower():
         return False
     for i, word in enumerate(words):
         bare = word.strip(".'")

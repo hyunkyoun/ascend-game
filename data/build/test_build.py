@@ -50,6 +50,15 @@ class MembershipPatternTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             wd.membership_pattern({"class": "Q1", "kinds": "kind"})
 
+    def test_include_unions_listed_items_and_keeps_filters(self):
+        pat = wd.membership_pattern({"class": "Q1", "include": ["Q7", "Q8"], "extra": "FILTER(true)",
+                                     "exclude": ["Q9"]})
+        self.assertTrue(pat.startswith("{ ?item wdt:P31/wdt:P279* wd:Q1 . } UNION { VALUES ?item { wd:Q7 wd:Q8 } }"))
+        self.assertIn("FILTER(true)", pat)
+        self.assertIn("FILTER(?item NOT IN (wd:Q9))", pat)
+        with self.assertRaises(ValueError):
+            wd.membership_pattern({"include": ["Q7"]})
+
 
 class MaxItemsTest(unittest.TestCase):
     def test_cap_keeps_most_sitelinks(self):
@@ -114,6 +123,20 @@ class LabelSenseTest(unittest.TestCase):
         self.assertFalse(wnet.is_first_sense("kiss", "kiss.n.02"))  # the cookie borrows the act's fame
         self.assertFalse(wnet.is_first_sense("aster", "aster.n.02"))  # cell part vs flower
         self.assertFalse(wnet.is_first_sense("pin", "pin.n.05"))  # slang for leg
+        self.assertFalse(wnet.is_first_sense("admiral", "admiral.n.02"))  # butterfly vs naval officer
+        # a differently cased earlier sense is another word: WASP, the Gorgon, the Ewe people
+        self.assertTrue(wnet.is_first_sense("wasp", "wasp.n.02"))
+        self.assertTrue(wnet.is_first_sense("medusa", "medusa.n.02"))
+        self.assertTrue(wnet.is_first_sense("ewe", "ewe.n.03"))
+
+
+class PersonAliasTest(unittest.TestCase):
+    def test_surname_first_aliases_are_refused(self):
+        from textutil import person_alias_ok
+        self.assertFalse(person_alias_ok("Dickens Charles", "Charles Dickens"))
+        self.assertFalse(person_alias_ok("Hamilton Mathematics Institute", "William Rowan Hamilton"))
+        self.assertFalse(person_alias_ok("Federer Express", "Roger Federer"))
+        self.assertTrue(person_alias_ok("Boz", "Charles Dickens"))
 
 
 class AffixShortFormTest(unittest.TestCase):

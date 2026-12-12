@@ -503,9 +503,12 @@ class CategoryBuild:
                 self.counts["wordnet_popularity_p8814"] += 1
             label = clean_label(rec["label"])
             synsets = rec.get("synsets", [])
-            # Everyday words ("herring", "tulip", "chisel": a lowercase headword in its first or
-            # second concrete sense, seen in SemCor) are well known whatever Wikipedia says.
-            rec["everyday"] = bool(rec["common"] and synsets and wnet.is_everyday_word(label, synsets[0]))
+            # Everyday words ("herring", "tulip", "chisel": a lowercase headword in its first
+            # sense, seen in SemCor or in WordNet compounds) are well known whatever Wikipedia
+            # says. Opt-in per category (`everyday_words: true`): in broad WordNet trees
+            # (container, fabric, herb) the same rule admits wagons, sails and lawn grasses.
+            rec["everyday"] = bool(self.cat.get("everyday_words") and rec["common"] and synsets
+                                   and wnet.is_everyday_word(label, synsets[0]))
             if rec["sitelinks"] >= WELL_KNOWN_SITELINKS:
                 continue
             # Same-label lookup only for ordinary lowercase words in their first sense (or one that

@@ -65,6 +65,8 @@ answers custom SQLSTATEs with an HTTP 4xx (400 by default); rely on `error.code`
 | `ASD05` | bad action, or rejection not found | `admin_resolve_rejection` |
 | `ASD06` | invalid item JSON, or item id already exists | `admin_resolve_rejection` |
 | `ASD07` | alias target missing / empty alias | `admin_resolve_rejection` |
+| `ASD08` | the launch date can't change: a puzzle has already gone live | `update app_settings` (SQL) |
+| `ASD09` | the new launch day has already started somewhere (UTC+14); the message names the earliest allowed date | `update app_settings` (SQL) |
 | `ASD08` | `answer_lists.version` may only increase | any UPDATE on `answer_lists` |
 | `ASX01` | results are immutable | any UPDATE on `results` |
 | `ASX02` | result for the wrong window (daily: puzzle not live; archive: puzzle not past) | any INSERT on `results` (submit-result maps it to 403 `puzzle_not_live`) |

@@ -24,7 +24,10 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------- settings
+-- A launch date in the past is refused outside seeding (migration 0020), so say this is the seed.
+select set_config('ascend.seeding', 'on', false);
 update public.app_settings set launch_date = current_date - 30, updated_at = now() where id;
+select set_config('ascend.seeding', 'off', false);
 
 update public.scheduler_config
 set config = config || '{"categoryCooldownDays": 4, "tagCooldownDays": 1}'::jsonb, updated_at = now()

@@ -149,6 +149,9 @@ the scheduler never overwrites `admin`/`pinned` rows or re-adds a vetoed pair (s
 
 1. `npx supabase link --project-ref <ref>` → `npx supabase db push --remote` (never run `seed.sql` there).
 2. Set `app_settings.launch_date` (migration default `2027-01-01`) to match `VITE_LAUNCH_DATE`.
+   Before launch it can be moved freely: the scheduled puzzles are renumbered, and puzzles and pins
+   before the new date are dropped (migration 0020). It must be after the live window (the day after
+   tomorrow is always safe), and it is frozen once any puzzle has gone live (`ASD08` / `ASD09`).
 3. Auth → URL configuration: Site URL = production origin; redirect URLs include `/auth/callback`.
 4. Auth → Providers → Email: **Confirm email ON**. Google: client id/secret from Google Cloud.
 5. Auth → SMTP: Resend (`smtp.resend.com`, port 465, user `resend`, password = Resend API key,

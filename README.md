@@ -168,7 +168,10 @@ Production is a static Vite build on Vercel plus a hosted Supabase project.
    npx supabase link --project-ref <ref>
    npx supabase db push --remote   # --remote matters: with the local stack running, the CLI targets local by default
    ```
-3. Set the launch date (puzzle #1) in the SQL editor; it must equal `VITE_LAUNCH_DATE` if you set that:
+3. Set the launch date (puzzle #1) in the SQL editor; it must equal `VITE_LAUNCH_DATE` if you set that.
+   Before launch you can change it again at any time (scheduled puzzles are renumbered), but it must be
+   at least the day after tomorrow: a day's puzzle is locked once that day has started anywhere. Once a
+   puzzle has gone live it can't change.
    ```sql
    update public.app_settings set launch_date = '2027-01-01';
    ```

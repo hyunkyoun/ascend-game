@@ -349,6 +349,8 @@ categories:
     wikidata:
       class: Q8502
       # volcanoes and massifs (Kilimanjaro) are subclasses of mountain
+      # Annapurna: Wikidata types the massif as a mountain range
+      include: [Q159621]
       min_sitelinks: 40
     fields:
       elevation_m: [P2044]
@@ -382,7 +384,7 @@ categories:
       # Barbados, Nauru, Saint Lucia, Dominica), Greenland, and Sicily, Sardinia, Corsica,
       # Tasmania. Not the "island country" class: it holds the UK, Japan, Indonesia, Fiji and
       # other states made of many islands, which are not islands.
-      where: "{ ?item wdt:P31/wdt:P279* wd:Q23442 . FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q112099 . } } UNION { VALUES ?item { wd:Q1019 wd:Q189 wd:Q241 wd:Q766 wd:Q229 wd:Q854 wd:Q244 wd:Q697 wd:Q760 wd:Q784 wd:Q223 wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 } }"
+      where: "{ ?item wdt:P31/wdt:P279* wd:Q23442 . FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q112099 . } } UNION { VALUES ?item { wd:Q1019 wd:Q189 wd:Q241 wd:Q766 wd:Q229 wd:Q854 wd:Q244 wd:Q697 wd:Q760 wd:Q784 wd:Q223 wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 wd:Q9676 wd:Q785 wd:Q1183 wd:Q1027 wd:Q334 wd:Q23635 wd:Q183113 wd:Q11299 } }"
       exclude_class: [Q5107]  # continents
       min_sitelinks: 60
     fields:
@@ -721,6 +723,7 @@ categories:
 
   - id: body-parts
     name: Body parts
+    retired: "WordNet's body-part tree is mostly anatomy jargon and cell parts (organelles, tissue types, generic organ, tract and valve), includes profanity, and files everyday parts (hair, gums, navel, eyelash, palm, knuckle) under other senses; the item cap keeps jargon while staples are missing."
     everyday_words: true
     tags: [body, words]
     wordnet:
@@ -1169,6 +1172,7 @@ categories:
     wordnet:
       synset: spice.n.02
       min_sitelinks: 3
+      add_synsets: [chinese_anise.n.02, galangal.n.01]
     # Spices are often filed as their plant (Curcuma longa) or as condiments: the curated list
     # data/candidates/spices.txt adds them, verified as WordNet food or plant senses.
     candidate_lexnames: [noun.food, noun.plant]
@@ -1324,6 +1328,7 @@ categories:
 
   - id: desserts
     name: Desserts
+    retired: "Wikidata and WordNet file the staple desserts elsewhere (cheesecake, pie and tart as cakes or pastries, fudge as candy, waffles, pancakes and crepes as breakfast foods), while the dessert classes mix in savoury puddings, porridges and aspics; a union wide enough to find the staples brings the savoury dishes back."
     everyday_words: true
     tags: [food, sweets]
     plurals: always
@@ -1526,7 +1531,7 @@ categories:
       kinds: both  # brands (Coca-Cola, Sprite) and kinds (cola, ginger ale) are subclasses of soft drink
       # fermented milk product (cheese, kefir, ayran) is filed under soft drink; alcoholic beverage, tea, coffee
       exclude_class: [Q3506176, Q154, Q6097, Q8486]
-      min_sitelinks: 3  # Lilt (6), Tizer (3)
+      min_sitelinks: 6  # leaves out hundreds of regional brands (Tango 7 and Lilt 6 stay; Tizer 3 goes)
     fields:
       year: [P571, P577]
 
@@ -1537,6 +1542,8 @@ categories:
       # fast food chains, café and bakery chains (Starbucks, Greggs), and restaurant chains whose
       # industry is fast food (Chipotle, Tim Hortons)
       where: "{ ?item wdt:P31/wdt:P279* wd:Q18509232 } UNION { ?item wdt:P31/wdt:P279* wd:Q76212517 } UNION { ?item wdt:P31/wdt:P279* wd:Q63869263 } UNION { ?item wdt:P31/wdt:P279* wd:Q18534542 ; wdt:P452 wd:Q81799 }"
+      # Hardee's, Culver's, Jimmy John's, Firehouse Subs, Shake Shack: typed only as businesses or restaurants
+      include: [Q1585088, Q1143589, Q1689380, Q5451873, Q1058722]
       min_sitelinks: 6
     fields:
       year: [P571]
@@ -1563,6 +1570,7 @@ categories:
       # clothing.n.01, not garment.n.01: dresses and blouses are "woman's clothing", socks "hosiery"
       synset: clothing.n.01
       min_sitelinks: 15
+      add_synsets: [short_pants.n.01]
     max_items: 300
 
   - id: hats
@@ -1630,6 +1638,7 @@ categories:
     wordnet:
       synset: [kitchen_utensil.n.01, cutlery.n.02, cooking_utensil.n.01]
       min_sitelinks: 1
+      add_synsets: [peeler.n.03]
     # WordNet files knives under tools, ladles under containers, sieves under devices: the curated
     # list data/candidates/kitchen-utensils.txt adds them, verified as WordNet artifacts.
     candidate_lexnames: [noun.artifact]
@@ -1736,6 +1745,7 @@ categories:
     wordnet:
       synset: sports_equipment.n.01
       min_sitelinks: 1
+      add_synsets: [discus.n.02]
     # Balls, rackets and boards sit under game equipment, implements and boards in WordNet: the
     # curated list data/candidates/sports-equipment.txt adds them, verified as WordNet artifacts.
     candidate_lexnames: [noun.artifact]
@@ -2076,6 +2086,7 @@ categories:
 
   - id: novelists
     name: Novelists
+    retired: "Wikidata's novelist occupation is applied loosely (politicians, actors and philosophers who wrote one novel), and the sitelinks floor that keeps them out also drops Vonnegut, Grisham, Philip Roth and Tom Clancy; no floor separates the two groups."
     tags: [people, literature]
     person: true
     wikidata:
@@ -2258,6 +2269,7 @@ categories:
   # ------------------------------------------------------------------ fiction & characters
   - id: superheroes
     name: Superheroes
+    retired: "There is no reliable superhero class: team membership brings villains (Lex Luthor, Juggernaut, Mystique), supporting cast and duplicate civilian-identity items (Peter Parker beside Spider-Man), while well-known heroes (Hawkeye, Punisher, Ghost Rider, Groot) have no team or superhero typing."
     tags: [fiction, comics]
     person: true
     fictional: true
@@ -2322,10 +2334,12 @@ categories:
     tags: [film, animation, disney]
     plurals: never
     wikidata:
-      # Walt Disney Animation Studios' films are credited to WDAS, Walt Disney Pictures or (the
-      # classics) The Walt Disney Company; Pixar's are not Disney Animation films.
-      where: "?item wdt:P31/wdt:P279* wd:Q202866 . VALUES ?studio { wd:Q1047410 wd:Q191224 wd:Q7414 } ?item wdt:P272 ?studio . FILTER NOT EXISTS { ?item wdt:P272 wd:Q127552 }"
+      # Disney's animated features are credited to WDAS, Walt Disney Pictures, (the classics) The
+      # Walt Disney Company, or Pixar (lead's scope: Pixar features count as Disney films).
+      where: "?item wdt:P31/wdt:P279* wd:Q202866 . VALUES ?studio { wd:Q1047410 wd:Q191224 wd:Q7414 wd:Q127552 } ?item wdt:P272 ?studio ."
       exclude_class: [Q24862]  # short films (Three Little Pigs, Paperman): features only
+      # the package films (Saludos Amigos, The Three Caballeros, Fun and Fancy Free, Melody Time) and Planes
+      include: [Q842306, Q736731, Q853718, Q869741, Q1657080]
       min_sitelinks: 25
     fields:
       year: [P577]

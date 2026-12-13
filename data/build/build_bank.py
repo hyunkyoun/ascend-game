@@ -317,11 +317,13 @@ class CategoryBuild:
         concept: "hedgehog" in the porcupine synset, "gold" in the amber colour synset)."""
         out = []
         keep_first = bool((self.cat.get("wordnet") or {}).get("keep_first_lemma"))
+        # add_synsets are hand-picked for this category: their headword is the meaning here
+        curated = set((self.cat.get("wordnet") or {}).get("add_synsets") or [])
         for i, name in enumerate(member.names):
             # Even the first lemma goes when its everyday sense is something else: kettle.n.04 is
             # "kettle, kettledrum, timpani", but a "kettle" is a pot, so the item is "Kettledrum"
             # (unless the category says its headwords are the point: orange, violet as colours).
-            if i == 0 and keep_first:
+            if i == 0 and (keep_first or member.synset in curated):
                 out.append(name)
                 continue
             if wnet.names_other_concept(name, member.synset) and (
@@ -542,7 +544,8 @@ class CategoryBuild:
 
             def below(r: dict[str, Any]) -> bool:
                 # overrides.yaml `keep: true`: a curated member the floor must not drop
-                keep = (self.overrides.get(r["id"], self.id) or {}).get("keep")
+                entry = self.overrides.get(r["id"], self.id) or {}
+                keep = entry.get("keep") or entry.get("sitelinks")
                 return r["origin"] == "wordnet" and _effective_sitelinks(r) < floor and not keep
             for r in self.records:
                 if below(r):
@@ -567,6 +570,9 @@ class CategoryBuild:
                 rec["aliases_raw"].append(rec["label"])
                 rec["label"] = entry["name"]
                 rec["scientific_label"] = False
+            if entry.get("sitelinks"):
+                # A staple whose Wikidata item is a stub or missing (Turmeric, Spine, Kiss).
+                rec["sitelinks"] = max(int(rec.get("sitelinks") or 0), int(entry["sitelinks"]))
             rec["forced_aliases"] = list(entry.get("add_aliases") or [])
             rec["dropped_alias_keys"] = {normalize_key(a) for a in entry.get("drop_aliases") or []}
             kept.append(rec)
@@ -705,6 +711,10 @@ class CategoryBuild:
                     claimed[key] = id(rec)
         person = bool(self.cat.get("person"))
         max_aliases = MAX_PERSON_ALIASES if person else MAX_ALIASES
+        word_bearers: dict[str, list[dict[str, Any]]] = {}
+        for r in kept:
+            for w in {w.strip(".,'()\"").lower() for w in r["name"].split()}:
+                word_bearers.setdefault(w, []).append(r)
         all_taxa = set().union(*(r["taxon_names"] for r in kept)) if kept else set()
         for rec in kept:
             aliases: list[str] = []
@@ -719,7 +729,7 @@ class CategoryBuild:
             forced = [a for a in rec.get("forced_aliases", []) if claimed.get(normalize_key(a)) == id(rec)]
             candidates = []
             for alias in raw:
-                if not person and own_name_word(alias, rec):
+                if not person and own_name_word(alias, rec, word_bearers):
                     self._log("alias is an ordinary word of the item's own name", rec, alias)
                     continue
                 if not alias_ok(alias, rec["name"], raw, all_taxa, self.overrides.allow_codes):
@@ -814,10 +824,11 @@ def affix_alias(name: str, prefixes: list[str], suffixes: list[str]) -> list[str
     return [o for o in out if o]
 
 
-def own_name_word(alias: str, rec: dict[str, Any]) -> bool:
+def own_name_word(alias: str, rec: dict[str, Any], bearers: dict[str, list[dict[str, Any]]] | None = None) -> bool:
     """True if `alias` is one ordinary word lifted out of the item's own longer name: "Cake" for
     "Sponge cake", "Sweet" for "Sweet bread", "Breed" for "Kladruber breed", "Tree" for "Bodhi
-    tree". Such a word is the category, or a modifier, not this item. Kept: the name without its
+    tree") when other items' names share it and this one doesn't clearly dominate them. Such a
+    word is the category, or a modifier, not this item. Kept: the name without its
     article ("Beatles"), the title before a colon ("Halo"), and a word that is a lemma of the
     item's own WordNet synset ("Organ" for the pipe organ, "Horn" for the French horn)."""
     word = alias.strip()
@@ -833,6 +844,13 @@ def own_name_word(alias: str, rec: dict[str, Any]) -> bool:
         return False
     if any(low in wnet.synset_lemmas(s) for s in rec.get("synsets", [])):
         return False
+    if bearers is not None:
+        # The word means this item when no other item's name has it ("Real" for the Brazilian
+        # real, "Coriander" for coriander seed) or this one clearly dominates ("Dollar", "Chili").
+        others = [r for r in bearers.get(low, []) if r is not rec]
+        top = max((int(r.get("sitelinks") or 0) for r in others), default=0)
+        if not others or int(rec.get("sitelinks") or 0) >= 1.5 * max(1, top):
+            return False
     return wnet.is_ordinary_word(word)
 
 

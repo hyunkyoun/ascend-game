@@ -120,7 +120,7 @@
 {"id":"Q2571127","name":"Common Rain Frog","aliases":["Bushveld Rain Frog"],"popularity":0.269,"sitelinks":23,"qid":"Q2571127"},
 {"id":"Q633639","name":"Common Skittering Frog","aliases":[],"popularity":0.188,"sitelinks":18,"qid":"Q633639"},
 {"id":"Q616507","name":"Common spadefoot","aliases":[],"popularity":0.427,"sitelinks":37,"qid":"Q616507"},
-{"id":"Q146375","name":"Common toad","aliases":["Toad","European toad"],"popularity":0.647,"sitelinks":71,"qid":"Q146375"},
+{"id":"Q146375","name":"Common toad","aliases":["European toad"],"popularity":0.647,"sitelinks":71,"qid":"Q146375"},
 {"id":"Q2142057","name":"Common Tree Frog","aliases":["European Tree Frog"],"popularity":0.554,"sitelinks":54,"qid":"Q2142057"},
 {"id":"Q811597","name":"Common tree toad","aliases":["Boulenger's Asian tree toad"],"popularity":0.296,"sitelinks":25,"qid":"Q811597"},
 {"id":"Q1058039","name":"Common yellow-banded caecilian","aliases":[],"popularity":0.239,"sitelinks":21,"qid":"Q1058039"},

@@ -168,6 +168,12 @@ class DisplayNameTest(unittest.TestCase):
         self.assertFalse(bb.own_name_word("Halo", {"name": "Halo: Combat Evolved"}))
         self.assertFalse(bb.own_name_word("Organ", {"name": "Pipe organ", "synsets": ["pipe_organ.n.01"]}))
         self.assertFalse(bb.own_name_word("Korea", {"name": "South Korea"}))  # a name, not a word
+        dollar = {"name": "United States dollar", "sitelinks": 200}
+        bearers = {"dollar": [dollar, {"name": "Canadian dollar", "sitelinks": 80}]}
+        self.assertFalse(bb.own_name_word("Dollar", dollar, bearers))  # clearly the dollar
+        sponge = {"name": "Sponge cake", "sitelinks": 50}
+        bearers = {"cake": [sponge, {"name": "Chocolate cake", "sitelinks": 60}]}
+        self.assertTrue(bb.own_name_word("Cake", sponge, bearers))
 
 
 class PersonAliasTest(unittest.TestCase):

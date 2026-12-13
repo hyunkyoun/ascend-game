@@ -4,7 +4,7 @@
 {"id":"wn:air-to-air_missile.n.01","name":"Air-to-air missile","aliases":[],"plurals":["Airs-to-air missile"],"popularity":0.436,"sitelinks":38},
 {"id":"wn:air-to-ground_missile.n.01","name":"Air-to-ground missile","aliases":["Air-to-surface missile"],"plurals":["Airs-to-ground missile","Airs-to-surface missile"],"popularity":0.378,"sitelinks":32},
 {"id":"wn:bacillus_anthracis.n.01","name":"Anthrax bacillus","aliases":[],"popularity":0.521,"sitelinks":49},
-{"id":"wn:antiaircraft.n.01","name":"Antiaircraft","aliases":["Flak","Flack","Ack-ack","Pom-pom","Ack-ack gun","Antiaircraft gun"],"popularity":0.566,"sitelinks":56},
+{"id":"wn:antiaircraft.n.01","name":"Antiaircraft gun","aliases":["Flak","Flack","Ack-ack","Pom-pom","Antiaircraft","Ack-ack gun"],"popularity":0.566,"sitelinks":56},
 {"id":"wn:antiballistic_missile.n.01","name":"Antiballistic missile","aliases":[],"popularity":0.388,"sitelinks":33},
 {"id":"wn:arquebus.n.01","name":"Arquebus","aliases":["Hagbut","Hackbut","Harquebus"],"popularity":0.56,"sitelinks":55},
 {"id":"wn:arrow.n.02","name":"Arrow","aliases":[],"popularity":0.828,"sitelinks":121},

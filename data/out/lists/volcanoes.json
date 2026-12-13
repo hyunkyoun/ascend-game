@@ -148,7 +148,7 @@
 {"id":"Q76309","name":"Mount Pelée","aliases":[],"popularity":0.601,"sitelinks":62,"qid":"Q76309","elevation_m":1397},
 {"id":"Q928681","name":"Mount Pico","aliases":["Montanha do Pico"],"popularity":0.469,"sitelinks":42,"qid":"Q928681","elevation_m":2351},
 {"id":"Q1451","name":"Mount Pinatubo","aliases":[],"popularity":0.642,"sitelinks":70,"qid":"Q1451","elevation_m":1486},
-{"id":"Q194057","name":"Mount Rainier","aliases":["Tacoma","Tahoma","Rainier","Mt Rainier","Mt. Regnier"],"popularity":0.637,"sitelinks":69,"qid":"Q194057","elevation_m":4389},
+{"id":"Q194057","name":"Mount Rainier","aliases":["Tahoma","Rainier","Mt Rainier","Mt. Regnier"],"popularity":0.637,"sitelinks":69,"qid":"Q194057","elevation_m":4389},
 {"id":"Q840735","name":"Mount Redoubt","aliases":["Mt. Redoubt","Redoubt Volcano"],"popularity":0.398,"sitelinks":34,"qid":"Q840735","elevation_m":3108},
 {"id":"Q207284","name":"Mount Ruapehu","aliases":["Ruapehu","Ruapehu volcano"],"popularity":0.541,"sitelinks":52,"qid":"Q207284","elevation_m":2797},
 {"id":"Q511779","name":"Mount Sabyinyo","aliases":["Sabyinyo"],"popularity":0.334,"sitelinks":28,"qid":"Q511779","elevation_m":3645},

@@ -261,7 +261,7 @@
   {
     "id": "birds",
     "name": "Birds",
-    "item_count": 552,
+    "item_count": 551,
     "available_fields": [],
     "tags": [
       "animals",
@@ -294,7 +294,7 @@
   {
     "id": "boats",
     "name": "Boats and ships (types)",
-    "item_count": 118,
+    "item_count": 117,
     "available_fields": [],
     "tags": [
       "transport",
@@ -306,7 +306,7 @@
   {
     "id": "bodies-of-water",
     "name": "Bodies of water (types)",
-    "item_count": 363,
+    "item_count": 366,
     "available_fields": [],
     "tags": [
       "geography",
@@ -323,12 +323,13 @@
       "body",
       "words"
     ],
-    "musts": "pass"
+    "musts": "pass",
+    "active": false
   },
   {
     "id": "bones",
     "name": "Bones of the body",
-    "item_count": 95,
+    "item_count": 78,
     "available_fields": [],
     "tags": [
       "science",
@@ -374,7 +375,7 @@
   {
     "id": "breads",
     "name": "Breads",
-    "item_count": 221,
+    "item_count": 212,
     "available_fields": [],
     "tags": [
       "food",
@@ -413,7 +414,7 @@
   {
     "id": "building-types",
     "name": "Types of building",
-    "item_count": 160,
+    "item_count": 161,
     "available_fields": [],
     "tags": [
       "buildings",
@@ -434,7 +435,7 @@
   {
     "id": "cakes",
     "name": "Cakes",
-    "item_count": 161,
+    "item_count": 155,
     "available_fields": [],
     "tags": [
       "food",
@@ -457,7 +458,7 @@
   {
     "id": "candy",
     "name": "Sweets and candy",
-    "item_count": 70,
+    "item_count": 71,
     "available_fields": [],
     "tags": [
       "food",
@@ -560,7 +561,7 @@
   {
     "id": "cheeses",
     "name": "Cheeses",
-    "item_count": 221,
+    "item_count": 217,
     "available_fields": [],
     "tags": [
       "food",
@@ -679,7 +680,7 @@
   {
     "id": "clothing",
     "name": "Clothing",
-    "item_count": 266,
+    "item_count": 263,
     "available_fields": [],
     "tags": [
       "clothing",
@@ -771,7 +772,7 @@
   {
     "id": "containers",
     "name": "Containers",
-    "item_count": 196,
+    "item_count": 201,
     "available_fields": [],
     "tags": [
       "everyday",
@@ -913,7 +914,8 @@
       "food",
       "sweets"
     ],
-    "musts": "pass"
+    "musts": "pass",
+    "active": false
   },
   {
     "id": "dinosaurs",
@@ -950,7 +952,7 @@
   {
     "id": "disney-animated-films",
     "name": "Disney animated films",
-    "item_count": 97,
+    "item_count": 130,
     "available_fields": [
       "year"
     ],
@@ -995,7 +997,7 @@
   {
     "id": "emotions",
     "name": "Emotions",
-    "item_count": 179,
+    "item_count": 181,
     "available_fields": [],
     "tags": [
       "mind",
@@ -1042,7 +1044,7 @@
   {
     "id": "fabrics",
     "name": "Fabrics",
-    "item_count": 140,
+    "item_count": 136,
     "available_fields": [],
     "tags": [
       "clothing",
@@ -1077,7 +1079,7 @@
   {
     "id": "fast-food-chains",
     "name": "Fast food chains",
-    "item_count": 134,
+    "item_count": 136,
     "available_fields": [
       "year"
     ],
@@ -1168,7 +1170,7 @@
   {
     "id": "fish",
     "name": "Fish",
-    "item_count": 310,
+    "item_count": 307,
     "available_fields": [],
     "tags": [
       "animals",
@@ -1180,7 +1182,7 @@
   {
     "id": "flowers",
     "name": "Flowers",
-    "item_count": 218,
+    "item_count": 213,
     "available_fields": [],
     "tags": [
       "plants",
@@ -1216,7 +1218,7 @@
   {
     "id": "footwear",
     "name": "Shoes and footwear",
-    "item_count": 79,
+    "item_count": 77,
     "available_fields": [],
     "tags": [
       "clothing",
@@ -1263,7 +1265,7 @@
   {
     "id": "furniture",
     "name": "Furniture",
-    "item_count": 107,
+    "item_count": 99,
     "available_fields": [],
     "tags": [
       "home",
@@ -1344,7 +1346,7 @@
   {
     "id": "harry-potter-characters",
     "name": "Harry Potter characters",
-    "item_count": 293,
+    "item_count": 181,
     "available_fields": [],
     "tags": [
       "fiction",
@@ -1357,7 +1359,7 @@
   {
     "id": "hats",
     "name": "Hats and headwear",
-    "item_count": 201,
+    "item_count": 193,
     "available_fields": [],
     "tags": [
       "clothing",
@@ -1368,7 +1370,7 @@
   {
     "id": "herbs",
     "name": "Herbs",
-    "item_count": 433,
+    "item_count": 432,
     "available_fields": [],
     "tags": [
       "plants",
@@ -1458,7 +1460,7 @@
   {
     "id": "islands",
     "name": "Islands",
-    "item_count": 208,
+    "item_count": 211,
     "available_fields": [
       "area_km2"
     ],
@@ -1530,7 +1532,7 @@
   {
     "id": "kitchen-utensils",
     "name": "Kitchen utensils",
-    "item_count": 73,
+    "item_count": 72,
     "available_fields": [],
     "tags": [
       "home",
@@ -1619,7 +1621,7 @@
   {
     "id": "mammals",
     "name": "Mammals",
-    "item_count": 301,
+    "item_count": 302,
     "available_fields": [],
     "tags": [
       "animals",
@@ -1768,7 +1770,7 @@
   {
     "id": "mountains",
     "name": "Mountains",
-    "item_count": 237,
+    "item_count": 235,
     "available_fields": [
       "elevation_m"
     ],
@@ -1916,7 +1918,8 @@
       "people",
       "literature"
     ],
-    "musts": "pass"
+    "musts": "pass",
+    "active": false
   },
   {
     "id": "novels",
@@ -2007,7 +2010,7 @@
   {
     "id": "pasta-shapes",
     "name": "Pasta shapes",
-    "item_count": 96,
+    "item_count": 88,
     "available_fields": [],
     "tags": [
       "food",
@@ -2477,7 +2480,7 @@
   {
     "id": "soft-drinks",
     "name": "Soft drinks",
-    "item_count": 289,
+    "item_count": 145,
     "available_fields": [],
     "tags": [
       "drinks",
@@ -2545,7 +2548,7 @@
   {
     "id": "spices",
     "name": "Spices",
-    "item_count": 103,
+    "item_count": 100,
     "available_fields": [],
     "tags": [
       "food",
@@ -2577,7 +2580,7 @@
   {
     "id": "sports-equipment",
     "name": "Sports equipment",
-    "item_count": 94,
+    "item_count": 85,
     "available_fields": [],
     "tags": [
       "sports",
@@ -2641,7 +2644,8 @@
       "comics",
       "people"
     ],
-    "musts": "pass"
+    "musts": "pass",
+    "active": false
   },
   {
     "id": "swords-and-blades",
@@ -2690,7 +2694,7 @@
   {
     "id": "tools",
     "name": "Tools",
-    "item_count": 171,
+    "item_count": 168,
     "available_fields": [],
     "tags": [
       "everyday",
@@ -2701,7 +2705,7 @@
   {
     "id": "trees",
     "name": "Trees",
-    "item_count": 393,
+    "item_count": 383,
     "available_fields": [],
     "tags": [
       "plants",
@@ -2868,7 +2872,7 @@
   {
     "id": "vehicles",
     "name": "Vehicles",
-    "item_count": 255,
+    "item_count": 249,
     "available_fields": [],
     "tags": [
       "transport",
@@ -2976,7 +2980,7 @@
   {
     "id": "weather",
     "name": "Weather phenomena",
-    "item_count": 93,
+    "item_count": 89,
     "available_fields": [],
     "tags": [
       "science",

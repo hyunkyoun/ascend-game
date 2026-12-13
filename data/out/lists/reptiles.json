@@ -184,7 +184,7 @@
 {"id":"Q25421","name":"Little Grebe","aliases":[],"popularity":0.763,"sitelinks":100,"qid":"Q25421"},
 {"id":"Q129958","name":"Little Owl","aliases":[],"popularity":0.753,"sitelinks":97,"qid":"Q129958"},
 {"id":"Q15879","name":"Lizard","aliases":[],"popularity":0.906,"sitelinks":152,"qid":"Q15879"},
-{"id":"wn:loggerhead.n.02","name":"Loggerhead","aliases":["Loggerhead turtle"],"popularity":0.642,"sitelinks":70},
+{"id":"wn:loggerhead.n.02","name":"Loggerhead turtle","aliases":["Loggerhead"],"popularity":0.642,"sitelinks":70},
 {"id":"Q25384","name":"Long-eared Owl","aliases":["Cat owl","Lesser horned owl","Northern long-eared owl"],"popularity":0.712,"sitelinks":86,"qid":"Q25384"},
 {"id":"Q25348","name":"Mallard","aliases":["Wild duck","Mallard duck"],"popularity":0.863,"sitelinks":134,"qid":"Q25348"},
 {"id":"wn:mamba.n.01","name":"Mamba","aliases":[],"popularity":0.584,"sitelinks":59},

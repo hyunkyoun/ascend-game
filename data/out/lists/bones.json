@@ -8,7 +8,7 @@
 {"id":"wn:carpal_bone.n.01","name":"Carpal bone","aliases":["Carpal","Wrist bone"],"popularity":0.528,"sitelinks":50},
 {"id":"wn:centrum.n.01","name":"Centrum","aliases":[],"plurals":["Centra"],"popularity":0.17,"sitelinks":17},
 {"id":"wn:cervical_vertebra.n.01","name":"Cervical vertebra","aliases":["Neck bone"],"popularity":0.5,"sitelinks":46},
-{"id":"wn:cheekbone.n.01","name":"Cheekbone","aliases":["Malar","Zygomatic","Jugal bone","Malar bone","Os zygomaticum","Zygomatic bone"],"popularity":0.601,"sitelinks":62},
+{"id":"wn:cheekbone.n.01","name":"Cheekbone","aliases":["Zygomatic","Jugal bone","Malar bone","Os zygomaticum","Zygomatic bone"],"popularity":0.601,"sitelinks":62},
 {"id":"Q16343","name":"Clavicle","aliases":["Collarbone"],"popularity":0.708,"sitelinks":85,"qid":"Q16343"},
 {"id":"wn:coccygeal_vertebra.n.01","name":"Coccygeal vertebra","aliases":["Caudal vertebra"],"popularity":0,"sitelinks":5},
 {"id":"wn:coccyx.n.01","name":"Coccyx","aliases":["Tail bone"],"plurals":["Coccyges"],"popularity":0.611,"sitelinks":64},

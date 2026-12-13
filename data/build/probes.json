@@ -175,8 +175,11 @@
   "aruba": "Aruba",
   "curacao": "Curaçao",
   "phuket": "Phuket",
-  "zanzibar": "Unguja",
-  "guernsey": "Guernsey"
+  "zanzibar": "Zanzibar",
+  "guernsey": "Guernsey",
+  "samoa": "Upolu",
+  "unguja": "Zanzibar",
+  "samos": "Samos"
  },
  "kitchen-utensils": {
   "peeler": "Peeler",
@@ -207,7 +210,8 @@
   "spider": null,
   "coke": "Coca-Cola",
   "lemonade": "Lemonade",
-  "ginger beer": "Ginger beer"
+  "ginger beer": "Ginger beer",
+  "squash": null
  },
  "spices": {
   "star anise": "Star anise",
@@ -265,7 +269,8 @@
   "wishbone": "Wishbone",
   "fang": null,
   "palatine": "Palatine bone",
-  "nasal bone": "Nasal bone"
+  "nasal bone": "Nasal bone",
+  "molar": null
  },
  "tools": {
   "stamp": null,
@@ -362,7 +367,8 @@
  "sea-creatures": {
   "chiton": "Chiton",
   "crayfish": "Crayfish",
-  "scallop": "Scallop"
+  "scallop": "Scallop",
+  "water flea": "Daphnia"
  },
  "rooms": {
   "bullpen": "Bullpen",

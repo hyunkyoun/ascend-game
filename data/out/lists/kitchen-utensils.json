@@ -35,7 +35,7 @@
 {"id":"wn:ladle.n.01","name":"Ladle","aliases":[],"popularity":0.679,"sitelinks":78},
 {"id":"wn:masher.n.02","name":"Masher","aliases":["Potato masher"],"popularity":0,"sitelinks":0},
 {"id":"wn:measuring_cup.n.01","name":"Measuring cup","aliases":[],"popularity":0.223,"sitelinks":20},
-{"id":"Q2426230","name":"Measuring spoon","aliases":[],"popularity":0.057,"sitelinks":12,"qid":"Q2426230"},
+{"id":"Q2426230","name":"Measuring spoon","aliases":[],"popularity":0.357,"sitelinks":30,"qid":"Q2426230"},
 {"id":"wn:mincer.n.01","name":"Mincer","aliases":["Mincing machine"],"popularity":0.469,"sitelinks":42},
 {"id":"wn:mortar.n.01","name":"Mortar","aliases":[],"popularity":0.601,"sitelinks":62},
 {"id":"wn:nutcracker.n.01","name":"Nutcracker","aliases":[],"popularity":0.469,"sitelinks":42},

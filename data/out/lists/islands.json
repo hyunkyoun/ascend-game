@@ -202,8 +202,7 @@
 {"id":"Q83067","name":"Timor","aliases":["Pulau Timor","Timor Island"],"popularity":0.777,"sitelinks":104,"qid":"Q83067","area_km2":30777},
 {"id":"Q185111","name":"Tobago","aliases":["Tobago Island"],"popularity":0.637,"sitelinks":69,"qid":"Q185111","area_km2":300},
 {"id":"Q128323","name":"Trinidad","aliases":[],"popularity":0.7,"sitelinks":83,"qid":"Q128323","area_km2":4768},
-{"id":"Q7332301","name":"Unguja","aliases":["Zanzibar","Zanzibar Island"],"popularity":0.514,"sitelinks":48,"qid":"Q7332301","area_km2":1575},
-{"id":"Q274569","name":"Upolu","aliases":["Upolu Island"],"popularity":0.606,"sitelinks":63,"qid":"Q274569","area_km2":1125},
+{"id":"Q274569","name":"Upolu","aliases":["Samoa","Upolu Island"],"popularity":0.606,"sitelinks":63,"qid":"Q274569","area_km2":1125},
 {"id":"Q3255","name":"Usedom","aliases":[],"popularity":0.642,"sitelinks":70,"qid":"Q3255","area_km2":445},
 {"id":"Q170479","name":"Vancouver Island","aliases":["Île de Vancouver"],"popularity":0.708,"sitelinks":85,"qid":"Q170479","area_km2":32134},
 {"id":"Q158129","name":"Victoria Island","aliases":[],"popularity":0.691,"sitelinks":81,"qid":"Q158129","area_km2":217291},
@@ -214,5 +213,6 @@
 {"id":"Q106594","name":"Wrangel Island","aliases":[],"popularity":0.661,"sitelinks":74,"qid":"Q106594","area_km2":7600},
 {"id":"Q242176","name":"Yakushima","aliases":["Yaku Island"],"popularity":0.595,"sitelinks":61,"qid":"Q242176","area_km2":504.3},
 {"id":"Q144880","name":"Zakynthos","aliases":["Zante","Zacynthus"],"popularity":0.661,"sitelinks":74,"qid":"Q144880","area_km2":405.6},
+{"id":"Q7332301","name":"Zanzibar","aliases":["Zanzibar Island","Unguja"],"popularity":0.514,"sitelinks":48,"qid":"Q7332301","area_km2":1575},
 {"id":"Q25535","name":"Zealand","aliases":["Seeland","Sjælland","Zealand Island"],"popularity":0.749,"sitelinks":96,"qid":"Q25535","area_km2":7031.3}
 ]

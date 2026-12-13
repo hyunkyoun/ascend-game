@@ -1459,10 +1459,12 @@ items:
     drop_aliases: [Allah Gold]
   Q1751486:  # Kang and Kodos
     add_aliases: [Kang, Kodos]
-  Q2715266:  # Rod and Todd Flanders
+  Q2715266:  # Rod and Todd Flanders (an 11-sitelink item: popularity floor)
     add_aliases: [Rod Flanders, Todd Flanders, Rod, Todd]
-  Q7332301:  # Unguja is the island called Zanzibar
-    add_aliases: [Zanzibar, Zanzibar Island]
+    sitelinks: 20
+  Q7332301:  # Unguja is the island called Zanzibar (the label stays as an alias)
+    name: Zanzibar
+    add_aliases: [Zanzibar Island]
     categories: [islands]
   Q109995:  # Galanthus nivalis
     name: Snowdrop
@@ -1478,6 +1480,7 @@ items:
   Q7166384:
     name: Pepper jack
     add_aliases: [Pepper Jack cheese]
+    sitelinks: 25  # a US staple on a 4-sitelink item
     categories: [cheeses]
   wn:velveeta.n.01:
     keep: true
@@ -1627,3 +1630,30 @@ items:
     add_aliases: [Dung]
   Q1770841:  # Regulus Black signs the locket note "R.A.B."
     add_aliases: [R.A.B.]
+  # --- fix3 final review: wrong credits and staple popularity
+  wn:cheekbone.n.01:  # "Malar" typo-credits "molar" (a tooth) to the cheekbone
+    drop_aliases: [Malar]
+    categories: [bones]
+  Q274569:  # Upolu, Samoa's main island: "samoa" otherwise typo-credits Samos
+    add_aliases: [Samoa]
+    categories: [islands]
+  wn:cyclops.n.02:  # "water flea" is Daphnia (as on main)
+    drop_aliases: [Water flea]
+    categories: [sea-creatures]
+  wn:daphnia.n.01:
+    add_aliases: [Water flea]
+    categories: [sea-creatures]
+  Q893:  # Lemonade: squash is another drink
+    drop_aliases: [Squash]
+  Q270059:  # 7 Up
+    drop_aliases: [7up.com]
+  # curated add_items staples whose Wikidata items are stubs
+  Q8067525:  # Zaxby's
+    sitelinks: 20
+    categories: [fast-food-chains]
+  Q2426230:  # Measuring spoon
+    sitelinks: 30
+    categories: [kitchen-utensils]
+  Q1756271:  # Hiking boot
+    sitelinks: 30
+    categories: [footwear]

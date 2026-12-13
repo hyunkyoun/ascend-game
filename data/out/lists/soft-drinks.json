@@ -1,5 +1,5 @@
 [
-{"id":"Q270059","name":"7 Up","aliases":["7up.com","SevenUp"],"popularity":0.514,"sitelinks":48,"qid":"Q270059","year":1929},
+{"id":"Q270059","name":"7 Up","aliases":["SevenUp"],"popularity":0.514,"sitelinks":48,"qid":"Q270059","year":1929},
 {"id":"Q383742","name":"Afri-Cola","aliases":[],"popularity":0.15,"sitelinks":16,"qid":"Q383742","year":1931},
 {"id":"Q180458","name":"Almdudler","aliases":[],"popularity":0.269,"sitelinks":23,"qid":"Q180458","year":1957},
 {"id":"Q4741041","name":"Ambasa","aliases":[],"popularity":0,"sitelinks":7,"qid":"Q4741041","year":1982},
@@ -85,7 +85,7 @@
 {"id":"Q508686","name":"Krating Daeng","aliases":[],"popularity":0.15,"sitelinks":16,"qid":"Q508686","year":1976},
 {"id":"Q41444126","name":"Kuat","aliases":[],"popularity":0,"sitelinks":6,"qid":"Q41444126","year":1997},
 {"id":"Q3572103","name":"Laranjada","aliases":["Laranjadaa"],"popularity":0,"sitelinks":6,"qid":"Q3572103","year":1872},
-{"id":"Q893","name":"Lemonade","aliases":["Squash"],"popularity":0.727,"sitelinks":90,"qid":"Q893"},
+{"id":"Q893","name":"Lemonade","aliases":[],"popularity":0.727,"sitelinks":90,"qid":"Q893"},
 {"id":"Q1130245","name":"Lemon-lime drink","aliases":["Lemon-lime","Lemon-lime soda","Lemon-lime soft drink"],"popularity":0,"sitelinks":7,"qid":"Q1130245"},
 {"id":"Q1817063","name":"Lemon & Paeroa","aliases":[],"popularity":0,"sitelinks":9,"qid":"Q1817063","year":1907},
 {"id":"Q172209","name":"Leninade","aliases":[],"popularity":0.188,"sitelinks":18,"qid":"Q172209"},

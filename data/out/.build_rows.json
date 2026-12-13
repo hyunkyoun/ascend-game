@@ -7951,13 +7951,7 @@
   },
   "coverage": {},
   "rejected": [],
-  "collisions": [
-   [
-    "Water flea",
-    "Daphnia",
-    "Cyclops"
-   ]
-  ]
+  "collisions": []
  },
  {
   "id": "seas",

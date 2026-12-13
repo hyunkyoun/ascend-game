@@ -1201,7 +1201,7 @@
    "tightDensity": 0.935064935064935,
    "itemCount": 78,
    "playableCount": 78,
-   "distinctValues": 169,
+   "distinctValues": 168,
    "tightSteps": 72
   },
   "band": "hard"
@@ -4992,7 +4992,7 @@
    "tightDensity": 0.9953488372093023,
    "itemCount": 216,
    "playableCount": 216,
-   "distinctValues": 838,
+   "distinctValues": 839,
    "tightSteps": 214
   },
   "band": "easy"
@@ -8477,7 +8477,7 @@
    "tightDensity": 0.9794520547945206,
    "itemCount": 147,
    "playableCount": 147,
-   "distinctValues": 218,
+   "distinctValues": 216,
    "tightSteps": 143
   },
   "band": "hard"

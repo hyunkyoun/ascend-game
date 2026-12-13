@@ -237,7 +237,9 @@ reveals whether an address already has an account.
 
 1. Import the Git repository in Vercel.
 2. **Root Directory**: `apps/web`. Framework preset: **Vite** (build `npm run build`, output `dist`).
-   Vercel installs from the repository root because of the npm workspaces.
+   `apps/web/vercel.json` sets the install command to `cd ../.. && npm ci`: the app needs the root
+   workspace (TypeScript and `@ascend/engine`), so installing inside `apps/web` alone fails with
+   "tsc: command not found".
 3. Environment Variables (Production, and Preview if wanted):
    - `VITE_DATA_SOURCE=supabase`
    - `VITE_SUPABASE_URL=https://<ref>.supabase.co`

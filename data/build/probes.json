@@ -1,5 +1,5 @@
 {
- "_comment": "Regression probes checked by scripts/bank.test.ts with the real matcher: input -> the item name it must credit, or null for no match at all (no wrong-sense alias, no typo onto another item). Built from the fix3 review.",
+ "_comment": "Regression probes checked by scripts/bank.test.ts with the real matcher: input -> the item name it must credit, or null for no match at all (no wrong-sense alias, no typo onto another item). Built from the fix3 review and re-review (display names, alias guard, restored items, staples, typo credits).",
  "harry-potter-characters": {
   "death": null,
   "order": null,
@@ -18,7 +18,13 @@
   "black": "Sirius Black",
   "harry": "Harry Potter",
   "hermione": "Hermione Granger",
-  "bill": "Bill Weasley"
+  "bill": "Bill Weasley",
+  "moony": "Remus Lupin",
+  "madam": null,
+  "rosmerta": "Madam Rosmerta",
+  "dung": "Mundungus Fletcher",
+  "r.a.b.": "Regulus Black",
+  "dursley": null
  },
  "star-wars-characters": {
   "grievous": "General Grievous",
@@ -30,15 +36,19 @@
   "fett": "Boba Fett",
   "luke": "Luke Skywalker",
   "leia organa": "Princess Leia",
-  "darth bane": "Darth Bane"
+  "darth bane": "Darth Bane",
+  "ani": "Anakin Skywalker"
  },
  "vegetables": {
   "okra": "Okra",
   "gumbo": "Okra",
-  "red pepper": "Red pepper"
+  "red pepper": "Red pepper",
+  "marrow": "Vegetable marrow"
  },
  "insects": {
-  "emperor moth": "Emperor moth"
+  "emperor moth": "Emperor moth",
+  "walking stick": "Walking stick",
+  "emperor": "Emperor moth"
  },
  "vehicles": {
   "ordinary": "Penny-farthing",
@@ -50,7 +60,15 @@
   "bottom": null,
   "cruise missile": null,
   "kamikaze": null,
-  "tea cart": null
+  "tea cart": null,
+  "rocket": "Rocket",
+  "subway": "Metro",
+  "sleigh": "Sled",
+  "monorail": "Monorail",
+  "taxi": "Taxi",
+  "cab": "Taxi",
+  "steamship": "Steamship",
+  "drone": "Drone"
  },
  "pasta-shapes": {
   "angel hair": "Capellini",
@@ -70,7 +88,9 @@
   "grana padano": "Grana Padano",
   "bleu": null,
   "grated": null,
-  "double cream": null
+  "double cream": null,
+  "pepper jack": "Pepper jack",
+  "velveeta": "Velveeta"
  },
  "cakes": {
   "cake": null,
@@ -82,7 +102,11 @@
   "red velvet": "Red velvet cake",
   "angel food": "Angel food cake",
   "battenberg": "Battenberg cake",
-  "carrot cake": "Carrot cake"
+  "carrot cake": "Carrot cake",
+  "bundt": "Bundt cake",
+  "brownie": "Brownie",
+  "victoria sponge": "Victoria sponge",
+  "tiramisu": "Tiramisu"
  },
  "clothing": {
   "shorts": "Shorts",
@@ -93,7 +117,8 @@
  "footwear": {
   "sneakers": "Sneaker",
   "arctic": null,
-  "anklet": null
+  "anklet": null,
+  "hiking boots": "Hiking boot"
  },
  "hats": {
   "stetson": "Cowboy hat",
@@ -101,25 +126,39 @@
   "wig": null,
   "niqab": null,
   "scarf": null,
-  "casket": null
+  "casket": null,
+  "chef's hat": "Toque",
+  "visor": "Visor"
  },
  "fish": {
   "betta": "Siamese fighting fish",
   "sole": "Common sole",
   "butterflyfish": null,
-  "jack": null
+  "jack": null,
+  "snook": "Snook",
+  "centrarchid": null,
+  "saur": null,
+  "bass": "Bass",
+  "sea bass": "Sea bass",
+  "snapper": "Snapper",
+  "tilapia": "Tilapia",
+  "koi": "Koi",
+  "king salmon": "Chinook salmon",
+  "chinook": "Chinook salmon",
+  "hammerhead": "Hammerhead shark"
  },
  "flowers": {
   "water lily": "Water lily",
-  "snowdrop": null,
-  "honeysuckle": null,
+  "snowdrop": "Snowdrop",
+  "honeysuckle": "Honeysuckle",
   "composite": null
  },
  "horse-breeds": {
   "breed": null,
   "punch": null,
   "heck": null,
-  "friesian": "Friesian horse"
+  "friesian": "Friesian horse",
+  "walker": "Tennessee Walking Horse"
  },
  "islands": {
   "great barrier reef": null,
@@ -132,12 +171,20 @@
   "puerto rico": "Puerto Rico",
   "manhattan": "Manhattan",
   "bora bora": "Bora Bora",
-  "greenland": "Greenland"
+  "greenland": "Greenland",
+  "aruba": "Aruba",
+  "curacao": "Curaçao",
+  "phuket": "Phuket",
+  "zanzibar": "Unguja",
+  "guernsey": "Guernsey"
  },
  "kitchen-utensils": {
   "peeler": "Peeler",
   "cloisonne": null,
-  "dixie": null
+  "dixie": null,
+  "masher": "Masher",
+  "measuring spoon": "Measuring spoon",
+  "pizza cutter": "Pizza cutter"
  },
  "mountains": {
   "annapurna": "Annapurna",
@@ -150,13 +197,17 @@
   "shake shack": "Shake Shack",
   "hardee's": "Hardee's",
   "tchibo": null,
-  "planet hollywood": null
+  "planet hollywood": null,
+  "pret a manger": "Pret A Manger",
+  "zaxby's": "Zaxby's"
  },
  "soft-drinks": {
   "cider": null,
   "fizzy": null,
   "spider": null,
-  "coke": "Coca-Cola"
+  "coke": "Coca-Cola",
+  "lemonade": "Lemonade",
+  "ginger beer": "Ginger beer"
  },
  "spices": {
   "star anise": "Star anise",
@@ -164,14 +215,25 @@
   "turmeric": "Turmeric",
   "poblano": null,
   "chili oil": null,
-  "chinese coriander": null
+  "chinese coriander": null,
+  "ginger": "Ginger"
  },
  "sports-equipment": {
   "discus": "Discus",
   "home plate": null,
   "first base": null,
   "mound": null,
-  "canvass": null
+  "canvass": null,
+  "crampon": "Crampon",
+  "golf club": "Golf club",
+  "putter": "Putter",
+  "ski": "Skis",
+  "football": "Football",
+  "soccer ball": "Soccer ball",
+  "tennis ball": "Tennis ball",
+  "tennis racket": "Tennis racket",
+  "bowling ball": "Bowling ball",
+  "volleyball": "Volleyball"
  },
  "trees": {
   "douglas fir": "Green douglas fir",
@@ -179,24 +241,41 @@
   "bonsai": null,
   "sapling": null,
   "apple tree": "Apple",
-  "fig tree": "Fig"
+  "fig tree": "Fig",
+  "kauri": "Kauri",
+  "quassia": "Quassia",
+  "elder": "Elder"
  },
  "weather": {
   "quiet": null,
   "warming": null,
   "scattering": null,
-  "sunshine": "Sunlight"
+  "sunshine": "Sunlight",
+  "drought": "Drought",
+  "flood": "Flood",
+  "humidity": "Humidity",
+  "smog": "Smog",
+  "haze": "Haze"
  },
  "bones": {
   "tooth": null,
   "posterior": null,
   "forehead": null,
-  "spine": "Spinal column"
+  "spine": "Spinal column",
+  "wishbone": "Wishbone",
+  "fang": null,
+  "palatine": "Palatine bone",
+  "nasal bone": "Nasal bone"
  },
  "tools": {
   "stamp": null,
   "battering ram": null,
-  "vice": "Vise"
+  "vice": "Vise",
+  "box cutter": "Utility knife",
+  "ratchet": "Ratchet",
+  "clamp": "Clamp",
+  "ladder": "Ladder",
+  "utility knife": "Utility knife"
  },
  "disney-animated-films": {
   "toy story": "Toy Story",
@@ -211,13 +290,28 @@
   "lizards": null,
   "new jersey devils": null,
   "gabriel": null,
-  "godzilla": null
+  "godzilla": null,
+  "pixie": "Pixie",
+  "medusa": "Medusa",
+  "valkyrie": "Valkyrie",
+  "selkie": "Selkie",
+  "gremlin": "Gremlin",
+  "ghost": "Ghost"
  },
  "boats": {
-  "hulk": null
+  "hulk": null,
+  "trawler": "Trawler",
+  "hydrofoil": "Hydrofoil",
+  "submersible": "Submersible",
+  "freighter": "Freighter"
  },
  "herbs": {
-  "tumbleweed": null
+  "tumbleweed": null,
+  "arrowroot": "Arrowroot",
+  "skullcap": "Skullcap",
+  "dock": "Dock",
+  "tobacco": "Tobacco",
+  "salvia": "Sage"
  },
  "fabrics": {
   "lame": null,
@@ -225,6 +319,112 @@
   "elastic": null
  },
  "candy": {
-  "kiss": "Candy kiss"
+  "kiss": "Kiss"
+ },
+ "music-genres": {
+  "folk": "Folk music",
+  "industrial": "Industrial music"
+ },
+ "film-genres": {
+  "western": "Western film",
+  "westerns": "Western film"
+ },
+ "animals": {
+  "mole": "European Mole"
+ },
+ "writing-systems": {
+  "arabic": "Arabic script"
+ },
+ "sports": {
+  "skating": "Ice skating"
+ },
+ "dog-breeds": {
+  "foxhound": "English Foxhound",
+  "setter": "Irish Setter"
+ },
+ "noble-titles": {
+  "chief": "Traditional leader or chief"
+ },
+ "butterflies-and-moths": {
+  "emperor": "Purple Emperor"
+ },
+ "metals-and-alloys": {
+  "gold": "Gold"
+ },
+ "gemstones": {
+  "diamond": "Diamond"
+ },
+ "landforms": {
+  "trench": "Trench",
+  "spring": "Spring",
+  "wash": "Wash"
+ },
+ "sea-creatures": {
+  "chiton": "Chiton",
+  "crayfish": "Crayfish",
+  "scallop": "Scallop"
+ },
+ "rooms": {
+  "bullpen": "Bullpen",
+  "surgery": "Surgery"
+ },
+ "fruits": {
+  "avocado": "Avocado",
+  "anjou": "Anjou"
+ },
+ "birds": {
+  "cardinal": "Cardinal"
+ },
+ "card-games": {
+  "poker": "Poker"
+ },
+ "containers": {
+  "pitcher": "Pitcher",
+  "washbasin": "Washbasin",
+  "teacup": "Teacup"
+ },
+ "building-types": {
+  "conservatory": "Conservatory",
+  "school": "School",
+  "schoolhouse": "School"
+ },
+ "emotions": {
+  "sex": "Sex",
+  "soul": "Soul"
+ },
+ "beverages": {
+  "nectar": "Nectar"
+ },
+ "mammals": {
+  "ewe": "Ewe"
+ },
+ "simpsons-characters": {
+  "rod flanders": "Rod and Todd Flanders",
+  "kang": "Kang and Kodos",
+  "kodos": "Kang and Kodos",
+  "squeaky-voiced": null
+ },
+ "breads": {
+  "boba": null
+ },
+ "shapes": {
+  "crescent": "Crescent",
+  "diamond": "Rhombus"
+ },
+ "furniture": {
+  "bookshelf": "Bookcase",
+  "nightstand": "Nightstand",
+  "filing cabinet": "Filing cabinet",
+  "ottoman": "Ottoman"
+ },
+ "websites": {
+  "amazon.com": "Amazon",
+  "amazon": "Amazon"
+ },
+ "tech-companies": {
+  "github.com": "GitHub"
+ },
+ "newspapers": {
+  "ft.com": "Financial Times"
  }
 }

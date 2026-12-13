@@ -1420,8 +1420,8 @@ items:
     keep: true
     add_aliases: [Furcula]
     categories: [bones]
-  Q797734:  # Babka: "Boba" is the tapioca drink
-    drop_aliases: [Boba]
+  Q797734:  # Babka: "Boba" is the tapioca drink ("Bobka" typo-credits it too)
+    drop_aliases: [Boba, Bobka]
   Q217129:  # European seabass: the snook is another fish (Centropomus)
     drop_aliases: [Snook]
   Q1914539:  # Common snook
@@ -1586,3 +1586,44 @@ items:
     keep: true
     add_aliases: [Elderberry]
     categories: [trees]
+  Q38289:  # Irish Red and White Setter: "Setter" alone is the Irish (red) setter
+    drop_aliases: [Setter]
+  Q38761:  # Irish Setter
+    add_aliases: [Setter]
+  Q30964:  # Emperor moth (Saturnia pavonia)
+    drop_aliases: [Emperor]
+    categories: [butterflies-and-moths]
+  Q30982:  # Purple Emperor: the butterfly "emperor" means
+    add_aliases: [Emperor]
+    categories: [butterflies-and-moths]
+  Q2291684:  # Bundt cake: one-word affix forms are off in cakes, but "Bundt" is the name
+    add_aliases: [Bundt]
+  # display names: keep main's clearer name where keep_first_lemma now shows a bare headword
+  wn:cab.n.03:
+    name: Taxi
+  wn:steamer.n.03:
+    name: Steamship
+  wn:trailer.n.04:
+    name: House trailer
+  wn:chinook.n.05:
+    name: Chinook salmon
+    add_aliases: [King salmon]
+  wn:hammerhead.n.03:
+    name: Hammerhead shark
+  wn:runner.n.10:
+    name: Blue runner
+  wn:palatine.n.04:
+    name: Palatine bone
+  wn:axis.n.05:
+    name: Axis vertebra
+  wn:marrow.n.04:
+    name: Vegetable marrow
+  wn:cunt.n.02:  # profanity
+    drop: true
+  wn:sage.n.02:  # the herb; "salvia" (main had the genus as its own item)
+    add_aliases: [Salvia]
+    categories: [herbs]
+  Q3291810:  # Mundungus Fletcher
+    add_aliases: [Dung]
+  Q1770841:  # Regulus Black signs the locket note "R.A.B."
+    add_aliases: [R.A.B.]

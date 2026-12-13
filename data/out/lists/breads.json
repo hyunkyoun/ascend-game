@@ -3,7 +3,7 @@
 {"id":"wn:anadama_bread.n.01","name":"Anadama bread","aliases":[],"popularity":0,"sitelinks":5},
 {"id":"Q568347","name":"Anpan","aliases":[],"popularity":0.388,"sitelinks":33,"qid":"Q568347"},
 {"id":"Q2996903","name":"Artos","aliases":[],"popularity":0.083,"sitelinks":13,"qid":"Q2996903"},
-{"id":"Q797734","name":"Babka","aliases":["Baba","Boba","Bobka","Babka cake","Easter babka"],"popularity":0.309,"sitelinks":26,"qid":"Q797734"},
+{"id":"Q797734","name":"Babka","aliases":["Baba","Babka cake","Easter babka"],"popularity":0.309,"sitelinks":26,"qid":"Q797734"},
 {"id":"Q272502","name":"Bagel","aliases":["Beigel"],"popularity":0.548,"sitelinks":53,"qid":"Q272502"},
 {"id":"Q208172","name":"Baguette","aliases":["Baguet","French bread","French stick"],"popularity":0.617,"sitelinks":65,"qid":"Q208172"},
 {"id":"Q806097","name":"Banana bread","aliases":[],"popularity":0.528,"sitelinks":50,"qid":"Q806097"},

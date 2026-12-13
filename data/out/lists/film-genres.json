@@ -110,7 +110,7 @@
 {"id":"Q20002651","name":"Trick film","aliases":["Trick movie"],"popularity":0.15,"sitelinks":16,"qid":"Q20002651"},
 {"id":"Q682010","name":"Video art","aliases":[],"popularity":0.485,"sitelinks":44,"qid":"Q682010"},
 {"id":"Q369747","name":"War film","aliases":["War movie"],"popularity":0.566,"sitelinks":56,"qid":"Q369747"},
-{"id":"Q172980","name":"Western film","aliases":[],"popularity":0.418,"sitelinks":36,"qid":"Q172980"},
+{"id":"Q172980","name":"Western film","aliases":["Western"],"popularity":0.418,"sitelinks":36,"qid":"Q172980"},
 {"id":"Q731194","name":"Yakuza film","aliases":["Yakuza eiga","Yakuza movie"],"popularity":0.15,"sitelinks":16,"qid":"Q731194"},
 {"id":"Q1117103","name":"Z movie","aliases":["Trash film","grade-Z movies"],"popularity":0.188,"sitelinks":18,"qid":"Q1117103"},
 {"id":"Q3072049","name":"Zombie film","aliases":["Zombie movie"],"popularity":0.296,"sitelinks":25,"qid":"Q3072049"}

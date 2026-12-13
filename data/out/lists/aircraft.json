@@ -244,7 +244,7 @@
 {"id":"Q852646","name":"Lockheed L-188 Electra","aliases":["L-188 Electra","Lockheed L.188","Lockheed Electra"],"popularity":0.357,"sitelinks":30,"qid":"Q852646","year":1957},
 {"id":"Q133324","name":"Lockheed Martin F-22 Raptor","aliases":["Raptor","F-22 Raptor"],"popularity":0.7,"sitelinks":83,"qid":"Q133324","year":1997},
 {"id":"Q29261","name":"Lockheed Martin F-35 Lightning II","aliases":["JSF","F-35 JSF","Lightning II","F-35 Lightning II","Fighter Design 35","Joint Strike Fighter","Lockheed Martin F-35","F-35 Joint Strike Fighter","Lockheed Martin Lightning II"],"popularity":0.674,"sitelinks":77,"qid":"Q29261","year":2006},
-{"id":"Q172913","name":"Lockheed P-38 Lightning","aliases":["P-38 Lightning","Lockheed Lightning","Pursuit Design 38"],"popularity":0.541,"sitelinks":52,"qid":"Q172913","year":1939},
+{"id":"Q172913","name":"Lockheed P-38 Lightning","aliases":["Lightning","P-38 Lightning","Lockheed Lightning","Pursuit Design 38"],"popularity":0.541,"sitelinks":52,"qid":"Q172913","year":1939},
 {"id":"Q155490","name":"Lockheed P-3 Orion","aliases":["Orion","P3 Orion","P3V Orion","Lockheed Orion","Lockheed P3V Orion","Orion maritime patrol aircraft"],"popularity":0.469,"sitelinks":42,"qid":"Q155490","year":1959},
 {"id":"Q190114","name":"Lockheed SR-71 Blackbird","aliases":["Blackbird","SR71 Blackbird","RS-71 Blackbird"],"popularity":0.566,"sitelinks":56,"qid":"Q190114","year":1964},
 {"id":"Q189064","name":"Lockheed U-2","aliases":["Dragon Lady","U2 aircraft","U-2 spy plane","U-2 Dragon Lady"],"popularity":0.56,"sitelinks":55,"qid":"Q189064","year":1955},

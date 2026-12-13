@@ -127,9 +127,12 @@ class TextTest(unittest.TestCase):
         self.assertEqual(clean_label("Thor (Marvel Comics)"), "Thor")
         self.assertEqual(clean_label("Mercury [planet]"), "Mercury")
 
-    def test_website_aliases_are_rejected(self):
+    def test_website_aliases(self):
         from textutil import alias_ok
-        self.assertFalse(alias_ok("7up.com", "7 Up", [], set()))
+        # A site's own domain is a fair guess (main kept these: "Amazon.com", "FT.com"); a
+        # domain with its dot lost is a merged-in item, not a name.
+        self.assertTrue(alias_ok("Amazon.com", "Amazon", [], set()))
+        self.assertFalse(alias_ok("IGN com", "IGN", [], set()))
         self.assertTrue(alias_ok("Dr. Pepper", "Dr Pepper", [], set()))
 
 

@@ -29,7 +29,7 @@
 {"id":"wn:hamburger.n.01","name":"Hamburger","aliases":["Beefburger"],"popularity":0.82,"sitelinks":118},
 {"id":"wn:ham_sandwich.n.01","name":"Ham sandwich","aliases":[],"popularity":0.057,"sitelinks":12},
 {"id":"wn:bomber.n.03","name":"Hero sandwich","aliases":["Sub","Zep","Hoagy","Hoagie","Poor boy","Cuban sandwich","Italian sandwich","Submarine sandwich"],"popularity":0.17,"sitelinks":17},
-{"id":"wn:hotdog.n.02","name":"Hot dog","aliases":["Red hot"],"popularity":0.727,"sitelinks":90},
+{"id":"wn:hotdog.n.02","name":"Hotdog","aliases":["Red hot"],"popularity":0.727,"sitelinks":90},
 {"id":"Q85774221","name":"Khao Jee Pâté","aliases":["Lao bánh mì","Laotian bánh mì"],"popularity":0,"sitelinks":5,"qid":"Q85774221"},
 {"id":"Q6799964","name":"McArabia","aliases":["McKebab","McTurco","McOriental"],"popularity":0,"sitelinks":6,"qid":"Q6799964"},
 {"id":"Q111940640","name":"McPlant","aliases":[],"popularity":0,"sitelinks":5,"qid":"Q111940640"},
@@ -45,5 +45,5 @@
 {"id":"Q1760470","name":"Tramezzino","aliases":[],"popularity":0.03,"sitelinks":11,"qid":"Q1760470"},
 {"id":"wn:tunaburger.n.01","name":"Tunaburger","aliases":[],"popularity":0,"sitelinks":0},
 {"id":"wn:western.n.02","name":"Western sandwich","aliases":["Western"],"popularity":0,"sitelinks":8},
-{"id":"wn:wrap.n.02","name":"Wrap","aliases":[],"popularity":0,"sitelinks":0}
+{"id":"wn:wrap.n.02","name":"Wrap","aliases":[],"popularity":0.334,"sitelinks":28}
 ]

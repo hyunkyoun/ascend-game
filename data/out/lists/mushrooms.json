@@ -34,6 +34,7 @@
 {"id":"wn:polypore.n.01","name":"Polypore","aliases":["Pore fungus","Pore mushroom"],"popularity":0.368,"sitelinks":31},
 {"id":"wn:powdery_mildew.n.01","name":"Powdery mildew","aliases":[],"popularity":0.398,"sitelinks":34},
 {"id":"wn:rhizopus.n.01","name":"Rhizopus","aliases":[],"popularity":0.309,"sitelinks":26},
+{"id":"wn:rust.n.04","name":"Rust","aliases":["Rust fungus"],"popularity":0.753,"sitelinks":97},
 {"id":"wn:gyromitra_infula.n.01","name":"Saddled-shaped false morel","aliases":[],"popularity":0.322,"sitelinks":27},
 {"id":"wn:sarcoscypha_coccinea.n.01","name":"Sarcoscypha coccinea","aliases":["Scarlet cup"],"popularity":0.378,"sitelinks":32},
 {"id":"wn:sclerotinia.n.01","name":"Sclerotinia","aliases":[],"popularity":0.254,"sitelinks":22},

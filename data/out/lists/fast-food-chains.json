@@ -101,6 +101,7 @@
 {"id":"Q3395356","name":"Pollo Tropical","aliases":[],"popularity":0.0,"sitelinks":7,"qid":"Q3395356","year":1988},
 {"id":"Q1330910","name":"Popeyes","aliases":["Popeyes Louisiana Kitchen","Popeyes Chicken & Biscuits","Popeyes Chicken and Biscuits","Popeyes Famous Fried Chicken","Popeyes Famous Fried Chicken & Biscuits"],"popularity":0.436,"sitelinks":38,"qid":"Q1330910","year":1972},
 {"id":"Q7234777","name":"Potbelly Sandwich Shop","aliases":["Potbelly Corporation","Potbelly Sandwich Works"],"popularity":0.0,"sitelinks":7,"qid":"Q7234777","year":1977},
+{"id":"Q2109109","name":"Pret A Manger","aliases":["Pret"],"popularity":0.188,"sitelinks":18,"qid":"Q2109109","year":2002},
 {"id":"Q286494","name":"Quick","aliases":[],"popularity":0.17,"sitelinks":17,"qid":"Q286494","year":1971},
 {"id":"Q1936229","name":"Quiznos","aliases":["Quiznos Sub","Quizno's Corporation"],"popularity":0.129,"sitelinks":15,"qid":"Q1936229","year":1981},
 {"id":"Q7285144","name":"Raising Cane's Chicken Fingers","aliases":["Raising Cane's","Raising Cane's Chicken"],"popularity":0.0,"sitelinks":10,"qid":"Q7285144","year":1996},
@@ -134,5 +135,6 @@
 {"id":"Q8046237","name":"Ya Kun Kaya Toast","aliases":[],"popularity":0.0,"sitelinks":9,"qid":"Q8046237","year":1944},
 {"id":"Q776272","name":"Yoshinoya","aliases":[],"popularity":0.283,"sitelinks":24,"qid":"Q776272","year":1899},
 {"id":"Q3105441","name":"YO! Sushi","aliases":[],"popularity":0.0,"sitelinks":7,"qid":"Q3105441","year":1996},
+{"id":"Q8067525","name":"Zaxby's","aliases":["Zaxby's Chicken Fingers & Buffalo Wings"],"popularity":0.0,"sitelinks":7,"qid":"Q8067525","year":1990},
 {"id":"Q110811473","name":"ZUS Coffee","aliases":[],"popularity":0.0,"sitelinks":6,"qid":"Q110811473","year":2019}
 ]

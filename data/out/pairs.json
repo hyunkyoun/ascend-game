@@ -62,7 +62,7 @@
    "tightDensity": 0.9926470588235294,
    "itemCount": 409,
    "playableCount": 409,
-   "distinctValues": 1613,
+   "distinctValues": 1614,
    "tightSteps": 405
   },
   "band": "medium"
@@ -113,7 +113,7 @@
    "tightDensity": 1,
    "itemCount": 153,
    "playableCount": 153,
-   "distinctValues": 479,
+   "distinctValues": 482,
    "tightSteps": 152
   },
   "band": "medium"
@@ -258,16 +258,16 @@
   "categoryId": "alcoholic-drinks",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.662,
+  "difficulty": 0.562,
   "stats": {
-   "maxChain": 85,
-   "maxChainCommon": 27,
-   "commonCount": 27,
-   "tightDensity": 0.9404761904761905,
-   "itemCount": 85,
-   "playableCount": 85,
-   "distinctValues": 125,
-   "tightSteps": 79
+   "maxChain": 87,
+   "maxChainCommon": 32,
+   "commonCount": 32,
+   "tightDensity": 0.9418604651162791,
+   "itemCount": 87,
+   "playableCount": 87,
+   "distinctValues": 128,
+   "tightSteps": 81
   },
   "band": "hard"
  },
@@ -275,14 +275,14 @@
   "categoryId": "alcoholic-drinks",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.707,
+  "difficulty": 0.682,
   "stats": {
    "maxChain": 16,
-   "maxChainCommon": 10,
-   "commonCount": 27,
+   "maxChainCommon": 11,
+   "commonCount": 32,
    "tightDensity": 1,
-   "itemCount": 85,
-   "playableCount": 85,
+   "itemCount": 87,
+   "playableCount": 87,
    "distinctValues": 16,
    "tightSteps": 15
   },
@@ -742,7 +742,7 @@
    "tightDensity": 0.9966216216216216,
    "itemCount": 297,
    "playableCount": 297,
-   "distinctValues": 367,
+   "distinctValues": 368,
    "tightSteps": 295
   },
   "band": "hard"
@@ -955,16 +955,16 @@
   "categoryId": "beverages",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.582,
+  "difficulty": 0.544,
   "stats": {
-   "maxChain": 44,
-   "maxChainCommon": 31,
-   "commonCount": 31,
-   "tightDensity": 0.9069767441860465,
-   "itemCount": 44,
-   "playableCount": 44,
-   "distinctValues": 65,
-   "tightSteps": 39
+   "maxChain": 46,
+   "maxChainCommon": 33,
+   "commonCount": 33,
+   "tightDensity": 0.9333333333333333,
+   "itemCount": 46,
+   "playableCount": 46,
+   "distinctValues": 68,
+   "tightSteps": 42
   },
   "band": "hard"
  },
@@ -972,14 +972,14 @@
   "categoryId": "beverages",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.706,
+  "difficulty": 0.697,
   "stats": {
    "maxChain": 14,
    "maxChainCommon": 14,
-   "commonCount": 31,
+   "commonCount": 33,
    "tightDensity": 0.9230769230769231,
-   "itemCount": 44,
-   "playableCount": 44,
+   "itemCount": 46,
+   "playableCount": 46,
    "distinctValues": 15,
    "tightSteps": 12
   },
@@ -991,14 +991,14 @@
   "playable": false,
   "difficulty": 0,
   "stats": {
-   "maxChain": 552,
-   "maxChainCommon": 386,
-   "commonCount": 386,
-   "tightDensity": 0.9981851179673321,
-   "itemCount": 552,
-   "playableCount": 552,
-   "distinctValues": 952,
-   "tightSteps": 550
+   "maxChain": 554,
+   "maxChainCommon": 388,
+   "commonCount": 388,
+   "tightDensity": 0.9981916817359855,
+   "itemCount": 554,
+   "playableCount": 554,
+   "distinctValues": 956,
+   "tightSteps": 552
   },
   "band": "easy"
  },
@@ -1010,10 +1010,10 @@
   "stats": {
    "maxChain": 22,
    "maxChainCommon": 22,
-   "commonCount": 386,
+   "commonCount": 388,
    "tightDensity": 0.9523809523809523,
-   "itemCount": 552,
-   "playableCount": 552,
+   "itemCount": 554,
+   "playableCount": 554,
    "distinctValues": 22,
    "tightSteps": 20
   },
@@ -1128,12 +1128,12 @@
   "difficulty": 0,
   "stats": {
    "maxChain": 364,
-   "maxChainCommon": 211,
-   "commonCount": 211,
+   "maxChainCommon": 212,
+   "commonCount": 212,
    "tightDensity": 0.9972451790633609,
    "itemCount": 364,
    "playableCount": 364,
-   "distinctValues": 620,
+   "distinctValues": 619,
    "tightSteps": 362
   },
   "band": "easy"
@@ -1146,7 +1146,7 @@
   "stats": {
    "maxChain": 19,
    "maxChainCommon": 19,
-   "commonCount": 211,
+   "commonCount": 212,
    "tightDensity": 1,
    "itemCount": 364,
    "playableCount": 364,
@@ -1167,7 +1167,7 @@
    "tightDensity": 0.9919678714859438,
    "itemCount": 250,
    "playableCount": 250,
-   "distinctValues": 478,
+   "distinctValues": 475,
    "tightSteps": 247
   },
   "band": "easy"
@@ -1201,7 +1201,7 @@
    "tightDensity": 0.935064935064935,
    "itemCount": 78,
    "playableCount": 78,
-   "distinctValues": 168,
+   "distinctValues": 169,
    "tightSteps": 72
   },
   "band": "hard"
@@ -1354,7 +1354,7 @@
    "tightDensity": 0.995260663507109,
    "itemCount": 212,
    "playableCount": 212,
-   "distinctValues": 441,
+   "distinctValues": 439,
    "tightSteps": 210
   },
   "band": "hard"
@@ -1484,14 +1484,14 @@
   "playable": true,
   "difficulty": 0.142,
   "stats": {
-   "maxChain": 161,
+   "maxChain": 160,
    "maxChainCommon": 77,
    "commonCount": 77,
-   "tightDensity": 0.975,
-   "itemCount": 161,
-   "playableCount": 161,
-   "distinctValues": 274,
-   "tightSteps": 156
+   "tightDensity": 0.9748427672955975,
+   "itemCount": 160,
+   "playableCount": 160,
+   "distinctValues": 275,
+   "tightSteps": 155
   },
   "band": "medium"
  },
@@ -1505,8 +1505,8 @@
    "maxChainCommon": 17,
    "commonCount": 77,
    "tightDensity": 0.9411764705882353,
-   "itemCount": 161,
-   "playableCount": 161,
+   "itemCount": 160,
+   "playableCount": 160,
    "distinctValues": 19,
    "tightSteps": 16
   },
@@ -1516,16 +1516,16 @@
   "categoryId": "butterflies-and-moths",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.597,
+  "difficulty": 0.559,
   "stats": {
-   "maxChain": 308,
-   "maxChainCommon": 30,
-   "commonCount": 30,
-   "tightDensity": 0.993485342019544,
-   "itemCount": 308,
-   "playableCount": 308,
-   "distinctValues": 475,
-   "tightSteps": 305
+   "maxChain": 309,
+   "maxChainCommon": 32,
+   "commonCount": 32,
+   "tightDensity": 0.9935064935064936,
+   "itemCount": 309,
+   "playableCount": 309,
+   "distinctValues": 476,
+   "tightSteps": 306
   },
   "band": "hard"
  },
@@ -1533,14 +1533,14 @@
   "categoryId": "butterflies-and-moths",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.593,
+  "difficulty": 0.583,
   "stats": {
    "maxChain": 25,
    "maxChainCommon": 21,
-   "commonCount": 30,
+   "commonCount": 32,
    "tightDensity": 0.9583333333333334,
-   "itemCount": 308,
-   "playableCount": 308,
+   "itemCount": 309,
+   "playableCount": 309,
    "distinctValues": 25,
    "tightSteps": 23
   },
@@ -1552,14 +1552,14 @@
   "playable": false,
   "difficulty": 0.951,
   "stats": {
-   "maxChain": 155,
-   "maxChainCommon": 5,
-   "commonCount": 5,
-   "tightDensity": 0.987012987012987,
-   "itemCount": 155,
-   "playableCount": 155,
-   "distinctValues": 258,
-   "tightSteps": 152
+   "maxChain": 158,
+   "maxChainCommon": 7,
+   "commonCount": 7,
+   "tightDensity": 0.9872611464968153,
+   "itemCount": 158,
+   "playableCount": 158,
+   "distinctValues": 261,
+   "tightSteps": 155
   },
   "band": "hard"
  },
@@ -1570,11 +1570,11 @@
   "difficulty": 0.75,
   "stats": {
    "maxChain": 23,
-   "maxChainCommon": 5,
-   "commonCount": 5,
+   "maxChainCommon": 7,
+   "commonCount": 7,
    "tightDensity": 1,
-   "itemCount": 155,
-   "playableCount": 155,
+   "itemCount": 158,
+   "playableCount": 158,
    "distinctValues": 23,
    "tightSteps": 22
   },
@@ -1773,14 +1773,14 @@
   "playable": false,
   "difficulty": 0.952,
   "stats": {
-   "maxChain": 129,
-   "maxChainCommon": 8,
-   "commonCount": 8,
-   "tightDensity": 0.96875,
-   "itemCount": 129,
-   "playableCount": 129,
-   "distinctValues": 224,
-   "tightSteps": 124
+   "maxChain": 128,
+   "maxChainCommon": 7,
+   "commonCount": 7,
+   "tightDensity": 0.968503937007874,
+   "itemCount": 128,
+   "playableCount": 128,
+   "distinctValues": 223,
+   "tightSteps": 123
   },
   "band": "hard"
  },
@@ -1791,11 +1791,11 @@
   "difficulty": 0.772,
   "stats": {
    "maxChain": 24,
-   "maxChainCommon": 8,
-   "commonCount": 8,
+   "maxChainCommon": 7,
+   "commonCount": 7,
    "tightDensity": 0.9130434782608695,
-   "itemCount": 129,
-   "playableCount": 129,
+   "itemCount": 128,
+   "playableCount": 128,
    "distinctValues": 25,
    "tightSteps": 21
   },
@@ -1881,7 +1881,7 @@
    "tightDensity": 0.983957219251337,
    "itemCount": 188,
    "playableCount": 188,
-   "distinctValues": 387,
+   "distinctValues": 388,
    "tightSteps": 184
   },
   "band": "hard"
@@ -1960,14 +1960,14 @@
   "playable": false,
   "difficulty": 0.878,
   "stats": {
-   "maxChain": 217,
+   "maxChain": 219,
    "maxChainCommon": 18,
    "commonCount": 18,
-   "tightDensity": 0.9953703703703703,
-   "itemCount": 217,
-   "playableCount": 217,
-   "distinctValues": 389,
-   "tightSteps": 215
+   "tightDensity": 0.9954128440366973,
+   "itemCount": 219,
+   "playableCount": 219,
+   "distinctValues": 392,
+   "tightSteps": 217
   },
   "band": "hard"
  },
@@ -1981,8 +1981,8 @@
    "maxChainCommon": 13,
    "commonCount": 18,
    "tightDensity": 1,
-   "itemCount": 217,
-   "playableCount": 217,
+   "itemCount": 219,
+   "playableCount": 219,
    "distinctValues": 23,
    "tightSteps": 22
   },
@@ -2383,16 +2383,16 @@
   "categoryId": "clothing",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.064,
+  "difficulty": 0.066,
   "stats": {
-   "maxChain": 263,
-   "maxChainCommon": 115,
-   "commonCount": 115,
-   "tightDensity": 0.9847328244274809,
-   "itemCount": 263,
-   "playableCount": 263,
-   "distinctValues": 442,
-   "tightSteps": 258
+   "maxChain": 261,
+   "maxChainCommon": 114,
+   "commonCount": 114,
+   "tightDensity": 0.9846153846153847,
+   "itemCount": 261,
+   "playableCount": 261,
+   "distinctValues": 438,
+   "tightSteps": 256
   },
   "band": "medium"
  },
@@ -2400,14 +2400,14 @@
   "categoryId": "clothing",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.498,
+  "difficulty": 0.499,
   "stats": {
    "maxChain": 16,
    "maxChainCommon": 13,
-   "commonCount": 115,
+   "commonCount": 114,
    "tightDensity": 1,
-   "itemCount": 263,
-   "playableCount": 263,
+   "itemCount": 261,
+   "playableCount": 261,
    "distinctValues": 16,
    "tightSteps": 15
   },
@@ -2544,7 +2544,7 @@
    "tightDensity": 0.9939024390243902,
    "itemCount": 165,
    "playableCount": 165,
-   "distinctValues": 597,
+   "distinctValues": 596,
    "tightSteps": 163
   },
   "band": "medium"
@@ -2689,16 +2689,16 @@
   "categoryId": "containers",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.052,
+  "difficulty": 0.054,
   "stats": {
-   "maxChain": 200,
-   "maxChainCommon": 122,
-   "commonCount": 122,
-   "tightDensity": 0.9949748743718593,
-   "itemCount": 200,
-   "playableCount": 200,
-   "distinctValues": 336,
-   "tightSteps": 198
+   "maxChain": 197,
+   "maxChainCommon": 121,
+   "commonCount": 121,
+   "tightDensity": 0.9948979591836735,
+   "itemCount": 197,
+   "playableCount": 197,
+   "distinctValues": 330,
+   "tightSteps": 195
   },
   "band": "easy"
  },
@@ -2706,14 +2706,14 @@
   "categoryId": "containers",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.426,
+  "difficulty": 0.427,
   "stats": {
    "maxChain": 20,
    "maxChainCommon": 19,
-   "commonCount": 122,
+   "commonCount": 121,
    "tightDensity": 0.9473684210526315,
-   "itemCount": 200,
-   "playableCount": 200,
+   "itemCount": 197,
+   "playableCount": 197,
    "distinctValues": 22,
    "tightSteps": 18
   },
@@ -2726,8 +2726,8 @@
   "difficulty": 0.954,
   "stats": {
    "maxChain": 58,
-   "maxChainCommon": 1,
-   "commonCount": 1,
+   "maxChainCommon": 2,
+   "commonCount": 2,
    "tightDensity": 0.9298245614035088,
    "itemCount": 58,
    "playableCount": 58,
@@ -2743,8 +2743,8 @@
   "difficulty": 0.766,
   "stats": {
    "maxChain": 17,
-   "maxChainCommon": 1,
-   "commonCount": 1,
+   "maxChainCommon": 2,
+   "commonCount": 2,
    "tightDensity": 0.9375,
    "itemCount": 58,
    "playableCount": 58,
@@ -2901,7 +2901,7 @@
    "tightDensity": 0.9948186528497409,
    "itemCount": 194,
    "playableCount": 194,
-   "distinctValues": 412,
+   "distinctValues": 413,
    "tightSteps": 192
   },
   "band": "easy"
@@ -3003,7 +3003,7 @@
    "tightDensity": 0.9910714285714286,
    "itemCount": 113,
    "playableCount": 113,
-   "distinctValues": 268,
+   "distinctValues": 269,
    "tightSteps": 111
   },
   "band": "hard"
@@ -3275,7 +3275,7 @@
    "tightDensity": 0.9976190476190476,
    "itemCount": 421,
    "playableCount": 421,
-   "distinctValues": 889,
+   "distinctValues": 890,
    "tightSteps": 419
   },
   "band": "hard"
@@ -3369,16 +3369,16 @@
   "categoryId": "emotions",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.061,
+  "difficulty": 0.064,
   "stats": {
-   "maxChain": 181,
-   "maxChainCommon": 117,
-   "commonCount": 117,
-   "tightDensity": 0.9888888888888889,
-   "itemCount": 181,
-   "playableCount": 181,
-   "distinctValues": 297,
-   "tightSteps": 178
+   "maxChain": 178,
+   "maxChainCommon": 115,
+   "commonCount": 115,
+   "tightDensity": 0.9887005649717514,
+   "itemCount": 178,
+   "playableCount": 178,
+   "distinctValues": 294,
+   "tightSteps": 175
   },
   "band": "medium"
  },
@@ -3386,14 +3386,14 @@
   "categoryId": "emotions",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.474,
+  "difficulty": 0.477,
   "stats": {
    "maxChain": 16,
    "maxChainCommon": 16,
-   "commonCount": 117,
+   "commonCount": 115,
    "tightDensity": 1,
-   "itemCount": 181,
-   "playableCount": 181,
+   "itemCount": 178,
+   "playableCount": 178,
    "distinctValues": 16,
    "tightSteps": 15
   },
@@ -3539,16 +3539,16 @@
   "categoryId": "fabrics",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.755,
+  "difficulty": 0.706,
   "stats": {
-   "maxChain": 137,
-   "maxChainCommon": 23,
-   "commonCount": 23,
-   "tightDensity": 0.9705882352941176,
-   "itemCount": 137,
-   "playableCount": 137,
-   "distinctValues": 168,
-   "tightSteps": 132
+   "maxChain": 136,
+   "maxChainCommon": 25,
+   "commonCount": 25,
+   "tightDensity": 0.9703703703703703,
+   "itemCount": 136,
+   "playableCount": 136,
+   "distinctValues": 166,
+   "tightSteps": 131
   },
   "band": "hard"
  },
@@ -3556,14 +3556,14 @@
   "categoryId": "fabrics",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.749,
+  "difficulty": 0.737,
   "stats": {
    "maxChain": 14,
    "maxChainCommon": 8,
-   "commonCount": 23,
+   "commonCount": 25,
    "tightDensity": 0.9230769230769231,
-   "itemCount": 137,
-   "playableCount": 137,
+   "itemCount": 136,
+   "playableCount": 136,
    "distinctValues": 14,
    "tightSteps": 12
   },
@@ -3581,7 +3581,7 @@
    "tightDensity": 0.9473684210526315,
    "itemCount": 58,
    "playableCount": 58,
-   "distinctValues": 141,
+   "distinctValues": 143,
    "tightSteps": 54
   },
   "band": "hard"
@@ -3677,14 +3677,14 @@
   "playable": false,
   "difficulty": 0.951,
   "stats": {
-   "maxChain": 136,
+   "maxChain": 138,
    "maxChainCommon": 15,
    "commonCount": 15,
-   "tightDensity": 0.9851851851851852,
-   "itemCount": 136,
-   "playableCount": 136,
-   "distinctValues": 264,
-   "tightSteps": 133
+   "tightDensity": 0.9854014598540146,
+   "itemCount": 138,
+   "playableCount": 138,
+   "distinctValues": 268,
+   "tightSteps": 135
   },
   "band": "hard"
  },
@@ -3698,8 +3698,8 @@
    "maxChainCommon": 14,
    "commonCount": 15,
    "tightDensity": 0.9629629629629629,
-   "itemCount": 136,
-   "playableCount": 136,
+   "itemCount": 138,
+   "playableCount": 138,
    "distinctValues": 29,
    "tightSteps": 26
   },
@@ -3715,8 +3715,8 @@
    "maxChainCommon": 14,
    "commonCount": 15,
    "tightDensity": 0.9264705882352942,
-   "itemCount": 136,
-   "playableCount": 133,
+   "itemCount": 138,
+   "playableCount": 135,
    "distinctValues": 69,
    "tightSteps": 63
   },
@@ -3785,7 +3785,7 @@
    "tightDensity": 0.9736842105263158,
    "itemCount": 115,
    "playableCount": 115,
-   "distinctValues": 384,
+   "distinctValues": 385,
    "tightSteps": 111
   },
   "band": "hard"
@@ -4066,16 +4066,16 @@
   "categoryId": "fish",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.011,
+  "difficulty": 0.01,
   "stats": {
-   "maxChain": 307,
-   "maxChainCommon": 151,
-   "commonCount": 151,
-   "tightDensity": 0.9934640522875817,
-   "itemCount": 307,
-   "playableCount": 307,
-   "distinctValues": 592,
-   "tightSteps": 304
+   "maxChain": 313,
+   "maxChainCommon": 152,
+   "commonCount": 152,
+   "tightDensity": 0.9935897435897436,
+   "itemCount": 313,
+   "playableCount": 313,
+   "distinctValues": 602,
+   "tightSteps": 310
   },
   "band": "easy"
  },
@@ -4083,14 +4083,14 @@
   "categoryId": "fish",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.373,
+  "difficulty": 0.372,
   "stats": {
    "maxChain": 22,
    "maxChainCommon": 21,
-   "commonCount": 151,
+   "commonCount": 152,
    "tightDensity": 0.9047619047619048,
-   "itemCount": 307,
-   "playableCount": 307,
+   "itemCount": 313,
+   "playableCount": 313,
    "distinctValues": 22,
    "tightSteps": 19
   },
@@ -4100,16 +4100,16 @@
   "categoryId": "flowers",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.058,
+  "difficulty": 0.053,
   "stats": {
-   "maxChain": 214,
-   "maxChainCommon": 119,
-   "commonCount": 119,
-   "tightDensity": 0.9859154929577465,
-   "itemCount": 214,
-   "playableCount": 214,
-   "distinctValues": 292,
-   "tightSteps": 210
+   "maxChain": 216,
+   "maxChainCommon": 122,
+   "commonCount": 122,
+   "tightDensity": 0.986046511627907,
+   "itemCount": 216,
+   "playableCount": 216,
+   "distinctValues": 296,
+   "tightSteps": 212
   },
   "band": "easy"
  },
@@ -4117,14 +4117,14 @@
   "categoryId": "flowers",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.506,
+  "difficulty": 0.502,
   "stats": {
    "maxChain": 20,
    "maxChainCommon": 15,
-   "commonCount": 119,
+   "commonCount": 122,
    "tightDensity": 0.9473684210526315,
-   "itemCount": 214,
-   "playableCount": 214,
+   "itemCount": 216,
+   "playableCount": 216,
    "distinctValues": 20,
    "tightSteps": 18
   },
@@ -4142,7 +4142,7 @@
    "tightDensity": 0.9847328244274809,
    "itemCount": 132,
    "playableCount": 132,
-   "distinctValues": 682,
+   "distinctValues": 683,
    "tightSteps": 129
   },
   "band": "easy"
@@ -4238,14 +4238,14 @@
   "playable": false,
   "difficulty": 0.953,
   "stats": {
-   "maxChain": 77,
+   "maxChain": 78,
    "maxChainCommon": 11,
    "commonCount": 11,
-   "tightDensity": 0.9342105263157895,
-   "itemCount": 77,
-   "playableCount": 77,
-   "distinctValues": 178,
-   "tightSteps": 71
+   "tightDensity": 0.935064935064935,
+   "itemCount": 78,
+   "playableCount": 78,
+   "distinctValues": 180,
+   "tightSteps": 72
   },
   "band": "hard"
  },
@@ -4259,8 +4259,8 @@
    "maxChainCommon": 9,
    "commonCount": 11,
    "tightDensity": 0.8461538461538461,
-   "itemCount": 77,
-   "playableCount": 77,
+   "itemCount": 78,
+   "playableCount": 78,
    "distinctValues": 14,
    "tightSteps": 11
   },
@@ -4338,16 +4338,16 @@
   "categoryId": "fruits",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.168,
+  "difficulty": 0.159,
   "stats": {
-   "maxChain": 125,
-   "maxChainCommon": 67,
-   "commonCount": 67,
-   "tightDensity": 0.9919354838709677,
-   "itemCount": 125,
-   "playableCount": 125,
-   "distinctValues": 193,
-   "tightSteps": 123
+   "maxChain": 126,
+   "maxChainCommon": 70,
+   "commonCount": 70,
+   "tightDensity": 0.992,
+   "itemCount": 126,
+   "playableCount": 126,
+   "distinctValues": 194,
+   "tightSteps": 124
   },
   "band": "medium"
  },
@@ -4355,14 +4355,14 @@
   "categoryId": "fruits",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.576,
+  "difficulty": 0.569,
   "stats": {
    "maxChain": 16,
    "maxChainCommon": 14,
-   "commonCount": 67,
+   "commonCount": 70,
    "tightDensity": 1,
-   "itemCount": 125,
-   "playableCount": 125,
+   "itemCount": 126,
+   "playableCount": 126,
    "distinctValues": 16,
    "tightSteps": 15
   },
@@ -4374,14 +4374,14 @@
   "playable": true,
   "difficulty": 0.347,
   "stats": {
-   "maxChain": 99,
+   "maxChain": 100,
    "maxChainCommon": 46,
    "commonCount": 46,
-   "tightDensity": 0.9591836734693877,
-   "itemCount": 99,
-   "playableCount": 99,
-   "distinctValues": 137,
-   "tightSteps": 94
+   "tightDensity": 0.9696969696969697,
+   "itemCount": 100,
+   "playableCount": 100,
+   "distinctValues": 140,
+   "tightSteps": 96
   },
   "band": "hard"
  },
@@ -4395,8 +4395,8 @@
    "maxChainCommon": 12,
    "commonCount": 46,
    "tightDensity": 0.9285714285714286,
-   "itemCount": 99,
-   "playableCount": 99,
+   "itemCount": 100,
+   "playableCount": 100,
    "distinctValues": 15,
    "tightSteps": 13
   },
@@ -4406,11 +4406,11 @@
   "categoryId": "gemstones",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.808,
+  "difficulty": 0.781,
   "stats": {
    "maxChain": 88,
-   "maxChainCommon": 21,
-   "commonCount": 21,
+   "maxChainCommon": 22,
+   "commonCount": 22,
    "tightDensity": 0.9770114942528736,
    "itemCount": 88,
    "playableCount": 88,
@@ -4423,11 +4423,11 @@
   "categoryId": "gemstones",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.757,
+  "difficulty": 0.75,
   "stats": {
    "maxChain": 19,
-   "maxChainCommon": 8,
-   "commonCount": 21,
+   "maxChainCommon": 9,
+   "commonCount": 22,
    "tightDensity": 0.9444444444444444,
    "itemCount": 88,
    "playableCount": 88,
@@ -4596,8 +4596,8 @@
   "difficulty": 0.951,
   "stats": {
    "maxChain": 94,
-   "maxChainCommon": 3,
-   "commonCount": 3,
+   "maxChainCommon": 4,
+   "commonCount": 4,
    "tightDensity": 0.978494623655914,
    "itemCount": 94,
    "playableCount": 94,
@@ -4613,8 +4613,8 @@
   "difficulty": 0.75,
   "stats": {
    "maxChain": 18,
-   "maxChainCommon": 3,
-   "commonCount": 3,
+   "maxChainCommon": 4,
+   "commonCount": 4,
    "tightDensity": 1,
    "itemCount": 94,
    "playableCount": 94,
@@ -4635,7 +4635,7 @@
    "tightDensity": 0.9888888888888889,
    "itemCount": 181,
    "playableCount": 181,
-   "distinctValues": 517,
+   "distinctValues": 519,
    "tightSteps": 178
   },
   "band": "hard"
@@ -4663,14 +4663,14 @@
   "playable": false,
   "difficulty": 0.857,
   "stats": {
-   "maxChain": 193,
+   "maxChain": 194,
    "maxChainCommon": 19,
    "commonCount": 19,
-   "tightDensity": 0.984375,
-   "itemCount": 193,
-   "playableCount": 193,
-   "distinctValues": 440,
-   "tightSteps": 189
+   "tightDensity": 0.9844559585492227,
+   "itemCount": 194,
+   "playableCount": 194,
+   "distinctValues": 445,
+   "tightSteps": 190
   },
   "band": "hard"
  },
@@ -4684,8 +4684,8 @@
    "maxChainCommon": 12,
    "commonCount": 19,
    "tightDensity": 0.9473684210526315,
-   "itemCount": 193,
-   "playableCount": 193,
+   "itemCount": 194,
+   "playableCount": 194,
    "distinctValues": 27,
    "tightSteps": 18
   },
@@ -4697,14 +4697,14 @@
   "playable": false,
   "difficulty": 0,
   "stats": {
-   "maxChain": 431,
-   "maxChainCommon": 254,
-   "commonCount": 254,
-   "tightDensity": 0.9953488372093023,
-   "itemCount": 431,
-   "playableCount": 431,
-   "distinctValues": 863,
-   "tightSteps": 428
+   "maxChain": 432,
+   "maxChainCommon": 255,
+   "commonCount": 255,
+   "tightDensity": 0.9953596287703016,
+   "itemCount": 432,
+   "playableCount": 432,
+   "distinctValues": 865,
+   "tightSteps": 429
   },
   "band": "easy"
  },
@@ -4716,10 +4716,10 @@
   "stats": {
    "maxChain": 22,
    "maxChainCommon": 19,
-   "commonCount": 254,
+   "commonCount": 255,
    "tightDensity": 0.9523809523809523,
-   "itemCount": 431,
-   "playableCount": 431,
+   "itemCount": 432,
+   "playableCount": 432,
    "distinctValues": 22,
    "tightSteps": 20
   },
@@ -4805,7 +4805,7 @@
    "tightDensity": 0.9815950920245399,
    "itemCount": 164,
    "playableCount": 164,
-   "distinctValues": 332,
+   "distinctValues": 333,
    "tightSteps": 160
   },
   "band": "hard"
@@ -4899,16 +4899,16 @@
   "categoryId": "insects",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.089,
+  "difficulty": 0.078,
   "stats": {
-   "maxChain": 162,
-   "maxChainCommon": 101,
-   "commonCount": 101,
-   "tightDensity": 0.9875776397515528,
-   "itemCount": 162,
-   "playableCount": 162,
-   "distinctValues": 347,
-   "tightSteps": 159
+   "maxChain": 167,
+   "maxChainCommon": 107,
+   "commonCount": 107,
+   "tightDensity": 0.9879518072289156,
+   "itemCount": 167,
+   "playableCount": 167,
+   "distinctValues": 355,
+   "tightSteps": 164
   },
   "band": "medium"
  },
@@ -4916,14 +4916,14 @@
   "categoryId": "insects",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.375,
+  "difficulty": 0.366,
   "stats": {
    "maxChain": 24,
    "maxChainCommon": 24,
-   "commonCount": 101,
+   "commonCount": 107,
    "tightDensity": 0.9565217391304348,
-   "itemCount": 162,
-   "playableCount": 162,
+   "itemCount": 167,
+   "playableCount": 167,
    "distinctValues": 24,
    "tightSteps": 22
   },
@@ -4986,14 +4986,14 @@
   "playable": true,
   "difficulty": 0,
   "stats": {
-   "maxChain": 211,
-   "maxChainCommon": 211,
-   "commonCount": 211,
-   "tightDensity": 0.9952380952380953,
-   "itemCount": 211,
-   "playableCount": 211,
-   "distinctValues": 811,
-   "tightSteps": 209
+   "maxChain": 216,
+   "maxChainCommon": 214,
+   "commonCount": 214,
+   "tightDensity": 0.9953488372093023,
+   "itemCount": 216,
+   "playableCount": 216,
+   "distinctValues": 838,
+   "tightSteps": 214
   },
   "band": "easy"
  },
@@ -5001,16 +5001,16 @@
   "categoryId": "islands",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.278,
+  "difficulty": 0.266,
   "stats": {
-   "maxChain": 27,
-   "maxChainCommon": 27,
-   "commonCount": 211,
-   "tightDensity": 0.9230769230769231,
-   "itemCount": 211,
-   "playableCount": 211,
+   "maxChain": 28,
+   "maxChainCommon": 28,
+   "commonCount": 214,
+   "tightDensity": 0.9259259259259259,
+   "itemCount": 216,
+   "playableCount": 216,
    "distinctValues": 28,
-   "tightSteps": 24
+   "tightSteps": 25
   },
   "band": "easy"
  },
@@ -5188,16 +5188,16 @@
   "categoryId": "kitchen-utensils",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.563,
+  "difficulty": 0.562,
   "stats": {
-   "maxChain": 72,
+   "maxChain": 75,
    "maxChainCommon": 32,
    "commonCount": 32,
-   "tightDensity": 0.9295774647887324,
-   "itemCount": 72,
-   "playableCount": 72,
-   "distinctValues": 85,
-   "tightSteps": 66
+   "tightDensity": 0.9324324324324325,
+   "itemCount": 75,
+   "playableCount": 75,
+   "distinctValues": 90,
+   "tightSteps": 69
   },
   "band": "hard"
  },
@@ -5211,8 +5211,8 @@
    "maxChainCommon": 10,
    "commonCount": 32,
    "tightDensity": 0.9090909090909091,
-   "itemCount": 72,
-   "playableCount": 72,
+   "itemCount": 75,
+   "playableCount": 75,
    "distinctValues": 12,
    "tightSteps": 10
   },
@@ -5358,16 +5358,16 @@
   "categoryId": "legendary-creatures",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.129,
+  "difficulty": 0.122,
   "stats": {
-   "maxChain": 201,
-   "maxChainCommon": 82,
-   "commonCount": 82,
-   "tightDensity": 0.995,
-   "itemCount": 201,
-   "playableCount": 201,
-   "distinctValues": 520,
-   "tightSteps": 199
+   "maxChain": 207,
+   "maxChainCommon": 85,
+   "commonCount": 85,
+   "tightDensity": 0.9951456310679612,
+   "itemCount": 207,
+   "playableCount": 207,
+   "distinctValues": 534,
+   "tightSteps": 205
   },
   "band": "medium"
  },
@@ -5375,14 +5375,14 @@
   "categoryId": "legendary-creatures",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.559,
+  "difficulty": 0.554,
   "stats": {
    "maxChain": 21,
    "maxChainCommon": 14,
-   "commonCount": 82,
+   "commonCount": 85,
    "tightDensity": 0.95,
-   "itemCount": 201,
-   "playableCount": 201,
+   "itemCount": 207,
+   "playableCount": 207,
    "distinctValues": 21,
    "tightSteps": 19
   },
@@ -5434,7 +5434,7 @@
    "tightDensity": 0.9759036144578314,
    "itemCount": 84,
    "playableCount": 84,
-   "distinctValues": 199,
+   "distinctValues": 222,
    "tightSteps": 81
   },
   "band": "hard"
@@ -5479,14 +5479,14 @@
   "playable": true,
   "difficulty": 0,
   "stats": {
-   "maxChain": 302,
-   "maxChainCommon": 302,
-   "commonCount": 302,
-   "tightDensity": 0.9966777408637874,
-   "itemCount": 302,
-   "playableCount": 302,
-   "distinctValues": 818,
-   "tightSteps": 300
+   "maxChain": 303,
+   "maxChainCommon": 303,
+   "commonCount": 303,
+   "tightDensity": 0.9966887417218543,
+   "itemCount": 303,
+   "playableCount": 303,
+   "distinctValues": 819,
+   "tightSteps": 301
   },
   "band": "easy"
  },
@@ -5498,10 +5498,10 @@
   "stats": {
    "maxChain": 27,
    "maxChainCommon": 27,
-   "commonCount": 302,
+   "commonCount": 303,
    "tightDensity": 0.9230769230769231,
-   "itemCount": 302,
-   "playableCount": 302,
+   "itemCount": 303,
+   "playableCount": 303,
    "distinctValues": 27,
    "tightSteps": 24
   },
@@ -5689,7 +5689,7 @@
    "tightDensity": 0.9736842105263158,
    "itemCount": 115,
    "playableCount": 115,
-   "distinctValues": 136,
+   "distinctValues": 135,
    "tightSteps": 111
   },
   "band": "medium"
@@ -6029,7 +6029,7 @@
    "tightDensity": 0.9038461538461539,
    "itemCount": 53,
    "playableCount": 53,
-   "distinctValues": 191,
+   "distinctValues": 192,
    "tightSteps": 47
   },
   "band": "medium"
@@ -6072,16 +6072,16 @@
   "categoryId": "mushrooms",
   "axisId": "alphabetical",
   "playable": false,
-  "difficulty": 0.883,
+  "difficulty": 0.861,
   "stats": {
-   "maxChain": 51,
-   "maxChainCommon": 18,
-   "commonCount": 18,
-   "tightDensity": 0.9,
-   "itemCount": 51,
-   "playableCount": 51,
-   "distinctValues": 79,
-   "tightSteps": 45
+   "maxChain": 52,
+   "maxChainCommon": 19,
+   "commonCount": 19,
+   "tightDensity": 0.9019607843137255,
+   "itemCount": 52,
+   "playableCount": 52,
+   "distinctValues": 81,
+   "tightSteps": 46
   },
   "band": "hard"
  },
@@ -6089,16 +6089,16 @@
   "categoryId": "mushrooms",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.766,
+  "difficulty": 0.765,
   "stats": {
-   "maxChain": 17,
-   "maxChainCommon": 11,
-   "commonCount": 18,
-   "tightDensity": 0.9375,
-   "itemCount": 51,
-   "playableCount": 51,
-   "distinctValues": 18,
-   "tightSteps": 15
+   "maxChain": 18,
+   "maxChainCommon": 12,
+   "commonCount": 19,
+   "tightDensity": 0.9411764705882353,
+   "itemCount": 52,
+   "playableCount": 52,
+   "distinctValues": 19,
+   "tightSteps": 16
   },
   "band": "hard"
  },
@@ -6114,7 +6114,7 @@
    "tightDensity": 0.9942196531791907,
    "itemCount": 174,
    "playableCount": 174,
-   "distinctValues": 474,
+   "distinctValues": 476,
    "tightSteps": 172
   },
   "band": "easy"
@@ -6267,7 +6267,7 @@
    "tightDensity": 0.9733333333333334,
    "itemCount": 76,
    "playableCount": 76,
-   "distinctValues": 179,
+   "distinctValues": 219,
    "tightSteps": 73
   },
   "band": "hard"
@@ -6276,10 +6276,10 @@
   "categoryId": "newspapers",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.515,
+  "difficulty": 0.503,
   "stats": {
    "maxChain": 27,
-   "maxChainCommon": 26,
+   "maxChainCommon": 27,
    "commonCount": 36,
    "tightDensity": 0.8846153846153846,
    "itemCount": 76,
@@ -6420,7 +6420,7 @@
    "tightDensity": 0.9937888198757764,
    "itemCount": 162,
    "playableCount": 162,
-   "distinctValues": 478,
+   "distinctValues": 480,
    "tightSteps": 160
   },
   "band": "easy"
@@ -6590,7 +6590,7 @@
    "tightDensity": 0.9966216216216216,
    "itemCount": 297,
    "playableCount": 297,
-   "distinctValues": 930,
+   "distinctValues": 932,
    "tightSteps": 295
   },
   "band": "easy"
@@ -7321,7 +7321,7 @@
    "tightDensity": 0.9876543209876543,
    "itemCount": 163,
    "playableCount": 163,
-   "distinctValues": 324,
+   "distinctValues": 327,
    "tightSteps": 160
   },
   "band": "hard"
@@ -7423,7 +7423,7 @@
    "tightDensity": 0.98,
    "itemCount": 151,
    "playableCount": 151,
-   "distinctValues": 302,
+   "distinctValues": 303,
    "tightSteps": 147
   },
   "band": "hard"
@@ -7474,7 +7474,7 @@
    "tightDensity": 0.9861111111111112,
    "itemCount": 145,
    "playableCount": 145,
-   "distinctValues": 467,
+   "distinctValues": 468,
    "tightSteps": 142
   },
   "band": "easy"
@@ -7723,14 +7723,14 @@
   "playable": true,
   "difficulty": 0.262,
   "stats": {
-   "maxChain": 162,
+   "maxChain": 163,
    "maxChainCommon": 53,
    "commonCount": 53,
-   "tightDensity": 0.9875776397515528,
-   "itemCount": 162,
-   "playableCount": 162,
-   "distinctValues": 291,
-   "tightSteps": 159
+   "tightDensity": 0.9876543209876543,
+   "itemCount": 163,
+   "playableCount": 163,
+   "distinctValues": 292,
+   "tightSteps": 160
   },
   "band": "medium"
  },
@@ -7744,8 +7744,8 @@
    "maxChainCommon": 21,
    "commonCount": 53,
    "tightDensity": 0.9583333333333334,
-   "itemCount": 162,
-   "playableCount": 162,
+   "itemCount": 163,
+   "playableCount": 163,
    "distinctValues": 25,
    "tightSteps": 23
   },
@@ -7789,16 +7789,16 @@
   "categoryId": "rooms",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.809,
+  "difficulty": 0.755,
   "stats": {
-   "maxChain": 102,
-   "maxChainCommon": 21,
-   "commonCount": 21,
-   "tightDensity": 0.9603960396039604,
-   "itemCount": 102,
-   "playableCount": 102,
+   "maxChain": 103,
+   "maxChainCommon": 23,
+   "commonCount": 23,
+   "tightDensity": 0.9607843137254902,
+   "itemCount": 103,
+   "playableCount": 103,
    "distinctValues": 170,
-   "tightSteps": 97
+   "tightSteps": 98
   },
   "band": "hard"
  },
@@ -7806,14 +7806,14 @@
   "categoryId": "rooms",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.759,
+  "difficulty": 0.745,
   "stats": {
    "maxChain": 17,
    "maxChainCommon": 12,
-   "commonCount": 21,
+   "commonCount": 23,
    "tightDensity": 0.9375,
-   "itemCount": 102,
-   "playableCount": 102,
+   "itemCount": 103,
+   "playableCount": 103,
    "distinctValues": 17,
    "tightSteps": 15
   },
@@ -7962,8 +7962,8 @@
   "difficulty": 0.955,
   "stats": {
    "maxChain": 55,
-   "maxChainCommon": 5,
-   "commonCount": 5,
+   "maxChainCommon": 6,
+   "commonCount": 6,
    "tightDensity": 0.9074074074074074,
    "itemCount": 55,
    "playableCount": 55,
@@ -7979,8 +7979,8 @@
   "difficulty": 0.766,
   "stats": {
    "maxChain": 17,
-   "maxChainCommon": 5,
-   "commonCount": 5,
+   "maxChainCommon": 6,
+   "commonCount": 6,
    "tightDensity": 0.9375,
    "itemCount": 55,
    "playableCount": 55,
@@ -8078,16 +8078,16 @@
   "categoryId": "sea-creatures",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.445,
+  "difficulty": 0.416,
   "stats": {
-   "maxChain": 69,
-   "maxChainCommon": 39,
-   "commonCount": 39,
-   "tightDensity": 0.9411764705882353,
-   "itemCount": 69,
-   "playableCount": 69,
-   "distinctValues": 101,
-   "tightSteps": 64
+   "maxChain": 70,
+   "maxChainCommon": 41,
+   "commonCount": 41,
+   "tightDensity": 0.9420289855072463,
+   "itemCount": 70,
+   "playableCount": 70,
+   "distinctValues": 104,
+   "tightSteps": 65
   },
   "band": "hard"
  },
@@ -8095,14 +8095,14 @@
   "categoryId": "sea-creatures",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.689,
+  "difficulty": 0.682,
   "stats": {
    "maxChain": 15,
    "maxChainCommon": 14,
-   "commonCount": 39,
+   "commonCount": 41,
    "tightDensity": 0.8571428571428571,
-   "itemCount": 69,
-   "playableCount": 69,
+   "itemCount": 70,
+   "playableCount": 70,
    "distinctValues": 15,
    "tightSteps": 12
   },
@@ -8197,16 +8197,16 @@
   "categoryId": "shapes",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.348,
+  "difficulty": 0.335,
   "stats": {
-   "maxChain": 85,
-   "maxChainCommon": 46,
-   "commonCount": 46,
-   "tightDensity": 0.9523809523809523,
-   "itemCount": 85,
-   "playableCount": 85,
-   "distinctValues": 119,
-   "tightSteps": 80
+   "maxChain": 86,
+   "maxChainCommon": 47,
+   "commonCount": 47,
+   "tightDensity": 0.9529411764705882,
+   "itemCount": 86,
+   "playableCount": 86,
+   "distinctValues": 121,
+   "tightSteps": 81
   },
   "band": "hard"
  },
@@ -8214,14 +8214,14 @@
   "categoryId": "shapes",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.645,
+  "difficulty": 0.641,
   "stats": {
    "maxChain": 18,
    "maxChainCommon": 14,
-   "commonCount": 46,
+   "commonCount": 47,
    "tightDensity": 0.9411764705882353,
-   "itemCount": 85,
-   "playableCount": 85,
+   "itemCount": 86,
+   "playableCount": 86,
    "distinctValues": 18,
    "tightSteps": 16
   },
@@ -8267,14 +8267,14 @@
   "playable": false,
   "difficulty": 0.952,
   "stats": {
-   "maxChain": 87,
+   "maxChain": 89,
    "maxChainCommon": 5,
    "commonCount": 5,
-   "tightDensity": 0.9651162790697675,
-   "itemCount": 87,
-   "playableCount": 87,
-   "distinctValues": 286,
-   "tightSteps": 83
+   "tightDensity": 0.9659090909090909,
+   "itemCount": 89,
+   "playableCount": 89,
+   "distinctValues": 293,
+   "tightSteps": 85
   },
   "band": "hard"
  },
@@ -8288,8 +8288,8 @@
    "maxChainCommon": 5,
    "commonCount": 5,
    "tightDensity": 0.9583333333333334,
-   "itemCount": 87,
-   "playableCount": 87,
+   "itemCount": 89,
+   "playableCount": 89,
    "distinctValues": 25,
    "tightSteps": 23
   },
@@ -8471,14 +8471,14 @@
   "playable": false,
   "difficulty": 0.951,
   "stats": {
-   "maxChain": 145,
-   "maxChainCommon": 13,
-   "commonCount": 13,
-   "tightDensity": 0.9791666666666666,
-   "itemCount": 145,
-   "playableCount": 145,
-   "distinctValues": 214,
-   "tightSteps": 141
+   "maxChain": 147,
+   "maxChainCommon": 14,
+   "commonCount": 14,
+   "tightDensity": 0.9794520547945206,
+   "itemCount": 147,
+   "playableCount": 147,
+   "distinctValues": 218,
+   "tightSteps": 143
   },
   "band": "hard"
  },
@@ -8490,10 +8490,10 @@
   "stats": {
    "maxChain": 23,
    "maxChainCommon": 13,
-   "commonCount": 13,
+   "commonCount": 14,
    "tightDensity": 0.8636363636363636,
-   "itemCount": 145,
-   "playableCount": 145,
+   "itemCount": 147,
+   "playableCount": 147,
    "distinctValues": 23,
    "tightSteps": 19
   },
@@ -8556,14 +8556,14 @@
   "playable": false,
   "difficulty": 0.953,
   "stats": {
-   "maxChain": 71,
+   "maxChain": 72,
    "maxChainCommon": 6,
    "commonCount": 6,
-   "tightDensity": 0.9428571428571428,
-   "itemCount": 71,
-   "playableCount": 71,
-   "distinctValues": 108,
-   "tightSteps": 66
+   "tightDensity": 0.9436619718309859,
+   "itemCount": 72,
+   "playableCount": 72,
+   "distinctValues": 109,
+   "tightSteps": 67
   },
   "band": "hard"
  },
@@ -8577,8 +8577,8 @@
    "maxChainCommon": 4,
    "commonCount": 6,
    "tightDensity": 0.9411764705882353,
-   "itemCount": 71,
-   "playableCount": 71,
+   "itemCount": 72,
+   "playableCount": 72,
    "distinctValues": 18,
    "tightSteps": 16
   },
@@ -8709,14 +8709,14 @@
   "playable": true,
   "difficulty": 0.73,
   "stats": {
-   "maxChain": 100,
+   "maxChain": 99,
    "maxChainCommon": 24,
    "commonCount": 24,
-   "tightDensity": 0.9595959595959596,
-   "itemCount": 100,
-   "playableCount": 100,
-   "distinctValues": 244,
-   "tightSteps": 95
+   "tightDensity": 0.9591836734693877,
+   "itemCount": 99,
+   "playableCount": 99,
+   "distinctValues": 241,
+   "tightSteps": 94
   },
   "band": "hard"
  },
@@ -8730,8 +8730,8 @@
    "maxChainCommon": 13,
    "commonCount": 24,
    "tightDensity": 0.9166666666666666,
-   "itemCount": 100,
-   "playableCount": 100,
+   "itemCount": 99,
+   "playableCount": 99,
    "distinctValues": 25,
    "tightSteps": 22
   },
@@ -8775,16 +8775,16 @@
   "categoryId": "sports",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.045,
+  "difficulty": 0.046,
   "stats": {
-   "maxChain": 151,
-   "maxChainCommon": 127,
-   "commonCount": 127,
-   "tightDensity": 0.9933333333333333,
-   "itemCount": 151,
-   "playableCount": 151,
+   "maxChain": 150,
+   "maxChainCommon": 126,
+   "commonCount": 126,
+   "tightDensity": 0.9932885906040269,
+   "itemCount": 150,
+   "playableCount": 150,
    "distinctValues": 334,
-   "tightSteps": 149
+   "tightSteps": 148
   },
   "band": "easy"
  },
@@ -8792,14 +8792,14 @@
   "categoryId": "sports",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.352,
+  "difficulty": 0.354,
   "stats": {
    "maxChain": 24,
    "maxChainCommon": 24,
-   "commonCount": 127,
+   "commonCount": 126,
    "tightDensity": 0.9130434782608695,
-   "itemCount": 151,
-   "playableCount": 151,
+   "itemCount": 150,
+   "playableCount": 150,
    "distinctValues": 24,
    "tightSteps": 21
   },
@@ -8809,16 +8809,16 @@
   "categoryId": "sports-equipment",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.46,
+  "difficulty": 0.401,
   "stats": {
-   "maxChain": 85,
-   "maxChainCommon": 38,
-   "commonCount": 38,
-   "tightDensity": 0.9523809523809523,
-   "itemCount": 85,
-   "playableCount": 85,
-   "distinctValues": 100,
-   "tightSteps": 80
+   "maxChain": 91,
+   "maxChainCommon": 42,
+   "commonCount": 42,
+   "tightDensity": 0.9555555555555556,
+   "itemCount": 91,
+   "playableCount": 91,
+   "distinctValues": 108,
+   "tightSteps": 86
   },
   "band": "hard"
  },
@@ -8826,14 +8826,14 @@
   "categoryId": "sports-equipment",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.68,
+  "difficulty": 0.666,
   "stats": {
    "maxChain": 12,
    "maxChainCommon": 12,
-   "commonCount": 38,
+   "commonCount": 42,
    "tightDensity": 0.9090909090909091,
-   "itemCount": 85,
-   "playableCount": 85,
+   "itemCount": 91,
+   "playableCount": 91,
    "distinctValues": 12,
    "tightSteps": 10
   },
@@ -8851,7 +8851,7 @@
    "tightDensity": 0.9912663755458515,
    "itemCount": 230,
    "playableCount": 230,
-   "distinctValues": 647,
+   "distinctValues": 648,
    "tightSteps": 227
   },
   "band": "medium"
@@ -8860,10 +8860,10 @@
   "categoryId": "stadiums",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.303,
+  "difficulty": 0.292,
   "stats": {
    "maxChain": 32,
-   "maxChainCommon": 29,
+   "maxChainCommon": 30,
    "commonCount": 106,
    "tightDensity": 0.967741935483871,
    "itemCount": 230,
@@ -9032,14 +9032,14 @@
   "playable": false,
   "difficulty": 0.951,
   "stats": {
-   "maxChain": 85,
+   "maxChain": 84,
    "maxChainCommon": 8,
    "commonCount": 8,
-   "tightDensity": 0.9761904761904762,
-   "itemCount": 85,
-   "playableCount": 85,
-   "distinctValues": 125,
-   "tightSteps": 82
+   "tightDensity": 0.9759036144578314,
+   "itemCount": 84,
+   "playableCount": 84,
+   "distinctValues": 124,
+   "tightSteps": 81
   },
   "band": "hard"
  },
@@ -9053,8 +9053,8 @@
    "maxChainCommon": 6,
    "commonCount": 8,
    "tightDensity": 0.9166666666666666,
-   "itemCount": 85,
-   "playableCount": 85,
+   "itemCount": 84,
+   "playableCount": 84,
    "distinctValues": 25,
    "tightSteps": 22
   },
@@ -9106,7 +9106,7 @@
    "tightDensity": 0.9824561403508771,
    "itemCount": 172,
    "playableCount": 172,
-   "distinctValues": 494,
+   "distinctValues": 514,
    "tightSteps": 168
   },
   "band": "hard"
@@ -9200,31 +9200,31 @@
   "categoryId": "tools",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.321,
+  "difficulty": 0.297,
   "stats": {
-   "maxChain": 168,
-   "maxChainCommon": 48,
-   "commonCount": 48,
-   "tightDensity": 0.9820359281437125,
-   "itemCount": 168,
-   "playableCount": 168,
-   "distinctValues": 260,
-   "tightSteps": 164
+   "maxChain": 172,
+   "maxChainCommon": 50,
+   "commonCount": 50,
+   "tightDensity": 0.9883040935672515,
+   "itemCount": 172,
+   "playableCount": 172,
+   "distinctValues": 269,
+   "tightSteps": 169
   },
-  "band": "hard"
+  "band": "medium"
  },
  {
   "categoryId": "tools",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.624,
+  "difficulty": 0.618,
   "stats": {
    "maxChain": 16,
    "maxChainCommon": 14,
-   "commonCount": 48,
+   "commonCount": 50,
    "tightDensity": 1,
-   "itemCount": 168,
-   "playableCount": 168,
+   "itemCount": 172,
+   "playableCount": 172,
    "distinctValues": 16,
    "tightSteps": 15
   },
@@ -9236,14 +9236,14 @@
   "playable": true,
   "difficulty": 0,
   "stats": {
-   "maxChain": 383,
-   "maxChainCommon": 233,
-   "commonCount": 233,
-   "tightDensity": 0.9947643979057592,
-   "itemCount": 383,
-   "playableCount": 383,
-   "distinctValues": 794,
-   "tightSteps": 380
+   "maxChain": 386,
+   "maxChainCommon": 237,
+   "commonCount": 237,
+   "tightDensity": 0.9948051948051948,
+   "itemCount": 386,
+   "playableCount": 386,
+   "distinctValues": 802,
+   "tightSteps": 383
   },
   "band": "easy"
  },
@@ -9255,10 +9255,10 @@
   "stats": {
    "maxChain": 21,
    "maxChainCommon": 19,
-   "commonCount": 233,
+   "commonCount": 237,
    "tightDensity": 0.9,
-   "itemCount": 383,
-   "playableCount": 383,
+   "itemCount": 386,
+   "playableCount": 386,
    "distinctValues": 21,
    "tightSteps": 18
   },
@@ -9446,7 +9446,7 @@
    "tightDensity": 0.9954128440366973,
    "itemCount": 219,
    "playableCount": 219,
-   "distinctValues": 516,
+   "distinctValues": 518,
    "tightSteps": 217
   },
   "band": "easy"
@@ -9480,7 +9480,7 @@
    "tightDensity": 0.9904761904761905,
    "itemCount": 211,
    "playableCount": 211,
-   "distinctValues": 990,
+   "distinctValues": 1032,
    "tightSteps": 208
   },
   "band": "easy"
@@ -9670,7 +9670,7 @@
    "distinctValues": 135,
    "tightSteps": 45
   },
-  "band": "medium"
+  "band": "hard"
  },
  {
   "categoryId": "us-state-capitals",
@@ -9778,16 +9778,16 @@
   "categoryId": "vehicles",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.026,
+  "difficulty": 0.021,
   "stats": {
-   "maxChain": 249,
-   "maxChainCommon": 140,
-   "commonCount": 140,
-   "tightDensity": 0.9919354838709677,
-   "itemCount": 249,
-   "playableCount": 249,
-   "distinctValues": 420,
-   "tightSteps": 246
+   "maxChain": 253,
+   "maxChainCommon": 144,
+   "commonCount": 144,
+   "tightDensity": 0.9920634920634921,
+   "itemCount": 253,
+   "playableCount": 253,
+   "distinctValues": 429,
+   "tightSteps": 250
   },
   "band": "easy"
  },
@@ -9795,14 +9795,14 @@
   "categoryId": "vehicles",
   "axisId": "longer",
   "playable": true,
-  "difficulty": 0.345,
+  "difficulty": 0.341,
   "stats": {
    "maxChain": 23,
    "maxChainCommon": 22,
-   "commonCount": 140,
+   "commonCount": 144,
    "tightDensity": 1,
-   "itemCount": 249,
-   "playableCount": 249,
+   "itemCount": 253,
+   "playableCount": 253,
    "distinctValues": 23,
    "tightSteps": 22
   },
@@ -9820,7 +9820,7 @@
    "tightDensity": 0.99,
    "itemCount": 201,
    "playableCount": 201,
-   "distinctValues": 540,
+   "distinctValues": 545,
    "tightSteps": 198
   },
   "band": "hard"
@@ -9956,7 +9956,7 @@
    "tightDensity": 0.9934640522875817,
    "itemCount": 307,
    "playableCount": 307,
-   "distinctValues": 642,
+   "distinctValues": 643,
    "tightSteps": 304
   },
   "band": "medium"
@@ -10152,16 +10152,16 @@
   "categoryId": "weather",
   "axisId": "alphabetical",
   "playable": true,
-  "difficulty": 0.184,
+  "difficulty": 0.166,
   "stats": {
-   "maxChain": 89,
-   "maxChainCommon": 62,
-   "commonCount": 62,
-   "tightDensity": 0.9659090909090909,
-   "itemCount": 89,
-   "playableCount": 89,
-   "distinctValues": 142,
-   "tightSteps": 85
+   "maxChain": 95,
+   "maxChainCommon": 68,
+   "commonCount": 68,
+   "tightDensity": 0.9680851063829787,
+   "itemCount": 95,
+   "playableCount": 95,
+   "distinctValues": 153,
+   "tightSteps": 91
   },
   "band": "medium"
  },
@@ -10169,14 +10169,14 @@
   "categoryId": "weather",
   "axisId": "longer",
   "playable": false,
-  "difficulty": 0.587,
+  "difficulty": 0.573,
   "stats": {
    "maxChain": 16,
    "maxChainCommon": 14,
-   "commonCount": 62,
+   "commonCount": 68,
    "tightDensity": 1,
-   "itemCount": 89,
-   "playableCount": 89,
+   "itemCount": 95,
+   "playableCount": 95,
    "distinctValues": 16,
    "tightSteps": 15
   },
@@ -10194,7 +10194,7 @@
    "tightDensity": 0.9956521739130435,
    "itemCount": 231,
    "playableCount": 231,
-   "distinctValues": 736,
+   "distinctValues": 940,
    "tightSteps": 229
   },
   "band": "easy"
@@ -10347,7 +10347,7 @@
    "tightDensity": 1,
    "itemCount": 178,
    "playableCount": 178,
-   "distinctValues": 627,
+   "distinctValues": 628,
    "tightSteps": 177
   },
   "band": "medium"

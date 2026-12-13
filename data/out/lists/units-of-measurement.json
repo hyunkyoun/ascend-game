@@ -62,7 +62,7 @@
 {"id":"Q83327","name":"Electronvolt","aliases":[],"popularity":0.691,"sitelinks":81,"qid":"Q83327"},
 {"id":"Q2101","name":"Elementary charge","aliases":["Elementary electric charge","Elementary positive charge"],"popularity":0.572,"sitelinks":57,"qid":"Q2101"},
 {"id":"Q129983","name":"Estonian kroon","aliases":["Kroon"],"popularity":0.647,"sitelinks":71,"qid":"Q129983"},
-{"id":"Q16783523","name":"Ethereum","aliases":["Ether","ETH Mainnet","ETH Network","ETH blockchain","Ethereum Chain","Ethereum network","Ethereum platform","Ethereum blockchain"],"popularity":0.661,"sitelinks":74,"qid":"Q16783523"},
+{"id":"Q16783523","name":"Ethereum","aliases":["Ether","Ethereum.org","ETH Mainnet","ETH Network","ETH blockchain","Ethereum Chain","Ethereum network","Ethereum platform","Ethereum blockchain"],"popularity":0.661,"sitelinks":74,"qid":"Q16783523"},
 {"id":"Q4916","name":"Euro","aliases":[],"popularity":1,"sitelinks":242,"qid":"Q4916"},
 {"id":"Q131255","name":"Farad","aliases":[],"popularity":0.691,"sitelinks":81,"qid":"Q131255"},
 {"id":"Q191068","name":"Faroese króna","aliases":[],"popularity":0.572,"sitelinks":57,"qid":"Q191068"},
@@ -214,7 +214,7 @@
 {"id":"Q202040","name":"Won","aliases":["South korea won"],"popularity":0.679,"sitelinks":78,"qid":"Q202040"},
 {"id":"Q482798","name":"Yard","aliases":[],"popularity":0.691,"sitelinks":81,"qid":"Q482798"},
 {"id":"Q577","name":"Year","aliases":["Anno","Annum"],"popularity":1,"sitelinks":250,"qid":"Q577"},
-{"id":"Q240512","name":"Yemeni rial","aliases":[],"popularity":0.56,"sitelinks":55,"qid":"Q240512"},
+{"id":"Q240512","name":"Yemeni rial","aliases":["Rial"],"popularity":0.56,"sitelinks":55,"qid":"Q240512"},
 {"id":"Q8146","name":"Yen","aliases":["Japanese yen"],"popularity":0.899,"sitelinks":149,"qid":"Q8146"},
 {"id":"Q182803","name":"Zimbabwean dollar","aliases":["Zimdollar"],"popularity":0.566,"sitelinks":56,"qid":"Q182803"},
 {"id":"Q123213","name":"Złoty","aliases":["Polish zloty"],"popularity":0.7,"sitelinks":83,"qid":"Q123213"}

@@ -147,7 +147,7 @@ the scheduler never overwrites `admin`/`pinned` rows or re-adds a vetoed pair (s
 
 ## Hosted setup checklist
 
-1. `npx supabase link --project-ref <ref>` → `npx supabase db push` (never run `seed.sql` there).
+1. `npx supabase link --project-ref <ref>` → `npx supabase db push --remote` (never run `seed.sql` there).
 2. Set `app_settings.launch_date` (migration default `2027-01-01`) to match `VITE_LAUNCH_DATE`.
 3. Auth → URL configuration: Site URL = production origin; redirect URLs include `/auth/callback`.
 4. Auth → Providers → Email: **Confirm email ON**. Google: client id/secret from Google Cloud.

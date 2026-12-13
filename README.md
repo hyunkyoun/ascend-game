@@ -166,7 +166,7 @@ Production is a static Vite build on Vercel plus a hosted Supabase project.
    ```bash
    npx supabase login
    npx supabase link --project-ref <ref>
-   npx supabase db push
+   npx supabase db push --remote   # --remote matters: with the local stack running, the CLI targets local by default
    ```
 3. Set the launch date (puzzle #1) in the SQL editor; it must equal `VITE_LAUNCH_DATE` if you set that:
    ```sql

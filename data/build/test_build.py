@@ -103,8 +103,11 @@ class FictionalNamesTest(unittest.TestCase):
     def test_given_names_are_whole_names_not_titles_or_verbs(self):
         records = [rec("Qui-Gon Jinn", 40), rec("Moff Gideon", 20), rec("Moaning Myrtle", 30),
                    rec("Sorting Hat", 25), rec("Mad-Eye Moody", 35, ["Moody"]), rec("Bill Weasley", 30),
-                   rec("Darth Bane", 20), rec("Cad Bane", 18)]
+                   rec("Darth Bane", 20), rec("Cad Bane", 18), rec("Squeaky-Voiced Teen", 8),
+                   rec("Madam Rosmerta", 14)]
         items = {it["name"]: it for it in build_items({"person": True, "fictional": True}, records)}
+        self.assertNotIn("Squeaky-Voiced", items["Squeaky-Voiced Teen"]["aliases"])
+        self.assertNotIn("Madam", items["Madam Rosmerta"]["aliases"])
         self.assertIn("Qui-Gon", items["Qui-Gon Jinn"]["aliases"])
         self.assertNotIn("Qui", items["Qui-Gon Jinn"]["aliases"])
         self.assertNotIn("Moff", items["Moff Gideon"]["aliases"])
@@ -150,17 +153,34 @@ class DisplayNameTest(unittest.TestCase):
             from nltk.corpus import wordnet as wn
             names = [n.replace("_", " ").capitalize() for n in wn.synset(synset).lemma_names()]
             return names[wnet.display_index(names, synset)]
-        self.assertEqual(shown("gumbo.n.03"), "Okra")
-        self.assertEqual(shown("bongo.n.02"), "Bongo")  # never the binomial
-        self.assertEqual(shown("dalmatian.n.02"), "Dalmatian")  # the people are another word
-        self.assertEqual(shown("emperor.n.03"), "Emperor moth")
-        self.assertEqual(shown("index.n.05"), "Index finger")
-        self.assertEqual(shown("nasal.n.02"), "Nasal bone")
-        self.assertEqual(shown("bottom.n.07"), "Freighter")
+        self.assertEqual(shown("index.n.05"), "Index finger")  # attested 4 times vs 0
+        self.assertEqual(shown("nasal.n.02"), "Nasal bone")  # mainly an adjective
         self.assertEqual(shown("electric.n.01"), "Electric automobile")
-        self.assertEqual(shown("tuna.n.03"), "Tuna")  # the prickly pear is another plant/food
+        self.assertEqual(shown("bongo.n.02"), "Bongo")  # never the binomial
+        self.assertEqual(shown("dalmatian.n.02"), "Dalmatian")
+        self.assertEqual(shown("tuna.n.03"), "Tuna")
         self.assertEqual(shown("heart.n.02"), "Heart")
         self.assertEqual(shown("bicycle.n.01"), "Bicycle")
+
+    def test_headword_kept_unless_it_is_itself_bad(self):
+        def shown(synset):
+            from nltk.corpus import wordnet as wn
+            names = [n.replace("_", " ").capitalize() for n in wn.synset(synset).lemma_names()]
+            return names[wnet.display_index(names, synset)]
+        for synset, name in [("gold.n.03", "Gold"), ("diamond.n.02", "Diamond"),
+                             ("arrowroot.n.02", "Arrowroot"), ("skullcap.n.02", "Skullcap"),
+                             ("dock.n.02", "Dock"), ("trench.n.02", "Trench"),
+                             ("chiton.n.02", "Chiton"), ("bullpen.n.02", "Bullpen"),
+                             ("avocado.n.01", "Avocado"), ("cardinal.n.04", "Cardinal"),
+                             ("poker.n.02", "Poker"), ("pitcher.n.02", "Pitcher"),
+                             ("washbasin.n.02", "Washbasin"), ("conservatory.n.02", "Conservatory"),
+                             ("sex.n.03", "Sex"), ("soul.n.03", "Soul"), ("crampon.n.02", "Crampon"),
+                             ("golf_club.n.02", "Golf club"), ("putter.n.02", "Putter"),
+                             ("kauri.n.02", "Kauri"), ("quassia.n.02", "Quassia"),
+                             ("trawler.n.02", "Trawler"), ("hydrofoil.n.02", "Hydrofoil"),
+                             ("submersible.n.02", "Submersible"), ("ginger.n.02", "Ginger"),
+                             ("gumbo.n.03", "Gumbo"), ("emperor.n.03", "Emperor")]:
+            self.assertEqual(shown(synset), name, synset)  # Okra, Emperor moth: overrides.yaml
 
     def test_own_name_words_are_not_aliases(self):
         self.assertTrue(bb.own_name_word("Cake", {"name": "Sponge cake"}))
@@ -175,6 +195,9 @@ class DisplayNameTest(unittest.TestCase):
         sponge = {"name": "Sponge cake", "sitelinks": 50}
         bearers = {"cake": [sponge, {"name": "Chocolate cake", "sitelinks": 60}]}
         self.assertTrue(bb.own_name_word("Cake", sponge, bearers))
+        # Only items offering the word compete: folk rock is better known but doesn't take "Folk".
+        folk = {"name": "Folk music", "sitelinks": 90}
+        self.assertFalse(bb.own_name_word("Folk", folk, {"folk": [folk]}))
 
 
 class PersonAliasTest(unittest.TestCase):

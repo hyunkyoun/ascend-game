@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
+import re
 from typing import Any
 
 import nltk
@@ -394,23 +395,26 @@ def is_everyday_word(lemma: str, synset_name: str) -> bool:
 
 def display_index(names: list[str], synset_name: str) -> int:
     """Which of a synset's lemmas (display strings, headword first) to show as the item's name.
-    The headword, unless it is ambiguous and a plainer common-name lemma exists:
-    * a longer lemma that spells the headword out ("Index finger", "Emperor moth", "Nasal bone",
-      "Electric car") when an earlier sense of the headword is another thing or it is an adjective;
-    * otherwise the first lemma heading no other concept ("Okra" for gumbo.n.03, "Freighter" for
-      bottom.n.07) when the headword's primary concrete sense is another kind of thing.
-    Only lowercase lemmas qualify (never "Boocercus eurycerus"), and a capitalized sense is another
-    word, not a rival ("Dalmatian" the people, "Phoebe" the moon)."""
+    Conservative: the headword, unless the headword is itself a bad name for this thing and the
+    replacement is at least as well attested:
+    * a lemma that SemCor attests for this sense more often than the headword ("Index finger"
+      4 vs "index" 0), when the headword is ambiguous (an earlier sense is another thing);
+    * a longer lemma spelling out an adjective headword ("Nasal bone", "Electric automobile"),
+      when the word is mainly an adjective (adjective uses at least 2 and twice the noun uses;
+      "Cardinal" 3 vs 2 stays Cardinal).
+    Never a scientific or capitalized lemma, an "atomic number N" or a lemma naming another
+    concept. World-knowledge choices (Okra, Emperor moth) are overrides.yaml entries."""
     if len(names) < 2:
         return 0
     try:
         own = _wn().synset(synset_name)
     except Exception:
         return 0
-    common = {n.replace("_", " ").lower() for n in own.lemma_names() if n[:1].islower()}
+    counts = {l.name().replace("_", " ").lower(): l.count() for l in own.lemmas()
+              if l.name()[:1].islower()}
     head = names[0].lower()
     key = head.replace(" ", "_")
-    if head not in common:
+    if head not in counts:
         return 0
     rivals = []
     for s in _wn().synsets(key, pos="n"):
@@ -421,19 +425,33 @@ def display_index(names: list[str], synset_name: str) -> int:
                 or (s.lexname() in _ABSTRACT_LEXNAMES and own.lexname() in _ABSTRACT_LEXNAMES)):
             continue
         rivals.append(s)
-    adjective = any(s.pos() in ("a", "s") for s in _wn().synsets(key))
-    if adjective or rivals:
+
+    def usable(name: str) -> bool:
+        low = name.lower()
+        return (low in counts and not _ATOMIC_NUMBER_RE.match(low)
+                and not names_other_concept(name, synset_name))
+
+    if rivals:
+        best, best_count = 0, counts[head]
         for i, name in enumerate(names[1:], 1):
-            if name.lower() in common and head in name.lower().split():
-                return i
-    concrete = [s for s in rivals if s.lexname() not in _ABSTRACT_LEXNAMES]
-    # Not when the rival is another plant, animal or food (tuna.n.01 the prickly pear): "Tuna"
-    # is still what players call the fish.
-    if concrete and concrete[0].lexname() not in _NATURAL_LEXNAMES:
+            if usable(name) and counts[name.lower()] > best_count:
+                best, best_count = i, counts[name.lower()]
+        if best:
+            return best
+    uses = {"n": 0, "a": 0}
+    for s in _wn().synsets(key):
+        pos = "a" if s.pos() in ("a", "s") else s.pos()
+        if pos in uses:
+            uses[pos] += sum(l.count() for l in s.lemmas() if l.name().lower() == key)
+    if uses["a"] >= 2 and uses["a"] >= 2 * uses["n"]:
         for i, name in enumerate(names[1:], 1):
-            if name.lower() in common and not names_other_concept(name, synset_name):
+            if usable(name) and head in name.lower().split():
                 return i
     return 0
+
+
+_ATOMIC_NUMBER_RE = re.compile(r"^atomic number \d+$")
+
 
 def synset_lemmas(synset_name: str) -> set[str]:
     """The synset's lemmas, lowercased with spaces ("pipe organ", "organ")."""

@@ -13,6 +13,8 @@
 #     extra: |              extra constraints appended to the pattern
 #     include: [Qxx, ..]    hand-listed members Wikidata files under another class (troll is
 #                           "mythical people"); unioned in, then filtered like every other item
+#     add_items: [Qxx, ..]  curated staples fetched as they are: no class test, no sitelinks floor
+#                           (Unguja 48 under the islands floor of 60); may be the only source
 #     exclude: [Qxx, ..]    drop these items
 #     exclude_class: [Qxx]  drop instances/subclasses of these classes
 #     min_sitelinks: N      drop items with fewer Wikipedia/Wikimedia sitelinks (default below)
@@ -387,6 +389,8 @@ categories:
       where: "{ ?item wdt:P31/wdt:P279* wd:Q23442 . FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q112099 . } } UNION { VALUES ?item { wd:Q1019 wd:Q189 wd:Q241 wd:Q766 wd:Q229 wd:Q854 wd:Q244 wd:Q697 wd:Q760 wd:Q784 wd:Q223 wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 wd:Q9676 wd:Q785 wd:Q1183 wd:Q1027 wd:Q334 wd:Q23635 wd:Q183113 wd:Q11299 } }"
       exclude_class: [Q5107]  # continents
       min_sitelinks: 60
+      # Aruba, Curaçao (filed as countries), Phuket island, Unguja (Zanzibar), Guernsey island
+      add_items: [Q21203, Q25279, Q1777775, Q7332301, Q3311985]
     fields:
       area_km2: [P2046]
 
@@ -718,7 +722,7 @@ categories:
       synset: bone.n.01
       # In a bones list "radius" is the bone (radius.n.04), not the circle's radius.
       keep_first_lemma: true
-      add_synsets: [pelvis.n.01, spinal_column.n.01]
+      add_synsets: [pelvis.n.01, spinal_column.n.01, wishbone.n.01]
       min_sitelinks: 5
 
   - id: body-parts
@@ -754,7 +758,7 @@ categories:
         box.n.05, equator.n.02, epicycle.n.01, circle_of_curvature.n.01, circlet.n.01, fairy_ring.n.01,
         garden_roller.n.01, paint_roller.n.01, platen.n.03, roll.n.11, roller.n.04, rouleau.n.01,
         rouleau.n.02, sprocket.n.01, trundle.n.02, bolt.n.05, delta.n.02, quadrate.n.01, quadrate.n.02]
-      add_synsets: [sphere.n.05, cone.n.02]
+      add_synsets: [sphere.n.05, cone.n.02, crescent.n.01]
       min_sitelinks: 0  # every member is a geometric figure; pentagon (4) and star (0) are obscure on Wikidata
 
   - id: branches-of-science
@@ -772,7 +776,8 @@ categories:
     wordnet:
       synset: atmospheric_phenomenon.n.01
       # fog, mist and clouds are aerosols, thunder an event, a rainbow an "object", frost a substance
-      add_synsets: [cloud.n.01, fog.n.01, mist.n.01, thunder.n.02, rainbow.n.01, frost.n.01, sunlight.n.01]
+      add_synsets: [cloud.n.01, fog.n.01, mist.n.01, thunder.n.02, rainbow.n.01, frost.n.01, sunlight.n.01,
+        drought.n.01, flood.n.01, humidity.n.01, smog.n.01, haze.n.01]
       # not weather: sky and space sights, pressure systems' jargon ("Low", "High"), "Draft", contrails
       exclude: [afterglow.n.01, midnight_sun.n.01, sunset.n.02, sunrise.n.02, greenhouse_effect.n.01,
         inversion.n.01, meteor_shower.n.01, air_pocket.n.01, sweat.n.03, elves.n.01, sprites.n.01,
@@ -917,8 +922,10 @@ categories:
     wikidata:
       taxon: Q127282
       min_sitelinks: 45
+      add_items: [Q378846, Q1914539]  # koi, common snook
     wordnet:
       synset: [fish.n.01, food_fish.n.01]
+      add_synsets: [freshwater_bass.n.02, sea_bass.n.02, snapper.n.05, tilapia.n.01]
       keep_first_lemma: true  # "bass", "sole", "pike" are the fish here
       min_sitelinks: 25
     plurals: always
@@ -1137,7 +1144,7 @@ categories:
     plurals: always
     wordnet:
       synset: tree.n.01
-      add_synsets: [redwood.n.01, sequoia.n.01]
+      add_synsets: [redwood.n.01, sequoia.n.01, elder.n.02]
       min_sitelinks: 25
 
   - id: flowers
@@ -1147,7 +1154,10 @@ categories:
     plurals: always
     wordnet:
       synset: flower.n.01
+      add_synsets: [honeysuckle.n.01]
       min_sitelinks: 15
+    wikidata:
+      add_items: [Q109995]  # the snowdrop (Galanthus nivalis): WordNet 3.0 has no Galanthus
     # WordNet files the rose as a shrub and the tulip as a bulbous plant: the curated list in
     # data/candidates/flowers.txt adds them, verified as WordNet plant senses.
     candidate_lexnames: [noun.plant]
@@ -1246,9 +1256,11 @@ categories:
       # Wikidata doesn't file under cheese
       # (spelled out: a VALUES list of classes under wdt:P279+ is too costly for QLever)
       where: "{ ?item wdt:P279+ wd:Q10943 . } UNION { ?item wdt:P31/wdt:P279* wd:Q10943 . } UNION { ?item wdt:P279+ wd:Q198815 . }"
+      add_items: [Q7166384]  # pepper jack
       min_sitelinks: 12  # Wensleydale cheese (13)
     wordnet:
       synset: cheese.n.01
+      add_synsets: [velveeta.n.01]
       min_sitelinks: 3
     affix_aliases: {prefixes: ["Queso "], suffixes: [" cheese"]}
 
@@ -1299,6 +1311,7 @@ categories:
       synset: cake.n.03
       # cake.n.03 is "baked goods": cookies, waffles, pancakes and doughnuts sit under it
       exclude: [cookie.n.01, waffle.n.01, pancake.n.01, friedcake.n.01, crumpet.n.01]
+      add_synsets: [brownie.n.03, victoria_sandwich.n.01, tiramisu.n.01]
       min_sitelinks: 1
     # two-word short forms only ("Red velvet", "Angel food", "Black Forest"): a one-word one is
     # usually a place or brand ("Kyiv", "Fanta", "Dundee"), not what players call the cake
@@ -1531,6 +1544,7 @@ categories:
       kinds: both  # brands (Coca-Cola, Sprite) and kinds (cola, ginger ale) are subclasses of soft drink
       # fermented milk product (cheese, kefir, ayran) is filed under soft drink; alcoholic beverage, tea, coffee
       exclude_class: [Q3506176, Q154, Q6097, Q8486]
+      add_items: [Q893, Q1448819]  # lemonade, ginger beer
       min_sitelinks: 6  # leaves out hundreds of regional brands (Tango 7 and Lilt 6 stay; Tizer 3 goes)
     fields:
       year: [P571, P577]
@@ -1544,6 +1558,7 @@ categories:
       where: "{ ?item wdt:P31/wdt:P279* wd:Q18509232 } UNION { ?item wdt:P31/wdt:P279* wd:Q76212517 } UNION { ?item wdt:P31/wdt:P279* wd:Q63869263 } UNION { ?item wdt:P31/wdt:P279* wd:Q18534542 ; wdt:P452 wd:Q81799 }"
       # Hardee's, Culver's, Jimmy John's, Firehouse Subs, Shake Shack: typed only as businesses or restaurants
       include: [Q1585088, Q1143589, Q1689380, Q5451873, Q1058722]
+      add_items: [Q2109109, Q8067525]  # Pret a Manger, Zaxby's
       min_sitelinks: 6
     fields:
       year: [P571]
@@ -1560,6 +1575,8 @@ categories:
       # WordNet files these as a mattress, a storage space and a support
       add_synsets: [futon.n.01, cupboard.n.01, shelf.n.01]
       min_sitelinks: 5
+    wikidata:
+      add_items: [Q667999]  # nightstand (WordNet has only "night table")
 
   - id: clothing
     name: Clothing
@@ -1587,6 +1604,7 @@ categories:
     wordnet:
       synset: [hat.n.01, headdress.n.01]
       instances: false
+      add_synsets: [bill.n.09]  # the visor
       min_sitelinks: 0
 
   - id: footwear
@@ -1598,6 +1616,7 @@ categories:
       class: Q22676
       kinds: both  # sneakers, high heels, ballet flats are subclasses of shoe/footwear
       min_sitelinks: 12
+      add_items: [Q1756271]  # hiking boot
     wordnet:
       synset: footwear.n.02
       keep_first_lemma: true  # "oxford" is the shoe here
@@ -1638,9 +1657,11 @@ categories:
     wordnet:
       synset: [kitchen_utensil.n.01, cutlery.n.02, cooking_utensil.n.01]
       min_sitelinks: 1
-      add_synsets: [peeler.n.03]
+      add_synsets: [peeler.n.03, masher.n.02]
     # WordNet files knives under tools, ladles under containers, sieves under devices: the curated
     # list data/candidates/kitchen-utensils.txt adds them, verified as WordNet artifacts.
+    wikidata:
+      add_items: [Q2426230, Q1546715]  # measuring spoon, pizza cutter: not in WordNet
     candidate_lexnames: [noun.artifact]
 
   - id: home-appliances
@@ -1661,8 +1682,11 @@ categories:
       synset: tool.n.01
       keep_first_lemma: true  # file, mallet, level are the tools here
       instances: false
-      add_synsets: [crowbar.n.01, vise.n.01, level.n.05, tape.n.04, emery_paper.n.01]
+      add_synsets: [crowbar.n.01, vise.n.01, level.n.05, tape.n.04, emery_paper.n.01, clamp.n.01,
+        ladder.n.01, ratchet.n.01]
       min_sitelinks: 3
+    wikidata:
+      add_items: [Q23769]  # utility knife (box cutter): not in WordNet
     max_items: 300
 
   - id: containers
@@ -1703,6 +1727,7 @@ categories:
       keep_first_lemma: true  # "van" is the vehicle here
       instances: false  # kinds of vehicle, not named ones (USS Cole, the Mayflower, B-52)
       exclude: [shipwreck.n.01, wreck.n.04, abandoned_ship.n.01, sister_ship.n.01, hulk.n.02]
+      add_synsets: [rocket.n.01, metro.n.01, sled.n.01, monorail.n.01]
       min_sitelinks: 20
 
   - id: boats
@@ -1745,7 +1770,8 @@ categories:
     wordnet:
       synset: sports_equipment.n.01
       min_sitelinks: 1
-      add_synsets: [discus.n.02]
+      add_synsets: [discus.n.02, football.n.02, soccer_ball.n.01, tennis_ball.n.01, tennis_racket.n.01,
+        bowling_ball.n.01, volleyball.n.02]
     # Balls, rackets and boards sit under game equipment, implements and boards in WordNet: the
     # curated list data/candidates/sports-equipment.txt adds them, verified as WordNet artifacts.
     candidate_lexnames: [noun.artifact]
@@ -1918,6 +1944,8 @@ categories:
       # legendary peoples (Pelasgians, Myrmidons) and Tolkien characters, so they are listed instead.
       include: [Q12581, Q208446, Q2266278, Q1549047]
       min_sitelinks: 25
+      # Medusa, valkyrie, selkie (24), gremlin (21), ghost, pixie (23)
+      add_items: [Q160730, Q131087, Q1549047, Q1412790, Q45529, Q1144339]
 
   - id: dynasties
     name: Dynasties
@@ -2310,6 +2338,7 @@ categories:
     wikidata:
       where: "?item wdt:P1441 wd:Q886 ; wdt:P31/wdt:P279* wd:Q95074 ."
       min_sitelinks: 5
+      add_items: [Q1751486, Q2715266]  # Kang and Kodos, Rod and Todd Flanders
 
   - id: star-wars-characters
     name: Star Wars characters

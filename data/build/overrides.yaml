@@ -932,8 +932,8 @@ items:
   Q1593072:  # Heck horse: aliases that name another thing (fix3 review)
     drop_aliases: ["Heck"]
     categories: [horse-breeds]
-  Q1708738:  # Tennessee Walking Horse: aliases that name another thing (fix3 review)
-    drop_aliases: ["Walker"]
+  Q1708738:  # Tennessee Walking Horse: "Walker" is its nickname (else it typo-matches Waler horse)
+    add_aliases: ["Walker"]
     categories: [horse-breeds]
   Q548300:  # Australian Pony: aliases that name another thing (fix3 review)
     drop_aliases: ["Australian"]
@@ -962,8 +962,8 @@ items:
   Q899218:  # Kyiv cake: aliases that name another thing (fix3 review)
     drop_aliases: ["Kyiv"]
     categories: [cakes]
-  Q15409271:  # Herman cake: aliases that name another thing (fix3 review)
-    drop_aliases: ["Herman"]
+  Q15409271:  # Herman cake: "Herman" names another thing; "Hermann" typo-matches "herman"
+    drop_aliases: ["Herman", Hermann]
     categories: [cakes]
   Q172070:  # Mount Kenya: aliases that name another thing (fix3 review)
     drop_aliases: ["Kenya"]
@@ -1102,8 +1102,6 @@ items:
   Q402971:  # Alpinia galanga
     name: Galangal
     categories: [spices]
-  Q15409271:  # Herman cake: "Hermann" typo-matches "herman" onto the cake
-    drop_aliases: [Hermann]
   Q1284887:  # Red velvet cake (the affix guard refuses phrases with a lowercase word)
     add_aliases: [Red velvet]
   Q29415:  # Angel food cake
@@ -1114,6 +1112,10 @@ items:
     categories: [clothing]
   wn:tabasco.n.03:  # the pepper: "Tabasco" is the state and the sauce brand
     name: Red pepper
+  wn:gumbo.n.03:  # the pod: "Gumbo" is first of all the stew
+    name: Okra
+  wn:emperor.n.03:  # the moth: "Emperor" alone is the monarch
+    name: Emperor moth
   # WordNet members of broad trees that aren't what the category means
   wn:main_course.n.02:  # a sail, not a fabric
     drop: true
@@ -1409,3 +1411,178 @@ items:
     drop_aliases: [The Colonel]
   Q615403:  # Tin whistle
     drop_aliases: [Siren]
+  # --- fix3 re-review: staples, wrong aliases, typo-credit fixes
+  wn:fang.n.04:  # Fang: a snake's tooth, not a bone
+    drop: true
+    categories: [bones]
+  wn:wishbone.n.01:
+    name: Wishbone
+    keep: true
+    add_aliases: [Furcula]
+    categories: [bones]
+  Q797734:  # Babka: "Boba" is the tapioca drink
+    drop_aliases: [Boba]
+  Q217129:  # European seabass: the snook is another fish (Centropomus)
+    drop_aliases: [Snook]
+  Q1914539:  # Common snook
+    name: Snook
+    add_aliases: [Common snook]
+    categories: [fish]
+  Q192285:  # Ocean sunfish: centrarchids are the freshwater sunfishes
+    drop_aliases: [Centrarchid]
+  Q183686:  # Flying fish
+    drop_aliases: [sauR]
+  wn:freshwater_bass.n.02:
+    name: Bass
+    keep: true
+    add_aliases: [Freshwater bass]
+    categories: [fish]
+  wn:sea_bass.n.02:
+    name: Sea bass
+    keep: true
+    categories: [fish]
+  wn:snapper.n.05:
+    keep: true
+    add_aliases: [Red snapper]
+    categories: [fish]
+  wn:tilapia.n.01:
+    keep: true
+    categories: [fish]
+  Q3291641:  # Squeaky-Voiced Teen: a description, not a name
+    drop_aliases: [Squeaky-Voiced]
+  Q3286529:  # Madam Rosmerta: "Madam" is a title
+    drop_aliases: [Madam]
+  Q208657:  # Remus Lupin
+    add_aliases: [Moony]
+  Q51752:  # Anakin Skywalker
+    add_aliases: [Ani]
+    drop_aliases: [Allah Gold]
+  Q1751486:  # Kang and Kodos
+    add_aliases: [Kang, Kodos]
+  Q2715266:  # Rod and Todd Flanders
+    add_aliases: [Rod Flanders, Todd Flanders, Rod, Todd]
+  Q7332301:  # Unguja is the island called Zanzibar
+    add_aliases: [Zanzibar, Zanzibar Island]
+    categories: [islands]
+  Q109995:  # Galanthus nivalis
+    name: Snowdrop
+    add_aliases: [Common snowdrop, Galanthus]
+    categories: [flowers]
+  wn:honeysuckle.n.01:
+    keep: true
+    categories: [flowers]
+  Q2109109:  # Pret a Manger
+    name: Pret A Manger
+    add_aliases: [Pret]
+    categories: [fast-food-chains]
+  Q7166384:
+    name: Pepper jack
+    add_aliases: [Pepper Jack cheese]
+    categories: [cheeses]
+  wn:velveeta.n.01:
+    keep: true
+    categories: [cheeses]
+  wn:ski.n.01:
+    add_aliases: [Ski]
+    categories: [sports-equipment]
+  wn:football.n.02:
+    name: Football
+    keep: true
+    categories: [sports-equipment]
+  wn:soccer_ball.n.01:
+    keep: true
+    categories: [sports-equipment]
+  wn:tennis_ball.n.01:
+    keep: true
+    categories: [sports-equipment]
+  wn:tennis_racket.n.01:
+    keep: true
+    add_aliases: [Tennis racquet]
+    categories: [sports-equipment]
+  wn:bowling_ball.n.01:
+    keep: true
+    categories: [sports-equipment]
+  wn:volleyball.n.02:
+    name: Volleyball
+    keep: true
+    categories: [sports-equipment]
+  wn:rhombus.n.01:
+    add_aliases: [Diamond]
+    categories: [shapes]
+  wn:crescent.n.01:
+    keep: true
+    categories: [shapes]
+  wn:bookcase.n.01:
+    add_aliases: [Bookshelf]
+    categories: [furniture]
+  wn:masher.n.02:
+    name: Masher
+    keep: true
+    add_aliases: [Potato masher]
+    categories: [kitchen-utensils]
+  Q23769:  # utility knife
+    add_aliases: [Box cutter, Stanley knife]
+    categories: [tools]
+  wn:clamp.n.01:
+    keep: true
+    categories: [tools]
+  wn:ladder.n.01:
+    keep: true
+    categories: [tools]
+  wn:ratchet.n.01:
+    keep: true
+    categories: [tools]
+  wn:drought.n.01:
+    keep: true
+    categories: [weather]
+  wn:flood.n.01:
+    keep: true
+    categories: [weather]
+  wn:humidity.n.01:
+    keep: true
+    categories: [weather]
+  wn:smog.n.01:
+    keep: true
+    categories: [weather]
+  wn:haze.n.01:
+    keep: true
+    categories: [weather]
+  wn:rocket.n.01:
+    name: Rocket
+    keep: true
+    categories: [vehicles]
+  wn:metro.n.01:
+    keep: true
+    add_aliases: [Subway, Underground]
+    categories: [vehicles]
+  wn:sled.n.01:
+    keep: true
+    add_aliases: [Sleigh, Sledge]
+    categories: [vehicles]
+  wn:monorail.n.01:
+    keep: true
+    categories: [vehicles]
+  wn:brownie.n.03:
+    name: Brownie
+    keep: true
+    categories: [cakes]
+  wn:victoria_sandwich.n.01:
+    name: Victoria sponge
+    keep: true
+    add_aliases: [Victoria sandwich]
+    categories: [cakes]
+  wn:tiramisu.n.01:
+    keep: true
+    categories: [cakes]
+  wn:bill.n.09:  # the brim that shades the eyes
+    name: Visor
+    keep: true
+    categories: [hats]
+  wn:toque.n.01:
+    add_aliases: [Chef's hat]
+    categories: [hats]
+  wn:elder.n.02:
+    name: Elder
+    keep: true
+    add_aliases: [Elderberry]
+    categories: [trees]

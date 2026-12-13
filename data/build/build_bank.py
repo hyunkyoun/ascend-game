@@ -431,6 +431,8 @@ class CategoryBuild:
         self.counts["candidates_present"] = len(names) - len(pending)
         verified_qids: dict[str, str] = {}
         src = self.cat.get("wikidata")
+        if src and not (src.get("class") or src.get("taxon") or src.get("where")):
+            src = None  # only curated `add_items`: no membership pattern to verify against
         if pending and src:
             hits = wd.lookup_labels(client, pending, src, min_sitelinks=1, include_aliases=True)
             for name in pending:
@@ -527,7 +529,14 @@ class CategoryBuild:
             # while the same-label item is the familiar one.
             if not rec["common"]:
                 continue
-            if any(wnet.is_first_sense(label, s) for s in synsets):
+            # The strict first-sense rule goes with `everyday_words` (the broad trees recovered in
+            # fix3); other categories keep the original rule: the primary concrete sense, or any
+            # plant, food or animal ("Anjou" the pear, "Ewe", "Tobacco", "Surgery" the room).
+            if self.cat.get("everyday_words"):
+                lookup = any(wnet.is_first_sense(label, s) for s in synsets)
+            else:
+                lookup = any(wnet.is_primary_sense(label, s) or wnet.is_natural(s) for s in synsets)
+            if lookup:
                 unresolved.append(rec)
         if unresolved:
             names = sorted({clean_label(r["label"]) for r in unresolved})
@@ -711,10 +720,15 @@ class CategoryBuild:
                     claimed[key] = id(rec)
         person = bool(self.cat.get("person"))
         max_aliases = MAX_PERSON_ALIASES if person else MAX_ALIASES
+        # The items that offer each one-word alias: a word of several names goes to the best known
+        # of these, never to an item that doesn't take it ("Folk" stays on folk music).
         word_bearers: dict[str, list[dict[str, Any]]] = {}
         for r in kept:
-            for w in {w.strip(".,'()\"").lower() for w in r["name"].split()}:
-                word_bearers.setdefault(w, []).append(r)
+            dropped = r.get("dropped_alias_keys", set())
+            offered = {display_case(clean_label(a)).strip().lower() for a in r["aliases_raw"]}
+            for w in offered:
+                if w and " " not in w and normalize_key(w) not in dropped:
+                    word_bearers.setdefault(w, []).append(r)
         all_taxa = set().union(*(r["taxon_names"] for r in kept)) if kept else set()
         for rec in kept:
             aliases: list[str] = []
@@ -806,7 +820,8 @@ _TITLE_WORDS = {"moff", "darth", "jedi", "emperor", "empress", "supreme", "grand
                 "lord", "lady", "sir", "dame", "king", "queen", "prince", "princess", "uncle", "aunt",
                 "grampa", "grandpa", "grandma", "principal", "chief", "superintendent", "reverend",
                 "father", "mother", "sister", "brother", "baby", "little", "big", "old", "young",
-                "officer", "detective", "agent", "count", "baron", "duke", "master", "madame", "saint",
+                "officer", "detective", "agent", "count", "baron", "duke", "master", "madame", "madam", "saint",
+                "mister", "missus", "auntie", "nanny", "granny", "sheriff", "bishop", "pope", "deputy",
                 "the", "st", "mayor", "judge", "nurse", "coach", "commander", "admiral", "colonel", "major"}
 
 
@@ -827,7 +842,7 @@ def affix_alias(name: str, prefixes: list[str], suffixes: list[str]) -> list[str
 def own_name_word(alias: str, rec: dict[str, Any], bearers: dict[str, list[dict[str, Any]]] | None = None) -> bool:
     """True if `alias` is one ordinary word lifted out of the item's own longer name: "Cake" for
     "Sponge cake", "Sweet" for "Sweet bread", "Breed" for "Kladruber breed", "Tree" for "Bodhi
-    tree") when another item whose name shares it is better known. Such a
+    tree") when a better-known item also offers it. Such a
     word is the category, or a modifier, not this item. Kept: the name without its
     article ("Beatles"), the title before a colon ("Halo"), and a word that is a lemma of the
     item's own WordNet synset ("Organ" for the pipe organ, "Horn" for the French horn)."""
@@ -845,14 +860,14 @@ def own_name_word(alias: str, rec: dict[str, Any], bearers: dict[str, list[dict[
     if any(low in wnet.synset_lemmas(s) for s in rec.get("synsets", [])):
         return False
     if bearers is not None:
-        # The word means this item when no other item's name has it ("Real" for the Brazilian
-        # real, "Coriander" for coriander seed) or this one clearly dominates ("Dollar", "Chili").
+        # `bearers` maps the word to the items offering it as an alias. The word means this item
+        # when no other item offers it ("Real" for the Brazilian real, "Folk" for folk music) or
+        # this one is the best known of them ("Rat" the brown rat, "Dollar" the US dollar); the
+        # others lose it.
         others = [r for r in bearers.get(low, []) if r is not rec]
-        top = max((int(r.get("sitelinks") or 0) for r in others), default=0)
+        top = max((int(r.get("sitelinks") or 0) for r in others), default=-1)
         mine = int(rec.get("sitelinks") or 0)
-        # The word goes to its best-known bearer ("Rat" the brown rat, "Bass" the bass guitar,
-        # "Dollar" the US dollar); the others lose it.
-        if not others or mine > top:
+        if mine >= top:
             return False
     return wnet.is_ordinary_word(word)
 
@@ -900,8 +915,10 @@ def given_name_aliases(records: list[dict[str, Any]]) -> list[tuple[dict[str, An
             continue
         # Not an adjective ("Crazy Cat Lady", "Fat Tony", "Mad-Eye") or a verb form ("Moaning
         # Myrtle", "Sorting Hat", "Whomping Willow"); a noun that is also a name is fine (Rose Tico).
-        if wnet.is_adjective_word(first) or wnet.is_verb_form(first):
-            continue
+        def describes(w: str) -> bool:
+            return wnet.is_adjective_word(w) or wnet.is_verb_form(w)
+        if describes(first) or (len(parts) > 1 and all(describes(p) for p in parts)):
+            continue  # also a hyphenated description ("Squeaky-Voiced Teen"; "Mad-Eye" is a name)
         firsts.setdefault(normalize_key(first), [])
         firsts[normalize_key(first)].append(rec)
     out: list[tuple[dict[str, Any], str]] = []
@@ -995,7 +1012,13 @@ def build_category(cat: dict[str, Any], defaults: dict[str, Any], client: wd.Spa
     src = cat.get("wikidata")
     if src:
         min_sl = int(src.get("min_sitelinks", defaults.get("min_sitelinks", 10)))
-        build.add_wikidata(client, src, min_sl)
+        if src.get("class") or src.get("taxon") or src.get("where"):
+            build.add_wikidata(client, src, min_sl)
+        if src.get("add_items"):
+            # Curated staples below the floor or outside the class (Unguja, the selkie, the
+            # snowdrop): hand-listed, so no floor and no class test.
+            values = " ".join(f"wd:{q}" for q in src["add_items"])
+            build.add_wikidata(client, {"where": f"VALUES ?item {{ {values} }}", "taxon_names": True}, 1)
     if cat.get("wordnet"):
         build.add_wordnet(cat["wordnet"])
     build.add_candidates(client)

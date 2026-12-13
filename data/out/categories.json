@@ -252,7 +252,7 @@
   {
     "id": "beverages",
     "name": "Drinks",
-    "item_count": 44,
+    "item_count": 46,
     "available_fields": [],
     "tags": [
       "drinks"
@@ -261,7 +261,7 @@
   {
     "id": "birds",
     "name": "Birds",
-    "item_count": 549,
+    "item_count": 554,
     "available_fields": [],
     "tags": [
       "animals",
@@ -294,15 +294,14 @@
   {
     "id": "boats",
     "name": "Boats and ships (types)",
-    "item_count": 95,
+    "item_count": 117,
     "available_fields": [],
     "tags": [
       "transport",
       "water",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "bodies-of-water",
@@ -318,26 +317,25 @@
   {
     "id": "body-parts",
     "name": "Body parts",
-    "item_count": 211,
+    "item_count": 250,
     "available_fields": [],
     "tags": [
       "body",
       "words"
     ],
-    "musts": "fail",
+    "musts": "pass",
     "active": false
   },
   {
     "id": "bones",
     "name": "Bones of the body",
-    "item_count": 91,
+    "item_count": 78,
     "available_fields": [],
     "tags": [
       "science",
       "body"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "boxers",
@@ -377,14 +375,13 @@
   {
     "id": "breads",
     "name": "Breads",
-    "item_count": 94,
+    "item_count": 212,
     "available_fields": [],
     "tags": [
       "food",
       "baking"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "bridges",
@@ -417,7 +414,7 @@
   {
     "id": "building-types",
     "name": "Types of building",
-    "item_count": 159,
+    "item_count": 160,
     "available_fields": [],
     "tags": [
       "buildings",
@@ -438,15 +435,14 @@
   {
     "id": "cakes",
     "name": "Cakes",
-    "item_count": 79,
+    "item_count": 158,
     "available_fields": [],
     "tags": [
       "food",
       "baking",
       "sweets"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "canadian-cities",
@@ -565,14 +561,13 @@
   {
     "id": "cheeses",
     "name": "Cheeses",
-    "item_count": 100,
+    "item_count": 219,
     "available_fields": [],
     "tags": [
       "food",
       "dairy"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "chemical-elements",
@@ -685,15 +680,14 @@
   {
     "id": "clothing",
     "name": "Clothing",
-    "item_count": 134,
+    "item_count": 261,
     "available_fields": [],
     "tags": [
       "clothing",
       "everyday",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "cocktails",
@@ -778,7 +772,7 @@
   {
     "id": "containers",
     "name": "Containers",
-    "item_count": 196,
+    "item_count": 197,
     "available_fields": [],
     "tags": [
       "everyday",
@@ -914,13 +908,13 @@
   {
     "id": "desserts",
     "name": "Desserts",
-    "item_count": 86,
+    "item_count": 236,
     "available_fields": [],
     "tags": [
       "food",
       "sweets"
     ],
-    "musts": "fail",
+    "musts": "pass",
     "active": false
   },
   {
@@ -958,7 +952,7 @@
   {
     "id": "disney-animated-films",
     "name": "Disney animated films",
-    "item_count": 86,
+    "item_count": 130,
     "available_fields": [
       "year"
     ],
@@ -967,8 +961,7 @@
       "animation",
       "disney"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "dog-breeds",
@@ -1004,7 +997,7 @@
   {
     "id": "emotions",
     "name": "Emotions",
-    "item_count": 176,
+    "item_count": 178,
     "available_fields": [],
     "tags": [
       "mind",
@@ -1086,7 +1079,7 @@
   {
     "id": "fast-food-chains",
     "name": "Fast food chains",
-    "item_count": 97,
+    "item_count": 138,
     "available_fields": [
       "year"
     ],
@@ -1094,8 +1087,7 @@
       "food",
       "brands"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "film-directors",
@@ -1178,27 +1170,25 @@
   {
     "id": "fish",
     "name": "Fish",
-    "item_count": 255,
+    "item_count": 313,
     "available_fields": [],
     "tags": [
       "animals",
       "nature",
       "sea-life"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "flowers",
     "name": "Flowers",
-    "item_count": 168,
+    "item_count": 216,
     "available_fields": [],
     "tags": [
       "plants",
       "nature"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "football-clubs",
@@ -1228,14 +1218,13 @@
   {
     "id": "footwear",
     "name": "Shoes and footwear",
-    "item_count": 52,
+    "item_count": 78,
     "available_fields": [],
     "tags": [
       "clothing",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "french-cities",
@@ -1276,15 +1265,14 @@
   {
     "id": "furniture",
     "name": "Furniture",
-    "item_count": 102,
+    "item_count": 100,
     "available_fields": [],
     "tags": [
       "home",
       "everyday",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "gemstones",
@@ -1358,7 +1346,7 @@
   {
     "id": "harry-potter-characters",
     "name": "Harry Potter characters",
-    "item_count": 293,
+    "item_count": 181,
     "available_fields": [],
     "tags": [
       "fiction",
@@ -1370,15 +1358,14 @@
   },
   {
     "id": "hats",
-    "name": "Hats",
-    "item_count": 70,
+    "name": "Hats and headwear",
+    "item_count": 194,
     "available_fields": [],
     "tags": [
       "clothing",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "herbs",
@@ -1421,8 +1408,7 @@
       "animals",
       "horses"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "indian-cities",
@@ -1449,7 +1435,7 @@
   {
     "id": "insects",
     "name": "Insects",
-    "item_count": 165,
+    "item_count": 167,
     "available_fields": [],
     "tags": [
       "animals",
@@ -1474,7 +1460,7 @@
   {
     "id": "islands",
     "name": "Islands",
-    "item_count": 172,
+    "item_count": 216,
     "available_fields": [
       "area_km2"
     ],
@@ -1483,8 +1469,7 @@
       "nature",
       "islands"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "italian-cities",
@@ -1547,15 +1532,14 @@
   {
     "id": "kitchen-utensils",
     "name": "Kitchen utensils",
-    "item_count": 47,
+    "item_count": 75,
     "available_fields": [],
     "tags": [
       "home",
       "cooking",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "knots",
@@ -1583,7 +1567,7 @@
   {
     "id": "landforms",
     "name": "Landforms",
-    "item_count": 212,
+    "item_count": 211,
     "available_fields": [],
     "tags": [
       "geography",
@@ -1605,14 +1589,13 @@
   {
     "id": "legendary-creatures",
     "name": "Mythical creatures",
-    "item_count": 336,
+    "item_count": 207,
     "available_fields": [],
     "tags": [
       "myth",
       "fantasy"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "literary-genres",
@@ -1638,7 +1621,7 @@
   {
     "id": "mammals",
     "name": "Mammals",
-    "item_count": 299,
+    "item_count": 303,
     "available_fields": [],
     "tags": [
       "animals",
@@ -1787,7 +1770,7 @@
   {
     "id": "mountains",
     "name": "Mountains",
-    "item_count": 194,
+    "item_count": 235,
     "available_fields": [
       "elevation_m"
     ],
@@ -1796,8 +1779,7 @@
       "nature",
       "mountains"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "museums",
@@ -1928,7 +1910,7 @@
   {
     "id": "novelists",
     "name": "Novelists",
-    "item_count": 195,
+    "item_count": 197,
     "available_fields": [
       "year"
     ],
@@ -1936,7 +1918,7 @@
       "people",
       "literature"
     ],
-    "musts": "fail",
+    "musts": "pass",
     "active": false
   },
   {
@@ -1955,14 +1937,14 @@
   {
     "id": "occupations",
     "name": "Occupations",
-    "item_count": 84,
+    "item_count": 297,
     "available_fields": [],
     "tags": [
       "people",
       "work",
       "words"
     ],
-    "musts": "fail",
+    "musts": "pass",
     "active": false
   },
   {
@@ -2028,14 +2010,13 @@
   {
     "id": "pasta-shapes",
     "name": "Pasta shapes",
-    "item_count": 47,
+    "item_count": 88,
     "available_fields": [],
     "tags": [
       "food",
       "italian"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "pastries",
@@ -2382,7 +2363,7 @@
   {
     "id": "sea-creatures",
     "name": "Sea creatures (invertebrates)",
-    "item_count": 69,
+    "item_count": 70,
     "available_fields": [],
     "tags": [
       "animals",
@@ -2416,15 +2397,14 @@
   {
     "id": "shapes",
     "name": "Shapes",
-    "item_count": 110,
+    "item_count": 86,
     "available_fields": [],
     "tags": [
       "science",
       "maths",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "sharks",
@@ -2441,7 +2421,7 @@
   {
     "id": "simpsons-characters",
     "name": "The Simpsons characters",
-    "item_count": 87,
+    "item_count": 89,
     "available_fields": [],
     "tags": [
       "fiction",
@@ -2449,8 +2429,7 @@
       "animation",
       "people"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "sitcoms",
@@ -2501,14 +2480,13 @@
   {
     "id": "soft-drinks",
     "name": "Soft drinks",
-    "item_count": 48,
+    "item_count": 147,
     "available_fields": [],
     "tags": [
       "drinks",
       "brands"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "songs",
@@ -2525,7 +2503,7 @@
   {
     "id": "soups",
     "name": "Soups",
-    "item_count": 71,
+    "item_count": 72,
     "available_fields": [],
     "tags": [
       "food",
@@ -2570,14 +2548,13 @@
   {
     "id": "spices",
     "name": "Spices",
-    "item_count": 46,
+    "item_count": 99,
     "available_fields": [],
     "tags": [
       "food",
       "cooking"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "spiders",
@@ -2603,14 +2580,13 @@
   {
     "id": "sports-equipment",
     "name": "Sports equipment",
-    "item_count": 59,
+    "item_count": 91,
     "available_fields": [],
     "tags": [
       "sports",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "stadiums",
@@ -2661,14 +2637,14 @@
   {
     "id": "superheroes",
     "name": "Superheroes",
-    "item_count": 208,
+    "item_count": 237,
     "available_fields": [],
     "tags": [
       "fiction",
       "comics",
       "people"
     ],
-    "musts": "fail",
+    "musts": "pass",
     "active": false
   },
   {
@@ -2718,26 +2694,24 @@
   {
     "id": "tools",
     "name": "Tools",
-    "item_count": 70,
+    "item_count": 172,
     "available_fields": [],
     "tags": [
       "everyday",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "trees",
     "name": "Trees",
-    "item_count": 360,
+    "item_count": 386,
     "available_fields": [],
     "tags": [
       "plants",
       "nature"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "tv-series",
@@ -2815,7 +2789,7 @@
   {
     "id": "us-cities",
     "name": "US cities",
-    "item_count": 188,
+    "item_count": 254,
     "available_fields": [
       "population"
     ],
@@ -2824,8 +2798,7 @@
       "cities",
       "usa"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "us-presidents",
@@ -2899,14 +2872,13 @@
   {
     "id": "vehicles",
     "name": "Vehicles",
-    "item_count": 242,
+    "item_count": 253,
     "available_fields": [],
     "tags": [
       "transport",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "video-game-companies",
@@ -3008,15 +2980,14 @@
   {
     "id": "weather",
     "name": "Weather phenomena",
-    "item_count": 94,
+    "item_count": 95,
     "available_fields": [],
     "tags": [
       "science",
       "nature",
       "words"
     ],
-    "musts": "fail",
-    "active": false
+    "musts": "pass"
   },
   {
     "id": "websites",

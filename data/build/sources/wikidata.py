@@ -246,18 +246,32 @@ def membership_pattern(src: dict[str, Any]) -> str:
     parts: list[str] = []
     if "class" in src:
         classes = src["class"] if isinstance(src["class"], list) else [src["class"]]
-        path = src.get("path", "wdt:P31/wdt:P279*")
-        if len(classes) == 1:
-            parts.append(f"?item {path} wd:{classes[0]} .")
+        target = f"wd:{classes[0]}" if len(classes) == 1 else "?cls"
+        values = "" if len(classes) == 1 else "VALUES ?cls { " + " ".join(f"wd:{c}" for c in classes) + " } "
+        kinds = src.get("kinds", "instances")
+        if kinds == "instances":
+            parts.append(f"{values}?item {src.get('path', 'wdt:P31/wdt:P279*')} {target} .")
+        elif kinds == "subclasses":
+            # Kinds of the thing (soft drink -> Coca-Cola, cola, lemonade) are subclasses, not instances.
+            parts.append(f"{values}?item wdt:P279+ {target} .")
+        elif kinds == "both":
+            parts.append(f"{values}{{ ?item wdt:P279+ {target} . }} UNION "
+                         f"{{ ?item wdt:P31/wdt:P279* {target} . }}")
         else:
-            values = " ".join(f"wd:{c}" for c in classes)
-            parts.append(f"VALUES ?cls {{ {values} }} ?item {path} ?cls .")
+            raise ValueError(f"unknown kinds: {kinds!r} (instances | subclasses | both)")
     if "taxon" in src:
         parts.append(f"?item wdt:P171+ wd:{src['taxon']} .")
         if src.get("rank"):
             parts.append(f"?item wdt:P105 wd:{src['rank']} .")
     if "where" in src:
         parts.append(src["where"].strip())
+    if src.get("include"):
+        # Hand-listed members that Wikidata files under another class (troll is "mythical people");
+        # they still pass `extra`, the exclusions and the sitelinks floor like any other item.
+        if not parts:
+            raise ValueError("wikidata include needs class, taxon or where")
+        values = " ".join(f"wd:{q}" for q in src["include"])
+        parts = [f"{{ {' '.join(parts)} }} UNION {{ VALUES ?item {{ {values} }} }}"]
     if "extra" in src:
         parts.append(src["extra"].strip())
     if not parts:
@@ -265,9 +279,13 @@ def membership_pattern(src: dict[str, Any]) -> str:
     if src.get("exclude"):
         parts.append("FILTER(?item NOT IN (" + ", ".join(f"wd:{q}" for q in src["exclude"]) + "))")
     if src.get("exclude_class"):
-        # Drop items that are instances or subclasses of these classes (people, companies, ...).
+        # Drop items that are instances of these classes (people, companies, ...); in a subclass
+        # collection also whole subtrees (Wikidata files "fermented milk product" under soft drink).
         values = " ".join(f"wd:{q}" for q in src["exclude_class"])
         parts.append(f"FILTER NOT EXISTS {{ VALUES ?xcls {{ {values} }} ?item wdt:P31/wdt:P279* ?xcls . }}")
+        if src.get("kinds", "instances") != "instances":
+            parts.append(f"FILTER NOT EXISTS {{ VALUES ?xcls {{ {values} }} ?item wdt:P279+ ?xcls . }}")
+            parts.append(f"FILTER(?item NOT IN ({', '.join(f'wd:{q}' for q in src['exclude_class'])}))")
     return "\n  ".join(parts)
 
 

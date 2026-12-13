@@ -6,6 +6,9 @@
 #     add_aliases: [..]              always added (bypass the alias filters, claim their keys first)
 #     drop_aliases: [..]             removed (compared by matcher key)
 #     drop: true                     remove the item
+#     keep: true                     a WordNet-only item the category's min_sitelinks must not drop
+#     sitelinks: N                   at least this popularity (sitelinks); implies keep. For staples
+#                                    whose Wikidata item is a stub (Turmeric, Spine, Kiss)
 #     categories: [ids]              optional: only apply in these categories (default: everywhere)
 # allow_codes: [..]                  short codes / abbreviations allowed through the code filter
 #                                    whenever they appear as an alias (compared by matcher key)
@@ -243,3 +246,1414 @@ items:
     drop_aliases: [Panter]
   Q15343:  # Platypus ("Watermole" typo-matches "water vole")
     drop_aliases: [Watermole]
+  # ------------------------------------------------------------------ fix3: recovered categories
+  wn:spinal_column.n.01:  # "spine" is also the plant/book spine; here it is the backbone
+    keep: true  # no Wikidata item carries its WordNet id or label ("vertebral column")
+    add_aliases: [Spine, Backbone]
+    sitelinks: 60
+  wn:vise.n.01:
+    add_aliases: [Vice]  # British spelling
+  wn:truck.n.01:
+    add_aliases: [Lorry]  # British name; WordNet's lorry.n.01 is an obscure flatbed sense
+  wn:sunlight.n.01:
+    add_aliases: [Sunshine]
+  wn:tape.n.04:  # the measuring tape, not adhesive tape
+    name: Tape measure
+    drop_aliases: [Tape]
+  Q39231:  # Mount Fuji ("fuji" is also a cherry tree in WordNet, so the affix guard refuses it)
+    add_aliases: [Fuji]
+  Q991:  # Fyodor Dostoevsky
+    add_aliases: [Dostoevsky, Dostoyevsky]
+  Q136922:  # Ashure (Noah's pudding): saint names, not the dessert
+    drop_aliases: [Barbara, Varvara]
+  wn:atmosphere.n.04:  # "the weather or climate": a category word, not a phenomenon
+    drop: true
+    categories: [weather]
+  wn:atmospheric_electricity.n.01:
+    drop: true
+    categories: [weather]
+  wn:weather.n.01:
+    drop: true
+    categories: [weather]
+  Q430178:  # Doctor Doom: a supervillain, listed as an Avengers member
+    drop: true
+    categories: [superheroes]
+  Q692939:  # American Paint Horse
+    add_aliases: [Paint horse]
+  Q51482:  # Red Bull: the record label is another thing
+    drop_aliases: [Red Bull Records]
+  Q190562:  # Mount Cameroon: "Cameroon" is the country
+    drop_aliases: [Cameroon]
+  Q695221:  # Aburaj (Mount Abu's peak): "Abu" is a given name / the hill station
+    drop_aliases: [Abu]
+  Q1064893:  # Outback Steakhouse: casual dining, not fast food
+    drop: true
+    categories: [fast-food-chains]
+  Q1025921:  # Hooters: casual dining
+    drop: true
+    categories: [fast-food-chains]
+  Q5168667:  # Coppelia: a state ice-cream parlour, not a chain restaurant brand
+    drop: true
+    categories: [fast-food-chains]
+  wn:beef.n.01:  # "beef" is the meat; the cattle sense is not a mammal players would name
+    drop: true
+  wn:sorrel.n.05:  # the horse colour, not an animal
+    drop: true
+  Q167884:  # Burqa: a full-body garment, not headwear
+    drop: true
+    categories: [hats]
+  wn:bar.n.02:  # a counter; "bar" means the pub
+    drop: true
+    categories: [furniture]
+  wn:file.n.03:  # "file" is the document; the furniture is the filing cabinet
+    name: Filing cabinet
+    drop_aliases: [File]
+    categories: [furniture]
+  wn:lamp.n.02:
+    drop: true
+    categories: [furniture]
+  wn:wine_bar.n.01:
+    drop: true
+    categories: [furniture]
+  wn:salad_bar.n.01:
+    drop: true
+    categories: [furniture]
+  wn:mercy_seat.n.01:  # the cover of the Ark of the Covenant
+    drop: true
+    categories: [furniture]
+  Q1690265:  # Kugelis: a savory potato pudding
+    drop: true
+    categories: [desserts]
+  wn:pease_pudding.n.01:  # savory
+    drop: true
+    categories: [desserts]
+  Q13266:  # Cookie: a cracker is not a cookie
+    drop_aliases: [Cracker]
+  # Everyday-word members (fix3) that aren't what the category means, or are ordinary words
+  wn:blister.n.03:  # Blister (body-parts)
+    drop: true
+    categories: [body-parts]
+  wn:bubo.n.01:  # Bubo (body-parts)
+    drop: true
+    categories: [body-parts]
+  wn:blue.n.02:  # Blue (clothing)
+    drop: true
+    categories: [clothing]
+  wn:lumberjack.n.02:  # Lumberjack (clothing)
+    drop: true
+    categories: [clothing]
+  wn:furnishing.n.01:  # Furnishing (clothing)
+    drop: true
+    categories: [clothing]
+  wn:seat_belt.n.01:  # Seat belt (clothing)
+    drop: true
+    categories: [clothing]
+  wn:weeds.n.01:  # Weeds (clothing)
+    drop: true
+    categories: [clothing]
+  wn:drag.n.04:  # Drag (clothing)
+    drop: true
+    categories: [clothing]
+  Q311170:  # GIFT (fish)
+    drop: true
+    categories: [fish]
+  wn:hind.n.01:  # Hind (fish)
+    drop: true
+    categories: [fish]
+  wn:whiff.n.02:  # Whiff (fish)
+    drop: true
+    categories: [fish]
+  wn:checkout.n.03:  # Checkout (furniture)
+    drop: true
+    categories: [furniture]
+  Q2718948:  # Hackamore (hats)
+    drop: true
+    categories: [hats]
+  Q13403557:  # Halter (hats)
+    drop: true
+    categories: [hats]
+  wn:upset.n.04:  # Upset (tools)
+    drop: true
+    categories: [tools]
+  wn:scuffle.n.02:  # Scuffle (tools)
+    drop: true
+    categories: [tools]
+  wn:bender.n.01:  # Bender (tools)
+    drop: true
+    categories: [tools]
+  wn:ram.n.04:  # Ram (tools)
+    drop: true
+    categories: [tools]
+  wn:sawmill.n.01:  # Sawmill (tools)
+    drop: true
+    categories: [tools]
+  wn:arbor.n.01:  # Arbor (trees)
+    drop: true
+    categories: [trees]
+  wn:trial_balloon.n.02:  # Trial balloon (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:rigger.n.04:  # Rigger (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:local.n.01:  # Local (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:commuter.n.01:  # Commuter (vehicles)
+    drop: true
+    categories: [vehicles]
+  wn:funny_wagon.n.01:  # Funny wagon (vehicles)
+    drop: true
+    categories: [vehicles]
+  # fix3: team-membership and chain-class widening
+  Q578094:  # Doctor Octopus: a villain
+    drop: true
+    categories: [superheroes]
+  Q431862:  # Sabretooth: a villain
+    drop: true
+    categories: [superheroes]
+  Q840291:  # Magneto: a villain
+    drop: true
+    categories: [superheroes]
+  Q2552350:  # Swordsman: a villain
+    drop: true
+    categories: [superheroes]
+  Q8347897:  # Phoenix Force: a cosmic entity
+    drop: true
+    categories: [superheroes]
+  Q1319784:  # Maria Hill: a S.H.I.E.L.D. agent, no powers or costume
+    drop: true
+    categories: [superheroes]
+  Q3268010:  # Circle K: a convenience store chain
+    drop: true
+    categories: [fast-food-chains]
+  Q12127250:  # Pussy: a vulgar word as a guess
+    drop: true
+    categories: [soft-drinks]
+  # ---- fix3 review: wrong members and wrong-sense aliases
+  wn:tooth.n.01:  # Tooth: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:canine.n.01:  # Canine: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:molar.n.01:  # Molar: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:incisor.n.01:  # Incisor: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:wisdom_tooth.n.01:  # Wisdom tooth: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:premolar.n.01:  # Premolar: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:tusk.n.02:  # Tusk: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:fang.n.03:  # Fang: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:dentine.n.02:  # Dentine: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:back_tooth.n.01:  # Back tooth: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:chopper.n.02:  # Chopper: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:long_bone.n.01:  # Long bone: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:short_bone.n.01:  # Short bone: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:round_bone.n.01:  # Round bone: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:sesamoid_bone.n.01:  # Sesamoid bone: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:marrowbone.n.01:  # Marrowbone: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:fishbone.n.01:  # Fishbone: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  wn:ossicle.n.01:  # Ossicle: not a bone (fix3 review)
+    drop: true
+    categories: [bones]
+  Q1794677:  # Kutia: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q2744577:  # Koliva: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q702662:  # Xiaolongbao: a dumpling, not a bread or pasta (fix3 review)
+    drop: true
+    categories: [breads, pasta-shapes]
+  Q197973:  # French toast: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q2482440:  # Fit-fit: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q1018075:  # Butterbrot: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q457255:  # Frankfurter Kranz: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q2834371:  # Tequeño: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q936218:  # Chakhchoukha: not a bread (fix3 review)
+    drop: true
+    categories: [breads]
+  Q6441202:  # Kubdari: not a cake (fix3 review)
+    drop: true
+    categories: [cakes]
+  Q16909052:  # Lobiani: not a cake (fix3 review)
+    drop: true
+    categories: [cakes]
+  Q3277835:  # Pastel de choclo: not a cake (fix3 review)
+    drop: true
+    categories: [cakes]
+  Q270997:  # Rum ball: not a cake (fix3 review)
+    drop: true
+    categories: [cakes]
+  Q2348879:  # Viennetta: not a cake (fix3 review)
+    drop: true
+    categories: [cakes]
+  wn:jumble.n.02:  # Jumble: not a cake (fix3 review)
+    drop: true
+    categories: [cakes]
+  Q6789614:  # Mattar paneer: not a cheese (fix3 review)
+    drop: true
+    categories: [cheeses]
+  Q590739:  # Smažený sýr: not a cheese (fix3 review)
+    drop: true
+    categories: [cheeses]
+  wn:double_cream.n.01:  # Double cream: not a cheese (fix3 review)
+    drop: true
+    categories: [cheeses]
+  Q19359994:  # Swiss cheeses: not a cheese (fix3 review)
+    drop: true
+    categories: [cheeses]
+  wn:laundry.n.01:  # Laundry: not a clothing (fix3 review)
+    drop: true
+    categories: [clothing]
+  wn:ironing.n.01:  # Ironing: not a clothing (fix3 review)
+    drop: true
+    categories: [clothing]
+  wn:garment.n.01:  # Garment: not a clothing (fix3 review)
+    drop: true
+    categories: [clothing]
+  wn:accessory.n.01:  # Accessory: not a clothing (fix3 review)
+    drop: true
+    categories: [clothing]
+  wn:disguise.n.02:  # Disguise: not a clothing (fix3 review)
+    drop: true
+    categories: [clothing]
+  wn:surtout.n.01:  # Surtout: not a clothing (fix3 review)
+    drop: true
+    categories: [clothing]
+  wn:mantua.n.01:  # Mantua: not a clothing (fix3 review)
+    drop: true
+    categories: [clothing]
+  Q564213:  # Tchibo: not a fast-food-chain (fix3 review)
+    drop: true
+    categories: [fast-food-chains]
+  Q677634:  # Planet Hollywood: not a fast-food-chain (fix3 review)
+    drop: true
+    categories: [fast-food-chains]
+  Q509255:  # Buffalo Wild Wings: not a fast-food-chain (fix3 review)
+    drop: true
+    categories: [fast-food-chains]
+  Q127595:  # Percomorphi: not a fish (fix3 review)
+    drop: true
+    categories: [fish]
+  Q2346039:  # Tunny: not a fish (fix3 review)
+    drop: true
+    categories: [fish]
+  Q6146274:  # Tunny fish: not a fish (fix3 review)
+    drop: true
+    categories: [fish]
+  wn:jerusalem_artichoke.n.02:  # Jerusalem artichoke: not a flower (fix3 review)
+    drop: true
+    categories: [flowers]
+  wn:composite.n.02:  # Composite: not a flower (fix3 review)
+    drop: true
+    categories: [flowers]
+  wn:bloomer.n.01:  # Bloomer: not a flower (fix3 review)
+    drop: true
+    categories: [flowers]
+  wn:prickly_lettuce.n.01:  # Prickly lettuce: not a flower (fix3 review)
+    drop: true
+    categories: [flowers]
+  wn:anklet.n.01:  # Anklet: not a footwear (fix3 review)
+    drop: true
+    categories: [footwear]
+  Q1108738:  # Areni-1 shoe: not a footwear (fix3 review)
+    drop: true
+    categories: [footwear]
+  wn:penalty_box.n.01:  # Penalty box: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  wn:platen.n.01:  # Platen: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  wn:snack_bar.n.01:  # Snack bar: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  wn:soda_fountain.n.01:  # Soda fountain: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  wn:milk_bar.n.01:  # Milk bar: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  wn:wheelchair.n.01:  # Wheelchair: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  wn:altar.n.01:  # Altar: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  wn:card_index.n.01:  # Card index: not a furniture (fix3 review)
+    drop: true
+    categories: [furniture]
+  Q105507:  # Wig: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q210583:  # Niqab: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q48296:  # Tefillin: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q1566593:  # Hairnet: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q5733109:  # Neck gaiter: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q953631:  # Earmuffs: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q3687107:  # Umbraculum: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q497657:  # Crowns of Silla: not a hat (fix3 review)
+    drop: true
+    categories: [hats]
+  Q7343:  # Great Barrier Reef: not a island (fix3 review)
+    drop: true
+    categories: [islands]
+  Q13706:  # Principality of Sealand: not a island (fix3 review)
+    drop: true
+    categories: [islands]
+  wn:cloisonne.n.01:  # Cloisonne: not a kitchen-utensil (fix3 review)
+    drop: true
+    categories: [kitchen-utensils]
+  wn:dixie.n.02:  # Dixie: not a kitchen-utensil (fix3 review)
+    drop: true
+    categories: [kitchen-utensils]
+  Q194215:  # Île Amsterdam: not a mountain (fix3 review)
+    drop: true
+    categories: [mountains]
+  Q204821:  # Île Saint-Paul: not a mountain (fix3 review)
+    drop: true
+    categories: [mountains]
+  Q914225:  # Inaccessible Island: not a mountain (fix3 review)
+    drop: true
+    categories: [mountains]
+  Q491517:  # Samosa: not a pasta-shape (fix3 review)
+    drop: true
+    categories: [pasta-shapes]
+  wn:won_ton.n.01:  # Won ton: not a pasta-shape (fix3 review)
+    drop: true
+    categories: [pasta-shapes]
+  wn:dumpling.n.01:  # Dumpling: not a pasta-shape (fix3 review)
+    drop: true
+    categories: [pasta-shapes]
+  wn:matzo_ball.n.01:  # Matzo ball: not a pasta-shape (fix3 review)
+    drop: true
+    categories: [pasta-shapes]
+  Q3953541:  # Sebada: not a pasta-shape (fix3 review)
+    drop: true
+    categories: [pasta-shapes]
+  wn:fettuccine_alfredo.n.01:  # Fettuccine Alfredo: not a pasta-shape (fix3 review)
+    drop: true
+    categories: [pasta-shapes]
+  Q3275692:  # Fios de ovos: not a pasta-shape (fix3 review)
+    drop: true
+    categories: [pasta-shapes]
+  Q4854701:  # Bandrek: not a soft-drink (fix3 review)
+    drop: true
+    categories: [soft-drinks]
+  Q12476406:  # Bir pletok: not a soft-drink (fix3 review)
+    drop: true
+    categories: [soft-drinks]
+  Q4201867:  # Bajigur: not a soft-drink (fix3 review)
+    drop: true
+    categories: [soft-drinks]
+  Q12513153:  # Sekoteng: not a soft-drink (fix3 review)
+    drop: true
+    categories: [soft-drinks]
+  Q7447857:  # Teh Talua: not a soft-drink (fix3 review)
+    drop: true
+    categories: [soft-drinks]
+  Q126874464:  # Hydrox Corporation: not a soft-drink (fix3 review)
+    drop: true
+    categories: [soft-drinks]
+  Q3270660:  # Voss: not a soft-drink (fix3 review)
+    drop: true
+    categories: [soft-drinks]
+  Q926500:  # Sesame seed candy: not a spice (fix3 review)
+    drop: true
+    categories: [spices]
+  Q897746:  # Poblano: not a spice (fix3 review)
+    drop: true
+    categories: [spices]
+  Q1466464:  # Padrón peppers: not a spice (fix3 review)
+    drop: true
+    categories: [spices]
+  Q1494260:  # Gari: not a spice (fix3 review)
+    drop: true
+    categories: [spices]
+  Q1026822:  # Chili oil: not a spice (fix3 review)
+    drop: true
+    categories: [spices]
+  wn:first_base.n.01:  # First base: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:second_base.n.01:  # Second base: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:third_base.n.01:  # Third base: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:home_plate.n.01:  # Home plate: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:mound.n.01:  # Mound: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:canvas.n.06:  # Canvass: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:basketball_equipment.n.01:  # Basketball equipment: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:boxing_equipment.n.01:  # Boxing equipment: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:golf_equipment.n.01:  # Golf equipment: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:gymnastic_apparatus.n.01:  # Gymnastic apparatus: not a sports-equipment (fix3 review)
+    drop: true
+    categories: [sports-equipment]
+  wn:battering_ram.n.01:  # Battering ram: not a tool (fix3 review)
+    drop: true
+    categories: [tools]
+  wn:battle-ax.n.01:  # Battle-ax: not a tool (fix3 review)
+    drop: true
+    categories: [tools]
+  wn:stamp.n.08:  # Stamp: not a tool (fix3 review)
+    drop: true
+    categories: [tools]
+  wn:yggdrasil.n.01:  # Yggdrasil: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:cacao_bean.n.01:  # Cacao bean: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:bonsai.n.01:  # Bonsai: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:sapling.n.01:  # Sapling: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:fruit_tree.n.01:  # Fruit tree: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:pollard.n.01:  # Pollard: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:apple_tree.n.01:  # Apple tree: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:fig_tree.n.01:  # Fig tree: not a tree (fix3 review)
+    drop: true
+    categories: [trees]
+  wn:cruise_missile.n.01:  # Cruise missile: not a vehicle (fix3 review)
+    drop: true
+    categories: [vehicles]
+  wn:fanjet.n.01:  # Fanjet: not a vehicle (fix3 review)
+    drop: true
+    categories: [vehicles]
+  wn:bogy.n.01:  # Bogy: not a vehicle (fix3 review)
+    drop: true
+    categories: [vehicles]
+  wn:tea_cart.n.01:  # Tea cart: not a vehicle (fix3 review)
+    drop: true
+    categories: [vehicles]
+  wn:kamikaze.n.01:  # Kamikaze: not a vehicle (fix3 review)
+    drop: true
+    categories: [vehicles]
+  wn:push-bike.n.01:  # Push-bike: not a vehicle (fix3 review)
+    drop: true
+    categories: [vehicles]
+  wn:scattering.n.03:  # Scattering: not a weather (fix3 review)
+    drop: true
+    categories: [weather]
+  wn:elements.n.01:  # Elements: not a weather (fix3 review)
+    drop: true
+    categories: [weather]
+  wn:calmness.n.02:  # Calmness: not a weather (fix3 review)
+    drop: true
+    categories: [weather]
+  wn:hulk.n.02:  # Hulk: not a boat (fix3 review)
+    drop: true
+    categories: [boats]
+  wn:chess.n.01:  # Chess: not a herb (fix3 review)
+    drop: true
+    categories: [herbs]
+  wn:tumbleweed.n.04:  # Tumbleweed: not a herb (fix3 review)
+    drop: true
+    categories: [herbs]
+  wn:lame.n.02:  # Lame: not a fabric (fix3 review)
+    drop: true
+    categories: [fabrics]
+  wn:diamante.n.02:  # Diamante: not a fabric (fix3 review)
+    drop: true
+    categories: [fabrics]
+  wn:elastic.n.02:  # Elastic: not a fabric (fix3 review)
+    drop: true
+    categories: [fabrics]
+  wn:flying_gurnard.n.01:  # Flying gurnard: aliases that name another thing (fix3 review)
+    drop_aliases: ["Butterflyfish"]
+    categories: [fish]
+  wn:wood_anemone.n.01:  # Wood anemone: aliases that name another thing (fix3 review)
+    drop_aliases: ["Snowdrop"]
+    categories: [flowers]
+  wn:meeting_house.n.01:  # Meeting house: aliases that name another thing (fix3 review)
+    drop_aliases: ["Honeysuckle"]
+    categories: [flowers]
+  wn:golden_glow.n.01:  # Golden glow: aliases that name another thing (fix3 review)
+    drop_aliases: ["Hortensia"]
+    categories: [flowers]
+  wn:bloomers.n.01:  # Bloomers: aliases that name another thing (fix3 review)
+    drop_aliases: ["Pants"]
+    categories: [clothing]
+  wn:drawers.n.01:  # Drawers: aliases that name another thing (fix3 review)
+    drop_aliases: ["Shorts"]
+    categories: [clothing]
+  wn:tights.n.01:  # Tights: aliases that name another thing (fix3 review)
+    drop_aliases: ["Leotards"]
+    categories: [clothing]
+  Q1929383:  # Sneaker: aliases that name another thing (fix3 review)
+    drop_aliases: ["Galosh", "Golosh", "Flats", "Arctic"]
+    categories: [footwear]
+  wn:buskin.n.01:  # Buskin: aliases that name another thing (fix3 review)
+    drop_aliases: ["Combat boot", "Desert boot"]
+    categories: [footwear]
+  Q1130245:  # Lemon-lime drink: aliases that name another thing (fix3 review)
+    drop_aliases: ["Cider", "Fizzy"]
+    categories: [soft-drinks]
+  Q387405:  # Ice cream float: aliases that name another thing (fix3 review)
+    drop_aliases: ["Spider", "Snowball"]
+    categories: [soft-drinks]
+  Q1231078:  # bleu de Gex: aliases that name another thing (fix3 review)
+    drop_aliases: ["Bleu"]
+    categories: [cheeses]
+  wn:grated_cheese.n.01:  # Grated cheese: aliases that name another thing (fix3 review)
+    drop_aliases: ["Grated"]
+    categories: [cheeses]
+  Q160569:  # Will o' the wisp: aliases that name another thing (fix3 review)
+    drop_aliases: ["Jack-o'-lantern"]
+    categories: [legendary-creatures]
+  Q668330:  # Jersey Devil: aliases that name another thing (fix3 review)
+    drop_aliases: ["New Jersey Devils"]
+    categories: [legendary-creatures]
+  Q13114416:  # Reptilian: aliases that name another thing (fix3 review)
+    drop_aliases: ["Lizards"]
+    categories: [legendary-creatures]
+  Q215605:  # Loong: aliases that name another thing (fix3 review)
+    drop_aliases: ["Lung", "Long"]
+    categories: [legendary-creatures]
+  wn:lancet.n.02:  # Lancet: aliases that name another thing (fix3 review)
+    drop_aliases: ["Lance"]
+    categories: [tools]
+  wn:lull.n.02:  # Lull: aliases that name another thing (fix3 review)
+    drop_aliases: ["Quiet"]
+    categories: [weather]
+  wn:thaw.n.02:  # Thaw: aliases that name another thing (fix3 review)
+    drop_aliases: ["Warming"]
+    categories: [weather]
+  Q16295:  # Frontal bone: aliases that name another thing (fix3 review)
+    drop_aliases: ["Forehead"]
+    categories: [bones]
+  Q756800:  # Sichuan pepper: aliases that name another thing (fix3 review)
+    drop_aliases: ["Chinese coriander"]
+    categories: [spices]
+  Q2002752:  # Headscarf: aliases that name another thing (fix3 review)
+    drop_aliases: ["Scarf"]
+    categories: [hats]
+  Q15603247:  # Flat cap: aliases that name another thing (fix3 review)
+    drop_aliases: ["Casket"]
+    categories: [hats]
+  Q1435851:  # Fontange: aliases that name another thing (fix3 review)
+    drop_aliases: ["Commode", "Topknot"]
+    categories: [hats]
+  Q1642086:  # Bascinet: aliases that name another thing (fix3 review)
+    drop_aliases: ["Bassinet"]
+    categories: [hats]
+  Q13989:  # Honshu: aliases that name another thing (fix3 review)
+    drop_aliases: ["Japan", "Big Island", "Main island"]
+    categories: [islands]
+  Q43296:  # Wake Island: aliases that name another thing (fix3 review)
+    drop_aliases: ["San Francisco"]
+    categories: [islands]
+  Q854:  # Sri Lanka: aliases that name another thing (fix3 review)
+    drop_aliases: ["Sri"]
+    categories: [islands]
+  Q25359:  # Navassa Island: aliases that name another thing (fix3 review)
+    drop_aliases: ["Lavash"]
+    categories: [islands]
+  Q1195193:  # Mongolian horse: aliases that name another thing (fix3 review)
+    drop_aliases: ["Breed"]
+    categories: [horse-breeds]
+  Q788030:  # Suffolk Punch: aliases that name another thing (fix3 review)
+    drop_aliases: ["Punch"]
+    categories: [horse-breeds]
+  Q1593072:  # Heck horse: aliases that name another thing (fix3 review)
+    drop_aliases: ["Heck"]
+    categories: [horse-breeds]
+  Q1708738:  # Tennessee Walking Horse: "Walker" is its nickname (else it typo-matches Waler horse)
+    add_aliases: ["Walker"]
+    categories: [horse-breeds]
+  Q548300:  # Australian Pony: aliases that name another thing (fix3 review)
+    drop_aliases: ["Australian"]
+    categories: [horse-breeds]
+  Q573906:  # Canadian horse: aliases that name another thing (fix3 review)
+    drop_aliases: ["Canadian"]
+    categories: [horse-breeds]
+  Q130186:  # Torte: aliases that name another thing (fix3 review)
+    drop_aliases: ["Cake", "Tart"]
+    categories: [cakes]
+  Q29330:  # Jaffa Cakes: aliases that name another thing (fix3 review)
+    drop_aliases: ["Cakes"]
+    categories: [cakes]
+  Q1048282:  # Cassata siciliana PAT: aliases that name another thing (fix3 review)
+    drop_aliases: ["Sweet"]
+    categories: [cakes]
+  Q556060:  # Christmas cake: aliases that name another thing (fix3 review)
+    drop_aliases: ["Christmas"]
+    categories: [cakes]
+  Q23461006:  # Halloween cake: aliases that name another thing (fix3 review)
+    drop_aliases: ["Halloween"]
+    categories: [cakes]
+  Q42417569:  # Fanta Cake: aliases that name another thing (fix3 review)
+    drop_aliases: ["Fanta"]
+    categories: [cakes]
+  Q899218:  # Kyiv cake: aliases that name another thing (fix3 review)
+    drop_aliases: ["Kyiv"]
+    categories: [cakes]
+  Q15409271:  # Herman cake: "Herman" names another thing; "Hermann" typo-matches "herman"
+    drop_aliases: ["Herman", Hermann]
+    categories: [cakes]
+  Q172070:  # Mount Kenya: aliases that name another thing (fix3 review)
+    drop_aliases: ["Kenya"]
+    categories: [mountains]
+  Q277641:  # A&W Restaurants: aliases that name another thing (fix3 review)
+    drop_aliases: ["Baby Burger", "Mama Burger", "Teen Burger"]
+    add_aliases: ["A&W"]  # the main chain; A&W Canada is a separate company
+  Q17704:  # Hong Kong International Airport: an airport
+    drop: true
+    categories: [islands]
+  Q193682:  # Kansai International Airport: an airport
+    drop: true
+    categories: [islands]
+  Q130895:  # Kingman Reef: a reef
+    drop: true
+    categories: [islands]
+  Q194057:  # Mount Rainier: "Tacoma" is the city
+    drop_aliases: [Tacoma]
+  Q25330:  # Trenton
+    drop_aliases: [Western New Jersey]
+  Q9679:  # Isle of Wight
+    drop_aliases: [Wit]
+  Q119929812:  # Salpicón de frutas: a fruit cocktail, not a soft drink
+    drop: true
+    categories: [soft-drinks]
+  Q193163:  # Temple Mount: the mosque is a different place
+    drop_aliases: [Masjid-e-Aqsa, Al Aqsa, Aqsa Mosque, Masjid Aqsa, Masjid Al-Aqsa, Farthest Mosque, Al Aqsa Compound]
+  wn:domestic_fowl.n.01:  # Domestic fowl: poultry also means ducks, geese and turkeys
+    drop_aliases: [Poultry]
+  Q51764:  # Darth Bane: "Bane" is also Cad Bane
+    drop_aliases: [Bane]
+  Q52374:  # Cad Bane: "Bane" is also Darth Bane
+    drop_aliases: [Bane]
+  Q48731689:  # Rose Tico: "Rose" is also a colour word, so the given-name rule skips it
+    add_aliases: [Rose]
+  Q2818848:  # A&W Canada: separate company; "A&W" means the main chain
+    name: A&W Canada
+    drop_aliases: ["A&W"]
+  wn:airplane.n.01:  # Airplane: "plane" heads the carpenter's tool synset, but players mean this
+    add_aliases: [Plane]
+  wn:motorcycle.n.01:
+    add_aliases: [Motorbike]
+  wn:bicycle.n.01:  # Bicycle: the push-bike synset is the same thing
+    add_aliases: [Push-bike, Push bike]
+  wn:apple.n.02:  # Apple (tree): the apple_tree synset is the same thing
+    add_aliases: [Apple tree]
+  wn:fig.n.02:  # Fig (tree)
+    add_aliases: [Fig tree]
+  wn:ordinary.n.04:
+    name: Penny-farthing
+    add_aliases: [Ordinary bicycle, Penny farthing]
+  Q549:  # Siamese fighting fish
+    add_aliases: [Betta, Betta fish]
+  # ---- fix3 review: staples and plain-word answers
+  Q1320985:  # Mars Needs Moms: lead's scope, out
+    drop: true
+    categories: [disney-animated-films]
+  Q114242678:  # Mufasa: The Lion King (photoreal): lead's scope, out
+    drop: true
+    categories: [disney-animated-films]
+  Q757250:  # The Wild: lead's scope, out
+    drop: true
+    categories: [disney-animated-films]
+  Q22915010:  # Black pepper: the spice item is a stub
+    sitelinks: 80
+    categories: [spices]
+  Q20856764:  # Coriander seed
+    sitelinks: 60
+    categories: [spices]
+  Q20730193:  # Turmeric: the spice item is a stub (the plant has the fame)
+    sitelinks: 80
+    categories: [spices]
+  wn:chinese_anise.n.02:  # star anise, the spice
+    name: Star anise
+    keep: true
+    categories: [spices]
+  wn:galangal.n.01:
+    keep: true
+    categories: [spices]
+  wn:pentagon.n.03:  # the shape (the building has the Wikidata fame)
+    sitelinks: 60
+  wn:star.n.05:  # the shape
+    sitelinks: 60
+  wn:water_lily.n.01:
+    sitelinks: 60
+  wn:beanie.n.01:
+    sitelinks: 50
+  wn:kiss.n.03:  # the candy
+    sitelinks: 80
+    categories: [candy]
+  Q638335:  # Fedora: a Stetson is a cowboy hat
+    drop_aliases: [Stetson]
+  Q1138175:  # Cowboy hat
+    add_aliases: [Stetson]
+  Q3360560:  # Sourdough bread
+    add_aliases: [Sourdough]
+  Q19962:  # Conchiglie
+    add_aliases: [Shells, Pasta shells]
+  Q20019:  # Macaroni
+    add_aliases: [Elbows, Elbow macaroni]
+  Q19952:  # Farfalle
+    add_aliases: [Bow tie, Bow ties, Bowtie]
+  Q20029:  # Capellini
+    add_aliases: [Angel hair, Angel hair pasta]
+  Q27773:  # Common sole
+    add_aliases: [Sole]
+  wn:green_douglas_fir.n.01:
+    add_aliases: [Douglas fir]
+  Q815554:  # Athletic shoe: "Sneakers" is the Sneaker item
+    drop_aliases: [Sneakers]
+    categories: [footwear]
+  wn:short_pants.n.01:
+    name: Shorts
+    keep: true
+    add_aliases: [Short pants]
+    categories: [clothing]
+  wn:discus.n.02:
+    name: Discus
+    keep: true
+    categories: [sports-equipment]
+  wn:peeler.n.03:
+    keep: true
+    add_aliases: [Vegetable peeler, Potato peeler]
+    categories: [kitchen-utensils]
+  wn:go.n.04:  # the board game is "Go"
+    name: Go
+  Q167309:  # Battenberg cake: the one-word form is the usual name
+    add_aliases: [Battenberg]
+  wn:bottom.n.07:  # vehicles keeps first lemmas, but "bottom" is the lowest part
+    name: Freighter
+    drop_aliases: [Bottom]
+  wn:electric.n.01:
+    name: Electric car
+  Q51790:  # Boba Fett: the Fett players mean (Jango is his template)
+    add_aliases: [Fett]
+  Q402971:  # Alpinia galanga
+    name: Galangal
+    categories: [spices]
+  Q1284887:  # Red velvet cake (the affix guard refuses phrases with a lowercase word)
+    add_aliases: [Red velvet]
+  Q29415:  # Angel food cake
+    add_aliases: [Angel food]
+  wn:trouser.n.01:  # WordNet's headword is singular
+    name: Trousers
+    add_aliases: [Pants]
+    categories: [clothing]
+  wn:tabasco.n.03:  # the pepper: "Tabasco" is the state and the sauce brand
+    name: Red pepper
+  wn:gumbo.n.03:  # the pod: "Gumbo" is first of all the stew
+    name: Okra
+  wn:emperor.n.03:  # the moth: "Emperor" alone is the monarch
+    name: Emperor moth
+  # WordNet members of broad trees that aren't what the category means
+  wn:main_course.n.02:  # a sail, not a fabric
+    drop: true
+    categories: [fabrics]
+  wn:spanker.n.02:  # a sail
+    drop: true
+    categories: [fabrics]
+  wn:tomato.n.02:  # the plant: botanically an herb, not a culinary one
+    drop: true
+    categories: [herbs]
+  wn:dump_truck.n.01:  # a vehicle
+    drop: true
+    categories: [containers]
+  wn:surrey.n.02:  # a carriage
+    drop: true
+    categories: [containers]
+  wn:gut.n.02:  # a narrow channel; "gut" is an ordinary word for something else
+    drop: true
+    categories: [bodies-of-water]
+  wn:shadow.n.04:  # not an emotion
+    drop: true
+    categories: [emotions]
+  wn:sensation.n.03:  # a perception, not an emotion
+    drop: true
+    categories: [emotions]
+  Q51797:  # Princess Leia: her full name starts with the name's last word, so the inversion filter drops it
+    add_aliases: [Leia Organa, Leia Organa Solo]
+  Q599644:  # Ox (a zodiac sign / ordinary animal), not a mythical creature
+    drop: true
+    categories: [legendary-creatures]
+  Q209758:  # Xenomorph: a film creature ("Alien")
+    drop: true
+    categories: [legendary-creatures]
+  # Mythical creatures: Wikidata files named angels, epic heroes, zodiac animals and film monsters
+  # under mythical creature. Named monsters of legend (Pegasus, Cerberus, Polyphemus) stay.
+  Q81989:  # Gabriel: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q45581:  # Michael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q56951:  # Raphael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q209378:  # Uriel: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q490838:  # Azrael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1674747:  # Israfil: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q651204:  # Metatron: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q51664:  # Jesus in Islam: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q35230:  # Satan: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q273101:  # Iblīs: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q180627:  # Lilith: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q779725:  # Samael: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1587839:  # Harut and Marut: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1368147:  # Munkar and Nakir: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1433459:  # Melek Taus: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2031359:  # Santa Muerte: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q276765:  # Abaddon: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q733322:  # Asmodeus: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q815594:  # Belial: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q830172:  # Astaroth: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q721135:  # Azazel: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q243362:  # Baphomet: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q161936:  # Death: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1266031:  # angel in Islam: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q290015:  # Houri: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q476808:  # Kurma: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1052353:  # Purusha: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q611361:  # Chthonic deities: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q466470:  # Demigod: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q940138:  # Cabeiri: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q922942:  # Pleiades: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q646049:  # Hyades: religious figure, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q185790:  # Arjuna: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q235102:  # Rāvaṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2727397:  # Karṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q272054:  # Guinevere: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q321305:  # Morgan le Fay: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q192785:  # Goliath: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q177439:  # Rubeus Hagrid: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q616178:  # Väinämöinen: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q3285505:  # Vibhīṣaṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2043788:  # Indrajit: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1987450:  # Kumbhakarṇa: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2044664:  # Irāvān: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1976196:  # Ghaṭotkaca: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q663318:  # Mahishasura: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1200843:  # Zahhak: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q11773777:  # Sun Wukong: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1148977:  # Zhu Bajie: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q892442:  # Ariel: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q272805:  # Mephistopheles: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q519334:  # Argos: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q2021531:  # Frankenstein's monster: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q881024:  # Blade: hero or character, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q721997:  # Rat: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q822621:  # Rooster: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q869595:  # Horse: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q867696:  # Goat: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q740674:  # Monkey: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q844723:  # Rabbit: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q755126:  # Dog: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q877261:  # Pig: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q740762:  # Tiger: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q756692:  # Snake: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1178242:  # Cattle in religion and mythology: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q1861098:  # Lion of Saint Mark: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q722475:  # Zimbabwe Bird: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q974896:  # Nehushtan: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q756990:  # Uraeus: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q167681:  # Vahana: real animal or symbol, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q6567:  # Godzilla: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q216810:  # King Kong: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q1423458:  # Mothra: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q1470558:  # King Ghidorah: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q780746:  # Rodan: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q2633346:  # Zombie apocalyptic fiction: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q3072049:  # Zombie film: film monster or genre, not a creature of legend
+    drop: true
+    categories: [legendary-creatures]
+  Q902180:  # Trickster: concept, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q245122:  # Scapegoat: concept, not a creature
+    drop: true
+    categories: [legendary-creatures]
+  Q830493:  # the water spirit; "Neck" is an ordinary word
+    name: Nix
+    drop_aliases: [Neck]
+    categories: [legendary-creatures]
+  # Wikidata aliases of fish that are ordinary words or other species
+  Q165278:  # Northern pike
+    drop_aliases: [Jack, Wolf, Ged, Luce]
+  Q187986:  # Rainbow trout: lake, brook and speckled trout are other fish
+    drop_aliases: [Rainbow, Lake trout, Brook trout, Silver trout, Speckled trout]
+  Q187981:  # Ruffe
+    drop_aliases: [Pope]
+  Q200594:  # Common rudd
+    drop_aliases: [Shallow]
+  Q200473:  # Bleak
+    drop_aliases: [Tailor]
+  Q203572:  # Three-spined stickleback: dialect names that are ordinary words
+    drop_aliases: [Spawn, Prickly, Tiddler, Thornback, Pinfish, Cushy]
+  Q131431:  # Neon tetra
+    drop_aliases: [Neon]
+  Q1144668:  # Livarot
+    drop_aliases: [The Colonel]
+  Q615403:  # Tin whistle
+    drop_aliases: [Siren]
+  # --- fix3 re-review: staples, wrong aliases, typo-credit fixes
+  wn:fang.n.04:  # Fang: a snake's tooth, not a bone
+    drop: true
+    categories: [bones]
+  wn:wishbone.n.01:
+    name: Wishbone
+    keep: true
+    add_aliases: [Furcula]
+    categories: [bones]
+  Q797734:  # Babka: "Boba" is the tapioca drink ("Bobka" typo-credits it too)
+    drop_aliases: [Boba, Bobka]
+  Q217129:  # European seabass: the snook is another fish (Centropomus)
+    drop_aliases: [Snook]
+  Q1914539:  # Common snook
+    name: Snook
+    add_aliases: [Common snook]
+    categories: [fish]
+  Q192285:  # Ocean sunfish: centrarchids are the freshwater sunfishes
+    drop_aliases: [Centrarchid]
+  Q183686:  # Flying fish
+    drop_aliases: [sauR]
+  wn:freshwater_bass.n.02:
+    name: Bass
+    keep: true
+    add_aliases: [Freshwater bass]
+    categories: [fish]
+  wn:sea_bass.n.02:
+    name: Sea bass
+    keep: true
+    categories: [fish]
+  wn:snapper.n.05:
+    keep: true
+    add_aliases: [Red snapper]
+    categories: [fish]
+  wn:tilapia.n.01:
+    keep: true
+    categories: [fish]
+  Q3291641:  # Squeaky-Voiced Teen: a description, not a name
+    drop_aliases: [Squeaky-Voiced]
+  Q3286529:  # Madam Rosmerta: "Madam" is a title
+    drop_aliases: [Madam]
+  Q208657:  # Remus Lupin
+    add_aliases: [Moony]
+  Q51752:  # Anakin Skywalker
+    add_aliases: [Ani]
+    drop_aliases: [Allah Gold]
+  Q1751486:  # Kang and Kodos
+    add_aliases: [Kang, Kodos]
+  Q2715266:  # Rod and Todd Flanders (an 11-sitelink item: popularity floor)
+    add_aliases: [Rod Flanders, Todd Flanders, Rod, Todd]
+    sitelinks: 20
+  Q7332301:  # Unguja is the island called Zanzibar (the label stays as an alias)
+    name: Zanzibar
+    add_aliases: [Zanzibar Island]
+    categories: [islands]
+  Q109995:  # Galanthus nivalis
+    name: Snowdrop
+    add_aliases: [Common snowdrop, Galanthus]
+    categories: [flowers]
+  wn:honeysuckle.n.01:
+    keep: true
+    categories: [flowers]
+  Q2109109:  # Pret a Manger
+    name: Pret A Manger
+    add_aliases: [Pret]
+    categories: [fast-food-chains]
+  Q7166384:
+    name: Pepper jack
+    add_aliases: [Pepper Jack cheese]
+    sitelinks: 25  # a US staple on a 4-sitelink item
+    categories: [cheeses]
+  wn:velveeta.n.01:
+    keep: true
+    categories: [cheeses]
+  wn:ski.n.01:
+    add_aliases: [Ski]
+    categories: [sports-equipment]
+  wn:football.n.02:
+    name: Football
+    keep: true
+    categories: [sports-equipment]
+  wn:soccer_ball.n.01:
+    keep: true
+    categories: [sports-equipment]
+  wn:tennis_ball.n.01:
+    keep: true
+    categories: [sports-equipment]
+  wn:tennis_racket.n.01:
+    keep: true
+    add_aliases: [Tennis racquet]
+    categories: [sports-equipment]
+  wn:bowling_ball.n.01:
+    keep: true
+    categories: [sports-equipment]
+  wn:volleyball.n.02:
+    name: Volleyball
+    keep: true
+    categories: [sports-equipment]
+  wn:rhombus.n.01:
+    add_aliases: [Diamond]
+    categories: [shapes]
+  wn:crescent.n.01:
+    keep: true
+    categories: [shapes]
+  wn:bookcase.n.01:
+    add_aliases: [Bookshelf]
+    categories: [furniture]
+  wn:masher.n.02:
+    name: Masher
+    keep: true
+    add_aliases: [Potato masher]
+    categories: [kitchen-utensils]
+  Q23769:  # utility knife
+    add_aliases: [Box cutter, Stanley knife]
+    categories: [tools]
+  wn:clamp.n.01:
+    keep: true
+    categories: [tools]
+  wn:ladder.n.01:
+    keep: true
+    categories: [tools]
+  wn:ratchet.n.01:
+    keep: true
+    categories: [tools]
+  wn:drought.n.01:
+    keep: true
+    categories: [weather]
+  wn:flood.n.01:
+    keep: true
+    categories: [weather]
+  wn:humidity.n.01:
+    keep: true
+    categories: [weather]
+  wn:smog.n.01:
+    keep: true
+    categories: [weather]
+  wn:haze.n.01:
+    keep: true
+    categories: [weather]
+  wn:rocket.n.01:
+    name: Rocket
+    keep: true
+    categories: [vehicles]
+  wn:metro.n.01:
+    keep: true
+    add_aliases: [Subway, Underground]
+    categories: [vehicles]
+  wn:sled.n.01:
+    keep: true
+    add_aliases: [Sleigh, Sledge]
+    categories: [vehicles]
+  wn:monorail.n.01:
+    keep: true
+    categories: [vehicles]
+  wn:brownie.n.03:
+    name: Brownie
+    keep: true
+    categories: [cakes]
+  wn:victoria_sandwich.n.01:
+    name: Victoria sponge
+    keep: true
+    add_aliases: [Victoria sandwich]
+    categories: [cakes]
+  wn:tiramisu.n.01:
+    keep: true
+    categories: [cakes]
+  wn:bill.n.09:  # the brim that shades the eyes
+    name: Visor
+    keep: true
+    categories: [hats]
+  wn:toque.n.01:
+    add_aliases: [Chef's hat]
+    categories: [hats]
+  wn:elder.n.02:
+    name: Elder
+    keep: true
+    add_aliases: [Elderberry]
+    categories: [trees]
+  Q38289:  # Irish Red and White Setter: "Setter" alone is the Irish (red) setter
+    drop_aliases: [Setter]
+  Q38761:  # Irish Setter
+    add_aliases: [Setter]
+  Q30964:  # Emperor moth (Saturnia pavonia)
+    drop_aliases: [Emperor]
+    categories: [butterflies-and-moths]
+  Q30982:  # Purple Emperor: the butterfly "emperor" means
+    add_aliases: [Emperor]
+    categories: [butterflies-and-moths]
+  Q2291684:  # Bundt cake: one-word affix forms are off in cakes, but "Bundt" is the name
+    add_aliases: [Bundt]
+  # display names: keep main's clearer name where keep_first_lemma now shows a bare headword
+  wn:cab.n.03:
+    name: Taxi
+  wn:steamer.n.03:
+    name: Steamship
+  wn:trailer.n.04:
+    name: House trailer
+  wn:chinook.n.05:
+    name: Chinook salmon
+    add_aliases: [King salmon]
+  wn:hammerhead.n.03:
+    name: Hammerhead shark
+  wn:runner.n.10:
+    name: Blue runner
+  wn:palatine.n.04:
+    name: Palatine bone
+  wn:axis.n.05:
+    name: Axis vertebra
+  wn:marrow.n.04:
+    name: Vegetable marrow
+  wn:cunt.n.02:  # profanity
+    drop: true
+  wn:sage.n.02:  # the herb; "salvia" (main had the genus as its own item)
+    add_aliases: [Salvia]
+    categories: [herbs]
+  Q3291810:  # Mundungus Fletcher
+    add_aliases: [Dung]
+  Q1770841:  # Regulus Black signs the locket note "R.A.B."
+    add_aliases: [R.A.B.]
+  # --- fix3 final review: wrong credits and staple popularity
+  wn:cheekbone.n.01:  # "Malar" typo-credits "molar" (a tooth) to the cheekbone
+    drop_aliases: [Malar]
+    categories: [bones]
+  Q274569:  # Upolu, Samoa's main island: "samoa" otherwise typo-credits Samos
+    add_aliases: [Samoa]
+    categories: [islands]
+  wn:cyclops.n.02:  # "water flea" is Daphnia (as on main)
+    drop_aliases: [Water flea]
+    categories: [sea-creatures]
+  wn:daphnia.n.01:
+    add_aliases: [Water flea]
+    categories: [sea-creatures]
+  Q893:  # Lemonade: squash is another drink
+    drop_aliases: [Squash]
+  Q270059:  # 7 Up
+    drop_aliases: [7up.com]
+  # curated add_items staples whose Wikidata items are stubs
+  Q8067525:  # Zaxby's
+    sitelinks: 20
+    categories: [fast-food-chains]
+  Q2426230:  # Measuring spoon
+    sitelinks: 30
+    categories: [kitchen-utensils]
+  Q1756271:  # Hiking boot
+    sitelinks: 30
+    categories: [footwear]

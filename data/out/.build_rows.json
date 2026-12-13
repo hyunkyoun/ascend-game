@@ -101,11 +101,6 @@
     "Eurofighter Typhoon"
    ],
    [
-    "Lightning",
-    "English Electric Lightning",
-    "Lockheed P-38 Lightning"
-   ],
-   [
     "Fishbed",
     "Chengdu J-7",
     "Mikoyan-Gurevich MiG-21"
@@ -114,11 +109,6 @@
     "Frank",
     "Nakajima Ki-84 Hayate",
     "Yakovlev Yak-9"
-   ],
-   [
-    "Cub",
-    "Piper J-3 Cub",
-    "Antonov An-12"
    ]
   ]
  },
@@ -200,15 +190,15 @@
  {
   "id": "alcoholic-drinks",
   "count": 87,
-  "common": 29,
+  "common": 32,
   "counts": {
    "wordnet_raw": 149,
    "wordnet_added": 146,
    "wordnet_popularity_p8814": 97,
-   "wordnet_popularity_label": 14
+   "wordnet_popularity_label": 18
   },
   "drops": {
-   "wordnet lemma naming another concept": 9,
+   "wordnet lemma naming another concept": 8,
    "wordnet below min_sitelinks": 59
   },
   "coverage": {},
@@ -311,7 +301,7 @@
   },
   "drops": {
    "taxon rank class or above": 49,
-   "wordnet lemma naming another concept": 486,
+   "wordnet lemma naming another concept": 435,
    "dropped by overrides.yaml": 1,
    "scientific name only": 41,
    "duplicate name": 6
@@ -368,11 +358,6 @@
     "Otter",
     "Eurasian otter",
     "Otter"
-   ],
-   [
-    "Mouse",
-    "House mouse",
-    "Mouse"
    ],
    [
     "Water fowl",
@@ -438,11 +423,6 @@
     "Grebe",
     "Great Crested Grebe",
     "Grebe"
-   ],
-   [
-    "Wolf",
-    "Pike",
-    "Grey wolf"
    ],
    [
     "Pigeon",
@@ -1033,17 +1013,17 @@
  },
  {
   "id": "beverages",
-  "count": 44,
-  "common": 31,
+  "count": 46,
+  "common": 33,
   "counts": {
    "wordnet_raw": 106,
    "wordnet_added": 104,
    "wordnet_popularity_p8814": 68,
-   "wordnet_popularity_label": 15
+   "wordnet_popularity_label": 17
   },
   "drops": {
-   "wordnet lemma naming another concept": 9,
-   "wordnet below min_sitelinks": 60
+   "wordnet lemma naming another concept": 8,
+   "wordnet below min_sitelinks": 58
   },
   "coverage": {},
   "rejected": [],
@@ -1062,22 +1042,22 @@
  },
  {
   "id": "birds",
-  "count": 549,
-  "common": 383,
+  "count": 554,
+  "common": 388,
   "counts": {
    "wikidata_raw": 120,
    "taxon renamed to common name": 20,
    "wordnet_raw": 854,
-   "wordnet_added": 748,
+   "wordnet_added": 751,
    "wordnet_merged_p8814": 75,
    "wordnet_merged": 86,
    "wordnet_merged_label": 11,
-   "wordnet_popularity_p8814": 483,
-   "wordnet_popularity_label": 93
+   "wordnet_popularity_p8814": 485,
+   "wordnet_popularity_label": 106
   },
   "drops": {
-   "wordnet lemma naming another concept": 101,
-   "wordnet below min_sitelinks": 301,
+   "wordnet lemma naming another concept": 96,
+   "wordnet below min_sitelinks": 299,
    "scientific name only": 5,
    "duplicate name": 13
   },
@@ -1243,7 +1223,7 @@
    "wordnet_merged": 45,
    "wordnet_merged_label": 1,
    "wordnet_popularity_p8814": 14,
-   "wordnet_popularity_label": 10
+   "wordnet_popularity_label": 11
   },
   "drops": {
    "wordnet lemma naming another concept": 7,
@@ -1326,11 +1306,6 @@
     "Pachisi"
    ],
    [
-    "Chess",
-    "GNU Chess",
-    "Chess"
-   ],
-   [
     "Backgammon",
     "Tric Trac",
     "Backgammon"
@@ -1339,18 +1314,19 @@
  },
  {
   "id": "boats",
-  "count": 95,
-  "common": 31,
+  "count": 117,
+  "common": 48,
   "counts": {
-   "wordnet_raw": 145,
-   "wordnet_added": 142,
-   "wordnet_popularity_p8814": 109,
-   "wordnet_popularity_label": 16
+   "wordnet_raw": 179,
+   "wordnet_added": 172,
+   "wordnet_popularity_p8814": 132,
+   "wordnet_popularity_label": 18
   },
   "drops": {
-   "wordnet lemma naming another concept": 27,
-   "wordnet below min_sitelinks": 46,
-   "duplicate name": 1
+   "wordnet lemma naming another concept": 32,
+   "wordnet below min_sitelinks": 51,
+   "dropped by overrides.yaml": 1,
+   "duplicate name": 3
   },
   "coverage": {},
   "rejected": [],
@@ -1359,12 +1335,12 @@
  {
   "id": "bodies-of-water",
   "count": 364,
-  "common": 208,
+  "common": 212,
   "counts": {
    "wordnet_raw": 437,
    "wordnet_added": 430,
    "wordnet_popularity_p8814": 373,
-   "wordnet_popularity_label": 17
+   "wordnet_popularity_label": 21
   },
   "drops": {
    "wordnet lemma naming another concept": 52,
@@ -1388,39 +1364,48 @@
  },
  {
   "id": "body-parts",
-  "count": 211,
-  "common": 103,
+  "count": 250,
+  "common": 250,
   "counts": {
-   "wordnet_raw": 410,
-   "wordnet_added": 396,
-   "wordnet_popularity_p8814": 189,
-   "wordnet_popularity_label": 72
+   "wordnet_raw": 1791,
+   "wordnet_added": 1726,
+   "wordnet_popularity_p8814": 731,
+   "wordnet_popularity_label": 446
   },
   "drops": {
-   "wordnet lemma naming another concept": 95,
-   "wordnet below min_sitelinks": 182,
-   "duplicate name": 3
+   "wordnet lemma naming another concept": 284,
+   "wordnet below min_sitelinks": 863,
+   "dropped by overrides.yaml": 3,
+   "duplicate name": 18,
+   "over max_items 250": 592
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Forehead",
+    "Frontal bone",
+    "Brow"
+   ]
+  ]
  },
  {
   "id": "bones",
-  "count": 91,
-  "common": 52,
+  "count": 78,
+  "common": 48,
   "counts": {
    "wikidata_raw": 9,
-   "wordnet_raw": 117,
-   "wordnet_added": 106,
+   "wordnet_raw": 119,
+   "wordnet_added": 110,
    "wordnet_merged_p8814": 9,
    "wordnet_merged": 9,
-   "wordnet_popularity_p8814": 75,
-   "wordnet_popularity_label": 13
+   "wordnet_popularity_p8814": 78,
+   "wordnet_popularity_label": 14
   },
   "drops": {
    "wordnet lemma naming another concept": 17,
-   "wordnet below min_sitelinks": 24
+   "wordnet below min_sitelinks": 22,
+   "dropped by overrides.yaml": 19
   },
   "coverage": {},
   "rejected": [],
@@ -1498,11 +1483,6 @@
     "Marketing"
    ],
    [
-    "History",
-    "history of Spain",
-    "Historiography"
-   ],
-   [
     "Philosophy",
     "Indian philosophy",
     "Philosophy"
@@ -1525,24 +1505,73 @@
  },
  {
   "id": "breads",
-  "count": 94,
-  "common": 16,
+  "count": 212,
+  "common": 28,
   "counts": {
-   "wikidata_raw": 25,
-   "wordnet_raw": 112,
-   "wordnet_added": 109,
-   "wordnet_merged_p8814": 1,
-   "wordnet_merged": 1,
-   "wordnet_popularity_p8814": 64,
-   "wordnet_popularity_label": 7
+   "wikidata_raw": 198,
+   "wordnet_raw": 101,
+   "wordnet_added": 60,
+   "wordnet_merged_p8814": 37,
+   "wordnet_merged": 40,
+   "wordnet_merged_label": 3,
+   "wordnet_popularity_p8814": 20,
+   "wordnet_popularity_label": 6
   },
   "drops": {
-   "wordnet lemma naming another concept": 6,
-   "wordnet below min_sitelinks": 40
+   "wordnet lemma naming another concept": 5,
+   "wordnet below min_sitelinks": 35,
+   "dropped by overrides.yaml": 9,
+   "duplicate name": 2
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Brown bread",
+    "Dark bread",
+    "Brown bread"
+   ],
+   [
+    "Whole wheat bread",
+    "Dark bread",
+    "Whole wheat bread"
+   ],
+   [
+    "Unleavened bread",
+    "Matzah",
+    "Unleavened bread"
+   ],
+   [
+    "Phulka",
+    "Roti",
+    "Chapati"
+   ],
+   [
+    "Bun",
+    "Bread roll",
+    "Bun"
+   ],
+   [
+    "Kerststol",
+    "Stollen",
+    "Kerststol"
+   ],
+   [
+    "Wholemeal bread",
+    "Whole wheat bread",
+    "Dark bread"
+   ],
+   [
+    "Sweet roll",
+    "Pain aux raisins",
+    "Sweet roll"
+   ],
+   [
+    "Cornbread",
+    "Proja",
+    "Cornbread"
+   ]
+  ]
  },
  {
   "id": "bridges",
@@ -1764,17 +1793,17 @@
  },
  {
   "id": "building-types",
-  "count": 159,
-  "common": 76,
+  "count": 160,
+  "common": 77,
   "counts": {
    "wordnet_raw": 296,
    "wordnet_added": 280,
    "wordnet_popularity_p8814": 199,
-   "wordnet_popularity_label": 43
+   "wordnet_popularity_label": 46
   },
   "drops": {
    "wordnet lemma naming another concept": 48,
-   "wordnet below min_sitelinks": 117,
+   "wordnet below min_sitelinks": 116,
    "duplicate name": 4
   },
   "coverage": {},
@@ -1784,7 +1813,7 @@
  {
   "id": "butterflies-and-moths",
   "count": 309,
-  "common": 31,
+  "common": 32,
   "counts": {
    "wikidata_raw": 482,
    "taxon renamed to common name": 232,
@@ -1794,10 +1823,10 @@
    "wordnet_merged": 39,
    "wordnet_merged_label": 5,
    "wordnet_popularity_p8814": 23,
-   "wordnet_popularity_label": 3
+   "wordnet_popularity_label": 5
   },
   "drops": {
-   "wordnet lemma naming another concept": 8,
+   "wordnet lemma naming another concept": 7,
    "wordnet below min_sitelinks": 31,
    "scientific name only": 188,
    "duplicate name": 7
@@ -1877,25 +1906,48 @@
  },
  {
   "id": "cakes",
-  "count": 79,
-  "common": 11,
+  "count": 158,
+  "common": 7,
   "counts": {
-   "wikidata_raw": 3,
-   "wordnet_raw": 101,
-   "wordnet_added": 99,
-   "wordnet_merged_label": 1,
-   "wordnet_merged": 1,
-   "wordnet_popularity_p8814": 69,
-   "wordnet_popularity_label": 10
+   "wikidata_raw": 154,
+   "wordnet_raw": 47,
+   "wordnet_merged_label": 3,
+   "wordnet_merged": 29,
+   "wordnet_merged_p8814": 26,
+   "wordnet_added": 18,
+   "wordnet_popularity_p8814": 9,
+   "wordnet_popularity_label": 1,
+   "affix aliases": 2
   },
   "drops": {
-   "wordnet lemma naming another concept": 4,
-   "wordnet below min_sitelinks": 22,
+   "wordnet below min_sitelinks": 7,
+   "dropped by overrides.yaml": 6,
    "duplicate name": 1
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Baba",
+    "Babka",
+    "Rum baba"
+   ],
+   [
+    "Babka",
+    "Bundt cake",
+    "Babka"
+   ],
+   [
+    "Fruitcake",
+    "Dried fruit bread",
+    "Fruitcake"
+   ],
+   [
+    "Cheesecake",
+    "Light cheese cake",
+    "Cheesecake"
+   ]
+  ]
  },
  {
   "id": "canadian-cities",
@@ -1922,10 +1974,10 @@
    "wordnet_merged_p8814": 1,
    "wordnet_merged": 1,
    "wordnet_popularity_p8814": 37,
-   "wordnet_popularity_label": 11
+   "wordnet_popularity_label": 13
   },
   "drops": {
-   "wordnet lemma naming another concept": 3,
+   "wordnet lemma naming another concept": 2,
    "wordnet below min_sitelinks": 15,
    "duplicate name": 2
   },
@@ -2173,25 +2225,47 @@
  },
  {
   "id": "cheeses",
-  "count": 100,
-  "common": 13,
+  "count": 219,
+  "common": 18,
   "counts": {
-   "wikidata_raw": 76,
+   "wikidata_raw": 216,
    "wordnet_raw": 37,
-   "wordnet_added": 32,
-   "wordnet_merged_p8814": 4,
-   "wordnet_merged": 5,
-   "wordnet_merged_label": 1,
-   "wordnet_popularity_p8814": 23,
-   "wordnet_popularity_label": 1
+   "wordnet_added": 13,
+   "wordnet_merged_p8814": 21,
+   "wordnet_merged": 24,
+   "wordnet_merged_label": 3,
+   "wordnet_popularity_p8814": 6,
+   "affix aliases": 53
   },
   "drops": {
    "wordnet lemma naming another concept": 1,
-   "wordnet below min_sitelinks": 8
+   "wordnet below min_sitelinks": 6,
+   "dropped by overrides.yaml": 4
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "American cheese",
+    "Cheddar cheese",
+    "American cheese"
+   ],
+   [
+    "Cottage cheese",
+    "Tvorog",
+    "Cottage cheese"
+   ],
+   [
+    "Blue cheese",
+    "bleu de Gex",
+    "Blue cheese"
+   ],
+   [
+    "Processed cheese",
+    "American cheese",
+    "Processed cheese"
+   ]
+  ]
  },
  {
   "id": "chemical-elements",
@@ -2428,22 +2502,34 @@
  },
  {
   "id": "clothing",
-  "count": 134,
-  "common": 44,
+  "count": 261,
+  "common": 114,
   "counts": {
-   "wordnet_raw": 271,
-   "wordnet_added": 261,
-   "wordnet_popularity_p8814": 185,
-   "wordnet_popularity_label": 32
+   "wordnet_raw": 560,
+   "wordnet_added": 534,
+   "wordnet_popularity_p8814": 357,
+   "wordnet_popularity_label": 67
   },
   "drops": {
-   "wordnet lemma naming another concept": 50,
-   "wordnet below min_sitelinks": 125,
-   "duplicate name": 2
+   "wordnet lemma naming another concept": 110,
+   "wordnet below min_sitelinks": 254,
+   "dropped by overrides.yaml": 13,
+   "duplicate name": 6
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Wrapper",
+    "Negligee",
+    "Wrap"
+   ],
+   [
+    "Knickers",
+    "Bloomers",
+    "Breeches"
+   ]
+  ]
  },
  {
   "id": "cocktails",
@@ -2456,7 +2542,7 @@
    "wordnet_merged": 15,
    "wordnet_added": 10,
    "wordnet_popularity_p8814": 5,
-   "wordnet_popularity_label": 1
+   "wordnet_popularity_label": 2
   },
   "drops": {
    "wordnet below min_sitelinks": 4
@@ -2467,18 +2553,18 @@
  },
  {
   "id": "coffee-drinks",
-  "count": 16,
-  "common": 6,
+  "count": 17,
+  "common": 7,
   "counts": {
    "wikidata_raw": 3,
    "wordnet_raw": 16,
    "wordnet_added": 16,
    "wordnet_popularity_p8814": 12,
-   "wordnet_popularity_label": 1
+   "wordnet_popularity_label": 2
   },
   "drops": {
-   "wordnet lemma naming another concept": 2,
-   "wordnet below min_sitelinks": 3
+   "wordnet lemma naming another concept": 1,
+   "wordnet below min_sitelinks": 2
   },
   "coverage": {},
   "rejected": [],
@@ -2487,7 +2573,7 @@
  {
   "id": "colors",
   "count": 85,
-  "common": 24,
+  "common": 25,
   "counts": {
    "wikidata_raw": 63,
    "wordnet_raw": 106,
@@ -2496,7 +2582,7 @@
    "wordnet_merged": 26,
    "wordnet_merged_p8814": 18,
    "wordnet_popularity_p8814": 16,
-   "wordnet_popularity_label": 23
+   "wordnet_popularity_label": 24
   },
   "drops": {
    "wordnet lemma naming another concept": 38,
@@ -2706,17 +2792,18 @@
  },
  {
   "id": "containers",
-  "count": 196,
-  "common": 119,
+  "count": 197,
+  "common": 121,
   "counts": {
    "wordnet_raw": 748,
    "wordnet_added": 713,
    "wordnet_popularity_p8814": 350,
-   "wordnet_popularity_label": 159
+   "wordnet_popularity_label": 168
   },
   "drops": {
    "wordnet lemma naming another concept": 137,
-   "wordnet below min_sitelinks": 512,
+   "wordnet below min_sitelinks": 510,
+   "dropped by overrides.yaml": 1,
    "duplicate name": 5
   },
   "coverage": {},
@@ -2846,21 +2933,6 @@
     "Ruble"
    ],
    [
-    "Dollar",
-    "Australian dollar",
-    "United States dollar"
-   ],
-   [
-    "Dollar",
-    "New Zealand dollar",
-    "United States dollar"
-   ],
-   [
-    "Dollar",
-    "Singapore dollar",
-    "United States dollar"
-   ],
-   [
     "German mark",
     "Deutsche Mark",
     "German mark"
@@ -2876,24 +2948,9 @@
     "Dinar"
    ],
    [
-    "Rupee",
-    "Nepalese rupee",
-    "Indian rupee"
-   ],
-   [
-    "Dollar",
-    "Hong Kong dollar",
-    "United States dollar"
-   ],
-   [
     "Dirham",
     "United Arab Emirates dirham",
     "Dirham"
-   ],
-   [
-    "Dinar",
-    "Algerian dinar",
-    "Dinar"
    ],
    [
     "Denar",
@@ -2914,41 +2971,6 @@
     "Soʻm",
     "Uzbek som",
     "Kyrgyz som"
-   ],
-   [
-    "Dinar",
-    "Jordanian dinar",
-    "Dinar"
-   ],
-   [
-    "Peso",
-    "Colombian peso",
-    "Peso"
-   ],
-   [
-    "Rupee",
-    "Seychellois rupee",
-    "Indian rupee"
-   ],
-   [
-    "Dinar",
-    "Libyan dinar",
-    "Dinar"
-   ],
-   [
-    "Rupee",
-    "Mauritian rupee",
-    "Indian rupee"
-   ],
-   [
-    "Franc",
-    "CFP Franc",
-    "Swiss franc"
-   ],
-   [
-    "Dollar",
-    "Cayman Islands dollar",
-    "United States dollar"
    ],
    [
     "Penny",
@@ -3378,26 +3400,68 @@
  },
  {
   "id": "desserts",
-  "count": 86,
-  "common": 8,
+  "count": 236,
+  "common": 30,
   "counts": {
-   "wikidata_raw": 37,
+   "wikidata_raw": 215,
    "wordnet_raw": 62,
-   "wordnet_added": 58,
-   "wordnet_merged_label": 1,
-   "wordnet_merged": 2,
-   "wordnet_merged_p8814": 1,
-   "wordnet_popularity_p8814": 50,
-   "wordnet_popularity_label": 5
+   "wordnet_added": 31,
+   "wordnet_merged_label": 3,
+   "wordnet_merged": 29,
+   "wordnet_merged_p8814": 26,
+   "wordnet_popularity_p8814": 24,
+   "wordnet_popularity_label": 4
   },
   "drops": {
    "wordnet lemma naming another concept": 4,
-   "wordnet below min_sitelinks": 7,
+   "wordnet below min_sitelinks": 6,
+   "dropped by overrides.yaml": 2,
    "duplicate name": 2
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Jello",
+    "Gelatin dessert",
+    "Jell-O"
+   ],
+   [
+    "Cream puff",
+    "Profiterole",
+    "Cream puff"
+   ],
+   [
+    "Batik cake",
+    "Hedgehog slice",
+    "Batik cake"
+   ],
+   [
+    "Qurabiya",
+    "Kourabiedes",
+    "Qurabiya"
+   ],
+   [
+    "Arretjescake",
+    "Batik cake",
+    "Hedgehog slice"
+   ],
+   [
+    "Kek Batik",
+    "Batik cake",
+    "Hedgehog slice"
+   ],
+   [
+    "Hedgehog slice",
+    "Batik cake",
+    "Hedgehog slice"
+   ],
+   [
+    "Soft ice cream",
+    "Frozen custard",
+    "Soft serve"
+   ]
+  ]
  },
  {
   "id": "dinosaurs",
@@ -3466,19 +3530,29 @@
  },
  {
   "id": "disney-animated-films",
-  "count": 86,
-  "common": 37,
+  "count": 130,
+  "common": 99,
   "counts": {
-   "wikidata_raw": 87
+   "wikidata_raw": 139
   },
   "drops": {
-   "future year": 1
+   "dropped by overrides.yaml": 3,
+   "untypeable name": 1,
+   "name too long": 3,
+   "future year": 1,
+   "duplicate name": 1
   },
   "coverage": {
    "year": 1.0
   },
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Winnie the Pooh",
+    "The Many Adventures of Winnie the Pooh",
+    "Winnie the Pooh"
+   ]
+  ]
  },
  {
   "id": "dog-breeds",
@@ -3492,7 +3566,7 @@
    "wordnet_merged_label": 45
   },
   "drops": {
-   "wordnet lemma naming another concept": 16
+   "wordnet lemma naming another concept": 15
   },
   "coverage": {},
   "rejected": [],
@@ -3556,11 +3630,6 @@
     "Portuguese Watch Dog",
     "Portuguese Cattle Dog",
     "Rafeiro do Alentejo"
-   ],
-   [
-    "Setter",
-    "Irish Red and White Setter",
-    "Irish Setter"
    ],
    [
     "Irish Setter",
@@ -3681,17 +3750,17 @@
  },
  {
   "id": "emotions",
-  "count": 176,
-  "common": 111,
+  "count": 178,
+  "common": 115,
   "counts": {
    "wordnet_raw": 444,
    "wordnet_added": 437,
    "wordnet_popularity_p8814": 102,
-   "wordnet_popularity_label": 202
+   "wordnet_popularity_label": 209
   },
   "drops": {
    "wordnet lemma naming another concept": 156,
-   "wordnet below min_sitelinks": 247,
+   "wordnet below min_sitelinks": 245,
    "duplicate name": 14
   },
   "coverage": {},
@@ -3800,12 +3869,12 @@
  {
   "id": "fabrics",
   "count": 136,
-  "common": 22,
+  "common": 25,
   "counts": {
    "wordnet_raw": 283,
    "wordnet_added": 264,
    "wordnet_popularity_p8814": 110,
-   "wordnet_popularity_label": 64
+   "wordnet_popularity_label": 71
   },
   "drops": {
    "wordnet lemma naming another concept": 43,
@@ -3824,16 +3893,16 @@
  },
  {
   "id": "farm-animals",
-  "count": 7,
-  "common": 5,
+  "count": 10,
+  "common": 8,
   "counts": {
    "wordnet_raw": 19,
-   "wordnet_added": 15,
-   "wordnet_popularity_p8814": 4,
-   "wordnet_popularity_label": 8
+   "wordnet_added": 18,
+   "wordnet_popularity_p8814": 9,
+   "wordnet_popularity_label": 6
   },
   "drops": {
-   "wordnet lemma naming another concept": 6,
+   "wordnet lemma naming another concept": 2,
    "wordnet below min_sitelinks": 8
   },
   "coverage": {},
@@ -3913,14 +3982,16 @@
  },
  {
   "id": "fast-food-chains",
-  "count": 97,
-  "common": 13,
+  "count": 138,
+  "common": 15,
   "counts": {
-   "wikidata_raw": 97
+   "wikidata_raw": 145
   },
-  "drops": {},
+  "drops": {
+   "dropped by overrides.yaml": 7
+  },
   "coverage": {
-   "year": 0.979381443298969
+   "year": 0.9782608695652174
   },
   "rejected": [],
   "collisions": [
@@ -4088,23 +4159,26 @@
  },
  {
   "id": "fish",
-  "count": 255,
-  "common": 94,
+  "count": 313,
+  "common": 152,
   "counts": {
-   "wikidata_raw": 29,
-   "taxon renamed to common name": 11,
-   "wordnet_raw": 615,
-   "wordnet_added": 556,
-   "wordnet_merged_p8814": 24,
-   "wordnet_merged": 29,
-   "wordnet_merged_label": 5,
-   "wordnet_popularity_p8814": 360,
-   "wordnet_popularity_label": 68
+   "wikidata_raw": 159,
+   "taxon renamed to common name": 44,
+   "wordnet_raw": 616,
+   "wordnet_merged_p8814": 79,
+   "wordnet_merged": 95,
+   "wordnet_added": 521,
+   "wordnet_merged_label": 16,
+   "wordnet_popularity_p8814": 326,
+   "wordnet_popularity_label": 73
   },
   "drops": {
-   "wordnet lemma naming another concept": 121,
-   "wordnet below min_sitelinks": 328,
-   "duplicate name": 2
+   "taxon rank class or above": 2,
+   "wordnet lemma naming another concept": 59,
+   "wordnet below min_sitelinks": 322,
+   "dropped by overrides.yaml": 6,
+   "scientific name only": 27,
+   "duplicate name": 10
   },
   "coverage": {},
   "rejected": [],
@@ -4125,6 +4199,11 @@
     "Eel"
    ],
    [
+    "Perch",
+    "European perch",
+    "Perch"
+   ],
+   [
     "Mackerel",
     "Atlantic mackerel",
     "Mackerel"
@@ -4135,6 +4214,46 @@
     "Brown trout"
    ],
    [
+    "Stickleback",
+    "Three-spined stickleback",
+    "Stickleback"
+   ],
+   [
+    "Sturgeon",
+    "European sea sturgeon",
+    "Sturgeon"
+   ],
+   [
+    "Pike",
+    "Pickerel",
+    "Pike"
+   ],
+   [
+    "Horse mackerel",
+    "Atlantic bluefin tuna",
+    "Horse mackerel"
+   ],
+   [
+    "Garfish",
+    "Long toms",
+    "Garfish"
+   ],
+   [
+    "Needlefish",
+    "Long toms",
+    "Garfish"
+   ],
+   [
+    "Croaker",
+    "Drum",
+    "Croaker"
+   ],
+   [
+    "Monkfish",
+    "Angel shark",
+    "Angler"
+   ],
+   [
     "White sturgeon",
     "Pacific sturgeon",
     "Beluga"
@@ -4143,18 +4262,24 @@
  },
  {
   "id": "flowers",
-  "count": 168,
-  "common": 58,
+  "count": 216,
+  "common": 122,
   "counts": {
-   "wordnet_raw": 460,
-   "wordnet_added": 460,
-   "wordnet_popularity_p8814": 268,
-   "wordnet_popularity_label": 26
+   "wikidata_raw": 1,
+   "taxon renamed to common name": 1,
+   "wordnet_raw": 461,
+   "wordnet_added": 461,
+   "candidates": 71,
+   "candidates_present": 23,
+   "candidates_verified_wordnet": 48,
+   "wordnet_popularity_p8814": 315,
+   "wordnet_popularity_label": 35
   },
   "drops": {
    "wordnet lemma naming another concept": 6,
-   "wordnet below min_sitelinks": 284,
-   "duplicate name": 8
+   "wordnet below min_sitelinks": 281,
+   "dropped by overrides.yaml": 4,
+   "duplicate name": 9
   },
   "coverage": {},
   "rejected": [],
@@ -4210,11 +4335,6 @@
     "Manchester City F.C."
    ],
    [
-    "City",
-    "Leicester City F.C.",
-    "Manchester City F.C."
-   ],
-   [
     "United",
     "Leeds United F.C.",
     "West Ham United F.C."
@@ -4245,19 +4365,9 @@
     "Wolverhampton Wanderers F.C."
    ],
    [
-    "City",
-    "Swansea City A.F.C.",
-    "Manchester City F.C."
-   ],
-   [
     "The Reds",
     "Nottingham Forest F.C.",
     "Liverpool F.C."
-   ],
-   [
-    "City",
-    "Birmingham City F.C.",
-    "Manchester City F.C."
    ],
    [
     "Blues",
@@ -4270,21 +4380,6 @@
     "West Bromwich Albion F.C."
    ],
    [
-    "City",
-    "Stoke City F.C.",
-    "Manchester City F.C."
-   ],
-   [
-    "City",
-    "Cardiff City F.C.",
-    "Manchester City F.C."
-   ],
-   [
-    "City",
-    "Norwich City F.C.",
-    "Manchester City F.C."
-   ],
-   [
     "Wanderers",
     "Bolton Wanderers F.C.",
     "Wolverhampton Wanderers F.C."
@@ -4293,11 +4388,6 @@
     "The Hoops",
     "Queens Park Rangers F.C.",
     "Celtic F.C."
-   ],
-   [
-    "City",
-    "Hull City A.F.C.",
-    "Manchester City F.C."
    ]
   ]
  },
@@ -4328,24 +4418,73 @@
  },
  {
   "id": "footwear",
-  "count": 52,
-  "common": 7,
+  "count": 78,
+  "common": 11,
   "counts": {
-   "wikidata_raw": 11,
+   "wikidata_raw": 52,
    "wordnet_raw": 54,
-   "wordnet_added": 50,
-   "wordnet_merged_p8814": 1,
-   "wordnet_merged": 1,
-   "wordnet_popularity_p8814": 25,
-   "wordnet_popularity_label": 15
+   "wordnet_added": 38,
+   "wordnet_merged_p8814": 13,
+   "wordnet_merged": 16,
+   "wordnet_merged_label": 3,
+   "wordnet_popularity_p8814": 14,
+   "wordnet_popularity_label": 17
   },
   "drops": {
-   "wordnet lemma naming another concept": 14,
-   "wordnet below min_sitelinks": 9
+   "wordnet lemma naming another concept": 10,
+   "wordnet below min_sitelinks": 9,
+   "dropped by overrides.yaml": 2,
+   "duplicate name": 1
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Sneaker",
+    "Gym shoe",
+    "Sneaker"
+   ],
+   [
+    "Gym shoe",
+    "Sneaker",
+    "Gym shoe"
+   ],
+   [
+    "Trainers",
+    "Athletic shoe",
+    "Sneaker"
+   ],
+   [
+    "Ballet shoe",
+    "Pointe shoe",
+    "Ballet shoe"
+   ],
+   [
+    "Wooden shoe",
+    "Sabot",
+    "Clog"
+   ],
+   [
+    "Balmoral",
+    "Oxford shoe",
+    "Balmoral"
+   ],
+   [
+    "Brogue",
+    "Brogue shoe",
+    "Brogan"
+   ],
+   [
+    "Pump",
+    "Plimsoll shoe",
+    "Pump"
+   ],
+   [
+    "Wellington boot",
+    "Hessian boot",
+    "Wellington boot"
+   ]
+  ]
  },
  {
   "id": "french-cities",
@@ -4399,12 +4538,12 @@
  {
   "id": "fruits",
   "count": 126,
-  "common": 68,
+  "common": 70,
   "counts": {
    "wordnet_raw": 199,
    "wordnet_added": 196,
    "wordnet_popularity_p8814": 140,
-   "wordnet_popularity_label": 18
+   "wordnet_popularity_label": 23
   },
   "drops": {
    "wordnet lemma naming another concept": 5,
@@ -4423,17 +4562,20 @@
  },
  {
   "id": "furniture",
-  "count": 102,
-  "common": 22,
+  "count": 100,
+  "common": 46,
   "counts": {
-   "wordnet_raw": 198,
-   "wordnet_added": 187,
-   "wordnet_popularity_p8814": 103,
-   "wordnet_popularity_label": 33
+   "wikidata_raw": 1,
+   "wordnet_raw": 201,
+   "wordnet_added": 201,
+   "wordnet_popularity_p8814": 110,
+   "wordnet_popularity_label": 35
   },
   "drops": {
-   "wordnet lemma naming another concept": 46,
-   "wordnet below min_sitelinks": 85
+   "wordnet lemma naming another concept": 33,
+   "wordnet below min_sitelinks": 87,
+   "dropped by overrides.yaml": 14,
+   "duplicate name": 1
   },
   "coverage": {},
   "rejected": [],
@@ -4454,13 +4596,13 @@
  {
   "id": "gemstones",
   "count": 88,
-  "common": 21,
+  "common": 22,
   "counts": {
    "wikidata_raw": 43,
    "wordnet_raw": 54,
    "wordnet_added": 54,
    "wordnet_popularity_p8814": 34,
-   "wordnet_popularity_label": 14
+   "wordnet_popularity_label": 16
   },
   "drops": {
    "wordnet lemma naming another concept": 3,
@@ -4535,7 +4677,7 @@
    "wordnet_raw": 79,
    "wordnet_added": 77,
    "wordnet_popularity_p8814": 44,
-   "wordnet_popularity_label": 6
+   "wordnet_popularity_label": 7
   },
   "drops": {
    "wordnet lemma naming another concept": 3,
@@ -4644,14 +4786,13 @@
  },
  {
   "id": "harry-potter-characters",
-  "count": 293,
-  "common": 16,
+  "count": 181,
+  "common": 12,
   "counts": {
-   "wikidata_raw": 295
+   "wikidata_raw": 181,
+   "given-name aliases": 139
   },
-  "drops": {
-   "name too long": 2
-  },
+  "drops": {},
   "coverage": {},
   "rejected": [],
   "collisions": [
@@ -4661,184 +4802,9 @@
     "Tom Riddle"
    ],
    [
-    "Weasley",
-    "Ginny Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Potter",
-    "Lily Potter",
-    "Harry Potter"
-   ],
-   [
-    "Potter",
-    "James Potter",
-    "Harry Potter"
-   ],
-   [
-    "Malfoy",
-    "Lucius Malfoy",
-    "Draco Malfoy"
-   ],
-   [
-    "Weasley",
-    "Molly Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Weasley",
-    "Fred and George Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Weasley",
-    "Bill Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Slytherin",
-    "Salazar Slytherin",
-    "Slytherin"
-   ],
-   [
-    "Malfoy",
-    "Narcissa Malfoy",
-    "Draco Malfoy"
-   ],
-   [
-    "Weasley",
-    "Percy Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Weasley",
-    "Charlie Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Weasley",
-    "Arthur Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Dumbledore",
-    "Aberforth Dumbledore",
-    "Albus Dumbledore"
-   ],
-   [
-    "Gryffindor",
-    "Godric Gryffindor",
-    "Gryffindor"
-   ],
-   [
-    "Black",
-    "Regulus Black",
-    "Sirius Black"
-   ],
-   [
-    "Ravenclaw",
-    "Rowena Ravenclaw",
-    "Ravenclaw"
-   ],
-   [
-    "Dursley",
-    "Petunia Dursley",
-    "Dudley Dursley"
-   ],
-   [
-    "Hufflepuff",
-    "Helga Hufflepuff",
-    "Hufflepuff"
-   ],
-   [
-    "Dursley",
-    "Vernon Dursley",
-    "Dudley Dursley"
-   ],
-   [
-    "Weasley",
-    "Fred Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Weasley",
-    "George Weasley",
-    "Ron Weasley"
-   ],
-   [
-    "Lovegood",
-    "Xenophilius Lovegood",
-    "Luna Lovegood"
-   ],
-   [
-    "Potter",
-    "Albus Severus Potter",
-    "Harry Potter"
-   ],
-   [
-    "Delacour",
-    "Gabrielle Delacour",
-    "Fleur Delacour"
-   ],
-   [
-    "Hogwarts",
-    "founders of Hogwarts",
-    "Hogwarts"
-   ],
-   [
-    "Patil",
-    "Padma Patil",
-    "Parvati Patil"
-   ],
-   [
-    "Longbottom",
-    "Alice Longbottom",
-    "Neville Longbottom"
-   ],
-   [
-    "Longbottom",
-    "Frank Longbottom",
-    "Neville Longbottom"
-   ],
-   [
-    "Dumbledore",
-    "Ariana Dumbledore",
-    "Albus Dumbledore"
-   ],
-   [
-    "Tonks",
-    "Andromeda Tonks",
-    "Nymphadora Tonks"
-   ],
-   [
-    "Black",
-    "Phineas Nigellus Black",
-    "Sirius Black"
-   ],
-   [
-    "Hogwarts",
-    "schools subject at Hogwarts",
-    "Hogwarts"
-   ],
-   [
-    "Carrow",
-    "Amycus Carrow",
-    "Alecto Carrow"
-   ],
-   [
-    "Malfoy",
-    "Scorpius Malfoy",
-    "Draco Malfoy"
-   ],
-   [
     "Granger",
     "Rose Granger-Weasley",
     "Hermione Granger"
-   ],
-   [
-    "Potter",
-    "Lily Luna Potter",
-    "Harry Potter"
    ],
    [
     "Lily Potter",
@@ -4846,152 +4812,170 @@
     "Lily Potter"
    ],
    [
-    "Ravenclaw",
-    "Helena Ravenclaw",
-    "Ravenclaw"
-   ],
-   [
-    "Tonks",
-    "Ted Tonks",
-    "Nymphadora Tonks"
-   ],
-   [
     "Granger",
     "Hugo Granger-Weasley",
     "Hermione Granger"
    ],
    [
-    "Creevey",
-    "Dennis Creevey",
-    "Colin Creevey"
-   ],
-   [
-    "Dursley",
-    "Marge Dursley",
-    "Dudley Dursley"
-   ],
-   [
-    "Potter",
-    "James Sirius Potter",
-    "Harry Potter"
-   ],
-   [
     "James Potter",
     "James Sirius Potter",
     "James Potter"
-   ],
-   [
-    "Diggory",
-    "Amos Diggory",
-    "Cedric Diggory"
-   ],
-   [
-    "Lupin",
-    "Ted Lupin",
-    "Remus Lupin"
-   ],
-   [
-    "Gaunt",
-    "Merope Gaunt",
-    "Morfin Gaunt"
-   ],
-   [
-    "Gaunt",
-    "Marvolo Gaunt",
-    "Morfin Gaunt"
-   ],
-   [
-    "Longbottom",
-    "Augusta Longbottom",
-    "Neville Longbottom"
-   ],
-   [
-    "Lestrange",
-    "Rodolphus Lestrange",
-    "Bellatrix Lestrange"
-   ],
-   [
-    "Bones",
-    "Edgar Bones",
-    "Susan Bones"
-   ],
-   [
-    "Creevey",
-    "Colin and Dennis Creevey",
-    "Colin Creevey"
-   ],
-   [
-    "Colin Creevey",
-    "Colin and Dennis Creevey",
-    "Colin Creevey"
-   ],
-   [
-    "Smith",
-    "Hepzibah Smith",
-    "Zacharias Smith"
-   ],
-   [
-    "Bones",
-    "Amelia Bones",
-    "Susan Bones"
-   ],
-   [
-    "Gryffindor",
-    "Sword of Gryffindor",
-    "Gryffindor"
-   ],
-   [
-    "Black",
-    "Walburga Black",
-    "Sirius Black"
-   ],
-   [
-    "Hogwarts",
-    "ghosts in Hogwarts",
-    "Hogwarts"
-   ],
-   [
-    "Longbottom",
-    "Frank and Alice Longbottom",
-    "Neville Longbottom"
-   ],
-   [
-    "Dumbledore",
-    "Kendra Dumbledore",
-    "Albus Dumbledore"
-   ],
-   [
-    "Lestrange",
-    "Rabastan Lestrange",
-    "Bellatrix Lestrange"
-   ],
-   [
-    "Weasley",
-    "Victoire Weasley",
-    "Ron Weasley"
    ]
   ]
  },
  {
   "id": "hats",
-  "count": 70,
-  "common": 1,
+  "count": 194,
+  "common": 19,
   "counts": {
-   "wikidata_raw": 42,
-   "wordnet_raw": 32,
-   "wordnet_added": 29,
-   "wordnet_merged_p8814": 2,
-   "wordnet_merged": 2,
-   "wordnet_popularity_p8814": 20,
-   "wordnet_popularity_label": 4
+   "wikidata_raw": 171,
+   "wordnet_raw": 87,
+   "wordnet_merged_p8814": 45,
+   "wordnet_merged": 50,
+   "wordnet_added": 35,
+   "wordnet_merged_label": 5,
+   "wordnet_popularity_p8814": 17,
+   "wordnet_popularity_label": 5
   },
   "drops": {
-   "wordnet lemma naming another concept": 12,
-   "untypeable name": 1
+   "wordnet lemma naming another concept": 22,
+   "dropped by overrides.yaml": 11,
+   "duplicate name": 1
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Diadem",
+    "Crown",
+    "Diadem"
+   ],
+   [
+    "Opera hat",
+    "Top hat",
+    "Opera hat"
+   ],
+   [
+    "Boater",
+    "Panama hat",
+    "Boater"
+   ],
+   [
+    "Straw hat",
+    "Panama hat",
+    "Straw hat"
+   ],
+   [
+    "Diadem",
+    "Tiara",
+    "Diadem"
+   ],
+   [
+    "Triregnum",
+    "Tiara",
+    "Papal tiara"
+   ],
+   [
+    "Homburg",
+    "Fedora",
+    "Homburg"
+   ],
+   [
+    "Pileus",
+    "Zucchetto",
+    "Pileus"
+   ],
+   [
+    "Calpack",
+    "Papakhi",
+    "Kalpak"
+   ],
+   [
+    "Peaked cap",
+    "Kepis",
+    "Peaked cap"
+   ],
+   [
+    "Pilos",
+    "Pileus",
+    "Zucchetto"
+   ],
+   [
+    "Cocked hat",
+    "Tricorne",
+    "Cocked hat"
+   ],
+   [
+    "Cap",
+    "Knit cap",
+    "Cap"
+   ],
+   [
+    "Beanie",
+    "Knit cap",
+    "Beanie"
+   ],
+   [
+    "Veil",
+    "Mantilla",
+    "Veil"
+   ],
+   [
+    "Cocked hat",
+    "Bicorne",
+    "Cocked hat"
+   ],
+   [
+    "Headscarf",
+    "Wimple",
+    "Headscarf"
+   ],
+   [
+    "Topi",
+    "Dhaka topi",
+    "Pith helmet"
+   ],
+   [
+    "Topee",
+    "Dhaka topi",
+    "Pith helmet"
+   ],
+   [
+    "Pith hat",
+    "Dhaka topi",
+    "Pith helmet"
+   ],
+   [
+    "Sun helmet",
+    "Dhaka topi",
+    "Pith helmet"
+   ],
+   [
+    "Pith helmet",
+    "Dhaka topi",
+    "Pith helmet"
+   ],
+   [
+    "Shako",
+    "Bearskin cap",
+    "Shako"
+   ],
+   [
+    "Golf cap",
+    "Flat cap",
+    "Baseball cap"
+   ],
+   [
+    "Veil",
+    "Christian headcovering",
+    "Veil"
+   ],
+   [
+    "Catholic veil",
+    "Christian headcovering",
+    "Mantilla"
+   ]
+  ]
  },
  {
   "id": "herbs",
@@ -4999,14 +4983,15 @@
   "common": 255,
   "counts": {
    "wordnet_raw": 1074,
-   "wordnet_added": 1072,
-   "wordnet_popularity_p8814": 706,
-   "wordnet_popularity_label": 56
+   "wordnet_added": 1073,
+   "wordnet_popularity_p8814": 707,
+   "wordnet_popularity_label": 67
   },
   "drops": {
-   "wordnet lemma naming another concept": 28,
-   "wordnet below min_sitelinks": 606,
-   "duplicate name": 34
+   "wordnet lemma naming another concept": 26,
+   "wordnet below min_sitelinks": 602,
+   "dropped by overrides.yaml": 3,
+   "duplicate name": 36
   },
   "coverage": {},
   "rejected": [],
@@ -5070,6 +5055,11 @@
     "Purple ground cherry",
     "Tomatillo",
     "Cape gooseberry"
+   ],
+   [
+    "Coltsfoot",
+    "Galax",
+    "Coltsfoot"
    ],
    [
     "Paigle",
@@ -5249,10 +5239,11 @@
    "wordnet_raw": 98,
    "wordnet_merged_label": 8,
    "wordnet_merged": 11,
-   "wordnet_merged_p8814": 3
+   "wordnet_merged_p8814": 3,
+   "affix aliases": 85
   },
   "drops": {
-   "wordnet lemma naming another concept": 25
+   "wordnet lemma naming another concept": 24
   },
   "coverage": {},
   "rejected": [],
@@ -5312,8 +5303,8 @@
  },
  {
   "id": "insects",
-  "count": 165,
-  "common": 103,
+  "count": 167,
+  "common": 107,
   "counts": {
    "wikidata_raw": 74,
    "taxon renamed to common name": 49,
@@ -5323,14 +5314,14 @@
    "wordnet_merged": 48,
    "wordnet_merged_label": 4,
    "wordnet_popularity_p8814": 166,
-   "wordnet_popularity_label": 44
+   "wordnet_popularity_label": 51
   },
   "drops": {
    "taxon rank class or above": 1,
-   "wordnet lemma naming another concept": 28,
-   "wordnet below min_sitelinks": 276,
+   "wordnet lemma naming another concept": 27,
+   "wordnet below min_sitelinks": 273,
    "scientific name only": 4,
-   "duplicate name": 11
+   "duplicate name": 12
   },
   "coverage": {},
   "rejected": [],
@@ -5364,14 +5355,17 @@
  },
  {
   "id": "islands",
-  "count": 172,
-  "common": 172,
+  "count": 216,
+  "common": 214,
   "counts": {
-   "wikidata_raw": 172
+   "wikidata_raw": 222
   },
-  "drops": {},
+  "drops": {
+   "dropped by overrides.yaml": 5,
+   "duplicate name": 1
+  },
   "coverage": {
-   "area_km2": 1.0
+   "area_km2": 0.9953703703703703
   },
   "rejected": [],
   "collisions": [
@@ -5471,12 +5465,12 @@
  {
   "id": "jewelry",
   "count": 23,
-  "common": 12,
+  "common": 13,
   "counts": {
    "wordnet_raw": 39,
    "wordnet_added": 30,
    "wordnet_popularity_p8814": 19,
-   "wordnet_popularity_label": 6
+   "wordnet_popularity_label": 7
   },
   "drops": {
    "wordnet lemma naming another concept": 19,
@@ -5488,26 +5482,41 @@
  },
  {
   "id": "kitchen-utensils",
-  "count": 47,
-  "common": 14,
+  "count": 75,
+  "common": 32,
   "counts": {
-   "wordnet_raw": 87,
-   "wordnet_added": 82,
-   "wordnet_popularity_p8814": 32,
-   "wordnet_popularity_label": 15
+   "wikidata_raw": 2,
+   "wordnet_raw": 88,
+   "wordnet_added": 83,
+   "candidates": 45,
+   "candidates_present": 13,
+   "candidates_verified_wordnet": 23,
+   "wordnet_popularity_p8814": 52,
+   "wordnet_popularity_label": 21
   },
   "drops": {
    "wordnet lemma naming another concept": 9,
-   "wordnet below min_sitelinks": 35
+   "wordnet below min_sitelinks": 31,
+   "dropped by overrides.yaml": 2
   },
   "coverage": {},
-  "rejected": [],
+  "rejected": [
+   "potato masher",
+   "mandoline",
+   "zester",
+   "kitchen scale",
+   "oven glove",
+   "apple corer",
+   "melon baller",
+   "ice cream scoop",
+   "salad spinner"
+  ],
   "collisions": []
  },
  {
   "id": "knots",
   "count": 58,
-  "common": 1,
+  "common": 2,
   "counts": {
    "wikidata_raw": 29,
    "wordnet_raw": 32,
@@ -5516,7 +5525,7 @@
    "wordnet_merged": 3,
    "wordnet_merged_label": 2,
    "wordnet_popularity_p8814": 6,
-   "wordnet_popularity_label": 12
+   "wordnet_popularity_label": 14
   },
   "drops": {
    "wordnet lemma naming another concept": 1
@@ -5552,17 +5561,17 @@
  },
  {
   "id": "landforms",
-  "count": 212,
-  "common": 115,
+  "count": 211,
+  "common": 118,
   "counts": {
    "wordnet_raw": 319,
    "wordnet_added": 305,
    "wordnet_popularity_p8814": 211,
-   "wordnet_popularity_label": 41
+   "wordnet_popularity_label": 48
   },
   "drops": {
    "wordnet lemma naming another concept": 59,
-   "wordnet below min_sitelinks": 92,
+   "wordnet below min_sitelinks": 93,
    "duplicate name": 1
   },
   "coverage": {},
@@ -5590,11 +5599,6 @@
     "Hindustani",
     "Urdu",
     "Hindustani"
-   ],
-   [
-    "Gaelic",
-    "Scottish Gaelic",
-    "Irish"
    ],
    [
     "Gaelic",
@@ -5630,91 +5634,37 @@
  },
  {
   "id": "legendary-creatures",
-  "count": 336,
-  "common": 125,
+  "count": 207,
+  "common": 85,
   "counts": {
-   "wikidata_raw": 337
+   "wikidata_raw": 289
   },
   "drops": {
+   "dropped by overrides.yaml": 81,
    "duplicate name": 1
   },
   "coverage": {},
   "rejected": [],
   "collisions": [
    [
-    "Lucifer",
-    "Satan",
-    "Lucifer"
-   ],
-   [
-    "Poseidon",
-    "Neptune",
-    "Poseidon"
-   ],
-   [
     "Dragon",
     "Loong",
     "Dragon"
    ],
    [
-    "Argos",
-    "Argus Panoptes",
-    "Argos"
-   ],
-   [
-    "Monkey",
-    "Sun Wukong",
-    "Monkey"
-   ],
-   [
-    "Leucothea",
-    "Ino",
-    "Leucothea"
-   ],
-   [
-    "Lucifer",
-    "Samael",
-    "Lucifer"
-   ],
-   [
-    "Argus",
-    "Argos",
-    "Argus Panoptes"
+    "Giants",
+    "Jötnar",
+    "Giants"
    ],
    [
     "Iblis",
     "Shayatin",
-    "Iblīs"
+    "Devil"
    ],
    [
-    "Shaitan",
-    "Shayatin",
-    "Iblīs"
-   ],
-   [
-    "Shaytan",
-    "Shayatin",
-    "Satan"
-   ],
-   [
-    "Shayṭān",
-    "Shayatin",
-    "Satan"
-   ],
-   [
-    "S̲h̲aiṭān",
-    "Shayatin",
-    "Iblīs"
-   ],
-   [
-    "Ino",
-    "Leucothea",
-    "Ino"
-   ],
-   [
-    "Leucothoe",
-    "Leucothea",
-    "Ino"
+    "Elf",
+    "Tomte",
+    "Elf"
    ]
   ]
  },
@@ -5765,25 +5715,25 @@
  },
  {
   "id": "mammals",
-  "count": 299,
-  "common": 299,
+  "count": 303,
+  "common": 303,
   "counts": {
    "wikidata_raw": 196,
    "taxon renamed to common name": 67,
    "wordnet_raw": 1161,
    "wordnet_merged_p8814": 147,
    "wordnet_merged": 159,
-   "wordnet_added": 974,
+   "wordnet_added": 975,
    "wordnet_merged_label": 12,
-   "wordnet_popularity_p8814": 501,
-   "wordnet_popularity_label": 164
+   "wordnet_popularity_p8814": 502,
+   "wordnet_popularity_label": 175
   },
   "drops": {
-   "wordnet lemma naming another concept": 144,
-   "wordnet below min_sitelinks": 850,
-   "dropped by overrides.yaml": 1,
+   "wordnet lemma naming another concept": 142,
+   "wordnet below min_sitelinks": 844,
+   "dropped by overrides.yaml": 3,
    "scientific name only": 10,
-   "duplicate name": 10
+   "duplicate name": 11
   },
   "coverage": {},
   "rejected": [],
@@ -5827,11 +5777,6 @@
     "Otter",
     "Eurasian otter",
     "Otter"
-   ],
-   [
-    "Mouse",
-    "House mouse",
-    "Mouse"
    ],
    [
     "Catamount",
@@ -6156,16 +6101,18 @@
  },
  {
   "id": "mountains",
-  "count": 194,
-  "common": 137,
+  "count": 235,
+  "common": 164,
   "counts": {
-   "wikidata_raw": 195
+   "wikidata_raw": 239,
+   "affix aliases": 68
   },
   "drops": {
+   "dropped by overrides.yaml": 3,
    "duplicate name": 1
   },
   "coverage": {
-   "elevation_m": 0.9896907216494846
+   "elevation_m": 0.9914893617021276
   },
   "rejected": [],
   "collisions": [
@@ -6226,12 +6173,12 @@
  {
   "id": "mushrooms",
   "count": 52,
-  "common": 18,
+  "common": 19,
   "counts": {
    "wordnet_raw": 208,
    "wordnet_added": 208,
    "wordnet_popularity_p8814": 107,
-   "wordnet_popularity_label": 19
+   "wordnet_popularity_label": 20
   },
   "drops": {
    "wordnet lemma naming another concept": 3,
@@ -6317,11 +6264,6 @@
     "Harp",
     "Harmonica",
     "Harp"
-   ],
-   [
-    "Bass",
-    "Double bass",
-    "Bass guitar"
    ],
    [
     "Marimba",
@@ -6587,10 +6529,10 @@
  },
  {
   "id": "novelists",
-  "count": 195,
-  "common": 195,
+  "count": 197,
+  "common": 197,
   "counts": {
-   "wikidata_raw": 195
+   "wikidata_raw": 197
   },
   "drops": {},
   "coverage": {
@@ -6649,10 +6591,10 @@
    "wordnet_raw": 29,
    "wordnet_added": 29,
    "wordnet_popularity_p8814": 16,
-   "wordnet_popularity_label": 4
+   "wordnet_popularity_label": 5
   },
   "drops": {
-   "wordnet lemma naming another concept": 2,
+   "wordnet lemma naming another concept": 1,
    "wordnet below min_sitelinks": 10
   },
   "coverage": {},
@@ -6661,10 +6603,10 @@
  },
  {
   "id": "occupations",
-  "count": 84,
-  "common": 84,
+  "count": 297,
+  "common": 289,
   "counts": {
-   "wikidata_raw": 84
+   "wikidata_raw": 297
   },
   "drops": {},
   "coverage": {},
@@ -6674,6 +6616,106 @@
     "Author",
     "Writer",
     "Author"
+   ],
+   [
+    "Bard",
+    "Poet",
+    "Bard"
+   ],
+   [
+    "Director",
+    "Film director",
+    "Director"
+   ],
+   [
+    "Chef",
+    "Cook",
+    "Chef"
+   ],
+   [
+    "Writer",
+    "Screenwriter",
+    "Writer"
+   ],
+   [
+    "Scriptwriter",
+    "Screenwriter",
+    "Playwright"
+   ],
+   [
+    "Script writer",
+    "Screenwriter",
+    "Playwright"
+   ],
+   [
+    "Sadhu",
+    "Guru",
+    "Sādhu"
+   ],
+   [
+    "User",
+    "Consumer",
+    "User"
+   ],
+   [
+    "Polymath",
+    "Intellectual",
+    "Polymath"
+   ],
+   [
+    "Intelligentsia",
+    "Intellectual",
+    "Intelligentsia"
+   ],
+   [
+    "Lawyer",
+    "Jurist",
+    "Lawyer"
+   ],
+   [
+    "Chemist",
+    "Pharmacist",
+    "Chemist"
+   ],
+   [
+    "Witch",
+    "Magician",
+    "Witch"
+   ],
+   [
+    "Sorcerer",
+    "Magician",
+    "Witch"
+   ],
+   [
+    "Bishop",
+    "Metropolitan",
+    "Bishop"
+   ],
+   [
+    "Archbishop",
+    "Metropolitan",
+    "Archbishop"
+   ],
+   [
+    "Vet",
+    "Veteran",
+    "Veterinarian"
+   ],
+   [
+    "Vet.",
+    "Veteran",
+    "Veterinarian"
+   ],
+   [
+    "Pupil",
+    "Schoolchild",
+    "Student"
+   ],
+   [
+    "Sadhvi",
+    "Sādhu",
+    "Guru"
    ]
   ]
  },
@@ -6813,21 +6855,39 @@
  },
  {
   "id": "pasta-shapes",
-  "count": 47,
-  "common": 8,
+  "count": 88,
+  "common": 6,
   "counts": {
-   "wikidata_raw": 22,
+   "wikidata_raw": 85,
    "wordnet_raw": 26,
-   "wordnet_added": 25,
-   "wordnet_merged_p8814": 1,
-   "wordnet_merged": 1,
-   "wordnet_popularity_p8814": 21,
+   "wordnet_added": 11,
+   "wordnet_merged_p8814": 15,
+   "wordnet_merged": 15,
+   "wordnet_popularity_p8814": 7,
    "wordnet_popularity_label": 1
   },
-  "drops": {},
+  "drops": {
+   "dropped by overrides.yaml": 8
+  },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Cappelletti",
+    "Ravioli",
+    "Cappelletti"
+   ],
+   [
+    "Mostaccioli",
+    "Penne",
+    "Mostaccioli"
+   ],
+   [
+    "Trenette",
+    "Linguine",
+    "Trenette"
+   ]
+  ]
  },
  {
   "id": "pastries",
@@ -6838,7 +6898,7 @@
    "wordnet_raw": 47,
    "wordnet_added": 47,
    "wordnet_popularity_p8814": 35,
-   "wordnet_popularity_label": 4
+   "wordnet_popularity_label": 6
   },
   "drops": {
    "wordnet lemma naming another concept": 1,
@@ -7356,14 +7416,14 @@
    "wordnet_merged": 14,
    "wordnet_merged_label": 1,
    "wordnet_popularity_p8814": 169,
-   "wordnet_popularity_label": 38
+   "wordnet_popularity_label": 43
   },
   "drops": {
    "taxon rank class or above": 1,
    "wordnet lemma naming another concept": 21,
-   "wordnet below min_sitelinks": 182,
+   "wordnet below min_sitelinks": 181,
    "scientific name only": 16,
-   "duplicate name": 1
+   "duplicate name": 2
   },
   "coverage": {},
   "rejected": [],
@@ -7372,11 +7432,6 @@
     "Water fowl",
     "Duck",
     "Waterfowl"
-   ],
-   [
-    "Swallow",
-    "Barn Swallow",
-    "Martin"
    ],
    [
     "Crow",
@@ -7514,13 +7569,13 @@
  {
   "id": "rocks",
   "count": 104,
-  "common": 34,
+  "common": 35,
   "counts": {
    "wikidata_raw": 44,
    "wordnet_raw": 77,
    "wordnet_added": 76,
    "wordnet_popularity_p8814": 49,
-   "wordnet_popularity_label": 14
+   "wordnet_popularity_label": 16
   },
   "drops": {
    "wordnet lemma naming another concept": 4,
@@ -7554,11 +7609,6 @@
   "coverage": {},
   "rejected": [],
   "collisions": [
-   [
-    "Mouse",
-    "House mouse",
-    "Mouse"
-   ],
    [
     "Squirrel",
     "Eurasian Red Squirrel",
@@ -7711,12 +7761,12 @@
  {
   "id": "rooms",
   "count": 103,
-  "common": 21,
+  "common": 23,
   "counts": {
    "wordnet_raw": 194,
    "wordnet_added": 174,
    "wordnet_popularity_p8814": 93,
-   "wordnet_popularity_label": 31
+   "wordnet_popularity_label": 36
   },
   "drops": {
    "wordnet lemma naming another concept": 57,
@@ -7777,7 +7827,7 @@
  {
   "id": "sandwiches",
   "count": 47,
-  "common": 4,
+  "common": 3,
   "counts": {
    "wikidata_raw": 31,
    "wordnet_raw": 17,
@@ -7785,7 +7835,7 @@
    "wordnet_merged_label": 1,
    "wordnet_merged": 1,
    "wordnet_popularity_p8814": 11,
-   "wordnet_popularity_label": 4
+   "wordnet_popularity_label": 3
   },
   "drops": {
    "wordnet lemma naming another concept": 8
@@ -7797,7 +7847,7 @@
  {
   "id": "sauces",
   "count": 105,
-  "common": 31,
+  "common": 32,
   "counts": {
    "wikidata_raw": 29,
    "wordnet_raw": 133,
@@ -7806,7 +7856,7 @@
    "wordnet_merged": 8,
    "wordnet_merged_p8814": 5,
    "wordnet_popularity_p8814": 72,
-   "wordnet_popularity_label": 12
+   "wordnet_popularity_label": 15
   },
   "drops": {
    "wordnet lemma naming another concept": 6,
@@ -7830,7 +7880,7 @@
  {
   "id": "sausages",
   "count": 55,
-  "common": 5,
+  "common": 6,
   "counts": {
    "wikidata_raw": 40,
    "wordnet_raw": 18,
@@ -7839,7 +7889,7 @@
    "wordnet_merged": 3,
    "wordnet_merged_label": 1,
    "wordnet_popularity_p8814": 11,
-   "wordnet_popularity_label": 2
+   "wordnet_popularity_label": 3
   },
   "drops": {
    "wordnet lemma naming another concept": 3
@@ -7887,27 +7937,21 @@
  },
  {
   "id": "sea-creatures",
-  "count": 69,
-  "common": 38,
+  "count": 70,
+  "common": 41,
   "counts": {
    "wordnet_raw": 187,
-   "wordnet_added": 183,
-   "wordnet_popularity_p8814": 96,
-   "wordnet_popularity_label": 19
+   "wordnet_added": 184,
+   "wordnet_popularity_p8814": 99,
+   "wordnet_popularity_label": 22
   },
   "drops": {
-   "wordnet lemma naming another concept": 21,
+   "wordnet lemma naming another concept": 15,
    "wordnet below min_sitelinks": 114
   },
   "coverage": {},
   "rejected": [],
-  "collisions": [
-   [
-    "Water flea",
-    "Cyclops",
-    "Daphnia"
-   ]
-  ]
+  "collisions": []
  },
  {
   "id": "seas",
@@ -8040,18 +8084,16 @@
  },
  {
   "id": "shapes",
-  "count": 110,
-  "common": 50,
+  "count": 86,
+  "common": 47,
   "counts": {
-   "wordnet_raw": 184,
-   "wordnet_added": 167,
-   "wordnet_popularity_p8814": 62,
-   "wordnet_popularity_label": 71
+   "wordnet_raw": 86,
+   "wordnet_added": 86,
+   "wordnet_popularity_p8814": 47,
+   "wordnet_popularity_label": 37
   },
   "drops": {
-   "wordnet lemma naming another concept": 67,
-   "wordnet below min_sitelinks": 56,
-   "duplicate name": 1
+   "wordnet lemma naming another concept": 5
   },
   "coverage": {},
   "rejected": [],
@@ -8073,7 +8115,7 @@
    "wordnet_popularity_label": 1
   },
   "drops": {
-   "wordnet lemma naming another concept": 5,
+   "wordnet lemma naming another concept": 4,
    "wordnet below min_sitelinks": 9,
    "scientific name only": 47,
    "duplicate name": 1
@@ -8122,16 +8164,6 @@
     "Oceanic whitetip shark"
    ],
    [
-    "Mako",
-    "Mako shark",
-    "Shortfin mako shark"
-   ],
-   [
-    "Dogfish",
-    "Dogfish shark",
-    "Gato"
-   ],
-   [
     "Dogfish",
     "Nursehound",
     "Gato"
@@ -8146,7 +8178,7 @@
    "wordnet_raw": 50,
    "wordnet_added": 49,
    "wordnet_popularity_p8814": 27,
-   "wordnet_popularity_label": 7
+   "wordnet_popularity_label": 8
   },
   "drops": {
    "wordnet lemma naming another concept": 9,
@@ -8158,124 +8190,25 @@
  },
  {
   "id": "simpsons-characters",
-  "count": 87,
+  "count": 89,
   "common": 5,
   "counts": {
-   "wikidata_raw": 87
+   "wikidata_raw": 89,
+   "given-name aliases": 63
   },
   "drops": {},
   "coverage": {},
   "rejected": [],
   "collisions": [
    [
-    "Simpson",
-    "Bart Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Simpson",
-    "Marge Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Simpson",
-    "Lisa Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Simpson",
-    "Maggie Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Simpson",
-    "Grampa Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Wiggum",
-    "Ralph Wiggum",
-    "Chief Wiggum"
-   ],
-   [
-    "Simpson",
-    "Mona Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Flanders",
-    "Maude Flanders",
-    "Ned Flanders"
-   ],
-   [
-    "Houten",
-    "Kirk Van Houten",
-    "Milhouse Van Houten"
-   ],
-   [
     "Van Houten",
     "Kirk Van Houten",
-    "Milhouse Van Houten"
-   ],
-   [
-    "Bouvier",
-    "Selma Bouvier",
-    "Jacqueline Bouvier"
-   ],
-   [
-    "Bouvier",
-    "Patty Bouvier",
-    "Jacqueline Bouvier"
-   ],
-   [
-    "Lovejoy",
-    "Helen Lovejoy",
-    "Reverend Lovejoy"
-   ],
-   [
-    "Houten",
-    "Luann Van Houten",
     "Milhouse Van Houten"
    ],
    [
     "Van Houten",
     "Luann Van Houten",
     "Milhouse Van Houten"
-   ],
-   [
-    "Spuckler",
-    "Brandine Spuckler",
-    "Cletus Spuckler"
-   ],
-   [
-    "Bouvier",
-    "Clancy Bouvier",
-    "Jacqueline Bouvier"
-   ],
-   [
-    "Simpson",
-    "Hugo Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Bouvier",
-    "Ling Bouvier",
-    "Jacqueline Bouvier"
-   ],
-   [
-    "Simpson",
-    "Abbie Simpson",
-    "Homer Simpson"
-   ],
-   [
-    "Lovejoy",
-    "Jessica Lovejoy",
-    "Reverend Lovejoy"
-   ],
-   [
-    "Nahasapeemapetilon",
-    "Manjula Nahasapeemapetilon",
-    "Apu Nahasapeemapetilon"
    ]
   ]
  },
@@ -8405,14 +8338,16 @@
  },
  {
   "id": "soft-drinks",
-  "count": 48,
-  "common": 0,
+  "count": 147,
+  "common": 14,
   "counts": {
-   "wikidata_raw": 48
+   "wikidata_raw": 153
   },
-  "drops": {},
+  "drops": {
+   "dropped by overrides.yaml": 6
+  },
   "coverage": {
-   "year": 0.5
+   "year": 0.7210884353741497
   },
   "rejected": [],
   "collisions": []
@@ -8436,17 +8371,17 @@
  },
  {
   "id": "soups",
-  "count": 71,
+  "count": 72,
   "common": 6,
   "counts": {
    "wikidata_raw": 40,
    "wordnet_raw": 41,
-   "wordnet_added": 40,
-   "wordnet_popularity_p8814": 31,
-   "wordnet_popularity_label": 2
+   "wordnet_added": 41,
+   "wordnet_popularity_p8814": 32,
+   "wordnet_popularity_label": 4
   },
   "drops": {
-   "wordnet lemma naming another concept": 2,
+   "wordnet lemma naming another concept": 1,
    "wordnet below min_sitelinks": 8,
    "duplicate name": 1
   },
@@ -8499,19 +8434,28 @@
  },
  {
   "id": "spices",
-  "count": 46,
-  "common": 7,
+  "count": 99,
+  "common": 24,
   "counts": {
-   "wikidata_raw": 40,
-   "wordnet_raw": 10,
-   "wordnet_added": 8,
-   "wordnet_merged_p8814": 1,
-   "wordnet_merged": 1,
-   "wordnet_popularity_p8814": 6
+   "wikidata_raw": 87,
+   "wordnet_raw": 11,
+   "wordnet_merged_label": 2,
+   "wordnet_merged": 6,
+   "wordnet_added": 4,
+   "wordnet_merged_p8814": 4,
+   "candidates": 40,
+   "candidates_present": 24,
+   "candidate_raw": 4,
+   "candidates_verified_wikidata": 4,
+   "candidates_verified_wordnet": 12,
+   "wordnet_popularity_p8814": 12,
+   "wordnet_popularity_label": 1
   },
   "drops": {
    "wordnet lemma naming another concept": 1,
-   "wordnet below min_sitelinks": 2
+   "wordnet below min_sitelinks": 1,
+   "dropped by overrides.yaml": 5,
+   "duplicate name": 2
   },
   "coverage": {},
   "rejected": [],
@@ -8565,7 +8509,7 @@
    "wordnet_added": 125,
    "wordnet_merged_label": 3,
    "wordnet_popularity_p8814": 56,
-   "wordnet_popularity_label": 35
+   "wordnet_popularity_label": 36
   },
   "drops": {
    "wordnet lemma naming another concept": 20,
@@ -8606,11 +8550,6 @@
     "Association football"
    ],
    [
-    "Football",
-    "Australian rules football",
-    "Football"
-   ],
-   [
     "Bowling",
     "Ten-pin bowling",
     "Bowling"
@@ -8629,20 +8568,29 @@
  },
  {
   "id": "sports-equipment",
-  "count": 59,
-  "common": 4,
+  "count": 91,
+  "common": 42,
   "counts": {
-   "wordnet_raw": 99,
-   "wordnet_added": 90,
-   "wordnet_popularity_p8814": 44,
-   "wordnet_popularity_label": 18
+   "wordnet_raw": 105,
+   "wordnet_added": 96,
+   "candidates": 55,
+   "candidates_present": 10,
+   "candidates_verified_wordnet": 41,
+   "wordnet_popularity_p8814": 79,
+   "wordnet_popularity_label": 28
   },
   "drops": {
-   "wordnet lemma naming another concept": 36,
-   "wordnet below min_sitelinks": 31
+   "wordnet lemma naming another concept": 37,
+   "wordnet below min_sitelinks": 31,
+   "dropped by overrides.yaml": 10
   },
   "coverage": {},
-  "rejected": [],
+  "rejected": [
+   "kettlebell",
+   "mouthguard",
+   "wetsuit",
+   "shot put"
+  ],
   "collisions": []
  },
  {
@@ -8678,7 +8626,9 @@
   "count": 95,
   "common": 13,
   "counts": {
-   "wikidata_raw": 95
+   "wikidata_raw": 95,
+   "family-name aliases": 1,
+   "given-name aliases": 58
   },
   "drops": {},
   "coverage": {},
@@ -8690,34 +8640,9 @@
     "Anakin Skywalker"
    ],
    [
-    "Fett",
-    "Jango Fett",
-    "Boba Fett"
-   ],
-   [
-    "Skywalker",
-    "Anakin Skywalker",
-    "Luke Skywalker"
-   ],
-   [
     "Darth Vader",
     "Anakin Skywalker",
     "Darth Vader"
-   ],
-   [
-    "Skywalker",
-    "Shmi Skywalker",
-    "Luke Skywalker"
-   ],
-   [
-    "Lars",
-    "Beru Lars",
-    "Owen Lars"
-   ],
-   [
-    "Lars",
-    "Cliegg Lars",
-    "Owen Lars"
    ]
   ]
  },
@@ -8749,12 +8674,15 @@
  },
  {
   "id": "superheroes",
-  "count": 208,
-  "common": 11,
+  "count": 237,
+  "common": 17,
   "counts": {
-   "wikidata_raw": 211
+   "wikidata_raw": 247,
+   "family-name aliases": 4,
+   "given-name aliases": 76
   },
   "drops": {
+   "dropped by overrides.yaml": 7,
    "duplicate name": 3
   },
   "coverage": {},
@@ -8776,6 +8704,11 @@
     "Tony Stark"
    ],
    [
+    "Stephen Strange",
+    "Doctor Strange",
+    "Stephen Strange"
+   ],
+   [
     "Natasha Romanoff",
     "Black Widow",
     "Natasha Romanoff"
@@ -8784,6 +8717,11 @@
     "Kara Zor-El",
     "Supergirl",
     "Kara Zor-El"
+   ],
+   [
+    "Iron Man",
+    "War Machine",
+    "Iron Man"
    ],
    [
     "Cat",
@@ -8796,14 +8734,39 @@
     "Spider-Man"
    ],
    [
-    "Gordon",
-    "Barbara Gordon",
-    "Flash Gordon"
+    "Captain Marvel",
+    "Carol Danvers",
+    "Captain Marvel"
+   ],
+   [
+    "Wasp",
+    "Henry Pym",
+    "Wasp"
+   ],
+   [
+    "Ant-Man",
+    "Henry Pym",
+    "Ant-Man"
+   ],
+   [
+    "Captain America",
+    "Bucky Barnes",
+    "Captain America"
    ],
    [
     "Batgirl",
     "Barbara Gordon",
     "Batgirl"
+   ],
+   [
+    "Captain America",
+    "Falcon",
+    "Captain America"
+   ],
+   [
+    "Ant-Man",
+    "Scott Lang",
+    "Ant-Man"
    ],
    [
     "Spectre",
@@ -8814,11 +8777,6 @@
     "Hawkwoman",
     "Hawkgirl",
     "Hawkwoman"
-   ],
-   [
-    "Robin",
-    "Tim Drake",
-    "Robin"
    ],
    [
     "Batman",
@@ -8861,16 +8819,6 @@
     "Jaime Reyes"
    ],
    [
-    "Robin",
-    "Jason Todd",
-    "Robin"
-   ],
-   [
-    "Robin",
-    "Damian Wayne",
-    "Robin"
-   ],
-   [
     "Batman",
     "Damian Wayne",
     "Batman"
@@ -8883,12 +8831,12 @@
    [
     "Captain America",
     "U.S. Agent",
-    "Bucky Barnes"
+    "Captain America"
    ],
    [
-    "Flash",
-    "Wally West",
-    "Barry Allen"
+    "Doctor Strange",
+    "Stephen Strange",
+    "Doctor Strange"
    ],
    [
     "Kid Flash",
@@ -8899,6 +8847,16 @@
     "The Flash",
     "Wally West",
     "Barry Allen"
+   ],
+   [
+    "Captain Marvel",
+    "Monica Rambeau",
+    "Captain Marvel"
+   ],
+   [
+    "Huntress",
+    "Mockingbird",
+    "Huntress"
    ],
    [
     "Supergirl",
@@ -8926,24 +8884,9 @@
     "Spider-Woman"
    ],
    [
-    "Robin",
-    "Stephanie Brown",
-    "Robin"
-   ],
-   [
     "Batgirl",
     "Stephanie Brown",
     "Batgirl"
-   ],
-   [
-    "Allen",
-    "Bart Allen",
-    "Barry Allen"
-   ],
-   [
-    "Flash",
-    "Bart Allen",
-    "Barry Allen"
    ],
    [
     "Kid Flash",
@@ -8981,19 +8924,9 @@
     "Batgirl"
    ],
    [
-    "Ross",
-    "Betty Ross",
-    "Thunderbolt Ross"
-   ],
-   [
     "Superwoman",
     "Lana Lang",
     "Superwoman"
-   ],
-   [
-    "Flash",
-    "Jay Garrick",
-    "Barry Allen"
    ],
    [
     "The Flash",
@@ -9009,6 +8942,11 @@
     "Batgirl",
     "Huntress",
     "Batgirl"
+   ],
+   [
+    "Captain Marvel",
+    "Mar-Vell",
+    "Captain Marvel"
    ],
    [
     "Phoenix",
@@ -9046,11 +8984,6 @@
     "Captain Marvel"
    ],
    [
-    "Wayne",
-    "Thomas Wayne",
-    "Damian Wayne"
-   ],
-   [
     "Superboy",
     "Conner Kent",
     "Superboy"
@@ -9059,11 +8992,6 @@
     "Superman",
     "Conner Kent",
     "Superman"
-   ],
-   [
-    "Speedy",
-    "Roy Harper",
-    "Speedy"
    ],
    [
     "Roy Harper",
@@ -9096,19 +9024,9 @@
     "Wally West"
    ],
    [
-    "Lang",
-    "Cassandra Lang",
-    "Lana Lang"
-   ],
-   [
     "Green Lantern",
     "Jessica Cruz",
     "Hal Jordan"
-   ],
-   [
-    "Flash",
-    "Jesse Chambers",
-    "Barry Allen"
    ],
    [
     "The Flash",
@@ -9131,11 +9049,6 @@
     "Blue Beetle"
    ],
    [
-    "Wayne",
-    "Bruce Wayne",
-    "Damian Wayne"
-   ],
-   [
     "Batman",
     "Bruce Wayne",
     "Batman"
@@ -9154,16 +9067,6 @@
     "Shayera Hol",
     "Hawkwoman",
     "Hawkgirl"
-   ],
-   [
-    "Banshee",
-    "Siryn",
-    "Banshee"
-   ],
-   [
-    "Question",
-    "Renee Montoya",
-    "Question"
    ],
    [
     "Kal-El",
@@ -9190,13 +9093,13 @@
  {
   "id": "swords-and-blades",
   "count": 84,
-  "common": 7,
+  "common": 8,
   "counts": {
    "wikidata_raw": 66,
    "wordnet_raw": 25,
    "wordnet_added": 24,
    "wordnet_popularity_p8814": 15,
-   "wordnet_popularity_label": 5
+   "wordnet_popularity_label": 7
   },
   "drops": {
    "wordnet lemma naming another concept": 4,
@@ -9304,17 +9207,20 @@
  },
  {
   "id": "tools",
-  "count": 70,
-  "common": 15,
+  "count": 172,
+  "common": 50,
   "counts": {
-   "wordnet_raw": 156,
-   "wordnet_added": 148,
-   "wordnet_popularity_p8814": 46,
-   "wordnet_popularity_label": 38
+   "wikidata_raw": 1,
+   "wordnet_raw": 355,
+   "wordnet_added": 355,
+   "wordnet_popularity_p8814": 117,
+   "wordnet_popularity_label": 85
   },
   "drops": {
-   "wordnet lemma naming another concept": 16,
-   "wordnet below min_sitelinks": 78
+   "wordnet lemma naming another concept": 18,
+   "wordnet below min_sitelinks": 175,
+   "dropped by overrides.yaml": 8,
+   "duplicate name": 1
   },
   "coverage": {},
   "rejected": [],
@@ -9323,12 +9229,12 @@
  {
   "id": "toys",
   "count": 38,
-  "common": 10,
+  "common": 11,
   "counts": {
    "wordnet_raw": 50,
    "wordnet_added": 45,
    "wordnet_popularity_p8814": 35,
-   "wordnet_popularity_label": 5
+   "wordnet_popularity_label": 6
   },
   "drops": {
    "wordnet lemma naming another concept": 12,
@@ -9340,18 +9246,19 @@
  },
  {
   "id": "trees",
-  "count": 360,
-  "common": 189,
+  "count": 386,
+  "common": 237,
   "counts": {
-   "wordnet_raw": 999,
-   "wordnet_added": 998,
-   "wordnet_popularity_p8814": 628,
-   "wordnet_popularity_label": 96
+   "wordnet_raw": 1002,
+   "wordnet_added": 1001,
+   "wordnet_popularity_p8814": 631,
+   "wordnet_popularity_label": 114
   },
   "drops": {
-   "wordnet lemma naming another concept": 19,
-   "wordnet below min_sitelinks": 624,
-   "duplicate name": 14
+   "wordnet lemma naming another concept": 18,
+   "wordnet below min_sitelinks": 591,
+   "dropped by overrides.yaml": 9,
+   "duplicate name": 15
   },
   "coverage": {},
   "rejected": [],
@@ -9382,16 +9289,6 @@
     "Wine palm"
    ],
    [
-    "Spruce pine",
-    "Shore pine",
-    "Spruce pine"
-   ],
-   [
-    "Mock orange",
-    "Osage orange",
-    "Cherry laurel"
-   ],
-   [
     "Lime",
     "Linden",
     "Lime"
@@ -9400,6 +9297,21 @@
     "Lime tree",
     "Linden",
     "Lime"
+   ],
+   [
+    "Redwood",
+    "Sequoia",
+    "Redwood"
+   ],
+   [
+    "Spruce pine",
+    "Shore pine",
+    "Spruce pine"
+   ],
+   [
+    "Mock orange",
+    "Osage orange",
+    "Cherry laurel"
    ],
    [
     "Spruce pine",
@@ -9567,21 +9479,6 @@
     "Ruble"
    ],
    [
-    "Dollar",
-    "Australian dollar",
-    "United States dollar"
-   ],
-   [
-    "Dollar",
-    "New Zealand dollar",
-    "United States dollar"
-   ],
-   [
-    "Dollar",
-    "Singapore dollar",
-    "United States dollar"
-   ],
-   [
     "Dinar",
     "Serbian dinar",
     "Dinar"
@@ -9592,24 +9489,9 @@
     "Dinar"
    ],
    [
-    "Rupee",
-    "Nepalese rupee",
-    "Indian rupee"
-   ],
-   [
-    "Dollar",
-    "Hong Kong dollar",
-    "United States dollar"
-   ],
-   [
     "Dirham",
     "United Arab Emirates dirham",
     "Dirham"
-   ],
-   [
-    "Dinar",
-    "Algerian dinar",
-    "Dinar"
    ],
    [
     "Denar",
@@ -9630,21 +9512,6 @@
     "Soʻm",
     "Uzbek som",
     "Kyrgyz som"
-   ],
-   [
-    "Dinar",
-    "Jordanian dinar",
-    "Dinar"
-   ],
-   [
-    "Franc",
-    "French franc",
-    "Swiss franc"
-   ],
-   [
-    "Peso",
-    "Colombian peso",
-    "Peso"
    ]
   ]
  },
@@ -9777,19 +9644,24 @@
  },
  {
   "id": "us-cities",
-  "count": 188,
-  "common": 188,
+  "count": 254,
+  "common": 254,
   "counts": {
-   "wikidata_raw": 196
+   "wikidata_raw": 265
   },
   "drops": {
-   "duplicate name": 8
+   "duplicate name": 11
   },
   "coverage": {
    "population": 1.0
   },
   "rejected": [],
   "collisions": [
+   [
+    "Cradle of Liberty",
+    "Philadelphia",
+    "Boston"
+   ],
    [
     "River City",
     "San Antonio",
@@ -9804,6 +9676,16 @@
     "Cowtown",
     "Fort Worth",
     "Columbus"
+   ],
+   [
+    "The Magic City",
+    "Birmingham",
+    "Miami"
+   ],
+   [
+    "Queen City",
+    "Burlington",
+    "Buffalo"
    ],
    [
     "Gem City",
@@ -9986,15 +9868,15 @@
  {
   "id": "vegetables",
   "count": 117,
-  "common": 75,
+  "common": 76,
   "counts": {
    "wordnet_raw": 178,
    "wordnet_added": 178,
    "wordnet_popularity_p8814": 112,
-   "wordnet_popularity_label": 17
+   "wordnet_popularity_label": 21
   },
   "drops": {
-   "wordnet lemma naming another concept": 11,
+   "wordnet lemma naming another concept": 8,
    "wordnet below min_sitelinks": 60,
    "duplicate name": 1
   },
@@ -10004,18 +9886,19 @@
  },
  {
   "id": "vehicles",
-  "count": 242,
-  "common": 118,
+  "count": 253,
+  "common": 144,
   "counts": {
-   "wordnet_raw": 487,
-   "wordnet_added": 469,
-   "wordnet_popularity_p8814": 325,
-   "wordnet_popularity_label": 67
+   "wordnet_raw": 499,
+   "wordnet_added": 499,
+   "wordnet_popularity_p8814": 345,
+   "wordnet_popularity_label": 73
   },
   "drops": {
-   "wordnet lemma naming another concept": 93,
-   "wordnet below min_sitelinks": 218,
-   "duplicate name": 9
+   "wordnet lemma naming another concept": 64,
+   "wordnet below min_sitelinks": 222,
+   "dropped by overrides.yaml": 11,
+   "duplicate name": 13
   },
   "coverage": {},
   "rejected": [],
@@ -10027,8 +9910,8 @@
    ],
    [
     "Waggon",
-    "Wagon",
-    "Beach wagon"
+    "Beach wagon",
+    "Wagon"
    ],
    [
     "Hydroplane",
@@ -10243,12 +10126,12 @@
  {
   "id": "weapons",
   "count": 96,
-  "common": 50,
+  "common": 52,
   "counts": {
    "wordnet_raw": 193,
    "wordnet_added": 187,
    "wordnet_popularity_p8814": 84,
-   "wordnet_popularity_label": 40
+   "wordnet_popularity_label": 44
   },
   "drops": {
    "wordnet lemma naming another concept": 27,
@@ -10266,22 +10149,29 @@
  },
  {
   "id": "weather",
-  "count": 94,
-  "common": 51,
+  "count": 95,
+  "common": 68,
   "counts": {
-   "wordnet_raw": 173,
-   "wordnet_added": 171,
-   "wordnet_popularity_p8814": 58,
-   "wordnet_popularity_label": 69
+   "wordnet_raw": 162,
+   "wordnet_added": 160,
+   "wordnet_popularity_p8814": 60,
+   "wordnet_popularity_label": 65
   },
   "drops": {
-   "wordnet lemma naming another concept": 30,
-   "wordnet below min_sitelinks": 75,
-   "duplicate name": 2
+   "wordnet lemma naming another concept": 28,
+   "wordnet below min_sitelinks": 55,
+   "dropped by overrides.yaml": 6,
+   "duplicate name": 4
   },
   "coverage": {},
   "rejected": [],
-  "collisions": []
+  "collisions": [
+   [
+    "Deluge",
+    "Downpour",
+    "Flood"
+   ]
+  ]
  },
  {
   "id": "websites",
@@ -10516,11 +10406,6 @@
     "Phoenician alphabet",
     "Paleo-Hebrew alphabet",
     "Phoenician script"
-   ],
-   [
-    "Cyrillic",
-    "Early Cyrillic alphabet",
-    "Cyrillic script"
    ]
   ]
  }

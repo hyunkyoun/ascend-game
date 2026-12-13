@@ -5,9 +5,16 @@
 #   wikidata:               membership pattern binding ?item (see sources/wikidata.py)
 #     class: Qxx            ?item <path> wd:Qxx   (path defaults to wdt:P31/wdt:P279*)
 #     path: wdt:P31         override the class path
+#     kinds: instances|subclasses|both   what counts as a member of `class`: instances (default,
+#                           P31/P279*), subclasses (P279+: soft drink -> Coca-Cola, cola), or both;
+#                           subclass collections are capped at 300 items unless `max_items` is set
 #     taxon: Qxx            descendants in the parent-taxon tree (wdt:P171+)
 #     where: |              raw SPARQL pattern binding ?item
 #     extra: |              extra constraints appended to the pattern
+#     include: [Qxx, ..]    hand-listed members Wikidata files under another class (troll is
+#                           "mythical people"); unioned in, then filtered like every other item
+#     add_items: [Qxx, ..]  curated staples fetched as they are: no class test, no sitelinks floor
+#                           (Unguja 48 under the islands floor of 60); may be the only source
 #     exclude: [Qxx, ..]    drop these items
 #     exclude_class: [Qxx]  drop instances/subclasses of these classes
 #     min_sitelinks: N      drop items with fewer Wikipedia/Wikimedia sitelinks (default below)
@@ -17,6 +24,9 @@
 #     exclude: [..]         subtrees to skip
 #     min_sitelinks: N      drop WordNet-only items whose Wikidata item (P8814, else same label) has fewer sitelinks
 #     add_synsets: [..]     extra synsets (no hyponyms) that belong here but sit elsewhere in WordNet
+#     instances: false      leave out named individuals (instance hyponyms such as "USS Cole")
+#     keep_first_lemma: true  keep each synset's headword even if its everyday sense is elsewhere
+#                           (in a bones list "radius" is the bone)
 #   fields: {name: [props]} year: earliest year of the first date property present;
 #                           *_m / *_km / *_km2: quantities converted to metres / km / km2;
 #                           anything else: largest numeric value (population, atomic_number)
@@ -24,11 +34,30 @@
 #                           (except myth categories) so Newer reads "born later"
 #   office: [Qxx]           office holders: year = earliest term start (P39 = office, P580 qualifier);
 #                           tagged `office-holders` so Newer reads "took office later"
-#   prehistory: true        keep years before -3500 (otherwise such items are dropped, as are future years)
+#   fictional: true         fictional characters: a given-name alias ("Homer") when unique in the
+#                           category; family names shared by several characters ("Simpson") are dropped
+#                           unless one bearer has twice the sitelinks of the rest ("Flanders" -> Ned), and
+#                           one-word aliases that are ordinary words ("West", "Crazy") are dropped
+#   prehistory: true        keep years before -3500 (otherwise the year is removed; future years drop the item)
 #   plurals: auto|always|never   auto = pluralize common-noun (lowercase) labels only
 #   keep_taxon_names: true  keep items whose label is the scientific name (dinosaur genera)
 #   require: [field]        drop items missing these fields
 #   min_items: N            keep the category with fewer than the default 40 items (closed sets)
+#   affix_aliases: {prefixes: ["Mount "], suffixes: [" cheese"], synsets: [..]}   alias without a
+#                           generic affix ("Mount Fuji" -> "Fuji"); the usual alias filters and
+#                           collisions apply, and the short form must not be an ordinary word
+#                           ("Blue cheese" -> "Blue" is refused) unless WordNet files that word
+#                           under `synsets` or the category's wordnet synset; `min_words: 2`
+#                           keeps only multiword short forms
+#   candidate_lexnames: [noun.plant]   a data/candidates/<id>.txt entry also verifies if one of its
+#                           first two concrete WordNet senses has one of these lexnames
+#   max_items: N            keep at most N items (most sitelinks first)
+#   everyday_words: true    WordNet members that are everyday words (lowercase headword in its
+#                           first sense, seen in SemCor or in >= 3 compounds: herring, tulip,
+#                           chisel) count as well known, so min_sitelinks can't drop them. Opt-in:
+#                           in broad trees (container, fabric, herb) it admits wagons and sails
+#   retired: "reason"       built and uploaded for the record but always inactive: the category
+#                           can't be made clean (the reason is listed in report.md)
 #
 # Optional verified candidate lists live in data/candidates/<id>.txt.
 
@@ -170,7 +199,7 @@ categories:
     name: US cities
     tags: [geography, cities, usa]
     wikidata:
-      class: Q515
+      class: Q1093829  # "city in the United States" (LA is a charter city of California, P279 of it)
       extra: "?item wdt:P17 wd:Q30 ."
       min_sitelinks: 70
     fields:
@@ -321,10 +350,13 @@ categories:
     tags: [geography, nature, mountains]
     wikidata:
       class: Q8502
-      path: wdt:P31
+      # volcanoes and massifs (Kilimanjaro) are subclasses of mountain
+      # Annapurna: Wikidata types the massif as a mountain range
+      include: [Q159621]
       min_sitelinks: 40
     fields:
       elevation_m: [P2044]
+    affix_aliases: {prefixes: ["Mount ", "Mt. ", "Mt "], synsets: [mountain.n.01, mountain_peak.n.01, volcano.n.02]}
 
   - id: mountain-ranges
     name: Mountain ranges
@@ -349,9 +381,16 @@ categories:
     name: Islands
     tags: [geography, nature, islands]
     wikidata:
-      class: Q23442
-      path: wdt:P31
+      # Islands, plus the places Wikidata files as a country or region with no busy "island" item
+      # of their own: one-island countries (Madagascar, Iceland, Cuba, Jamaica, Cyprus, Sri Lanka,
+      # Barbados, Nauru, Saint Lucia, Dominica), Greenland, and Sicily, Sardinia, Corsica,
+      # Tasmania. Not the "island country" class: it holds the UK, Japan, Indonesia, Fiji and
+      # other states made of many islands, which are not islands.
+      where: "{ ?item wdt:P31/wdt:P279* wd:Q23442 . FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q112099 . } } UNION { VALUES ?item { wd:Q1019 wd:Q189 wd:Q241 wd:Q766 wd:Q229 wd:Q854 wd:Q244 wd:Q697 wd:Q760 wd:Q784 wd:Q223 wd:Q1460 wd:Q1462 wd:Q14112 wd:Q34366 wd:Q9676 wd:Q785 wd:Q1183 wd:Q1027 wd:Q334 wd:Q23635 wd:Q183113 wd:Q11299 } }"
+      exclude_class: [Q5107]  # continents
       min_sitelinks: 60
+      # Aruba, Curaçao (filed as countries), Phuket island, Unguja (Zanzibar), Guernsey island
+      add_items: [Q21203, Q25279, Q1777775, Q7332301, Q3311985]
     fields:
       area_km2: [P2046]
 
@@ -674,20 +713,29 @@ categories:
 
   - id: bones
     name: Bones of the body
+    everyday_words: true
     tags: [science, body]
     wikidata:
       class: Q265868
       min_sitelinks: 20
     wordnet:
       synset: bone.n.01
+      # In a bones list "radius" is the bone (radius.n.04), not the circle's radius.
+      keep_first_lemma: true
+      add_synsets: [pelvis.n.01, spinal_column.n.01, wishbone.n.01]
       min_sitelinks: 5
 
   - id: body-parts
     name: Body parts
+    retired: "WordNet's body-part tree is mostly anatomy jargon and cell parts (organelles, tissue types, generic organ, tract and valve), includes profanity, and files everyday parts (hair, gums, navel, eyelash, palm, knuckle) under other senses; the item cap keeps jargon while staples are missing."
+    everyday_words: true
     tags: [body, words]
     wordnet:
-      synset: [external_body_part.n.01, organ.n.01, joint.n.01]
-      min_sitelinks: 10
+      # body_part.n.01 (mouth, brain, shoulder are not "external body parts"); skin is a body covering
+      synset: [body_part.n.01]
+      add_synsets: [skin.n.01]
+      min_sitelinks: 15
+    max_items: 250
 
   - id: units-of-measurement
     name: Units of measurement
@@ -698,10 +746,20 @@ categories:
 
   - id: shapes
     name: Shapes
+    everyday_words: true
     tags: [science, maths, words]
     wordnet:
       synset: [plane_figure.n.01, solid.n.03]
-      min_sitelinks: 10
+      keep_first_lemma: true  # pentagon, star and heart are the shapes here
+      instances: false
+      # Geometric figures only: solid.n.03 also files bumps and hollows (wart, keel, bowl, dome),
+      # rollers and rings, and plane_figure.n.01 tree diagrams and typography
+      exclude: [block.n.03, cast.n.03, concave_shape.n.01, convex_shape.n.01, tree.n.02, asterism.n.01,
+        box.n.05, equator.n.02, epicycle.n.01, circle_of_curvature.n.01, circlet.n.01, fairy_ring.n.01,
+        garden_roller.n.01, paint_roller.n.01, platen.n.03, roll.n.11, roller.n.04, rouleau.n.01,
+        rouleau.n.02, sprocket.n.01, trundle.n.02, bolt.n.05, delta.n.02, quadrate.n.01, quadrate.n.02]
+      add_synsets: [sphere.n.05, cone.n.02, crescent.n.01]
+      min_sitelinks: 0  # every member is a geometric figure; pentagon (4) and star (0) are obscure on Wikidata
 
   - id: branches-of-science
     name: Branches of science
@@ -713,9 +771,18 @@ categories:
 
   - id: weather
     name: Weather phenomena
+    everyday_words: true
     tags: [science, nature, words]
     wordnet:
       synset: atmospheric_phenomenon.n.01
+      # fog, mist and clouds are aerosols, thunder an event, a rainbow an "object", frost a substance
+      add_synsets: [cloud.n.01, fog.n.01, mist.n.01, thunder.n.02, rainbow.n.01, frost.n.01, sunlight.n.01,
+        drought.n.01, flood.n.01, humidity.n.01, smog.n.01, haze.n.01]
+      # not weather: sky and space sights, pressure systems' jargon ("Low", "High"), "Draft", contrails
+      exclude: [afterglow.n.01, midnight_sun.n.01, sunset.n.02, sunrise.n.02, greenhouse_effect.n.01,
+        inversion.n.01, meteor_shower.n.01, air_pocket.n.01, sweat.n.03, elves.n.01, sprites.n.01,
+        jet.n.04, air_mass.n.01, fug.n.01, stillness.n.02, draft.n.02, contrail.n.01, firestorm.n.01,
+        nebule.n.01]
       min_sitelinks: 10
 
   - id: mathematicians
@@ -850,14 +917,19 @@ categories:
 
   - id: fish
     name: Fish
+    everyday_words: true
     tags: [animals, nature, sea-life]
     wikidata:
       taxon: Q127282
-      min_sitelinks: 70
+      min_sitelinks: 45
+      add_items: [Q378846, Q1914539]  # koi, common snook
     wordnet:
       synset: [fish.n.01, food_fish.n.01]
+      add_synsets: [freshwater_bass.n.02, sea_bass.n.02, snapper.n.05, tilapia.n.01]
+      keep_first_lemma: true  # "bass", "sole", "pike" are the fish here
       min_sitelinks: 25
     plurals: always
+    max_items: 400
 
   - id: sharks
     name: Sharks
@@ -1028,6 +1100,7 @@ categories:
 
   - id: horse-breeds
     name: Horse breeds
+    everyday_words: true
     tags: [animals, horses]
     plurals: always
     wikidata:
@@ -1036,6 +1109,7 @@ categories:
     wordnet:
       synset: horse.n.01
       mode: aliases
+    affix_aliases: {suffixes: [" horse", " pony"]}
 
   - id: cattle-breeds
     name: Cattle breeds
@@ -1065,19 +1139,28 @@ categories:
   # ------------------------------------------------------------------ plants & fungi
   - id: trees
     name: Trees
+    everyday_words: true
     tags: [plants, nature]
     plurals: always
     wordnet:
       synset: tree.n.01
+      add_synsets: [redwood.n.01, sequoia.n.01, elder.n.02]
       min_sitelinks: 25
 
   - id: flowers
     name: Flowers
+    everyday_words: true
     tags: [plants, nature]
     plurals: always
     wordnet:
       synset: flower.n.01
+      add_synsets: [honeysuckle.n.01]
       min_sitelinks: 15
+    wikidata:
+      add_items: [Q109995]  # the snowdrop (Galanthus nivalis): WordNet 3.0 has no Galanthus
+    # WordNet files the rose as a shrub and the tulip as a bulbous plant: the curated list in
+    # data/candidates/flowers.txt adds them, verified as WordNet plant senses.
+    candidate_lexnames: [noun.plant]
 
   - id: herbs
     name: Herbs
@@ -1089,14 +1172,20 @@ categories:
 
   - id: spices
     name: Spices
+    everyday_words: true
     tags: [food, cooking]
     plurals: always
     wikidata:
       class: Q42527
-      min_sitelinks: 3
+      kinds: both
+      min_sitelinks: 10
     wordnet:
       synset: spice.n.02
       min_sitelinks: 3
+      add_synsets: [chinese_anise.n.02, galangal.n.01]
+    # Spices are often filed as their plant (Curcuma longa) or as condiments: the curated list
+    # data/candidates/spices.txt adds them, verified as WordNet food or plant senses.
+    candidate_lexnames: [noun.food, noun.plant]
 
   - id: cacti-and-succulents
     name: Cacti and succulents
@@ -1159,47 +1248,74 @@ categories:
 
   - id: cheeses
     name: Cheeses
+    everyday_words: true
     tags: [food, dairy]
     plurals: always
     wikidata:
-      class: Q10943
-      min_sitelinks: 10
+      # feta, provolone are subclasses of cheese; halloumi only of goat cheese (Q198815), which
+      # Wikidata doesn't file under cheese
+      # (spelled out: a VALUES list of classes under wdt:P279+ is too costly for QLever)
+      where: "{ ?item wdt:P279+ wd:Q10943 . } UNION { ?item wdt:P31/wdt:P279* wd:Q10943 . } UNION { ?item wdt:P279+ wd:Q198815 . }"
+      add_items: [Q7166384]  # pepper jack
+      min_sitelinks: 12  # Wensleydale cheese (13)
     wordnet:
       synset: cheese.n.01
+      add_synsets: [velveeta.n.01]
       min_sitelinks: 3
+    affix_aliases: {prefixes: ["Queso "], suffixes: [" cheese"]}
 
   - id: pasta-shapes
     name: Pasta shapes
+    everyday_words: true
     tags: [food, italian]
     plurals: never
     wikidata:
       class: Q178
-      min_sitelinks: 1
+      kinds: both  # fusilli, cannelloni are subclasses of pasta
+      # "stuffed pasta" holds the world's dumplings (jiaozi, pierogi, mandu, dim sum): keep only the
+      # Italian ones (ravioli, tortellini), by class or country of origin
+      extra: "FILTER NOT EXISTS { ?item wdt:P279+ wd:Q3897491 . FILTER NOT EXISTS { ?item wdt:P279* wd:Q83629834 } FILTER NOT EXISTS { ?item wdt:P495 wd:Q38 } }"
+      exclude_class: [Q339836, Q715525]  # dim sum, spring roll
+      min_sitelinks: 8
     wordnet:
       synset: pasta.n.02
       min_sitelinks: 0
 
   - id: breads
     name: Breads
+    everyday_words: true
     tags: [food, baking]
     plurals: always
     wikidata:
       class: Q7802
-      min_sitelinks: 8
+      kinds: both  # ciabatta, focaccia, tortilla are subclasses (kinds) of bread
+      # pancakes, doughnuts, cookies (Plätzchen, wafer cookie), buñuelos, fried rosettes, crullers, bread crumbs
+      exclude_class: [Q44541, Q192783, Q505115, Q1226651, Q8705390, Q2667251, Q2282540, Q658413]
+      min_sitelinks: 12
     wordnet:
       synset: bread.n.01
+      exclude: [meat_loaf.n.01, cracker.n.01]  # meat loaf is a loaf; crackers aren't bread
       min_sitelinks: 2
 
   - id: cakes
     name: Cakes
+    everyday_words: true
     tags: [food, baking, sweets]
     plurals: always
     wikidata:
       class: Q13276
-      min_sitelinks: 6
+      kinds: both  # carrot cake, Black Forest cake are subclasses of cake
+      exclude_class: [Q15149436, Q29994343, Q470519]  # rice cakes and mochi (tteok, nian gao)
+      min_sitelinks: 10
     wordnet:
       synset: cake.n.03
+      # cake.n.03 is "baked goods": cookies, waffles, pancakes and doughnuts sit under it
+      exclude: [cookie.n.01, waffle.n.01, pancake.n.01, friedcake.n.01, crumpet.n.01]
+      add_synsets: [brownie.n.03, victoria_sandwich.n.01, tiramisu.n.01]
       min_sitelinks: 1
+    # two-word short forms only ("Red velvet", "Angel food", "Black Forest"): a one-word one is
+    # usually a place or brand ("Kyiv", "Fanta", "Dundee"), not what players call the cake
+    affix_aliases: {suffixes: [" cake"], min_words: 2}
 
   - id: cookies-and-biscuits
     name: Cookies and biscuits
@@ -1225,11 +1341,15 @@ categories:
 
   - id: desserts
     name: Desserts
+    retired: "Wikidata and WordNet file the staple desserts elsewhere (cheesecake, pie and tart as cakes or pastries, fudge as candy, waffles, pancakes and crepes as breakfast foods), while the dessert classes mix in savoury puddings, porridges and aspics; a union wide enough to find the staples brings the savoury dishes back."
+    everyday_words: true
     tags: [food, sweets]
     plurals: always
     wikidata:
       class: Q182940
-      min_sitelinks: 12
+      kinds: both  # apple pie, baklava, doughnut are subclasses of dessert
+      exclude_class: [Q125996418, Q856330, Q7323073]  # savory pudding (white pudding, moin moin), crackers
+      min_sitelinks: 15
     wordnet:
       synset: dessert.n.01
       min_sitelinks: 3
@@ -1421,7 +1541,11 @@ categories:
     plurals: never
     wikidata:
       class: Q147538
-      min_sitelinks: 1
+      kinds: both  # brands (Coca-Cola, Sprite) and kinds (cola, ginger ale) are subclasses of soft drink
+      # fermented milk product (cheese, kefir, ayran) is filed under soft drink; alcoholic beverage, tea, coffee
+      exclude_class: [Q3506176, Q154, Q6097, Q8486]
+      add_items: [Q893, Q1448819]  # lemonade, ginger beer
+      min_sitelinks: 6  # leaves out hundreds of regional brands (Tango 7 and Lilt 6 stay; Tizer 3 goes)
     fields:
       year: [P571, P577]
 
@@ -1429,7 +1553,12 @@ categories:
     name: Fast food chains
     tags: [food, brands]
     wikidata:
-      class: Q18509232
+      # fast food chains, café and bakery chains (Starbucks, Greggs), and restaurant chains whose
+      # industry is fast food (Chipotle, Tim Hortons)
+      where: "{ ?item wdt:P31/wdt:P279* wd:Q18509232 } UNION { ?item wdt:P31/wdt:P279* wd:Q76212517 } UNION { ?item wdt:P31/wdt:P279* wd:Q63869263 } UNION { ?item wdt:P31/wdt:P279* wd:Q18534542 ; wdt:P452 wd:Q81799 }"
+      # Hardee's, Culver's, Jimmy John's, Firehouse Subs, Shake Shack: typed only as businesses or restaurants
+      include: [Q1585088, Q1143589, Q1689380, Q5451873, Q1058722]
+      add_items: [Q2109109, Q8067525]  # Pret a Manger, Zaxby's
       min_sitelinks: 6
     fields:
       year: [P571]
@@ -1437,40 +1566,60 @@ categories:
   # ------------------------------------------------------------------ everyday objects (WordNet)
   - id: furniture
     name: Furniture
+    everyday_words: true
     tags: [home, everyday, words]
     plurals: always
     wordnet:
       synset: furniture.n.01
+      keep_first_lemma: true  # "ottoman" is the footstool here, not the Turk
+      # WordNet files these as a mattress, a storage space and a support
+      add_synsets: [futon.n.01, cupboard.n.01, shelf.n.01]
       min_sitelinks: 5
+    wikidata:
+      add_items: [Q667999]  # nightstand (WordNet has only "night table")
 
   - id: clothing
     name: Clothing
+    everyday_words: true
     tags: [clothing, everyday, words]
     plurals: always
     wordnet:
-      synset: garment.n.01
+      # clothing.n.01, not garment.n.01: dresses and blouses are "woman's clothing", socks "hosiery"
+      synset: clothing.n.01
       min_sitelinks: 15
+      add_synsets: [short_pants.n.01]
+    max_items: 300
 
   - id: hats
-    name: Hats
+    name: Hats and headwear
+    everyday_words: true
     tags: [clothing, words]
     plurals: always
     wikidata:
-      class: Q80151
-      min_sitelinks: 1
+      class: Q14952
+      # beret, baseball cap, balaclava are subclasses of headgear; instances are particular objects
+      # (the Imperial Crown of Russia, the Helmet of Cotofenesti), so kinds only
+      kinds: subclasses
+      min_sitelinks: 12
     wordnet:
-      synset: hat.n.01
+      synset: [hat.n.01, headdress.n.01]
+      instances: false
+      add_synsets: [bill.n.09]  # the visor
       min_sitelinks: 0
 
   - id: footwear
     name: Shoes and footwear
+    everyday_words: true
     tags: [clothing, words]
     plurals: always
     wikidata:
       class: Q22676
-      min_sitelinks: 10
+      kinds: both  # sneakers, high heels, ballet flats are subclasses of shoe/footwear
+      min_sitelinks: 12
+      add_items: [Q1756271]  # hiking boot
     wordnet:
       synset: footwear.n.02
+      keep_first_lemma: true  # "oxford" is the shoe here
       min_sitelinks: 1
 
   - id: fabrics
@@ -1502,11 +1651,18 @@ categories:
 
   - id: kitchen-utensils
     name: Kitchen utensils
+    everyday_words: true
     tags: [home, cooking, words]
     plurals: always
     wordnet:
       synset: [kitchen_utensil.n.01, cutlery.n.02, cooking_utensil.n.01]
       min_sitelinks: 1
+      add_synsets: [peeler.n.03, masher.n.02]
+    # WordNet files knives under tools, ladles under containers, sieves under devices: the curated
+    # list data/candidates/kitchen-utensils.txt adds them, verified as WordNet artifacts.
+    wikidata:
+      add_items: [Q2426230, Q1546715]  # measuring spoon, pizza cutter: not in WordNet
+    candidate_lexnames: [noun.artifact]
 
   - id: home-appliances
     name: Home appliances
@@ -1518,11 +1674,20 @@ categories:
 
   - id: tools
     name: Tools
+    everyday_words: true
     tags: [everyday, words]
     plurals: always
     wordnet:
-      synset: hand_tool.n.01
+      # tool.n.01 (drills, axes, chisels and rakes are tools but not "hand tools")
+      synset: tool.n.01
+      keep_first_lemma: true  # file, mallet, level are the tools here
+      instances: false
+      add_synsets: [crowbar.n.01, vise.n.01, level.n.05, tape.n.04, emery_paper.n.01, clamp.n.01,
+        ladder.n.01, ratchet.n.01]
       min_sitelinks: 3
+    wikidata:
+      add_items: [Q23769]  # utility knife (box cutter): not in WordNet
+    max_items: 300
 
   - id: containers
     name: Containers
@@ -1553,18 +1718,29 @@ categories:
 
   - id: vehicles
     name: Vehicles
+    everyday_words: true
     tags: [transport, words]
     plurals: always
     wordnet:
-      synset: [wheeled_vehicle.n.01, craft.n.02]
+      # buses, trains and trams are "public transport" in WordNet, not wheeled vehicles or craft
+      synset: [wheeled_vehicle.n.01, craft.n.02, public_transport.n.01]
+      keep_first_lemma: true  # "van" is the vehicle here
+      instances: false  # kinds of vehicle, not named ones (USS Cole, the Mayflower, B-52)
+      exclude: [shipwreck.n.01, wreck.n.04, abandoned_ship.n.01, sister_ship.n.01, hulk.n.02]
+      add_synsets: [rocket.n.01, metro.n.01, sled.n.01, monorail.n.01]
       min_sitelinks: 20
 
   - id: boats
     name: Boats and ships (types)
+    everyday_words: true
     tags: [transport, water, words]
     plurals: always
     wordnet:
-      synset: [boat.n.01, ship.n.01]
+      # vessel.n.02 holds boats, ships and the yacht/sailboat/trawler subtrees; the raft is a "float"
+      synset: [vessel.n.02]
+      instances: false  # types of boat, not named ships ("USS Cole", "Nautilus")
+      exclude: [shipwreck.n.01, wreck.n.04, abandoned_ship.n.01, sister_ship.n.01]
+      add_synsets: [raft.n.01]
       min_sitelinks: 10
 
   - id: musical-instruments
@@ -1588,11 +1764,17 @@ categories:
 
   - id: sports-equipment
     name: Sports equipment
+    everyday_words: true
     tags: [sports, words]
     plurals: always
     wordnet:
       synset: sports_equipment.n.01
       min_sitelinks: 1
+      add_synsets: [discus.n.02, football.n.02, soccer_ball.n.01, tennis_ball.n.01, tennis_racket.n.01,
+        bowling_ball.n.01, volleyball.n.02]
+    # Balls, rackets and boards sit under game equipment, implements and boards in WordNet: the
+    # curated list data/candidates/sports-equipment.txt adds them, verified as WordNet artifacts.
+    candidate_lexnames: [noun.artifact]
 
   - id: toys
     name: Toys
@@ -1627,10 +1809,15 @@ categories:
     name: Occupations
     tags: [people, work, words]
     plurals: always
+    retired: >-
+      Wikidata's occupation and profession trees mix jobs with activities (translation, pottery,
+      physiotherapy), titles (Vice President of the United States, King of the Romans), roles
+      (student, pedestrian, godparent) and even vaccines; no class or floor separates them, and
+      WordNet's worker subtree is just as mixed.
     wikidata:
       class: [Q28640, Q12737077]
-      path: wdt:P31
-      min_sitelinks: 70
+      # lawyer is a "legal profession", dentist a "health profession": instances of subclasses
+      min_sitelinks: 45
 
   - id: knots
     name: Knots
@@ -1747,7 +1934,18 @@ categories:
     plurals: always
     wikidata:
       class: Q2239243
+      kinds: both  # unicorn, griffin, vampire are subclasses (kinds) of mythical creature
+      # Not individual deities (Anubis, Indra, the Titans: instances of deity). Excluding the deity
+      # subtree, or comics/film/literary characters, also removes fairies, goblins and banshees, so
+      # modern-fiction creatures (Xenomorph, Blade), named angels, epic heroes and zodiac animals are
+      # dropped in overrides.yaml instead.
+      extra: "FILTER NOT EXISTS { ?item wdt:P31/wdt:P279* wd:Q178885 . }"
+      # Troll, ghoul, imp and selkie are "mythical people" in Wikidata; that class also holds real and
+      # legendary peoples (Pelasgians, Myrmidons) and Tolkien characters, so they are listed instead.
+      include: [Q12581, Q208446, Q2266278, Q1549047]
       min_sitelinks: 25
+      # Medusa, valkyrie, selkie (24), gremlin (21), ghost, pixie (23)
+      add_items: [Q160730, Q131087, Q1549047, Q1412790, Q45529, Q1144339]
 
   - id: dynasties
     name: Dynasties
@@ -1916,12 +2114,16 @@ categories:
 
   - id: novelists
     name: Novelists
+    retired: "Wikidata's novelist occupation is applied loosely (politicians, actors and philosophers who wrote one novel), and the sitelinks floor that keeps them out also drops Vonnegut, Grisham, Philip Roth and Tom Clancy; no floor separates the two groups."
     tags: [people, literature]
     person: true
     wikidata:
       class: Q5
       path: wdt:P31
-      extra: "?item wdt:P106 wd:Q6625963 ."
+      # occupation novelist, or a writer whose notable work is a novel. Orwell is only a "writer"
+      # and his novels are typed "literary work", so he is listed by hand (matching works by
+      # P7937 "form: novel" instead pulled in Nietzsche, Chaucer and Xenophon).
+      extra: "{ ?item wdt:P106 wd:Q6625963 . } UNION { ?item wdt:P106 wd:Q36180 ; wdt:P800 ?work . ?work wdt:P31/wdt:P279* wd:Q8261 . } UNION { VALUES ?item { wd:Q3335 } }"
       min_sitelinks: 100
     fields:
       year: [P569]
@@ -2095,11 +2297,15 @@ categories:
   # ------------------------------------------------------------------ fiction & characters
   - id: superheroes
     name: Superheroes
+    retired: "There is no reliable superhero class: team membership brings villains (Lex Luthor, Juggernaut, Mystique), supporting cast and duplicate civilian-identity items (Peter Parker beside Spider-Man), while well-known heroes (Hawkeye, Punisher, Ghost Rider, Groot) have no team or superhero typing."
     tags: [fiction, comics]
     person: true
+    fictional: true
     wikidata:
-      class: Q188784
-      path: wdt:P31/wdt:P279*|wdt:P106
+      # typed superheroes, plus members of the hero teams (Thor, Hulk, Ant-Man are typed only as
+      # comics characters)
+      # (Avengers, X-Men, X-Force, New Avengers; Doctor Strange via the New Avengers)
+      where: "{ ?item wdt:P31/wdt:P279*|wdt:P106 wd:Q188784 . } UNION { VALUES ?team { wd:Q322646 wd:Q128452 wd:Q938034 wd:Q2264980 } ?item wdt:P463 ?team . }"
       min_sitelinks: 10
     fields:
       year: [P4584]
@@ -2118,22 +2324,27 @@ categories:
     name: Harry Potter characters
     tags: [fiction, literature, fantasy]
     person: true
+    fictional: true
     wikidata:
-      where: "?item wdt:P1080 wd:Q5410773 ."
+      # characters only: not Diagon Alley, the Death Eaters or Felix Felicis
+      where: "?item wdt:P1080 wd:Q5410773 ; wdt:P31/wdt:P279* wd:Q95074 ."
       min_sitelinks: 8
 
   - id: simpsons-characters
     name: The Simpsons characters
     tags: [fiction, tv, animation]
     person: true
+    fictional: true
     wikidata:
       where: "?item wdt:P1441 wd:Q886 ; wdt:P31/wdt:P279* wd:Q95074 ."
       min_sitelinks: 5
+      add_items: [Q1751486, Q2715266]  # Kang and Kodos, Rod and Todd Flanders
 
   - id: star-wars-characters
     name: Star Wars characters
     tags: [fiction, film, sci-fi]
     person: true
+    fictional: true
     wikidata:
       where: "{ ?item wdt:P1080 wd:Q19786052 } UNION { ?item wdt:P1441 wd:Q462 } ?item wdt:P31/wdt:P279* wd:Q95074 ."
       min_sitelinks: 6
@@ -2152,8 +2363,13 @@ categories:
     tags: [film, animation, disney]
     plurals: never
     wikidata:
-      where: "?item wdt:P31/wdt:P279* wd:Q11424 ; wdt:P272 wd:Q1047410 ."
-      min_sitelinks: 5
+      # Disney's animated features are credited to WDAS, Walt Disney Pictures, (the classics) The
+      # Walt Disney Company, or Pixar (lead's scope: Pixar features count as Disney films).
+      where: "?item wdt:P31/wdt:P279* wd:Q202866 . VALUES ?studio { wd:Q1047410 wd:Q191224 wd:Q7414 wd:Q127552 } ?item wdt:P272 ?studio ."
+      exclude_class: [Q24862]  # short films (Three Little Pigs, Paperman): features only
+      # the package films (Saludos Amigos, The Three Caballeros, Fun and Fancy Free, Melody Time) and Planes
+      include: [Q842306, Q736731, Q853718, Q869741, Q1657080]
+      min_sitelinks: 25
     fields:
       year: [P577]
 

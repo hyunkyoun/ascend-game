@@ -1,0 +1,46 @@
+# Common kitchen utensils (verified: a WordNet artifact sense, see candidate_lexnames).
+knife
+ladle
+tongs
+peeler
+colander
+sieve
+can opener
+corkscrew
+chopsticks
+cutting board
+measuring cup
+garlic press
+whisk
+spatula
+rolling pin
+grater
+spoon
+fork
+wooden spoon
+skimmer
+masher
+potato masher
+nutcracker
+bottle opener
+pizza cutter
+egg beater
+funnel
+mortar
+pestle
+skewer
+scissors
+mandoline
+zester
+baster
+strainer
+cleaver
+fish slice
+kitchen scale
+timer
+oven glove
+trivet
+apple corer
+melon baller
+ice cream scoop
+salad spinner

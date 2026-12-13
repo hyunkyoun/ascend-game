@@ -1,6 +1,8 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { DifficultyStats, Item } from '@ascend/engine';
 import { DEFAULT_SCHEDULER_CONFIG } from '@ascend/scheduler';
+import { buildMatchIndex, matchInput } from '../packages/engine/src/index.ts';
 import { checkMusts, pruneRulePlurals } from './bank-postbuild.ts';
 import { difficultyScore } from './score-pairs.ts';
 import {
@@ -130,4 +132,28 @@ describe('difficulty weights per axis', () => {
       expect(difficultyScore({ maxChain: 200, maxChainCommon: 60, commonCount: 160, tightDensity: 1 }, T, axis)).toBe(0);
     }
   });
+});
+
+// Regression probes over the built bank (data/build/probes.json): what a guess must credit, or
+// that it must credit nothing (a wrong-sense alias or a typo match onto the wrong item).
+describe('bank probes (data/build/probes.json)', () => {
+  const probesPath = new URL('../data/build/probes.json', import.meta.url);
+  const listsDir = new URL('../data/out/lists/', import.meta.url);
+  const probes: Record<string, Record<string, string | null>> = existsSync(probesPath)
+    ? JSON.parse(readFileSync(probesPath, 'utf8'))
+    : {};
+  for (const [categoryId, cases] of Object.entries(probes)) {
+    if (categoryId.startsWith('_')) continue; // "_comment"
+    it(`${categoryId}: ${Object.keys(cases).length} probes`, () => {
+      const items = JSON.parse(readFileSync(new URL(`${categoryId}.json`, listsDir), 'utf8')) as Item[];
+      const index = buildMatchIndex(items);
+      const wrong: string[] = [];
+      for (const [input, expected] of Object.entries(cases)) {
+        const r = matchInput(index, input);
+        const got = r.ok ? r.item.name : null;
+        if (got !== expected) wrong.push(`${input} -> ${got ?? 'no match'} (expected ${expected ?? 'no match'})`);
+      }
+      expect(wrong).toEqual([]);
+    });
+  }
 });

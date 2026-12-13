@@ -58,12 +58,17 @@ _QUOTE_FIXES = {"‘": "'", "’": "'", "ʼ": "'", "“": '"', "”": '"',
                 "–": "-", "—": "-", "‐": "-", "‑": "-", " ": " "}
 
 
+_ORIGIN_TAG_RE = re.compile(r"\s+(?:PDO|PGI|PAT|DOP|AOP|AOC|IGP|TSG|DOC|DOCG)$")
+
+
 def clean_label(label: str) -> str:
     """Strip disambiguation suffixes like " (planet)", straighten quotes and collapse whitespace."""
     label = "".join(_QUOTE_FIXES.get(ch, ch) for ch in label)
     label = _WIKI_QUOTES_RE.sub("", label)  # "'' The Wild Bunch ''" (wiki italics markup)
     label = _PAREN_RE.sub(" ", label)
     label = _SPACE_RE.sub(" ", label).strip(" ,;")
+    # EU / Italian protected-name tags are not part of the name: "Taleggio PDO", "Buccellato PAT"
+    label = _ORIGIN_TAG_RE.sub("", label)
     return label
 
 
@@ -107,6 +112,9 @@ def looks_like_code(alias: str) -> bool:
     return False
 
 
+_NOT_A_NAME_RE = re.compile(r"^Mint of |\s(?:com|org|net)$", re.IGNORECASE)
+
+
 def alias_ok(alias: str, name: str, other_names: list[str], taxon_names: set[str],
              allowed_codes: frozenset[str] | set[str] = frozenset()) -> bool:
     """Decide whether a Wikidata/WordNet alias is worth keeping.
@@ -122,6 +130,10 @@ def alias_ok(alias: str, name: str, other_names: list[str], taxon_names: set[str
     if normalize_key(alias) in allowed_codes and is_typeable(alias):
         return True
     if any(ch in alias for ch in "()[]{};|\"=_@#"):
+        return False
+    # Merged-in Wikidata items that aren't the thing: coin mints ("Mint of Carthage") and website
+    # names with the dot lost ("IGN com").
+    if _NOT_A_NAME_RE.search(alias):
         return False
     if len(alias) > MAX_NAME_LEN or len(alias.split()) > MAX_ALIAS_WORDS:
         return False
@@ -184,6 +196,9 @@ def person_alias_ok(alias: str, name: str = "") -> bool:
     if len(words) > 4:
         return False
     name_words = name.replace("-", " ").split()
+    # "Dickens Charles" for "Charles Dickens", "Sagan CE", and also catalogue junk that starts with
+    # the surname ("Hamilton Mathematics Institute", "Federer Express"); the rare real alias of this
+    # shape ("Leia Organa" for "Princess Leia") goes in overrides.yaml
     if len(words) >= 2 and len(name_words) >= 2 and words[0].lower() == name_words[-1].lower():
         return False
     for i, word in enumerate(words):

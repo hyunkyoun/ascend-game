@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
+import re
 from typing import Any
 
 import nltk
@@ -90,8 +91,10 @@ def display(lemma: str) -> str:
 
 
 def members(root: str, exclude: list[str] | None = None, max_depth: int | None = None,
-            include_root: bool = False, leaves_only: bool = False) -> list[WordNetMember]:
-    """Hyponym closure of `root`, skipping the subtrees rooted at `exclude`."""
+            include_root: bool = False, leaves_only: bool = False,
+            instances: bool = True) -> list[WordNetMember]:
+    """Hyponym closure of `root`, skipping the subtrees rooted at `exclude`. With
+    `instances=False`, named individuals (instance hyponyms: "USS Cole", "Nautilus") are left out."""
     wn = _wn()
     roots = [root] if isinstance(root, str) else list(root)
     excluded = {wn.synset(e) for e in (exclude or [])}
@@ -101,7 +104,7 @@ def members(root: str, exclude: list[str] | None = None, max_depth: int | None =
         synset, depth = stack.pop()
         if synset in excluded or synset.name() in seen:
             continue
-        children = synset.hyponyms() + synset.instance_hyponyms()
+        children = synset.hyponyms() + (synset.instance_hyponyms() if instances else [])
         if depth > 0 or include_root:
             if not (leaves_only and children):
                 names = [display(l) for l in synset.lemma_names() if not is_scientific(l)]
@@ -196,8 +199,9 @@ def names_other_concept(lemma: str, synset_name: str) -> bool:
     for synset in wn.synsets(key, pos="n"):
         if synset.name() == synset_name:
             continue
-        # The plant and the food (garlic.n.01 / garlic.n.02) are the same thing to players.
-        if {own_lex, synset.lexname()} <= {"noun.plant", "noun.food"}:
+        # The plant and the food (garlic.n.01 / garlic.n.02), or the fish and its meat
+        # (tuna.n.01 / tuna.n.03), are the same thing to players.
+        if same_thing(own_lex, synset.lexname()):
             continue
         if synset.lemma_names()[0].lower() == key:
             return True
@@ -209,6 +213,67 @@ _ABSTRACT_LEXNAMES = {"noun.cognition", "noun.attribute", "noun.feeling", "noun.
                       "noun.communication", "noun.event", "noun.process", "noun.relation",
                       "noun.time", "noun.quantity", "noun.motive", "noun.phenomenon", "noun.Tops"}
 _PLANT_FOOD = {"noun.plant", "noun.food"}
+
+
+def same_thing(lex_a: str, lex_b: str) -> bool:
+    """Senses players treat as one thing: plant/food (garlic), animal/food (tuna, herring).
+    Two animal senses are not (the peacock bird and the peacock butterfly)."""
+    pair = {lex_a, lex_b}
+    return pair <= _PLANT_FOOD or pair == {"noun.animal", "noun.food"}
+
+
+def is_first_sense(lemma: str, synset_name: str) -> bool:
+    """True if `synset_name` is the lemma's first noun sense, passing over only earlier senses that
+    are the same thing (tuna the food before tuna the fish). Stricter than is_primary_sense: used
+    where a same-label Wikidata item stands in for the synset, since that item is the label's
+    first sense ("Kiss" the act, not the cookie; "Aster" the flower, not the cell part)."""
+    try:
+        own = _wn().synset(synset_name)
+    except Exception:
+        return False
+    key = lemma.strip().lower().replace(" ", "_")
+    own_form = next((n for n in own.lemma_names() if n.lower() == key), key)
+    for s in _wn().synsets(key, pos="n"):
+        if s == own:
+            return True
+        if same_thing(s.lexname(), own.lexname()):
+            continue
+        # A sense where the word is only a secondary lemma ("kale" = money, under boodle.n.01)
+        # isn't what a same-label item means; nor is the music when this is the dance (both
+        # abstract: "conga", "rumba"); nor an acronym (WASP before wasp), whose Wikidata item has
+        # another label. A capitalized sense still counts: "Surrey" the county and "Medusa" the
+        # Gorgon are what a same-label item for the carriage or the jellyfish would really be.
+        first = s.lemma_names()[0]
+        if first.lower() != key or (first.isupper() and not own_form.isupper()):
+            continue
+        if s.lexname() in _ABSTRACT_LEXNAMES and own.lexname() in _ABSTRACT_LEXNAMES:
+            continue
+        return False
+    return False
+
+
+def affix_short_form_ok(short: str, roots: list[str]) -> bool:
+    """A name with its generic affix removed ("Gouda" from "Gouda cheese") may be an alias unless it
+    is an ordinary word: a lowercase WordNet lemma ("Blue", "Fresh", "Quarter", "Shire", "Carrot")
+    in a sense outside `roots`, or a phrase with a lowercase word ("Puffed rice", "Sheep milk").
+    Proper names are fine ("Fuji", "Arabian", "Lancashire", "Black Forest"): in the category they
+    can only mean the member."""
+    words = short.split()
+    if any(w[:1].islower() for w in words[1:]):
+        return False
+    key = short.replace(" ", "_").lower()
+    common = [s for s in _wn().synsets(key)
+              if any(l.name().lower() == key and l.name()[:1].islower() for l in s.lemmas())]
+    return all(roots and in_closure_synset(roots, s) for s in common)
+
+
+def in_closure_synset(roots: list[str], synset) -> bool:
+    wn = _wn()
+    root_set = {wn.synset(r) for r in roots}
+    paths = synset.hypernym_paths()
+    for inst in synset.instance_hypernyms():
+        paths.extend(inst.hypernym_paths())
+    return any(r in path for path in paths for r in root_set)
 
 
 def is_natural(synset_name: str) -> bool:
@@ -223,19 +288,19 @@ def is_natural(synset_name: str) -> bool:
 def sibling_wn31_ids(synset_name: str) -> tuple[str, ...]:
     """WordNet 3.1 ids of the other plant/food senses headed by the same word: garlic as
     food (garlic.n.02) -> garlic the plant (garlic.n.01), whose Wikidata item carries P8814.
-    Empty unless `synset_name` is itself a plant/food sense (animal senses of one word are often
-    different animals: the peacock bird and the peacock butterfly)."""
+    Also the fish and its meat (tuna). Never another animal sense
+    (the peacock bird and the peacock butterfly are different animals)."""
     wn = _wn()
     try:
         synset = wn.synset(synset_name)
     except Exception:
         return ()
-    if synset.lexname() not in _PLANT_FOOD:
+    if synset.lexname() not in _NATURAL_LEXNAMES:
         return ()
     head = synset.lemma_names()[0]
     out = []
     for other in wn.synsets(head, pos="n"):
-        if other == synset or other.lexname() not in _PLANT_FOOD:
+        if other == synset or not same_thing(synset.lexname(), other.lexname()):
             continue
         if other.lemma_names()[0].lower() != head.lower():
             continue
@@ -256,20 +321,178 @@ def is_primary_sense(lemma: str, synset_name: str, max_rank: int = 0) -> bool:
     synsets = wn.synsets(lemma.strip().replace(" ", "_"), pos="n")
     if not synsets:
         return False
+    try:
+        own_lex = wn.synset(synset_name).lexname()
+    except Exception:
+        return False
     concrete_before = 0
     for synset in synsets:
         if synset.name() == synset_name:
             if concrete_before <= max_rank:
                 return True
             break
-        if synset.lexname() not in _ABSTRACT_LEXNAMES:
+        # Abstract senses don't compete, nor does the same thing as food (tuna the fish/the meat).
+        if synset.lexname() not in _ABSTRACT_LEXNAMES and not same_thing(own_lex, synset.lexname()):
             concrete_before += 1
-    # Primary sense is the plant and this is the food (or vice versa): same thing.
+    # Primary sense is the plant and this is the food, or the food and this is the fish: same thing.
+    return same_thing(own_lex, synsets[0].lexname())
+
+
+def concrete_sense_in(lemma: str, lexnames: set[str]) -> str | None:
+    """The first of `lemma`'s first two concrete noun senses whose lexname is allowed, else None."""
+    concrete = [s for s in _wn().synsets(lemma.strip().replace(" ", "_"), pos="n")
+                if s.lexname() not in _ABSTRACT_LEXNAMES][:2]
+    return next((s.name() for s in concrete if s.lexname() in lexnames), None)
+
+
+def headword_is_lowercase(synset_name: str) -> bool:
     try:
-        own_lex = wn.synset(synset_name).lexname()
+        return _wn().synset(synset_name).lemma_names()[0][:1].islower()
     except Exception:
         return False
-    return {own_lex, synsets[0].lexname()} <= {"noun.plant", "noun.food"}
+
+
+@lru_cache(maxsize=None)
+def headword_count(synset_name: str) -> int:
+    """SemCor frequency of the synset's first lemma in this sense (0 if unseen)."""
+    try:
+        return _wn().synset(synset_name).lemmas()[0].count()
+    except Exception:
+        return 0
+
+
+@lru_cache(maxsize=1)
+def _compound_tokens() -> dict[str, int]:
+    """How many multiword noun lemmas contain each word ("white birch", "birch bark" -> birch)."""
+    counts: dict[str, int] = {}
+    for name in _wn().all_lemma_names(pos="n"):
+        if "_" in name:
+            for token in set(name.lower().split("_")):
+                counts[token] = counts.get(token, 0) + 1
+    return counts
+
+
+def is_everyday_word(lemma: str, synset_name: str) -> bool:
+    """An ordinary English word for this concept: a lowercase headword in its first concrete sense
+    (earlier senses that are the same thing, the wood before the tree, don't count) that is in
+    real use: seen in SemCor, or the stem of at least 3 WordNet compounds ("birch", "yew",
+    "herring", "saw"). SemCor alone is too sparse (it never saw "birch" or "saw"). A second
+    sense would borrow the word's fame: "aster" the cell part, "pin" the leg. "hacksaw" (no
+    compounds, unseen) and "kettle" as the kettledrum are not everyday words."""
+    key = lemma.strip().lower().replace(" ", "_")
+    try:
+        synset = _wn().synset(synset_name)
+    except Exception:
+        return False
+    first = synset.lemma_names()[0]
+    if first != key or not first[:1].islower():
+        return False
+    if not is_primary_sense(lemma, synset_name, max_rank=0):
+        return False
+    seen = sum(l.count() for s in _wn().synsets(key, pos="n") for l in s.lemmas() if l.name().lower() == key)
+    return seen >= 1 or ("_" not in key and _compound_tokens().get(key, 0) >= 3)
+
+
+def display_index(names: list[str], synset_name: str) -> int:
+    """Which of a synset's lemmas (display strings, headword first) to show as the item's name.
+    Conservative: the headword, unless the headword is itself a bad name for this thing and the
+    replacement is at least as well attested:
+    * a lemma that SemCor attests for this sense more often than the headword ("Index finger"
+      4 vs "index" 0), when the headword is ambiguous (an earlier sense is another thing);
+    * a longer lemma spelling out an adjective headword ("Nasal bone", "Electric automobile"),
+      when the word is mainly an adjective (adjective uses at least 2 and twice the noun uses;
+      "Cardinal" 3 vs 2 stays Cardinal).
+    Never a scientific or capitalized lemma, an "atomic number N" or a lemma naming another
+    concept. World-knowledge choices (Okra, Emperor moth) are overrides.yaml entries."""
+    if len(names) < 2:
+        return 0
+    try:
+        own = _wn().synset(synset_name)
+    except Exception:
+        return 0
+    counts = {l.name().replace("_", " ").lower(): l.count() for l in own.lemmas()
+              if l.name()[:1].islower()}
+    head = names[0].lower()
+    key = head.replace(" ", "_")
+    if head not in counts:
+        return 0
+    rivals = []
+    for s in _wn().synsets(key, pos="n"):
+        if s == own:
+            break
+        first = s.lemma_names()[0]
+        if (first.lower() != key or first[:1].isupper() or same_thing(s.lexname(), own.lexname())
+                or (s.lexname() in _ABSTRACT_LEXNAMES and own.lexname() in _ABSTRACT_LEXNAMES)):
+            continue
+        rivals.append(s)
+
+    def usable(name: str) -> bool:
+        low = name.lower()
+        return (low in counts and not _ATOMIC_NUMBER_RE.match(low)
+                and not names_other_concept(name, synset_name))
+
+    if rivals:
+        best, best_count = 0, counts[head]
+        for i, name in enumerate(names[1:], 1):
+            if usable(name) and counts[name.lower()] > best_count:
+                best, best_count = i, counts[name.lower()]
+        if best:
+            return best
+    uses = {"n": 0, "a": 0}
+    for s in _wn().synsets(key):
+        pos = "a" if s.pos() in ("a", "s") else s.pos()
+        if pos in uses:
+            uses[pos] += sum(l.count() for l in s.lemmas() if l.name().lower() == key)
+    if uses["a"] >= 2 and uses["a"] >= 2 * uses["n"]:
+        for i, name in enumerate(names[1:], 1):
+            if usable(name) and head in name.lower().split():
+                return i
+    return 0
+
+
+_ATOMIC_NUMBER_RE = re.compile(r"^atomic number \d+$")
+
+
+def synset_lemmas(synset_name: str) -> set[str]:
+    """The synset's lemmas, lowercased with spaces ("pipe organ", "organ")."""
+    try:
+        return {n.lower().replace("_", " ") for n in _wn().synset(synset_name).lemma_names()}
+    except Exception:
+        return set()
+
+
+def is_adjective_word(word: str) -> bool:
+    """True if WordNet knows `word` as an adjective or adverb ("Crazy", "Fat", "Grievous")."""
+    key = word.strip().lower().replace(" ", "_")
+    return any(s.pos() in ("a", "s", "r") for s in _wn().synsets(key))
+
+
+def is_verb_form(word: str) -> bool:
+    """True for an -ing or -ed form of an English verb ("Moaning", "Sorting", "Whomping")."""
+    low = word.strip().lower()
+    if not (low.endswith("ing") or low.endswith("ed")) or " " in low:
+        return False
+    base = _wn().morphy(low, "v")
+    return bool(base) and base != low or (low.endswith("ing") and bool(_wn().synsets(low[:-3], pos="v")))
+
+
+def is_ordinary_word(word: str) -> bool:
+    """True if `word` reads as an ordinary English word rather than a name: an adjective or
+    adverb ("Crazy", "Fat", "Comic", "West"), or a common noun in real use with no capitalized
+    (proper-name) sense ("Disco", "Bumblebee", "Snowball"). "Homer" (also the poet), "Marge"
+    and "Lisa" are names."""
+    key = word.strip().lower().replace(" ", "_")
+    synsets = _wn().synsets(key)
+    if not synsets:
+        return False
+    if any(s.pos() in ("a", "s", "r") for s in synsets):
+        return True
+    nouns = [s for s in synsets if s.pos() == "n"]
+    lemma_names = [l.name() for s in nouns for l in s.lemmas() if l.name().lower() == key]
+    if not lemma_names or any(n[:1].isupper() for n in lemma_names):
+        return False
+    seen = sum(l.count() for s in nouns for l in s.lemmas() if l.name().lower() == key)
+    return seen >= 1 or _compound_tokens().get(key, 0) >= 3
 
 
 @lru_cache(maxsize=1)

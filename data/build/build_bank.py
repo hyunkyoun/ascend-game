@@ -38,6 +38,11 @@ take ``s`` from the Wikidata item that carries their WordNet 3.1 synset id (P881
 that, from a same-label item, but only when that synset is the label's primary WordNet sense
 (so the "Empire" apple doesn't inherit the sitelinks of the political empire); failing that
 ``s = 0`` (popularity 0).
+
+Everyday words are well known regardless of Wikipedia coverage: a WordNet-only item whose name
+is a lowercase headword in its first or second concrete sense and that SemCor has seen in that
+sense ("herring", "chisel", "tulip") gets ``s = max(s, 50)`` (popularity about 0.52), and no
+category ``min_sitelinks`` floor drops it. Secondary lemmas are never promoted this way.
 """
 
 from __future__ import annotations
@@ -91,10 +96,15 @@ MAX_MUSTS_MISSED = 2
 POP_LO = 10  # sitelinks at popularity 0
 POP_HI = 200  # sitelinks at popularity 1
 WORDNET_COUNT_SITELINKS = 50  # stand-in sitelinks for unmapped WordNet words seen in SemCor (count >= 2)
+# and for everyday words (see CategoryBuild.lookup_wordnet_popularity)
+WELL_KNOWN_SITELINKS = 46  # popularity 0.5 with POP_LO/POP_HI
 # Taxon ranks (P105) too broad to be an answer: class, subclass, superclass, phylum, subphylum,
 # kingdom, superorder, magnorder. Dropped from taxon categories unless `keep_high_ranks: true`.
 HIGH_TAXON_RANKS = {"Q37517", "Q5867051", "Q3504061", "Q38348", "Q1153785", "Q36732", "Q5868144", "Q6054237"}
 CURRENT_YEAR = datetime.date.today().year
+# Categories that collect subclasses (`kinds: subclasses|both`) can pull in whole class trees, so
+# they keep at most this many items (most sitelinks first) unless they set `max_items`.
+KINDS_MAX_ITEMS = 300
 MIN_YEAR = -3500  # older years are removed (item kept) unless the category is `prehistory: true`
 CORE_KEYS = ("id", "name", "aliases", "plurals", "popularity", "qid", "sitelinks")
 NON_AXIS_FIELDS = set(CORE_KEYS)
@@ -208,6 +218,19 @@ class CategoryBuild:
         self.rejected_candidates: list[str] = []
         self.collisions: list[tuple[str, str, str]] = []  # (alias, wanted by, owned by)
         self.notes: list[str] = []
+        # Set to a list to record every dropped record/alias (data/build/trace_musts.py uses it):
+        # (reason, record id, text, sitelinks, other names of the record).
+        self.trace_log: list[tuple[str, str, str, int, list[str]]] | None = None
+
+    def _log(self, reason: str, rec: dict[str, Any] | None = None, text: str | None = None,
+             sitelinks: int | None = None) -> None:
+        if self.trace_log is None:
+            return
+        rid = (rec or {}).get("id") or ""
+        label = text if text is not None else (rec or {}).get("label", "")
+        sl = sitelinks if sitelinks is not None else int((rec or {}).get("sitelinks") or 0)
+        names = [(rec or {}).get("label", ""), *((rec or {}).get("aliases_raw") or [])]
+        self.trace_log.append((reason, rid, label, sl, names))
 
     # -- sources
 
@@ -236,6 +259,7 @@ class CategoryBuild:
                 continue
             if set(ranks.get(qid, [])) & HIGH_TAXON_RANKS:
                 self.drops["taxon rank class or above"] += 1  # "Bird" (Aves), "Mammal" (Mammalia)
+                self._log("taxon rank class or above", {"id": qid, **members[qid]})
                 continue
             m = members[qid]
             taxon_names = set(m.get("taxon_names", []))
@@ -293,16 +317,19 @@ class CategoryBuild:
         concept: "hedgehog" in the porcupine synset, "gold" in the amber colour synset)."""
         out = []
         keep_first = bool((self.cat.get("wordnet") or {}).get("keep_first_lemma"))
+        # add_synsets are hand-picked for this category: their headword is the meaning here
+        curated = set((self.cat.get("wordnet") or {}).get("add_synsets") or [])
         for i, name in enumerate(member.names):
             # Even the first lemma goes when its everyday sense is something else: kettle.n.04 is
             # "kettle, kettledrum, timpani", but a "kettle" is a pot, so the item is "Kettledrum"
             # (unless the category says its headwords are the point: orange, violet as colours).
-            if i == 0 and keep_first:
+            if i == 0 and (keep_first or member.synset in curated):
                 out.append(name)
                 continue
             if wnet.names_other_concept(name, member.synset) and (
                     i > 0 or not wnet.is_primary_sense(name, member.synset, max_rank=1)):
                 self.drops["wordnet lemma naming another concept"] += 1
+                self._log("wordnet lemma naming another concept", {"id": f"wn:{member.synset}", "label": name})
                 continue
             out.append(name)
         return out
@@ -317,7 +344,8 @@ class CategoryBuild:
         mode = src.get("mode", "members")
         wn_members = wnet.members(src["synset"], exclude=src.get("exclude"), max_depth=src.get("max_depth"),
                                   include_root=src.get("include_root", False),
-                                  leaves_only=src.get("leaves_only", False))
+                                  leaves_only=src.get("leaves_only", False),
+                                  instances=src.get("instances", True))
         # Synsets that belong to the category but sit elsewhere in WordNet (garlic is a
         # "flavorer", not a vegetable; the tomato is filed as a vegetable, not a fruit).
         seen = {m.synset for m in wn_members}
@@ -332,6 +360,7 @@ class CategoryBuild:
         for i, rec in enumerate(self.records):
             for w in rec.get("wn31", ()):
                 by_wn31.setdefault(w, i)
+        keep_first = bool(src.get("keep_first_lemma"))
         for member in wn_members:
             wid = wnet.wn31_id(member.synset)
             names = self._wordnet_aliases(member)
@@ -355,7 +384,15 @@ class CategoryBuild:
                 rec.setdefault("synsets", []).append(member.synset)
                 self.counts["wordnet_merged"] += 1
                 continue
+            if names and not keep_first:
+                # Show the plain common name, not an ambiguous headword ("Okra", not "Gumbo").
+                k = wnet.display_index(names, member.synset)
+                if k:
+                    names = [names[k]] + names[:k] + names[k + 1:]
             if mode != "members" or not names:
+                self._log("wordnet synset not added (aliases-only mode)" if names
+                          else "wordnet synset with no usable lemma",
+                          {"id": f"wn:{member.synset}", "label": member.names[0], "aliases_raw": member.names[1:]})
                 continue
             rec = {
                 "id": f"wn:{member.synset}",
@@ -394,6 +431,8 @@ class CategoryBuild:
         self.counts["candidates_present"] = len(names) - len(pending)
         verified_qids: dict[str, str] = {}
         src = self.cat.get("wikidata")
+        if src and not (src.get("class") or src.get("taxon") or src.get("where")):
+            src = None  # only curated `add_items`: no membership pattern to verify against
         if pending and src:
             hits = wd.lookup_labels(client, pending, src, min_sitelinks=1, include_aliases=True)
             for name in pending:
@@ -420,8 +459,14 @@ class CategoryBuild:
                     rec["scientific_label"] = False
             self.counts["candidates_verified_wikidata"] = len(self.records) - before
         wn_src = self.cat.get("wordnet")
+        lexnames = set(self.cat.get("candidate_lexnames") or [])
         for name in still:
             synset = wnet.in_closure(wn_src["synset"], name) if wn_src else None
+            if synset is None and lexnames:
+                # WordNet files many everyday members elsewhere (the rose is a shrub, not a
+                # flower.n.01): a curated candidate also verifies if one of the word's first two
+                # concrete senses has an allowed lexname ("noun.plant" for flowers).
+                synset = wnet.concrete_sense_in(name, lexnames)
             owner = next((r for r in self.records if synset and synset in r.get("synsets", [])), None)
             if owner is not None:
                 owner["aliases_raw"].append(name)  # same WordNet sense as an existing item
@@ -430,7 +475,7 @@ class CategoryBuild:
                 wid = wnet.wn31_id(synset)
                 self.records.append({
                     "id": f"wn:{synset}", "qid": None, "label": name, "aliases_raw": [],
-                    "sitelinks": 0, "common": name == name.lower(), "taxon_names": set(),
+                    "sitelinks": 0, "common": wnet.headword_is_lowercase(synset), "taxon_names": set(),
                     "scientific_label": False, "fields": {}, "origin": "candidate-wordnet",
                     "synsets": [synset], "wn31": {wid} if wid else set(),
                 })
@@ -466,13 +511,32 @@ class CategoryBuild:
                 best = max(found, key=lambda kv: kv[1])
                 rec["sitelinks"], rec["lookup_qid"] = best[1], best[0]
                 self.counts["wordnet_popularity_p8814"] += 1
-            if rec["sitelinks"] >= POP_LO:
-                continue
-            # Same-label lookup only for ordinary lowercase words, in their primary sense or as a
-            # plant/food; capitalized cultivar names ("Empire", "Delicious") would hit unrelated items.
             label = clean_label(rec["label"])
-            if rec["common"] and any(wnet.is_primary_sense(label, s) or wnet.is_natural(s)
-                                     for s in rec.get("synsets", [])):
+            synsets = rec.get("synsets", [])
+            # Everyday words ("herring", "tulip", "chisel": a lowercase headword in its first
+            # sense, seen in SemCor or in WordNet compounds) are well known whatever Wikipedia
+            # says. Opt-in per category (`everyday_words: true`): in broad WordNet trees
+            # (container, fabric, herb) the same rule admits wagons, sails and lawn grasses.
+            rec["everyday"] = bool(self.cat.get("everyday_words") and rec["common"] and synsets
+                                   and wnet.is_everyday_word(label, synsets[0]))
+            if rec["sitelinks"] >= WELL_KNOWN_SITELINKS:
+                continue
+            # Same-label lookup only for ordinary lowercase words in their first sense (or one that
+            # is the same thing, birch the wood/tree): the busiest same-label item is that sense,
+            # so a later sense would borrow another thing's fame ("Kiss" the cookie, "Aster" the
+            # cell part, "Pin" the leg). Capitalized cultivar names ("Empire", "Delicious") would
+            # hit unrelated items. P8814 often points at a stub (birch.n.02 -> a 12-sitelink item)
+            # while the same-label item is the familiar one.
+            if not rec["common"]:
+                continue
+            # The strict first-sense rule goes with `everyday_words` (the broad trees recovered in
+            # fix3); other categories keep the original rule: the primary concrete sense, or any
+            # plant, food or animal ("Anjou" the pear, "Ewe", "Tobacco", "Surgery" the room).
+            if self.cat.get("everyday_words"):
+                lookup = any(wnet.is_first_sense(label, s) for s in synsets)
+            else:
+                lookup = any(wnet.is_primary_sense(label, s) or wnet.is_natural(s) for s in synsets)
+            if lookup:
                 unresolved.append(rec)
         if unresolved:
             names = sorted({clean_label(r["label"]) for r in unresolved})
@@ -486,8 +550,16 @@ class CategoryBuild:
         floor = int(wn_src.get("min_sitelinks", 0))
         if floor:
             before = len(self.records)
-            self.records = [r for r in self.records
-                            if r["origin"] != "wordnet" or _effective_sitelinks(r) >= floor]
+
+            def below(r: dict[str, Any]) -> bool:
+                # overrides.yaml `keep: true`: a curated member the floor must not drop
+                entry = self.overrides.get(r["id"], self.id) or {}
+                keep = entry.get("keep") or entry.get("sitelinks")
+                return r["origin"] == "wordnet" and _effective_sitelinks(r) < floor and not keep
+            for r in self.records:
+                if below(r):
+                    self._log(f"wordnet below min_sitelinks {floor}", r, sitelinks=_effective_sitelinks(r))
+            self.records = [r for r in self.records if not below(r)]
             self.drops["wordnet below min_sitelinks"] += before - len(self.records)
 
     # -- finishing
@@ -501,15 +573,27 @@ class CategoryBuild:
                 continue
             if entry.get("drop"):
                 self.drops["dropped by overrides.yaml"] += 1
+                self._log("dropped by overrides.yaml", rec)
                 continue
             if entry.get("name") and entry["name"] != rec["label"]:
                 rec["aliases_raw"].append(rec["label"])
                 rec["label"] = entry["name"]
                 rec["scientific_label"] = False
+            if entry.get("sitelinks"):
+                # A staple whose Wikidata item is a stub or missing (Turmeric, Spine, Kiss).
+                rec["sitelinks"] = max(int(rec.get("sitelinks") or 0), int(entry["sitelinks"]))
             rec["forced_aliases"] = list(entry.get("add_aliases") or [])
             rec["dropped_alias_keys"] = {normalize_key(a) for a in entry.get("drop_aliases") or []}
             kept.append(rec)
         self.records = kept
+
+    def max_items(self) -> int | None:
+        """The category's item cap: `max_items`, or KINDS_MAX_ITEMS for subclass collections."""
+        if self.cat.get("max_items"):
+            return int(self.cat["max_items"])
+        if (self.cat.get("wikidata") or {}).get("kinds", "instances") != "instances":
+            return KINDS_MAX_ITEMS
+        return None
 
     def _year_ok(self, rec: dict[str, Any]) -> bool:
         year = rec["fields"].get("year")
@@ -517,12 +601,14 @@ class CategoryBuild:
             return True
         if year > CURRENT_YEAR:
             self.drops["future year"] += 1
+            self._log("future year", rec)
             return False
         if year < MIN_YEAR and not self.cat.get("prehistory"):
             # An absurd/prehistoric date (copper, gold, the wheel) only spoils the Newer
             # axis: keep the item, drop its year. Items that need a year are dropped.
             if "year" in (self.cat.get("require") or []):
                 self.drops["year before -3500"] += 1
+                self._log("year before -3500", rec)
                 return False
             del rec["fields"]["year"]
             self.drops["year before -3500 (year removed)"] += 1
@@ -538,17 +624,21 @@ class CategoryBuild:
         for rec in self.records:
             if rec.get("scientific_label") and not keep_taxon:
                 self.drops["scientific name only"] += 1
+                self._log("scientific name only", rec)
                 continue
             name = display_case(clean_label(rec["label"]))
             if not name or not is_typeable(name):
                 self.drops["untypeable name"] += 1
+                self._log("untypeable name", rec)
                 continue
             if len(name) > MAX_NAME_LEN:
                 self.drops["name too long"] += 1
+                self._log("name too long", rec)
                 continue
             if self.cat.get("require"):
                 if any(f not in rec["fields"] for f in self.cat["require"]):
                     self.drops["missing required field"] += 1
+                    self._log("missing required field", rec)
                     continue
             if not self._year_ok(rec):
                 continue
@@ -564,10 +654,64 @@ class CategoryBuild:
             key = normalize_key(rec["name"])
             if not key or key in claimed:
                 self.drops["duplicate name"] += 1
+                self._log(f"duplicate name (kept {names_by_owner.get(claimed.get(key), '?')})", rec, rec["name"])
                 continue
             claimed[key] = id(rec)
             names_by_owner[id(rec)] = rec["name"]
             kept.append(rec)
+        # Hard cap (kept is already sorted by sitelinks): a widened query can't flood the bank.
+        cap = self.max_items()
+        if cap and len(kept) > cap:
+            for rec in kept[cap:]:
+                del claimed[normalize_key(rec["name"])]
+                self._log(f"over max_items {cap}", rec, sitelinks=_effective_sitelinks(rec))
+            self.drops[f"over max_items {cap}"] += len(kept) - cap
+            kept = kept[:cap]
+        affixes = self.cat.get("affix_aliases") or {}
+        if affixes:
+            # The short form must not be some other word: "Blue cheese" -> "Blue", "Quarter horse"
+            # -> "Quarter", "Dundee cake" -> "Dundee" are refused; a short form WordNet knows only
+            # as a member of the category ("Gouda", "Fuji", "Arabian") is fine.
+            roots = list(affixes.get("synsets") or [])
+            wn_root = (self.cat.get("wordnet") or {}).get("synset")
+            roots += [wn_root] if isinstance(wn_root, str) else list(wn_root or [])
+            for rec in kept:
+                for short in affix_alias(rec["name"], affixes.get("prefixes", []), affixes.get("suffixes", [])):
+                    if len(short.split()) < int(affixes.get("min_words", 1)):
+                        self._log("affix alias too short for this category", rec, short)
+                        continue
+                    if not wnet.affix_short_form_ok(short, roots):
+                        self._log("affix alias is another word", rec, short)
+                        continue
+                    rec["aliases_raw"].append(short)
+                    self.counts["affix aliases"] += 1
+        if self.cat.get("fictional"):
+            # A family name shared by several characters ("Simpson") credits none of them.
+            # A one-word alias that is an ordinary English word ("West" for Wally West, "Crazy",
+            # "Incredible") is not a name players would type for the character.
+            for rec in kept:
+                bare = re.sub(r"^the\s+", "", rec["name"], flags=re.IGNORECASE).lower()
+                # A surname stays even when it is a word too (Moody, Fudge, Black, Solo, Grievous).
+                surname = rec["name"].split()[-1].lower() if len(rec["name"].split()) >= 2 else ""
+                drop = [a for a in rec["aliases_raw"]
+                        if " " not in a.strip() and a.strip().lower() not in (bare, surname)
+                        and wnet.is_ordinary_word(a)]
+                for alias in drop:
+                    self._log("alias is an ordinary word", rec, alias)
+                rec["aliases_raw"] = [a for a in rec["aliases_raw"] if a not in drop]
+            shared = shared_family_names(kept)
+            for rec in kept:
+                drop = [a for a in rec["aliases_raw"] if normalize_key(a) in shared and shared[normalize_key(a)] is not rec]
+                for alias in drop:
+                    self._log("family name shared by several characters", rec, alias)
+                rec["aliases_raw"] = [a for a in rec["aliases_raw"] if a not in drop]
+            for key, owner in shared.items():
+                if owner is not None and key not in {normalize_key(a) for a in owner["aliases_raw"]}:
+                    owner["aliases_raw"].append(owner["name"].split()[-1])
+                    self.counts["family-name aliases"] += 1
+            for rec, given in given_name_aliases(kept):
+                rec["aliases_raw"].append(given)
+                self.counts["given-name aliases"] += 1
         # Curated aliases claim their keys before any harvested alias can.
         for rec in kept:
             for alias in rec.get("forced_aliases", []):
@@ -576,20 +720,37 @@ class CategoryBuild:
                     claimed[key] = id(rec)
         person = bool(self.cat.get("person"))
         max_aliases = MAX_PERSON_ALIASES if person else MAX_ALIASES
+        # The items that offer each one-word alias: a word of several names goes to the best known
+        # of these, never to an item that doesn't take it ("Folk" stays on folk music).
+        word_bearers: dict[str, list[dict[str, Any]]] = {}
+        for r in kept:
+            dropped = r.get("dropped_alias_keys", set())
+            offered = {display_case(clean_label(a)).strip().lower() for a in r["aliases_raw"]}
+            for w in offered:
+                if w and " " not in w and normalize_key(w) not in dropped:
+                    word_bearers.setdefault(w, []).append(r)
         all_taxa = set().union(*(r["taxon_names"] for r in kept)) if kept else set()
         for rec in kept:
             aliases: list[str] = []
             rec["plural_aliases"] = []
             dropped_keys = rec.get("dropped_alias_keys", set())
             raw = [display_case(clean_label(a)) for a in rec["aliases_raw"]]
+            for a in raw:
+                if a and normalize_key(a) in dropped_keys:
+                    self._log("alias dropped by overrides.yaml", rec, a)
             raw = list(dict.fromkeys(a for a in raw if a and normalize_key(a) not in dropped_keys))
             own_keys = {normalize_key(rec["name"])} | {normalize_key(a) for a in raw}
             forced = [a for a in rec.get("forced_aliases", []) if claimed.get(normalize_key(a)) == id(rec)]
             candidates = []
             for alias in raw:
+                if not person and own_name_word(alias, rec, word_bearers):
+                    self._log("alias is an ordinary word of the item's own name", rec, alias)
+                    continue
                 if not alias_ok(alias, rec["name"], raw, all_taxa, self.overrides.allow_codes):
+                    self._log(f"alias rejected by alias_ok (item {rec['name']})", rec, alias)
                     continue
                 if person and not person_alias_ok(alias, rec["name"]):
+                    self._log(f"alias rejected by person_alias_ok (item {rec['name']})", rec, alias)
                     continue
                 singular = singular_of(alias)
                 if singular and normalize_key(singular) in own_keys and normalize_key(singular) != normalize_key(alias):
@@ -606,12 +767,18 @@ class CategoryBuild:
                 owner = claimed.get(key)
                 if owner is not None and owner != id(rec):
                     self.collisions.append((alias, rec["name"], names_by_owner.get(owner, "?")))
+                    self._log(f"alias collision (item {rec['name']}, kept by {names_by_owner.get(owner, '?')})",
+                              rec, alias)
                     continue
                 if owner is None:
                     claimed[key] = id(rec)
                 if alias not in aliases:
                     aliases.append(alias)
                 if len(aliases) >= max_aliases + len(forced):
+                    if self.trace_log is not None:
+                        rest = [*forced, *candidates]
+                        for later in rest[rest.index(alias) + 1:]:
+                            self._log(f"alias over cap (item {rec['name']})", rec, later)
                     break
             # Keep only one spelling per matcher key.
             seen_keys = {normalize_key(rec["name"])}
@@ -646,6 +813,126 @@ class CategoryBuild:
         return items
 
 
+# Words that open a character's name without being a given name ("Principal Skinner").
+_TITLE_WORDS = {"moff", "darth", "jedi", "emperor", "empress", "supreme", "grand", "admiral", "commander",
+                "lieutenant", "colonel", "sergeant", "major", "senator", "chancellor", "governor", "nurse",
+                "mr", "mrs", "ms", "miss", "dr", "doctor", "professor", "prof", "captain", "general",
+                "lord", "lady", "sir", "dame", "king", "queen", "prince", "princess", "uncle", "aunt",
+                "grampa", "grandpa", "grandma", "principal", "chief", "superintendent", "reverend",
+                "father", "mother", "sister", "brother", "baby", "little", "big", "old", "young",
+                "officer", "detective", "agent", "count", "baron", "duke", "master", "madame", "madam", "saint",
+                "mister", "missus", "auntie", "nanny", "granny", "sheriff", "bishop", "pope", "deputy",
+                "the", "st", "mayor", "judge", "nurse", "coach", "commander", "admiral", "colonel", "major"}
+
+
+def affix_alias(name: str, prefixes: list[str], suffixes: list[str]) -> list[str]:
+    """The name without a category-generic prefix or suffix ("Mount Fuji" -> "Fuji",
+    "Wensleydale cheese" -> "Wensleydale"), if at least 3 letters remain. Case-insensitive."""
+    out = []
+    lower = name.lower()
+    for prefix in prefixes:
+        if lower.startswith(prefix.lower()) and len(name) - len(prefix) >= 3:
+            out.append(name[len(prefix):].strip())
+    for suffix in suffixes:
+        if lower.endswith(suffix.lower()) and len(name) - len(suffix) >= 3:
+            out.append(name[:len(name) - len(suffix)].strip())
+    return [o for o in out if o]
+
+
+def own_name_word(alias: str, rec: dict[str, Any], bearers: dict[str, list[dict[str, Any]]] | None = None) -> bool:
+    """True if `alias` is one ordinary word lifted out of the item's own longer name: "Cake" for
+    "Sponge cake", "Sweet" for "Sweet bread", "Breed" for "Kladruber breed", "Tree" for "Bodhi
+    tree") when a better-known item also offers it. Such a
+    word is the category, or a modifier, not this item. Kept: the name without its
+    article ("Beatles"), the title before a colon ("Halo"), and a word that is a lemma of the
+    item's own WordNet synset ("Organ" for the pipe organ, "Horn" for the French horn)."""
+    word = alias.strip()
+    if not word or " " in word:
+        return False
+    low = word.lower()
+    name = rec["name"]
+    head = re.split(r":| – | — | - ", name)[0].strip()
+    if low == head.lower():
+        return False
+    words = [w.strip(".,'()\"") for w in re.sub(r"^(the|a|an)\s+", "", name, flags=re.IGNORECASE).split()]
+    if len(words) < 2 or low not in {w.lower() for w in words}:
+        return False
+    if any(low in wnet.synset_lemmas(s) for s in rec.get("synsets", [])):
+        return False
+    if bearers is not None:
+        # `bearers` maps the word to the items offering it as an alias. The word means this item
+        # when no other item offers it ("Real" for the Brazilian real, "Folk" for folk music) or
+        # this one is the best known of them ("Rat" the brown rat, "Dollar" the US dollar); the
+        # others lose it.
+        others = [r for r in bearers.get(low, []) if r is not rec]
+        top = max((int(r.get("sitelinks") or 0) for r in others), default=-1)
+        mine = int(rec.get("sitelinks") or 0)
+        if mine >= top:
+            return False
+    return wnet.is_ordinary_word(word)
+
+
+def shared_family_names(records: list[dict[str, Any]]) -> dict[str, dict[str, Any] | None]:
+    """Last words that end two or more character names ("Simpson", "Flanders"), each mapped to
+    the character the family name means on its own: one with at least 1.5 times the sitelinks of
+    every other bearer (Ned Flanders 34 vs Maude 16; Boba Fett over Jango), else None (Homer 89, Marge 59, Lisa 56
+    Simpson: nobody). A shared name credits only that character."""
+    bearers: dict[str, list[dict[str, Any]]] = {}
+    for rec in records:
+        words = rec["name"].split()
+        if len(words) >= 2:
+            bearers.setdefault(normalize_key(words[-1]), []).append(rec)
+    names = {normalize_key(r["name"]) for r in records}
+    out: dict[str, dict[str, Any] | None] = {}
+    for key, recs in bearers.items():
+        if len(recs) < 2 or key in names:
+            continue
+        ranked = sorted(recs, key=lambda r: -int(r.get("sitelinks") or 0))
+        top, second = ranked[0], ranked[1]
+        dominant = int(top.get("sitelinks") or 0) >= 1.5 * max(1, int(second.get("sitelinks") or 0))
+        out[key] = top if dominant else None
+    return out
+
+
+def given_name_aliases(records: list[dict[str, Any]]) -> list[tuple[dict[str, Any], str]]:
+    """Given-name aliases for a category of fictional characters (`fictional: true`).
+
+    "Homer" for "Homer Simpson" when no other character's name starts with "Homer"; a shared
+    first word ("Simpson" is a surname anyway, but also two "Abe"s) gives nobody the alias.
+    Titles ("Principal Skinner", "Mr. Burns") are not given names. Returned as (record, alias);
+    the usual alias filters and the category's collision rules still apply.
+    """
+    firsts: dict[str, list[dict[str, Any]]] = {}
+    for rec in records:
+        words = rec["name"].split()
+        if len(words) < 2:
+            continue
+        # A hyphenated first name is one name ("Qui-Gon", "Obi-Wan"), never its fragment ("Qui").
+        first = words[0].strip(".,'")
+        parts = first.split("-")
+        if (len(first) < 3 or not all(p[:1].isupper() and p.isalpha() for p in parts)
+                or first.lower() in _TITLE_WORDS or parts[0].lower() in _TITLE_WORDS):
+            continue
+        # Not an adjective ("Crazy Cat Lady", "Fat Tony", "Mad-Eye") or a verb form ("Moaning
+        # Myrtle", "Sorting Hat", "Whomping Willow"); a noun that is also a name is fine (Rose Tico).
+        def describes(w: str) -> bool:
+            return wnet.is_adjective_word(w) or wnet.is_verb_form(w)
+        if describes(first) or (len(parts) > 1 and all(describes(p) for p in parts)):
+            continue  # also a hyphenated description ("Squeaky-Voiced Teen"; "Mad-Eye" is a name)
+        firsts.setdefault(normalize_key(first), [])
+        firsts[normalize_key(first)].append(rec)
+    out: list[tuple[dict[str, Any], str]] = []
+    for key, recs in firsts.items():
+        if len(recs) == 1:
+            rec = recs[0]
+            # Unique as a first word, and not another character's whole name ("Lisa" vs "Lisa Simpson").
+            owners = [r for r in records if r is not rec and (normalize_key(r["name"]) == key or any(
+                normalize_key(a) == key for a in r["aliases_raw"]))]
+            if not owners:
+                out.append((rec, rec["name"].split()[0].strip(".,'")))
+    return out
+
+
 _GROUP_WORDS = {"family", "order", "genus", "subfamily", "suborder", "superfamily", "tribe", "clade", "group"}
 
 
@@ -678,7 +965,10 @@ def _alias_rank(alias: str, name_words: set[str], person: bool) -> tuple:
 
 
 def _effective_sitelinks(rec: dict[str, Any]) -> int:
-    """Sitelinks, or a fixed stand-in for WordNet words that SemCor shows in real use."""
+    """Sitelinks, or a fixed stand-in for WordNet words that SemCor shows in real use. Everyday
+    words (`everyday`) count as at least well known, so no sitelinks floor drops them."""
+    if rec.get("everyday"):
+        return max(rec["sitelinks"], WORDNET_COUNT_SITELINKS)
     if rec["sitelinks"] > 0:
         return rec["sitelinks"]
     if rec.get("wn_count", 0) >= 2:
@@ -714,13 +1004,21 @@ def _to_item(rec: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_category(cat: dict[str, Any], defaults: dict[str, Any], client: wd.SparqlClient,
-                   overrides: Overrides | None = None) -> CategoryBuild:
-    """Run every configured source for one category definition."""
+                   overrides: Overrides | None = None, trace: bool = False) -> CategoryBuild:
+    """Run every configured source for one category definition (``trace`` records every drop)."""
     build = CategoryBuild(cat, defaults, overrides)
+    if trace:
+        build.trace_log = []
     src = cat.get("wikidata")
     if src:
         min_sl = int(src.get("min_sitelinks", defaults.get("min_sitelinks", 10)))
-        build.add_wikidata(client, src, min_sl)
+        if src.get("class") or src.get("taxon") or src.get("where"):
+            build.add_wikidata(client, src, min_sl)
+        if src.get("add_items"):
+            # Curated staples below the floor or outside the class (Unguja, the selkie, the
+            # snowdrop): hand-listed, so no floor and no class test.
+            values = " ".join(f"wd:{q}" for q in src["add_items"])
+            build.add_wikidata(client, {"where": f"VALUES ?item {{ {values} }}", "taxon_names": True}, 1)
     if cat.get("wordnet"):
         build.add_wordnet(cat["wordnet"])
     build.add_candidates(client)
@@ -792,7 +1090,8 @@ def run_postbuild(musts: dict[str, list[str]]) -> dict[str, Any] | None:
 
 def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str, Any]],
                  failed: list[dict[str, Any]], client_stats: dict[str, Any], metas: list[dict[str, Any]],
-                 musts_result: dict[str, Any] | None, musts: dict[str, list[str]]) -> None:
+                 musts_result: dict[str, Any] | None, musts: dict[str, list[str]],
+                 retired: dict[str, str] | None = None) -> None:
     total_items = sum(m["item_count"] for m in metas)
     inactive = [m for m in metas if m.get("active") is False]
     lines = [
@@ -871,6 +1170,8 @@ def write_report(path: Path, rows: list[dict[str, Any]], dropped: list[dict[str,
     else:
         lines.append("None.")
 
+    lines += ["", "## Retired categories (built, kept inactive)", ""]
+    lines += [f"- `{cid}`: {why}" for cid, why in sorted((retired or {}).items())] or ["None."]
     lines += ["", "## Dropped categories", ""]
     if dropped:
         lines += [f"- `{d['id']}`: {d['count']} items after filtering" for d in dropped]
@@ -1013,6 +1314,8 @@ def main(argv: list[str] | None = None) -> int:
             meta["musts"] = musts_status[cat["id"]]
             if musts_status[cat["id"]] == "fail":
                 meta["active"] = False
+        if cat.get("retired"):
+            meta["active"] = False  # built for the record, never scheduled (see `retired` in categories.yaml)
         metas.append(meta)
 
     (OUT_DIR / "categories.json").write_text(
@@ -1020,7 +1323,8 @@ def main(argv: list[str] | None = None) -> int:
     rows_path.write_text(json.dumps(sorted(rows, key=lambda r: r["id"]), ensure_ascii=False, indent=1) + "\n",
                          encoding="utf-8", newline="\n")
     write_report(OUT_DIR / "report.md", sorted(rows, key=lambda r: r["id"]), dropped, failed,
-                 client.stats, metas, musts_result, musts)
+                 client.stats, metas, musts_result, musts,
+                 {c["id"]: str(c["retired"]) for c in categories if c.get("retired")})
     unused = sorted(set(overrides.items) - overrides.used)
     if unused and not only:
         print(f"overrides.yaml entries that matched no item: {', '.join(unused)}", file=sys.stderr)

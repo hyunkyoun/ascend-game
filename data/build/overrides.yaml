@@ -855,7 +855,7 @@ items:
     drop_aliases: ["Leotards"]
     categories: [clothing]
   Q1929383:  # Sneaker: aliases that name another thing (fix3 review)
-    drop_aliases: ["Galosh", "Flats", "Arctic"]
+    drop_aliases: ["Galosh", "Golosh", "Flats", "Arctic"]
     categories: [footwear]
   wn:buskin.n.01:  # Buskin: aliases that name another thing (fix3 review)
     drop_aliases: ["Combat boot", "Desert boot"]
@@ -1092,6 +1092,28 @@ items:
     name: Go
   Q167309:  # Battenberg cake: the one-word form is the usual name
     add_aliases: [Battenberg]
+  wn:bottom.n.07:  # vehicles keeps first lemmas, but "bottom" is the lowest part
+    name: Freighter
+    drop_aliases: [Bottom]
+  wn:electric.n.01:
+    name: Electric car
+  Q51790:  # Boba Fett: the Fett players mean (Jango is his template)
+    add_aliases: [Fett]
+  Q402971:  # Alpinia galanga
+    name: Galangal
+    categories: [spices]
+  Q15409271:  # Herman cake: "Hermann" typo-matches "herman" onto the cake
+    drop_aliases: [Hermann]
+  Q1284887:  # Red velvet cake (the affix guard refuses phrases with a lowercase word)
+    add_aliases: [Red velvet]
+  Q29415:  # Angel food cake
+    add_aliases: [Angel food]
+  wn:trouser.n.01:  # WordNet's headword is singular
+    name: Trousers
+    add_aliases: [Pants]
+    categories: [clothing]
+  wn:tabasco.n.03:  # the pepper: "Tabasco" is the state and the sauce brand
+    name: Red pepper
   # WordNet members of broad trees that aren't what the category means
   wn:main_course.n.02:  # a sail, not a fabric
     drop: true

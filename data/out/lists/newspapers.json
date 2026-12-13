@@ -9,7 +9,7 @@
 {"id":"Q1043104","name":"Charlie Hebdo","aliases":[],"popularity":0.756,"sitelinks":98,"qid":"Q1043104","year":1970},
 {"id":"Q47596","name":"Chicago Tribune","aliases":["Chi. Trib.","Chic. Trib.","Chic. Tribune","Chicago Daily Tribune","Chicago Sunday Tribune"],"popularity":0.578,"sitelinks":58,"qid":"Q47596","year":1847},
 {"id":"Q309135","name":"Corriere della Sera","aliases":["Corriere.it","Il corriere della sera"],"popularity":0.477,"sitelinks":43,"qid":"Q309135","year":1876},
-{"id":"Q610190","name":"Daily Express","aliases":["The Express"],"popularity":0.427,"sitelinks":37,"qid":"Q610190","year":1900},
+{"id":"Q610190","name":"Daily Express","aliases":["Express"],"popularity":0.427,"sitelinks":37,"qid":"Q610190","year":1900},
 {"id":"Q210534","name":"Daily Mail","aliases":[],"popularity":0.578,"sitelinks":58,"qid":"Q210534","year":1896},
 {"id":"Q217623","name":"Daily Mirror","aliases":["The Mirror"],"popularity":0.477,"sitelinks":43,"qid":"Q217623","year":1903},
 {"id":"Q192621","name":"The Daily Telegraph","aliases":["DT","Telegraph","The Torygraph","Sunday Telegraph","The Telegraph Newspaper","Daily Telegraph and Courier"],"popularity":0.627,"sitelinks":67,"qid":"Q192621","year":1855},

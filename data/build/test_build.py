@@ -151,7 +151,8 @@ class DisplayNameTest(unittest.TestCase):
             names = [n.replace("_", " ").capitalize() for n in wn.synset(synset).lemma_names()]
             return names[wnet.display_index(names, synset)]
         self.assertEqual(shown("gumbo.n.03"), "Okra")
-        self.assertEqual(shown("tabasco.n.03"), "Red pepper")
+        self.assertEqual(shown("bongo.n.02"), "Bongo")  # never the binomial
+        self.assertEqual(shown("dalmatian.n.02"), "Dalmatian")  # the people are another word
         self.assertEqual(shown("emperor.n.03"), "Emperor moth")
         self.assertEqual(shown("index.n.05"), "Index finger")
         self.assertEqual(shown("nasal.n.02"), "Nasal bone")

@@ -276,7 +276,7 @@
 {"id":"Q34219","name":"Walloon","aliases":["Walloon language"],"popularity":0.773,"sitelinks":103,"qid":"Q34219"},
 {"id":"Q34279","name":"Waray","aliases":["War","Winaray","Waray-Waray","Lineyte-Samarnon","Waray language","Waray-Waray language"],"popularity":0.665,"sitelinks":75,"qid":"Q34279"},
 {"id":"Q9309","name":"Welsh","aliases":["Cym","Wel","Cymric","British","Cambric","Cymraeg","Gymraeg","Cambrian","y Gymraeg","Welsh language","Cymric language","British language","Cambric language","Cambrian language"],"popularity":0.934,"sitelinks":165,"qid":"Q9309"},
-{"id":"Q27175","name":"West Frisian","aliases":["Fry","Frysk","West-Frysk","Western Frisian","Westerlauwers Fries","Westerlauwersk Frysk","West Lauwers Frisian","West Frisian language"],"popularity":0.683,"sitelinks":79,"qid":"Q27175"},
+{"id":"Q27175","name":"West Frisian","aliases":["Fry","Frysk","Frisian","West-Frysk","Western Frisian","Westerlauwers Fries","Westerlauwersk Frysk","West Lauwers Frisian","West Frisian language"],"popularity":0.683,"sitelinks":79,"qid":"Q27175"},
 {"id":"Q34257","name":"Wolof","aliases":["Wol","Wolof language"],"popularity":0.742,"sitelinks":94,"qid":"Q34257"},
 {"id":"Q34290","name":"Wu Chinese","aliases":["Wuu","Wu language","Ngu language","Nguyoeh language","Nguyoeq language"],"popularity":0.7,"sitelinks":83,"qid":"Q34290"},
 {"id":"Q13218","name":"Xhosa","aliases":["Xho","Xosa","isiXhosa","Xhosa language"],"popularity":0.811,"sitelinks":115,"qid":"Q13218"},

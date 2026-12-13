@@ -90,7 +90,7 @@
 {"id":"wn:spread.n.05","name":"Spread","aliases":[],"popularity":0.461,"sitelinks":41},
 {"id":"wn:steak_sauce.n.01","name":"Steak sauce","aliases":[],"popularity":0,"sitelinks":9},
 {"id":"Q936620","name":"Suprême sauce","aliases":[],"popularity":0.083,"sitelinks":13,"qid":"Q936620"},
-{"id":"wn:tabasco.n.02","name":"Tabasco sauce","aliases":["Tabasco"],"popularity":0.507,"sitelinks":47},
+{"id":"wn:tabasco.n.02","name":"Tabasco","aliases":["Tabasco sauce"],"popularity":0.507,"sitelinks":47},
 {"id":"wn:tahini.n.01","name":"Tahini","aliases":[],"popularity":0.584,"sitelinks":59},
 {"id":"wn:tapenade.n.01","name":"Tapenade","aliases":[],"popularity":0.269,"sitelinks":23},
 {"id":"wn:tartare_sauce.n.01","name":"Tartare sauce","aliases":["Tartar sauce"],"popularity":0.541,"sitelinks":52},

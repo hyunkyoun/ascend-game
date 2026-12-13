@@ -1,0 +1,230 @@
+{
+ "_comment": "Regression probes checked by scripts/bank.test.ts with the real matcher: input -> the item name it must credit, or null for no match at all (no wrong-sense alias, no typo onto another item). Built from the fix3 review.",
+ "harry-potter-characters": {
+  "death": null,
+  "order": null,
+  "alley": null,
+  "defense": null,
+  "moaning": null,
+  "sorting": null,
+  "whomping": null,
+  "resurrection": null,
+  "felix": null,
+  "moody": "Alastor Moody",
+  "tonks": "Nymphadora Tonks",
+  "fudge": "Cornelius Fudge",
+  "malfoy": "Draco Malfoy",
+  "riddle": "Tom Riddle",
+  "black": "Sirius Black",
+  "harry": "Harry Potter",
+  "hermione": "Hermione Granger",
+  "bill": "Bill Weasley"
+ },
+ "star-wars-characters": {
+  "grievous": "General Grievous",
+  "rose": "Rose Tico",
+  "moff": null,
+  "bane": null,
+  "qui": null,
+  "solo": "Han Solo",
+  "fett": "Boba Fett",
+  "luke": "Luke Skywalker",
+  "leia organa": "Princess Leia",
+  "darth bane": "Darth Bane"
+ },
+ "vegetables": {
+  "okra": "Okra",
+  "gumbo": "Okra",
+  "red pepper": "Red pepper"
+ },
+ "insects": {
+  "emperor moth": "Emperor moth"
+ },
+ "vehicles": {
+  "ordinary": "Penny-farthing",
+  "penny-farthing": "Penny-farthing",
+  "electric car": "Electric car",
+  "plane": "Airplane",
+  "motorbike": "Motorcycle",
+  "bike": "Bicycle",
+  "bottom": null,
+  "cruise missile": null,
+  "kamikaze": null,
+  "tea cart": null
+ },
+ "pasta-shapes": {
+  "angel hair": "Capellini",
+  "shells": "Conchiglie",
+  "elbows": "Macaroni",
+  "bow tie": "Farfalle",
+  "samosa": null,
+  "dumpling": null,
+  "matzo ball": null,
+  "won ton": null
+ },
+ "cheeses": {
+  "manchego": "Manchego cheese",
+  "asiago": "Asiago",
+  "fontina": "Fontina",
+  "taleggio": "Taleggio",
+  "grana padano": "Grana Padano",
+  "bleu": null,
+  "grated": null,
+  "double cream": null
+ },
+ "cakes": {
+  "cake": null,
+  "tart": null,
+  "sweet": null,
+  "christmas": null,
+  "kyiv": null,
+  "fanta": null,
+  "red velvet": "Red velvet cake",
+  "angel food": "Angel food cake",
+  "battenberg": "Battenberg cake",
+  "carrot cake": "Carrot cake"
+ },
+ "clothing": {
+  "shorts": "Shorts",
+  "pants": "Trousers",
+  "laundry": null,
+  "ironing": null
+ },
+ "footwear": {
+  "sneakers": "Sneaker",
+  "arctic": null,
+  "anklet": null
+ },
+ "hats": {
+  "stetson": "Cowboy hat",
+  "beanie": "Beanie",
+  "wig": null,
+  "niqab": null,
+  "scarf": null,
+  "casket": null
+ },
+ "fish": {
+  "betta": "Siamese fighting fish",
+  "sole": "Common sole",
+  "butterflyfish": null,
+  "jack": null
+ },
+ "flowers": {
+  "water lily": "Water lily",
+  "snowdrop": null,
+  "honeysuckle": null,
+  "composite": null
+ },
+ "horse-breeds": {
+  "breed": null,
+  "punch": null,
+  "heck": null,
+  "friesian": "Friesian horse"
+ },
+ "islands": {
+  "great barrier reef": null,
+  "kansai international airport": null,
+  "san francisco": null,
+  "sri": null,
+  "lavash": null,
+  "isle of man": "Isle of Man",
+  "jersey": "Jersey",
+  "puerto rico": "Puerto Rico",
+  "manhattan": "Manhattan",
+  "bora bora": "Bora Bora",
+  "greenland": "Greenland"
+ },
+ "kitchen-utensils": {
+  "peeler": "Peeler",
+  "cloisonne": null,
+  "dixie": null
+ },
+ "mountains": {
+  "annapurna": "Annapurna",
+  "kenya": null,
+  "fuji": "Mount Fuji",
+  "kilimanjaro": "Mount Kilimanjaro"
+ },
+ "fast-food-chains": {
+  "a&w": "A&W Restaurants",
+  "shake shack": "Shake Shack",
+  "hardee's": "Hardee's",
+  "tchibo": null,
+  "planet hollywood": null
+ },
+ "soft-drinks": {
+  "cider": null,
+  "fizzy": null,
+  "spider": null,
+  "coke": "Coca-Cola"
+ },
+ "spices": {
+  "star anise": "Star anise",
+  "galangal": "Galangal",
+  "turmeric": "Turmeric",
+  "poblano": null,
+  "chili oil": null,
+  "chinese coriander": null
+ },
+ "sports-equipment": {
+  "discus": "Discus",
+  "home plate": null,
+  "first base": null,
+  "mound": null,
+  "canvass": null
+ },
+ "trees": {
+  "douglas fir": "Green douglas fir",
+  "yggdrasil": null,
+  "bonsai": null,
+  "sapling": null,
+  "apple tree": "Apple",
+  "fig tree": "Fig"
+ },
+ "weather": {
+  "quiet": null,
+  "warming": null,
+  "scattering": null,
+  "sunshine": "Sunlight"
+ },
+ "bones": {
+  "tooth": null,
+  "posterior": null,
+  "forehead": null,
+  "spine": "Spinal column"
+ },
+ "tools": {
+  "stamp": null,
+  "battering ram": null,
+  "vice": "Vise"
+ },
+ "disney-animated-films": {
+  "toy story": "Toy Story",
+  "saludos amigos": "Saludos Amigos",
+  "planes": "Planes",
+  "mufasa": null,
+  "the wild": null,
+  "mars needs moms": null
+ },
+ "legendary-creatures": {
+  "troll": "Troll",
+  "lizards": null,
+  "new jersey devils": null,
+  "gabriel": null,
+  "godzilla": null
+ },
+ "boats": {
+  "hulk": null
+ },
+ "herbs": {
+  "tumbleweed": null
+ },
+ "fabrics": {
+  "lame": null,
+  "diamante": null,
+  "elastic": null
+ },
+ "candy": {
+  "kiss": "Candy kiss"
+ }
+}

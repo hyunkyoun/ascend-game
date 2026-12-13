@@ -54,6 +54,7 @@
 {"id":"wn:latrine.n.01","name":"Latrine","aliases":[],"popularity":0.296,"sitelinks":25},
 {"id":"wn:library.n.01","name":"Library","aliases":[],"popularity":1,"sitelinks":208},
 {"id":"wn:living_room.n.01","name":"Living room","aliases":["Parlour","Front room","Sitting room"],"popularity":0.521,"sitelinks":49},
+{"id":"wn:lounge.n.02","name":"Lounge","aliases":["Waiting area","Waiting room"],"popularity":0.283,"sitelinks":24},
 {"id":"wn:manor_hall.n.01","name":"Manor hall","aliases":[],"popularity":0.528,"sitelinks":0},
 {"id":"wn:master_bedroom.n.01","name":"Master bedroom","aliases":[],"popularity":0.528,"sitelinks":0},
 {"id":"wn:mess.n.05","name":"Mess hall","aliases":[],"popularity":0,"sitelinks":10},
@@ -99,6 +100,5 @@
 {"id":"wn:triclinium.n.01","name":"Triclinium","aliases":[],"plurals":["Triclinia"],"popularity":0.334,"sitelinks":28},
 {"id":"wn:turkish_bath.n.01","name":"Turkish bath","aliases":[],"popularity":0.56,"sitelinks":55},
 {"id":"wn:voting_booth.n.01","name":"Voting booth","aliases":[],"popularity":0.057,"sitelinks":12},
-{"id":"wn:lounge.n.02","name":"Waiting room","aliases":["Lounge","Waiting area"],"popularity":0.283,"sitelinks":24},
 {"id":"wn:war_room.n.01","name":"War room","aliases":[],"popularity":0,"sitelinks":8}
 ]

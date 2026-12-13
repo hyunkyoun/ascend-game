@@ -55,7 +55,7 @@
 {"id":"wn:jalapeno.n.02","name":"Jalapeno","aliases":["Jalapeno pepper"],"popularity":0.507,"sitelinks":47},
 {"id":"wn:jerusalem_artichoke.n.03","name":"Jerusalem artichoke","aliases":["Sunchoke"],"popularity":0.738,"sitelinks":93},
 {"id":"wn:julienne.n.01","name":"Julienne","aliases":["Julienne vegetable"],"popularity":0.444,"sitelinks":39},
-{"id":"wn:kale.n.03","name":"Kail","aliases":["Cole","Kale"],"popularity":0.398,"sitelinks":34},
+{"id":"wn:kale.n.03","name":"Kale","aliases":["Cole","Kail"],"popularity":0.56,"sitelinks":55},
 {"id":"wn:kidney_bean.n.02","name":"Kidney bean","aliases":[],"popularity":0.578,"sitelinks":58},
 {"id":"wn:kohlrabi.n.02","name":"Kohlrabi","aliases":["Turnip cabbage"],"plurals":["Kohlrabies"],"popularity":0.691,"sitelinks":81},
 {"id":"wn:lamb's-quarter.n.01","name":"Lamb's-quarter","aliases":["Pigweed","Wild spinach"],"popularity":0.521,"sitelinks":49},

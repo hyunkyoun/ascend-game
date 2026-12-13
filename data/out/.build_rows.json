@@ -1047,7 +1047,7 @@
  },
  {
   "id": "birds",
-  "count": 551,
+  "count": 552,
   "common": 386,
   "counts": {
    "wikidata_raw": 120,
@@ -1058,13 +1058,13 @@
    "wordnet_merged": 86,
    "wordnet_merged_label": 11,
    "wordnet_popularity_p8814": 485,
-   "wordnet_popularity_label": 95
+   "wordnet_popularity_label": 96
   },
   "drops": {
    "wordnet lemma naming another concept": 96,
    "wordnet below min_sitelinks": 302,
    "scientific name only": 5,
-   "duplicate name": 13
+   "duplicate name": 12
   },
   "coverage": {},
   "rejected": [],
@@ -1083,6 +1083,11 @@
     "Quail",
     "Common Quail",
     "Quail"
+   ],
+   [
+    "Robin",
+    "European robin",
+    "Robin"
    ],
    [
     "Water fowl",
@@ -1155,11 +1160,6 @@
     "Fieldfare"
    ],
    [
-    "Robin",
-    "American robin",
-    "European robin"
-   ],
-   [
     "Oriole",
     "New World oriole",
     "Eurasian Golden Oriole"
@@ -1193,6 +1193,11 @@
     "Laughing jackass",
     "Laughing owl",
     "Kookaburra"
+   ],
+   [
+    "Grayback",
+    "Greyback",
+    "Grayback"
    ],
    [
     "Redbird",
@@ -1334,8 +1339,8 @@
  },
  {
   "id": "bodies-of-water",
-  "count": 366,
-  "common": 212,
+  "count": 364,
+  "common": 211,
   "counts": {
    "wordnet_raw": 437,
    "wordnet_added": 430,
@@ -1346,40 +1351,20 @@
    "wordnet lemma naming another concept": 52,
    "wordnet below min_sitelinks": 59,
    "dropped by overrides.yaml": 1,
-   "duplicate name": 4
+   "duplicate name": 6
   },
   "coverage": {},
   "rejected": [],
   "collisions": [
    [
-    "Severn",
-    "River Severn",
-    "Severn"
-   ],
-   [
-    "Niagara",
-    "Niagara River",
-    "Niagara"
-   ],
-   [
-    "River Avon",
-    "Avon",
-    "River Avon"
-   ],
-   [
-    "Avon",
-    "River Avon",
-    "Avon"
+    "Colorado River",
+    "Colorado",
+    "Colorado River"
    ],
    [
     "Victoria Falls",
     "Iguazu",
     "Victoria Falls"
-   ],
-   [
-    "Severn River",
-    "Severn",
-    "River Severn"
    ]
   ]
  },
@@ -1391,14 +1376,14 @@
    "wordnet_raw": 1791,
    "wordnet_added": 1726,
    "wordnet_popularity_p8814": 731,
-   "wordnet_popularity_label": 449
+   "wordnet_popularity_label": 450
   },
   "drops": {
    "wordnet lemma naming another concept": 284,
-   "wordnet below min_sitelinks": 862,
+   "wordnet below min_sitelinks": 863,
    "dropped by overrides.yaml": 2,
    "duplicate name": 10,
-   "over max_items 250": 602
+   "over max_items 250": 601
   },
   "coverage": {},
   "rejected": [],
@@ -1805,12 +1790,12 @@
  {
   "id": "building-types",
   "count": 161,
-  "common": 78,
+  "common": 77,
   "counts": {
    "wordnet_raw": 296,
    "wordnet_added": 280,
    "wordnet_popularity_p8814": 199,
-   "wordnet_popularity_label": 51
+   "wordnet_popularity_label": 50
   },
   "drops": {
    "wordnet lemma naming another concept": 48,
@@ -2530,7 +2515,7 @@
  {
   "id": "clothing",
   "count": 263,
-  "common": 116,
+  "common": 115,
   "counts": {
    "wordnet_raw": 560,
    "wordnet_added": 534,
@@ -2539,8 +2524,8 @@
   },
   "drops": {
    "wordnet lemma naming another concept": 110,
-   "wordnet below min_sitelinks": 254,
-   "dropped by overrides.yaml": 12,
+   "wordnet below min_sitelinks": 253,
+   "dropped by overrides.yaml": 13,
    "duplicate name": 5
   },
   "coverage": {},
@@ -2824,17 +2809,17 @@
  },
  {
   "id": "containers",
-  "count": 201,
-  "common": 121,
+  "count": 200,
+  "common": 122,
   "counts": {
    "wordnet_raw": 748,
    "wordnet_added": 713,
    "wordnet_popularity_p8814": 350,
-   "wordnet_popularity_label": 174
+   "wordnet_popularity_label": 175
   },
   "drops": {
    "wordnet lemma naming another concept": 137,
-   "wordnet below min_sitelinks": 509,
+   "wordnet below min_sitelinks": 510,
    "dropped by overrides.yaml": 1,
    "duplicate name": 2
   },
@@ -2990,9 +2975,19 @@
     "German mark"
    ],
    [
+    "Dinar",
+    "Serbian dinar",
+    "Dinar"
+   ],
+   [
     "Denar",
     "Macedonian denar",
     "Dinar"
+   ],
+   [
+    "Dirham",
+    "United Arab Emirates dirham",
+    "Dirham"
    ],
    [
     "Denar",
@@ -3793,13 +3788,13 @@
    "wordnet_raw": 444,
    "wordnet_added": 437,
    "wordnet_popularity_p8814": 102,
-   "wordnet_popularity_label": 214
+   "wordnet_popularity_label": 215
   },
   "drops": {
    "wordnet lemma naming another concept": 156,
-   "wordnet below min_sitelinks": 241,
+   "wordnet below min_sitelinks": 240,
    "dropped by overrides.yaml": 2,
-   "duplicate name": 13
+   "duplicate name": 14
   },
   "coverage": {},
   "rejected": [],
@@ -3911,17 +3906,17 @@
  },
  {
   "id": "fabrics",
-  "count": 136,
+  "count": 137,
   "common": 23,
   "counts": {
    "wordnet_raw": 283,
    "wordnet_added": 264,
    "wordnet_popularity_p8814": 110,
-   "wordnet_popularity_label": 75
+   "wordnet_popularity_label": 77
   },
   "drops": {
    "wordnet lemma naming another concept": 43,
-   "wordnet below min_sitelinks": 122,
+   "wordnet below min_sitelinks": 121,
    "dropped by overrides.yaml": 5,
    "duplicate name": 1
   },
@@ -4248,6 +4243,11 @@
     "Perch"
    ],
    [
+    "Mackerel",
+    "Atlantic mackerel",
+    "Mackerel"
+   ],
+   [
     "Salmon trout",
     "Rainbow trout",
     "Brown trout"
@@ -4301,8 +4301,8 @@
  },
  {
   "id": "flowers",
-  "count": 213,
-  "common": 118,
+  "count": 214,
+  "common": 119,
   "counts": {
    "wordnet_raw": 460,
    "wordnet_added": 460,
@@ -4310,11 +4310,11 @@
    "candidates_present": 23,
    "candidates_verified_wordnet": 48,
    "wordnet_popularity_p8814": 314,
-   "wordnet_popularity_label": 33
+   "wordnet_popularity_label": 34
   },
   "drops": {
    "wordnet lemma naming another concept": 6,
-   "wordnet below min_sitelinks": 283,
+   "wordnet below min_sitelinks": 282,
    "dropped by overrides.yaml": 3,
    "duplicate name": 9
   },
@@ -5010,7 +5010,7 @@
  },
  {
   "id": "herbs",
-  "count": 432,
+  "count": 431,
   "common": 254,
   "counts": {
    "wordnet_raw": 1074,
@@ -5022,16 +5022,11 @@
    "wordnet lemma naming another concept": 26,
    "wordnet below min_sitelinks": 603,
    "dropped by overrides.yaml": 3,
-   "duplicate name": 35
+   "duplicate name": 36
   },
   "coverage": {},
   "rejected": [],
   "collisions": [
-   [
-    "Sweet basil",
-    "Common basil",
-    "Sweet basil"
-   ],
    [
     "Oregano",
     "Marjoram",
@@ -5066,11 +5061,6 @@
     "Shamrock",
     "Common wood sorrel",
     "White clover"
-   ],
-   [
-    "Basil",
-    "Sweet basil",
-    "Basil"
    ],
    [
     "Pigweed",
@@ -5255,17 +5245,17 @@
  },
  {
   "id": "home-appliances",
-  "count": 28,
+  "count": 27,
   "common": 13,
   "counts": {
    "wordnet_raw": 50,
    "wordnet_added": 49,
    "wordnet_popularity_p8814": 20,
-   "wordnet_popularity_label": 12
+   "wordnet_popularity_label": 11
   },
   "drops": {
    "wordnet lemma naming another concept": 6,
-   "wordnet below min_sitelinks": 21
+   "wordnet below min_sitelinks": 22
   },
   "coverage": {},
   "rejected": [],
@@ -5602,8 +5592,8 @@
  },
  {
   "id": "landforms",
-  "count": 212,
-  "common": 119,
+  "count": 211,
+  "common": 118,
   "counts": {
    "wordnet_raw": 319,
    "wordnet_added": 305,
@@ -5612,16 +5602,12 @@
   },
   "drops": {
    "wordnet lemma naming another concept": 59,
-   "wordnet below min_sitelinks": 93
+   "wordnet below min_sitelinks": 93,
+   "duplicate name": 1
   },
   "coverage": {},
   "rejected": [],
   "collisions": [
-   [
-    "Sierra Nevada",
-    "Sierra Nevada Mountains",
-    "Sierra Nevada"
-   ],
    [
     "The Hill",
     "Capitol Hill",
@@ -5771,7 +5757,7 @@
    "wordnet_added": 975,
    "wordnet_merged_label": 12,
    "wordnet_popularity_p8814": 502,
-   "wordnet_popularity_label": 145
+   "wordnet_popularity_label": 146
   },
   "drops": {
    "wordnet lemma naming another concept": 142,
@@ -6385,6 +6371,11 @@
   },
   "rejected": [],
   "collisions": [
+   [
+    "Times",
+    "The New York Times",
+    "The Times"
+   ],
    [
     "The Times",
     "The New York Times",
@@ -7660,6 +7651,11 @@
     "Squirrel"
    ],
    [
+    "Rat",
+    "Brown rat",
+    "Rat"
+   ],
+   [
     "Water rat",
     "Brown rat",
     "Water rat"
@@ -7978,7 +7974,7 @@
    "wordnet_raw": 187,
    "wordnet_added": 184,
    "wordnet_popularity_p8814": 99,
-   "wordnet_popularity_label": 21
+   "wordnet_popularity_label": 20
   },
   "drops": {
    "wordnet lemma naming another concept": 15,
@@ -7989,8 +7985,8 @@
   "collisions": [
    [
     "Water flea",
-    "Daphnia",
-    "Water flea"
+    "Cyclops",
+    "Daphnia"
    ]
   ]
  },
@@ -8556,7 +8552,7 @@
    "wordnet_added": 125,
    "wordnet_merged_label": 3,
    "wordnet_popularity_p8814": 56,
-   "wordnet_popularity_label": 40
+   "wordnet_popularity_label": 39
   },
   "drops": {
    "wordnet lemma naming another concept": 20,
@@ -8595,6 +8591,11 @@
     "Footy",
     "Australian rules football",
     "Association football"
+   ],
+   [
+    "Bowling",
+    "Ten-pin bowling",
+    "Bowling"
    ],
    [
     "Motor racing",
@@ -9332,12 +9333,12 @@
    [
     "Lime",
     "Linden",
-    "Lime tree"
+    "Lime"
    ],
    [
     "Lime tree",
     "Linden",
-    "Lime tree"
+    "Lime"
    ],
    [
     "Redwood",
@@ -9520,9 +9521,19 @@
     "Ruble"
    ],
    [
+    "Dinar",
+    "Serbian dinar",
+    "Dinar"
+   ],
+   [
     "Denar",
     "Macedonian denar",
     "Dinar"
+   ],
+   [
+    "Dirham",
+    "United Arab Emirates dirham",
+    "Dirham"
    ],
    [
     "Denar",
@@ -9894,7 +9905,7 @@
  {
   "id": "vegetables",
   "count": 117,
-  "common": 75,
+  "common": 76,
   "counts": {
    "wordnet_raw": 178,
    "wordnet_added": 178,

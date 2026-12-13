@@ -394,33 +394,46 @@ def is_everyday_word(lemma: str, synset_name: str) -> bool:
 
 def display_index(names: list[str], synset_name: str) -> int:
     """Which of a synset's lemmas (display strings, headword first) to show as the item's name.
-    The headword, unless it is ambiguous and a plainer lemma exists:
+    The headword, unless it is ambiguous and a plainer common-name lemma exists:
     * a longer lemma that spells the headword out ("Index finger", "Emperor moth", "Nasal bone",
-      "Electric car") when the headword's first sense is something else or it is an adjective;
-    * otherwise the first lemma heading no other concept ("Okra" for gumbo.n.03, "Red pepper"
-      for tabasco.n.03, "Freighter" for bottom.n.07) when the headword's primary concrete sense
-      is something else (the soup, the Mexican state, the lowest part)."""
+      "Electric car") when an earlier sense of the headword is another thing or it is an adjective;
+    * otherwise the first lemma heading no other concept ("Okra" for gumbo.n.03, "Freighter" for
+      bottom.n.07) when the headword's primary concrete sense is another kind of thing.
+    Only lowercase lemmas qualify (never "Boocercus eurycerus"), and a capitalized sense is another
+    word, not a rival ("Dalmatian" the people, "Phoebe" the moon)."""
     if len(names) < 2:
         return 0
+    try:
+        own = _wn().synset(synset_name)
+    except Exception:
+        return 0
+    common = {n.replace("_", " ").lower() for n in own.lemma_names() if n[:1].islower()}
     head = names[0].lower()
     key = head.replace(" ", "_")
+    if head not in common:
+        return 0
+    rivals = []
+    for s in _wn().synsets(key, pos="n"):
+        if s == own:
+            break
+        first = s.lemma_names()[0]
+        if (first.lower() != key or first[:1].isupper() or same_thing(s.lexname(), own.lexname())
+                or (s.lexname() in _ABSTRACT_LEXNAMES and own.lexname() in _ABSTRACT_LEXNAMES)):
+            continue
+        rivals.append(s)
     adjective = any(s.pos() in ("a", "s") for s in _wn().synsets(key))
-    if adjective or not is_first_sense(head, synset_name):
+    if adjective or rivals:
         for i, name in enumerate(names[1:], 1):
-            if head in name.lower().split():
+            if name.lower() in common and head in name.lower().split():
                 return i
-    if not is_primary_sense(head, synset_name):
-        # Not when the word's main sense is another plant, animal or food (tuna.n.01 the prickly
-        # pear): "Tuna" is still what players call the fish.
-        first = next((s for s in _wn().synsets(key, pos="n")
-                      if s.lexname() not in _ABSTRACT_LEXNAMES), None)
-        if first is not None and first.lexname() in _NATURAL_LEXNAMES:
-            return 0
+    concrete = [s for s in rivals if s.lexname() not in _ABSTRACT_LEXNAMES]
+    # Not when the rival is another plant, animal or food (tuna.n.01 the prickly pear): "Tuna"
+    # is still what players call the fish.
+    if concrete and concrete[0].lexname() not in _NATURAL_LEXNAMES:
         for i, name in enumerate(names[1:], 1):
-            if not names_other_concept(name, synset_name):
+            if name.lower() in common and not names_other_concept(name, synset_name):
                 return i
     return 0
-
 
 def synset_lemmas(synset_name: str) -> set[str]:
     """The synset's lemmas, lowercased with spaces ("pipe organ", "organ")."""

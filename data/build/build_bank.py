@@ -827,7 +827,7 @@ def affix_alias(name: str, prefixes: list[str], suffixes: list[str]) -> list[str
 def own_name_word(alias: str, rec: dict[str, Any], bearers: dict[str, list[dict[str, Any]]] | None = None) -> bool:
     """True if `alias` is one ordinary word lifted out of the item's own longer name: "Cake" for
     "Sponge cake", "Sweet" for "Sweet bread", "Breed" for "Kladruber breed", "Tree" for "Bodhi
-    tree") when other items' names share it and this one doesn't clearly dominate them. Such a
+    tree") when another item whose name shares it is better known. Such a
     word is the category, or a modifier, not this item. Kept: the name without its
     article ("Beatles"), the title before a colon ("Halo"), and a word that is a lemma of the
     item's own WordNet synset ("Organ" for the pipe organ, "Horn" for the French horn)."""
@@ -849,7 +849,10 @@ def own_name_word(alias: str, rec: dict[str, Any], bearers: dict[str, list[dict[
         # real, "Coriander" for coriander seed) or this one clearly dominates ("Dollar", "Chili").
         others = [r for r in bearers.get(low, []) if r is not rec]
         top = max((int(r.get("sitelinks") or 0) for r in others), default=0)
-        if not others or int(rec.get("sitelinks") or 0) >= 1.5 * max(1, top):
+        mine = int(rec.get("sitelinks") or 0)
+        # The word goes to its best-known bearer ("Rat" the brown rat, "Bass" the bass guitar,
+        # "Dollar" the US dollar); the others lose it.
+        if not others or mine > top:
             return False
     return wnet.is_ordinary_word(word)
 

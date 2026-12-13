@@ -261,7 +261,7 @@
   {
     "id": "birds",
     "name": "Birds",
-    "item_count": 551,
+    "item_count": 552,
     "available_fields": [],
     "tags": [
       "animals",
@@ -306,7 +306,7 @@
   {
     "id": "bodies-of-water",
     "name": "Bodies of water (types)",
-    "item_count": 366,
+    "item_count": 364,
     "available_fields": [],
     "tags": [
       "geography",
@@ -772,7 +772,7 @@
   {
     "id": "containers",
     "name": "Containers",
-    "item_count": 201,
+    "item_count": 200,
     "available_fields": [],
     "tags": [
       "everyday",
@@ -1044,7 +1044,7 @@
   {
     "id": "fabrics",
     "name": "Fabrics",
-    "item_count": 136,
+    "item_count": 137,
     "available_fields": [],
     "tags": [
       "clothing",
@@ -1182,7 +1182,7 @@
   {
     "id": "flowers",
     "name": "Flowers",
-    "item_count": 213,
+    "item_count": 214,
     "available_fields": [],
     "tags": [
       "plants",
@@ -1370,7 +1370,7 @@
   {
     "id": "herbs",
     "name": "Herbs",
-    "item_count": 432,
+    "item_count": 431,
     "available_fields": [],
     "tags": [
       "plants",
@@ -1567,7 +1567,7 @@
   {
     "id": "landforms",
     "name": "Landforms",
-    "item_count": 212,
+    "item_count": 211,
     "available_fields": [],
     "tags": [
       "geography",

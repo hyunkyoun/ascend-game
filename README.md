@@ -194,10 +194,12 @@ Production is a static Vite build on Vercel plus a hosted Supabase project.
 8. Category bank, from your machine with the **production** service-role key in a separate env
    (don't overwrite your local `.env`):
    ```bash
-   SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service role> npm run upload-bank
+   SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service role> npm run upload-bank -- --activate-new
    SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<service role> npm run score-pairs
    ```
-   (PowerShell: set `$env:SUPABASE_URL` / `$env:SUPABASE_SERVICE_ROLE_KEY` first.)
+   (PowerShell: set `$env:SUPABASE_URL` / `$env:SUPABASE_SERVICE_ROLE_KEY` first.) `--activate-new` switches on
+   new categories that have no musts list; without it, only categories whose musts passed start active.
+   Retired categories stay off either way.
 9. Make yourself admin after signing up once:
    `update public.profiles set is_admin = true where id = '<your auth user id>';`
    Then open `/admin` → Schedule → **Run scheduler now** to fill the next 30 days, and check the calendar.
